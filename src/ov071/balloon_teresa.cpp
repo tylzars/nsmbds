@@ -121,9 +121,9 @@ void BalloonTeresa::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void BalloonTeresa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void BalloonTeresa::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     BalloonTeresa *colliderOwner = (BalloonTeresa *) collider->mOwner;
-    if (((SlotPlayer *) reactiveObject)->IsAnyInvulnerableTimerRunning()) {
+    if (reactiveObject->IsAnyInvulnerableTimerRunning()) {
         return;
     }
     if (GetBlueShellSlideKind(reactiveObject) == 1) {

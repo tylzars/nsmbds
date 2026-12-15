@@ -73,7 +73,7 @@ public:
     virtual void ReactToBlueShellSlide();
     virtual void NudgeUpLight();
     virtual void NudgeUpHeavy();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     virtual void StartPlayerStompJump(SlotPlayer *slotPlayer, s32 extraJumpSpeed);
     void ResetFogTable();
     void StartDefeatByGiant();

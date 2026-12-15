@@ -125,10 +125,10 @@ void Kabochan::ResolveEnemyContact(Collider *collider, ReactiveObject *otherObje
     }
 }
 
-void Kabochan::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void Kabochan::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
     if (stompResult != 0) {
-        if (((SlotPlayer *) reactiveObject)->mPower == SLOT_PLAYER_STATE_POWER_TINY && stompResult != 1) {
+        if (reactiveObject->mPower == SLOT_PLAYER_STATE_POWER_TINY && stompResult != 1) {
             return;
         }
         if (mStompsRemaining != 0) {

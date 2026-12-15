@@ -30,7 +30,7 @@ public:
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject);
     BOOL AdvanceElecHidden(s32 funcArgument);
     BOOL AdvanceElecShown(s32 funcArgument);
     void UpdateBobOffset();

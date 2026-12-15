@@ -32,7 +32,7 @@ public:
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     virtual void NotifyBeforeDraw();
     BOOL AdvanceUntilNearestInBoxThenChase();
     BOOL AdvanceVelocityYFromTablesAndMove();

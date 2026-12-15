@@ -95,7 +95,7 @@ static inline void CreateEmitterAboveSelf(Gamaguchi *gamaguchi, u32 emitterId) {
     CreateEmitterAt(emitterId, &emitterPos);
 }
 
-void Gamaguchi::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void Gamaguchi::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     BOOL isPulseScaleYEntry = FALSE;
     if (IsGamaguchiFuncEntryEqual(mCurrentFuncEntry, &gPulseScaleYThenHopFuncEntry)) {
         isPulseScaleYEntry = TRUE;

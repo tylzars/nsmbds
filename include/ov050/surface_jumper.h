@@ -40,7 +40,7 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *otherObject);
+    virtual void ResolveContactWithPlayer(Collider *ownCollider, SlotPlayer *otherObject);
     void AdvanceCurrentFunc(s32 funcArg);
     BOOL AdvanceClearChildAndEnd(s32 funcArgument);
     BOOL AdvanceDefeatedFall(s32 defeatKind);

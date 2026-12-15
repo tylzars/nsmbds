@@ -48,7 +48,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject);
     BOOL HideBodyAndIsEveryPartOutside();
     SlotPlayer *FindFollowedPlayer(s32 followMode, s32 *horizontalOffset, s32 *verticalOffset);
     BOOL AdvanceCarryRider(s32 funcArgument);

@@ -30,8 +30,8 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToStomp();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
-    BOOL TryResolveContactAndReflect(ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
+    BOOL TryResolveContactAndReflect(SlotPlayer *reactiveObject);
     BOOL AdvanceRiseState();
     BOOL AdvanceTurnAndReduceAngleXState();
     BOOL AdvanceDiveState();

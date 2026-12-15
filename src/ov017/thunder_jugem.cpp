@@ -193,8 +193,8 @@ BOOL ThunderJugem::StartHurtOrDefeat() {
 
 void ThunderJugem::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject) {}
 
-void ThunderJugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
-    s8 power = ((SlotPlayer *) reactiveObject)->mPower;
+void ThunderJugem::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
+    s8 power = reactiveObject->mPower;
     if (func_ov017_021325a4_inline(power, 3)) {
         mStomperSlot = reactiveObject->mOwnerSlot;
         mOwnerSlot = reactiveObject->mOwnerSlot;
@@ -208,7 +208,7 @@ void ThunderJugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *
     }
     s32 isGroundPoundDive = 0;
     if (func_ov017_021325a4_inline(power, 4)) {
-        if ((((SlotPlayer *) reactiveObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+        if ((reactiveObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
             isGroundPoundDive = 1;
         }
     }
@@ -237,7 +237,7 @@ void ThunderJugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *
         PlaneVector knockBackVector;
         knockBackVector.mX = gKnockBackVelocityXBySignBit[signBit];
         knockBackVector.mY = 0x2000;
-        ((SlotPlayer *) reactiveObject)->KnockBackOrNudgeLight(&knockBackVector);
+        reactiveObject->KnockBackOrNudgeLight(&knockBackVector);
         mKnockBackTimer = 10;
         return;
     }

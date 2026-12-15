@@ -720,11 +720,11 @@ s32 Wanwan::DrawObject() {
     return TRUE;
 }
 
-void Wanwan::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void Wanwan::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     if (mContactTimer != 0) {
         return;
     }
-    SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
+    SlotPlayer *slotPlayer = reactiveObject;
     if (slotPlayer->IsAnyInvulnerableTimerRunning() != 0) {
         return;
     }

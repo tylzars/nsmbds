@@ -123,10 +123,10 @@ void Donketu::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveOb
     SetCurrentFunc(&gDonketuFlipFacingAndBoxFuncEntry);
 }
 
-void Donketu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void Donketu::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     u32 isGroundPoundDive = 0;
     s32 jumpSpeed = 0x480;
-    if ((((SlotPlayer *) reactiveObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+    if ((reactiveObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
         jumpSpeed = isGroundPoundDive;
         isGroundPoundDive = 1;
     }

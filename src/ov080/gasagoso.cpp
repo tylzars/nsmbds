@@ -101,7 +101,7 @@ void Gasagoso::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void Gasagoso::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void Gasagoso::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     if (mBehaviorState == REACTIVE_OBJECT_STATE_DEFEATED_FLIGHT) {
         return;
     }

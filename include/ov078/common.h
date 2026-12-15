@@ -33,7 +33,7 @@ public:
     virtual void ReactToRecordedContact();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject);
     void StartDefeatedFlight();
     void RemoveSecondColliderIfAny();
     void AdvanceCurrentFuncOrDefault();

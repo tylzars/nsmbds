@@ -33,7 +33,7 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
     virtual void NudgeUpLight();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     virtual void RefreshNodePositionsAfterDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback);
     void SetRenderObjectUser(void *user);
@@ -72,11 +72,11 @@ public:
     BOOL RaiseAnimationSpeed(s32 speedIncrease, s32 speedLimit);
     u32 GetDamageLevel();
     BOOL StartHurtWithSound();
-    void ResolveContactKindOneOrTwo(Collider *collider, ReactiveObject *reactiveObject);
-    void ResolveContactKindZeroOrThree(Collider *collider, ReactiveObject *reactiveObject);
+    void ResolveContactKindOneOrTwo(Collider *collider, SlotPlayer *reactiveObject);
+    void ResolveContactKindZeroOrThree(Collider *collider, SlotPlayer *reactiveObject);
     void CreateEmittersAtMidpoint();
     BOOL StartHurtOrDefeat(s32 skipStompSetup);
-    void DamageOrKnockBackPlayer(ReactiveObject *reactiveObject);
+    void DamageOrKnockBackPlayer(SlotPlayer *reactiveObject);
     void UpdateFlash();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(KoopaJrFn *newFuncEntry);

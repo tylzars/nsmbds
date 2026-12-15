@@ -155,7 +155,7 @@ void Pukupuku::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveO
     }
 }
 
-void Pukupuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void Pukupuku::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     BOOL isHopping = mCurrentFuncEntry == &gPukupukuHopFuncEntry;
     if (isHopping) {
         if (mBehaviorState == REACTIVE_OBJECT_STATE_DEFEATED_FLIGHT) {
@@ -177,7 +177,7 @@ void Pukupuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         mReflectTimer = 2;
         mDrawAngleY = gPukupukuAngleYByFacing[rightOfOther];
     } else {
-        if (((SlotPlayer *) reactiveObject)->IsAnyInvulnerableTimerRunning()) {
+        if (reactiveObject->IsAnyInvulnerableTimerRunning()) {
             return;
         }
         if (GetBlueShellSlideKind(reactiveObject) == 1) {

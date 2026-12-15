@@ -200,7 +200,7 @@ void KoopaJr::UpdateFlash() {
     mFlashIntervalTimer = KOOPA_JR_FLASH_INTERVAL_FRAMES;
 }
 
-void KoopaJr::DamageOrKnockBackPlayer(ReactiveObject *reactiveObject) {
+void KoopaJr::DamageOrKnockBackPlayer(SlotPlayer *reactiveObject) {
     if (GetBlueShellSlideKind(reactiveObject) == 1) {
         if (mKnockBackTimer != 0) {
             return;
@@ -209,7 +209,7 @@ void KoopaJr::DamageOrKnockBackPlayer(ReactiveObject *reactiveObject) {
         PlaneVector knockBackVector;
         knockBackVector.mX = gKoopaJrKnockBackVelocityX[nearestHorizontalSignBit];
         knockBackVector.mY = 0x2000;
-        ((SlotPlayer *) reactiveObject)->KnockBackOrNudgeLight(&knockBackVector);
+        reactiveObject->KnockBackOrNudgeLight(&knockBackVector);
         Vector emitterPos = mPos;
         emitterPos.x = emitterPos.x + gKoopaJrKnockBackEmitterOffsetX[nearestHorizontalSignBit];
         emitterPos.y = emitterPos.y + 0x8000;
@@ -219,11 +219,11 @@ void KoopaJr::DamageOrKnockBackPlayer(ReactiveObject *reactiveObject) {
         mKnockBackTimer = 10;
         return;
     }
-    BOOL isInvulnerable = ((SlotPlayer *) reactiveObject)->IsAnyInvulnerableTimerRunning();
+    BOOL isInvulnerable = reactiveObject->IsAnyInvulnerableTimerRunning();
     if (isInvulnerable != 0) {
         return;
     }
-    (reactiveObject)->TryTakeDamage(this, 0, 0x4000, 0);
+    reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
 BOOL KoopaJr::StartHurtOrDefeat(s32 skipStompSetup) {
@@ -271,7 +271,7 @@ void KoopaJr::CreateEmittersAtMidpoint() {
     CreateEmitterAt(0xb9, &midpoint);
 }
 
-void KoopaJr::ResolveContactKindZeroOrThree(Collider *collider, ReactiveObject *reactiveObject) {
+void KoopaJr::ResolveContactKindZeroOrThree(Collider *collider, SlotPlayer *reactiveObject) {
     s32 checkStomp = 0;
     KoopaJrFn *currentFuncEntry = mCurrentFuncEntry;
     s32 shouldDamage = 1;
@@ -297,23 +297,23 @@ void KoopaJr::ResolveContactKindZeroOrThree(Collider *collider, ReactiveObject *
         }
     }
     if (checkStomp != 0) {
-        BOOL isTiny = ((SlotPlayer *) reactiveObject)->mPower == SLOT_PLAYER_STATE_POWER_TINY;
+        BOOL isTiny = reactiveObject->mPower == SLOT_PLAYER_STATE_POWER_TINY;
         if (isTiny != 0) {
             mStompSoundId = -1;
         }
         s32 stompResult = ResolveStompContact(collider, 0x580, 0, 1);
         if (stompResult != 0) {
             if (stompResult != 2) {
-                mOwnerSlot = (reactiveObject)->mOwnerSlot;
+                mOwnerSlot = reactiveObject->mOwnerSlot;
                 RequestStomp(reactiveObject);
             } else {
                 StartSoundId(SE_PLY_JUMP_3, &mPos);
             }
             shouldDamage = 0;
         } else if (skipPushBack == 0) {
-            TryAddClampedPosX((SlotPlayer *) reactiveObject, -collider->mHalfOverlapColumns[0] << 1);
+            TryAddClampedPosX(reactiveObject, -collider->mHalfOverlapColumns[0] << 1);
             shouldDamage = 0;
-            (reactiveObject)->mMoveSpeed = shouldDamage;
+            reactiveObject->mMoveSpeed = shouldDamage;
         }
     }
     if (shouldDamage == 0) {
@@ -322,7 +322,7 @@ void KoopaJr::ResolveContactKindZeroOrThree(Collider *collider, ReactiveObject *
     DamageOrKnockBackPlayer(reactiveObject);
 }
 
-void KoopaJr::ResolveContactKindOneOrTwo(Collider *collider, ReactiveObject *reactiveObject) {
+void KoopaJr::ResolveContactKindOneOrTwo(Collider *collider, SlotPlayer *reactiveObject) {
     KoopaJrFn *currentFuncEntry = mCurrentFuncEntry;
     s32 checkStomp = 1;
     BOOL isCurrentGuardEntry = func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrGuardEntry);
@@ -332,14 +332,14 @@ void KoopaJr::ResolveContactKindOneOrTwo(Collider *collider, ReactiveObject *rea
         }
     }
     if (checkStomp != 0) {
-        BOOL isTiny = ((SlotPlayer *) reactiveObject)->mPower == SLOT_PLAYER_STATE_POWER_TINY;
+        BOOL isTiny = reactiveObject->mPower == SLOT_PLAYER_STATE_POWER_TINY;
         if (isTiny != 0) {
             mStompSoundId = -1;
         }
         s32 stompResult = ResolveStompContact(collider, 0x580, 0, 1);
         if (stompResult != 0) {
             if (stompResult != 2) {
-                mOwnerSlot = (reactiveObject)->mOwnerSlot;
+                mOwnerSlot = reactiveObject->mOwnerSlot;
                 RequestStomp(reactiveObject);
                 return;
             }
@@ -352,10 +352,10 @@ void KoopaJr::ResolveContactKindOneOrTwo(Collider *collider, ReactiveObject *rea
     DamageOrKnockBackPlayer(reactiveObject);
 }
 
-void KoopaJr::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
-    BOOL isGiant = ((SlotPlayer *) reactiveObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
+void KoopaJr::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
+    BOOL isGiant = reactiveObject->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
     if (isGiant != 0) {
-        mOwnerSlot = (reactiveObject)->mOwnerSlot;
+        mOwnerSlot = reactiveObject->mOwnerSlot;
         RequestStomp(reactiveObject);
         if (ResolveStompContact(collider, 0x580, 0, 1) != 0) {
             mGiantContactResult = 1;

@@ -12,6 +12,7 @@
 #include "angle.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "ov010/slot_player.h"
 
 // mEntryKind: the direction Wakaba moves in while it enters.
 #define WAKABA_ENTRY_KIND_UP 0
@@ -118,7 +119,7 @@ void Wakaba::UpdateSegmentPositions() {
     }
 }
 
-void Wakaba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void Wakaba::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     if (GetBlueShellSlideKind(reactiveObject) == 1) {
         return;
     }

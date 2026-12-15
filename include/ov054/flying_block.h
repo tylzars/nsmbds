@@ -45,7 +45,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual BOOL TryClaimContactFromPlayer(Collider *ownCollider, Collider *otherCollider);
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     void StoreFingerTargetPos();
     u32 RefreshContactBits();
     void SetupBounds();

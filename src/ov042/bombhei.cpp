@@ -561,7 +561,7 @@ s32 Bombhei::TryInitOnCreate() {
     return 1;
 }
 
-void Bombhei::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
+void Bombhei::ResolveContactWithPlayer(Collider *collider, SlotPlayer *other) {
     if (mIsCarried != 0) {
         return;
     }
@@ -587,7 +587,7 @@ void Bombhei::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
         }
     }
 hit: {
-    if (TryStartBeingCarriedBy((SlotPlayer *) other) != 0) {
+    if (TryStartBeingCarriedBy(other) != 0) {
         return;
     }
     mFacing = contactSide;
@@ -893,7 +893,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
                 bomb->mFacing = side;
             }
         }
-        bomb->ResolveContactWithPlayer(ownCollider, other);
+        bomb->ResolveContactWithPlayer(ownCollider, (SlotPlayer *) other);
     }
 }
 
@@ -976,7 +976,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
         if (otherWordBit != 0) {
             return;
         }
-        bomb->ResolveContactWithPlayer(ownCollider, other);
+        bomb->ResolveContactWithPlayer(ownCollider, (SlotPlayer *) other);
     }
 }
 

@@ -104,11 +104,11 @@ void ResolveRideHeightPlayerContact(Collider *ownCollider, Collider *otherCollid
     ReactiveObject *otherOwner = (ReactiveObject *) otherCollider->mOwner;
     ReactiveObject *ownOwner = (ReactiveObject *) ownCollider->mOwner;
     if ((otherOwner)->mGroup == 1) {
-        ownOwner->ResolveContactWithPlayer(ownCollider, otherOwner);
+        ownOwner->ResolveContactWithPlayer(ownCollider, (SlotPlayer *) otherOwner);
     }
 }
 
-void RideHeightMushroom::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void RideHeightMushroom::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     mPlayerTouched = 1;
 }
 

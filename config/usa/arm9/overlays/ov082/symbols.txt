@@ -26,8 +26,8 @@ _ZN5Gabon7ReleaseEv kind:function(arm,size=0x8) addr:0x0217aad4
 _ZN5Gabon18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0217aadc
 _ZN5Gabon10DrawObjectEv kind:function(arm,size=0x274) addr:0x0217aae0
 _ZN5Gabon12ReactToStompEv kind:function(arm,size=0x54) addr:0x0217ad54
-_ZN5Gabon27TryResolveContactAndReflectEP14ReactiveObject kind:function(arm,size=0x8c) addr:0x0217ada8
-_ZN5Gabon24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x94) addr:0x0217ae34
+_ZN5Gabon27TryResolveContactAndReflectEP10SlotPlayer kind:function(arm,size=0x8c) addr:0x0217ada8
+_ZN5Gabon24ResolveContactWithPlayerEP8ColliderP10SlotPlayer kind:function(arm,size=0x94) addr:0x0217ae34
 _ZN5Gabon18AdvanceNormalStateEv kind:function(arm,size=0x2c) addr:0x0217aec8
 _ZN5Gabon15TryInitOnCreateEv kind:function(arm,size=0x138) addr:0x0217aef4
 _ZN5Gabon30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x90) addr:0x0217b02c
@@ -55,18 +55,18 @@ gGabonSideBounds kind:data(any) addr:0x0217b8e4
 gGabonColliderParams kind:data(any) addr:0x0217b8f0
 @3431 kind:data(any) addr:0x0217b920 local
 gIYukidamaRecord kind:data(any) addr:0x0217b928 ambiguous
-@2960 kind:data(any) addr:0x0217ba48 local
-@2846 kind:data(any) addr:0x0217ba50 local
-@2812 kind:data(any) addr:0x0217ba58 local
-@2984 kind:data(any) addr:0x0217ba60 local
-@2987 kind:data(any) addr:0x0217ba68 local
-@2972 kind:data(any) addr:0x0217ba70 local
-@2829 kind:data(any) addr:0x0217ba78 local
-@2967 kind:data(any) addr:0x0217ba80 local
-@2881 kind:data(any) addr:0x0217ba88 local
-@2785 kind:data(any) addr:0x0217ba90 local
-@2768 kind:data(any) addr:0x0217ba98 local
-@2764 kind:data(any) addr:0x0217baa0 local
+@3582 kind:data(any) addr:0x0217ba48 local
+@3468 kind:data(any) addr:0x0217ba50 local
+@3434 kind:data(any) addr:0x0217ba58 local
+@3606 kind:data(any) addr:0x0217ba60 local
+@3609 kind:data(any) addr:0x0217ba68 local
+@3594 kind:data(any) addr:0x0217ba70 local
+@3451 kind:data(any) addr:0x0217ba78 local
+@3589 kind:data(any) addr:0x0217ba80 local
+@3503 kind:data(any) addr:0x0217ba88 local
+@3407 kind:data(any) addr:0x0217ba90 local
+@3390 kind:data(any) addr:0x0217ba98 local
+@3386 kind:data(any) addr:0x0217baa0 local
 gGabonRecord kind:data(any) addr:0x0217baa8 ambiguous
 _ZTV9IYukidama kind:data(word[69]) addr:0x0217b934
 _ZTV5Gabon kind:data(word[69]) addr:0x0217bab4

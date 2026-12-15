@@ -43,7 +43,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     virtual void NotifyBeforeDraw();
     virtual void RefreshNodePositionsAfterDraw();
     BOOL AdvanceStrike();

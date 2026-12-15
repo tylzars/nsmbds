@@ -71,7 +71,7 @@ void Basabasa::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
-void Basabasa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void Basabasa::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
     if (stompResult != 0) {
         if (stompResult == 1) {
@@ -287,7 +287,7 @@ s32 Basabasa::DrawObject() {
     return TRUE;
 }
 
-BOOL Basabasa::TryResolveContactAndReflect(ReactiveObject *reactiveObject) {
+BOOL Basabasa::TryResolveContactAndReflect(SlotPlayer *reactiveObject) {
     if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
         u8 isRightOfOther = IsRightOfOther(reactiveObject);
         mReflectTimer = 2;

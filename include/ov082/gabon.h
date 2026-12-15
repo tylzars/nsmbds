@@ -36,9 +36,9 @@ public:
     virtual BOOL IsOutsideView();
     virtual void AdvanceVisualsAfterMove();
     virtual void ReactToStomp();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject);
     BOOL RequestEndIfEveryPartOutside();
-    BOOL TryResolveContactAndReflect(ReactiveObject *other);
+    BOOL TryResolveContactAndReflect(SlotPlayer *other);
     BOOL AdvanceThrowProjectileState();
     BOOL AdvanceCarryProjectileState();
     BOOL AdvanceProjectileFlightState();

@@ -66,8 +66,8 @@ void SurfaceRebounder::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void SurfaceRebounder::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
-    if (IsEitherInvulnerableTimerSet((SlotPlayer *) reactiveObject)) {
+void SurfaceRebounder::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
+    if (IsEitherInvulnerableTimerSet(reactiveObject)) {
         return;
     }
     if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {

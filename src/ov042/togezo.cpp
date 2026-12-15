@@ -561,7 +561,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
     return TRUE;
 }
 
-void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
+void Togezo::StartSlideFromStriker(ColliderObject *striker) {
     TogezoFn upsideDownFunc = HandlerFor(HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_START_SLIDE_FROM_STRIKER);
     BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
     if (isUpsideDownFunc != 0) {
@@ -1074,11 +1074,11 @@ void Togezo::ResolveEnemyContact(Collider *ownCollider, ReactiveObject *otherObj
     }
 }
 
-void Togezo::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *otherObject) {
+void Togezo::ResolveContactWithPlayer(Collider *ownCollider, SlotPlayer *otherObject) {
     if (mIsCarried != 0) {
         return;
     }
-    BOOL isGuidedKind = ((SlotPlayer *) otherObject)->mKind == SLOT_PLAYER_KIND_GUIDED;
+    BOOL isGuidedKind = otherObject->mKind == SLOT_PLAYER_KIND_GUIDED;
     if (isGuidedKind) {
         mSlotContactBlockRemaining[otherObject->mOwnerSlot] = 0x20;
         return;
@@ -1103,7 +1103,7 @@ void Togezo::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *oth
         TogezoFn upsideDownFunc = HandlerFor(HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_RESOLVE_CONTACT_WITH_PLAYER);
         BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
         if (isUpsideDownFunc != 0) {
-            if (TryStartBeingCarriedBy((SlotPlayer *) otherObject) != 0) {
+            if (TryStartBeingCarriedBy(otherObject) != 0) {
                 return;
             }
             StartSlideFromStriker(otherObject);
@@ -1113,7 +1113,7 @@ void Togezo::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *oth
             mSlotContactBlockRemaining[otherObject->mOwnerSlot] = 0;
             return;
         }
-        TryResolveContactAndSetFacing(otherObject);
+        TryResolveContactAndSetFacing((ReactiveObject *) otherObject);
     }
 }
 

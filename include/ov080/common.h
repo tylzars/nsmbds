@@ -28,7 +28,7 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     virtual void NotifyBeforeDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc callback);
     void SetRenderObjectUser(void *userPtr);

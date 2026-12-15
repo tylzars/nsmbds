@@ -73,7 +73,7 @@ void Crasher::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void Crasher::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void Crasher::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
     if (stompResult != 0) {
         if (stompResult == 2) {

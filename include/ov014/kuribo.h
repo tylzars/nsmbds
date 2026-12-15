@@ -94,7 +94,7 @@ public:
     void AdvanceFogTable();
     BOOL TryFlagPlayerInRect();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();

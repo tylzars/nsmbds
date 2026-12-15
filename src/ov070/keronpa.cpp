@@ -364,9 +364,9 @@ inline const KeronpaFn &Keronpa::GetAdvanceShootSegmentFromAdvanceChase() {
     return &Keronpa::AdvanceShootSegment;
 }
 
-void Keronpa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
+void Keronpa::ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject) {
     if (mCurrentFunc == &Keronpa::AdvanceBurst) {
-        if (((SlotPlayer *) otherObject)->IsAnyInvulnerableTimerRunning()) {
+        if (otherObject->IsAnyInvulnerableTimerRunning()) {
             return;
         }
         otherObject->TryTakeDamage(this, 0, 0x4000, 0);
@@ -375,7 +375,7 @@ void Keronpa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
     s32 contactKind = ResolveStompContact(collider, 0x480, 1, 0);
     switch (contactKind) {
         case 0:
-            if (((SlotPlayer *) otherObject)->IsAnyInvulnerableTimerRunning()) {
+            if (otherObject->IsAnyInvulnerableTimerRunning()) {
                 return;
             }
             if (GetBlueShellSlideKind(otherObject) == 1) {

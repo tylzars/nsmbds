@@ -113,8 +113,8 @@ BOOL BigPukupuku::ClampHeightToLimit() {
     return FALSE;
 }
 
-void BigPukupuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
-    SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
+void BigPukupuku::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
+    SlotPlayer *slotPlayer = reactiveObject;
     BOOL anyInvulnerableTimer = slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
     if (anyInvulnerableTimer != 0) {
         return;

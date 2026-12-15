@@ -52,15 +52,15 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *other);
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *other);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *other);
     virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
                                      u8 unreadStoredByte);
-    virtual BOOL TryReflectOffObject(ReactiveObject *other);
+    virtual BOOL TryReflectOffObject(SlotPlayer *other);
     void SetColliderFlag();
     void SetupDirectionAndKind(s32 direction, u32 kind);
     void AdvanceEndTimerAndToggle();
     void StartEndTimer();
-    BOOL TryReflectOffObjectAfterV25(ReactiveObject *other);
+    BOOL TryReflectOffObjectAfterV25(SlotPlayer *other);
     BOOL AdvanceResetDirectionYEntry();
     BOOL AdvanceFlipDirectionEntry();
     BOOL AdvanceFacingEntry();

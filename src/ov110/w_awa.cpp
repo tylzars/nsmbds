@@ -84,7 +84,7 @@ void WAwa::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void WAwa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void WAwa::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     WorldObject *owner = collider->mOwner;
     Vector *ownerPosPtr = &owner->mPos;
     Vector ownerPos = *ownerPosPtr;

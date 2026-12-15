@@ -107,7 +107,7 @@ void ResolveEdgeColliderContact(Collider *ownCollider, Collider *otherCollider) 
     }
     s32 halfOverlap = ownCollider->mHalfOverlapColumns[0];
     if (halfOverlap > 0x4000 || halfOverlap < -0x4000) {
-        edgeMover->ResolveContactWithPlayer(ownCollider, toucher);
+        edgeMover->ResolveContactWithPlayer(ownCollider, (SlotPlayer *) toucher);
         return;
     }
     TryAddClampedPosX((SlotPlayer *) toucher, -halfOverlap << 1);

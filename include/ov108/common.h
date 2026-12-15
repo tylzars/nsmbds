@@ -26,7 +26,7 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
     virtual void NudgeUpLight();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     BOOL AdvanceStompedState();
     BOOL AdvanceApproachVelocityState();
     BOOL AdvanceJumpState();

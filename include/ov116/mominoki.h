@@ -37,7 +37,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     BOOL AdvanceNoYukiState(s32 isSoundSuppressed);
     BOOL AdvanceHoldThenNoYuki(s32 funcArgument);
     BOOL AdvanceShrinkYukiState(s32 funcArgument);

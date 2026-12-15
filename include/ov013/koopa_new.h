@@ -235,7 +235,7 @@ public:
     virtual void ReactToBlueShellSlide();
     virtual BOOL TryClaimContactFromPlayer(Collider *collider, Collider *otherCollider);
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject);
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject);
     void GetEmitterParticlePositions(Vector *positions, u32 handle, u32 maxCount);
     s32 GetMaxBoundEdgePosX();
     s32 GetMinBoundEdgePosX();

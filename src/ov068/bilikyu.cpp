@@ -26,6 +26,7 @@
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
 #include "func_step.h"
+#include "ov010/slot_player.h"
 
 Process *CreateBilikyu(void) {
     return new Bilikyu;
@@ -166,7 +167,7 @@ BOOL Bilikyu::AdvanceNormalState() {
     return TRUE;
 }
 
-void Bilikyu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
+void Bilikyu::ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject) {
     BilikyuFn elecShownFunc = &Bilikyu::AdvanceElecShown;
     BOOL isElecShown = mCurrentFunc == elecShownFunc;
     if (isElecShown != 0) {

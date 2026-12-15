@@ -641,8 +641,8 @@ BOOL Wiggler::AdvanceSoundStartedFlightState() {
     return TRUE;
 }
 
-void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
-    SlotPlayer *player = (SlotPlayer *) other;
+void Wiggler::ResolveContactWithPlayer(Collider *collider, SlotPlayer *other) {
+    SlotPlayer *player = other;
     s32 jumpSpeed = player->mPowerRecord->mJumpSpeed + 0x480;
     if (IsCurrentFuncEqualToFunc(&mCurrentFunc, &Wiggler::AdvanceMoveAlongGround) ||
         IsCurrentFuncEqualToFunc(&mCurrentFunc, &Wiggler::AdvanceReverse)) {

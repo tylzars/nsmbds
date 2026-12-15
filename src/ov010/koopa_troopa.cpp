@@ -738,7 +738,7 @@ void KoopaTroopa::ResolveEnemyContact(Collider *collider, ReactiveObject *other)
     }
 }
 
-void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
+void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, SlotPlayer *other) {
     u8 contactSide = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
     if (GetBlueShellSlideKind(other) == 1) {
         if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_UNTIL_COUNTER_ENDS_BLUE_SHELL_ON_RESTING)) != 0) {
@@ -783,7 +783,7 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
         return;
     }
     if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_UNTIL_COUNTER_ENDS_PLAYER_ON_RESTING)) != 0) {
-        if (TryStartBeingCarriedBy((SlotPlayer *) other) != 0) {
+        if (TryStartBeingCarriedBy(other) != 0) {
             return;
         }
         StartSlideFromStriker(other);
@@ -814,7 +814,7 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
     }
 }
 
-BOOL KoopaTroopa::TryReflectOffObjectAfterV25(ReactiveObject *other) {
+BOOL KoopaTroopa::TryReflectOffObjectAfterV25(SlotPlayer *other) {
     if (other->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
         return FALSE;
     }
@@ -822,7 +822,7 @@ BOOL KoopaTroopa::TryReflectOffObjectAfterV25(ReactiveObject *other) {
     return TRUE;
 }
 
-BOOL KoopaTroopa::TryReflectOffObject(ReactiveObject *other) {
+BOOL KoopaTroopa::TryReflectOffObject(SlotPlayer *other) {
     u8 side = IsRightOfOther(other);
     if (mFacing == side) {
         return FALSE;

@@ -39,7 +39,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToStomp();
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     virtual void NotifyBeforeDraw();
     void RequestEndTrailCoins();
     void AdvanceTrailCoinsAndMarkDefeated();

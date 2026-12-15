@@ -109,7 +109,7 @@ void Gorem::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void Gorem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void Gorem::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     Collider *contactCollider = collider;
     Gorem *gorem = (Gorem *) contactCollider->mOwner;
     u8 shouldAddClampedPosX;
@@ -122,7 +122,7 @@ void Gorem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiv
             absDoubledOverlapRow = -absDoubledOverlapRow;
         }
         if (absDoubledOverlapRow < 0x8000) {
-            if (((SlotPlayer *) reactiveObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+            if (reactiveObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
                 RequestStomp(reactiveObject);
             }
             return;
@@ -148,7 +148,7 @@ void Gorem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiv
     if (shouldAddClampedPosX == 0) {
         return;
     }
-    SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
+    SlotPlayer *slotPlayer = reactiveObject;
     slotPlayer->mMoveSpeed = 0;
     TryAddClampedPosX(slotPlayer, -halfOverlapColumn * 2);
 }

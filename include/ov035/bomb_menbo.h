@@ -33,7 +33,7 @@ public:
     virtual void ReactToRecordedContact();
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     ReactiveObject *FindNearestSlotObjectAndOffsets(s32 *outOffsetX, s32 *outOffsetY);
     BOOL AdvanceCreateBakudanThenPickNextFunc();
     BOOL AdvanceFlipFacingYawThenEnterState();
@@ -71,7 +71,7 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToStomp();
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     virtual void StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 unreadStoredByte);
     void RequestEndWithEmitters121And122();
     void ApproachFallVelocityLimit();

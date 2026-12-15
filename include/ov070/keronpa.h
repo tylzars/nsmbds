@@ -33,7 +33,7 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject);
     BOOL AdvanceFall(s32 funcArgument);
     BOOL AdvanceBurst(s32 funcArgument);
     BOOL AdvanceShootSegment(s32 funcArgument);

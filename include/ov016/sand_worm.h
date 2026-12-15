@@ -117,7 +117,7 @@ public:
     void ReactToPowerThreeContact();
     void ReactToRecordedContact();
     void ReactToStomp();
-    void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     void DamageOrKnockBackPlayer(SlotPlayer *slotPlayer);
     void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
     BOOL StartHurtOrDefeat(s32 isProjectileHit);

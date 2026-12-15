@@ -132,8 +132,8 @@ void KeronpaBody::SetVelocityFactorsFromAngle(s32 angle) {
     mVelocityFactorY = data_02080304[pairIndex * 2];
 }
 
-void KeronpaBody::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
-    if (((SlotPlayer *) reactiveObject)->IsAnyInvulnerableTimerRunning()) {
+void KeronpaBody::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
+    if (reactiveObject->IsAnyInvulnerableTimerRunning()) {
         return;
     }
     if (GetBlueShellSlideKind(reactiveObject) == 1) {

@@ -64,7 +64,7 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     virtual void RefreshNodePositionsAfterDraw();
     void ClearCapturedSlots();
     void CaptureSlot(s32 slotIndex);

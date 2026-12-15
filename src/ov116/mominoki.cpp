@@ -102,8 +102,8 @@ BOOL Mominoki::TryCreateModelsOrLocateTexture() {
     return mModels[3].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_MOMINOKI_YUKI3_NSBMD), 0, 0) != 0;
 }
 
-void Mominoki::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
-    mContactPlayer = (SlotPlayer *) reactiveObject;
+void Mominoki::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
+    mContactPlayer = reactiveObject;
     if (!IsInvincibleTimerRunning(mContactPlayer) && !IsPlayerGiant(mContactPlayer)) {
         mContactPlayer->TryEnterStruggleState();
         mCollider.RemoveFromColliderList();

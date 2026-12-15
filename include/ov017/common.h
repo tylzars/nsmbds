@@ -92,7 +92,7 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     BOOL StartHurtOrDefeat();
 
     /* 4bc */ ThunderJugemFn *mCurrentFuncEntry;

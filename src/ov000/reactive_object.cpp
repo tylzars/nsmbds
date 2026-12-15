@@ -1154,7 +1154,7 @@ BOOL ReactiveObject::AdvanceThrownReverseHalfSpeedState() {
     return TRUE;
 }
 
-void ReactiveObject::StartSlideFromStriker(ReactiveObject *striker) {
+void ReactiveObject::StartSlideFromStriker(ColliderObject *striker) {
     SlotPlayer *strikerPlayer = (SlotPlayer *) striker;
     mOwnerSlot = striker->mOwnerSlot;
     if (strikerPlayer->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_LIMIT) {
@@ -2136,7 +2136,7 @@ void ReactiveObject::ReactToSpinJumpContact() {
     StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
 }
 
-void ReactiveObject::RequestStomp(ReactiveObject *other) {
+void ReactiveObject::RequestStomp(ColliderObject *other) {
     s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
     mOwnerSlot = other->mOwnerSlot;
     mContactSide = (u32) (difference & 0x80000000) >> 31;
@@ -4267,7 +4267,7 @@ void ResolveEnemyOrPlayerContact(Collider *ownCollider, Collider *otherCollider)
     if ((u16) (otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_PLAYER_SECOND)) {
         return;
     }
-    owner->ResolveContactWithPlayer(ownCollider, otherOwner);
+    owner->ResolveContactWithPlayer(ownCollider, (SlotPlayer *) otherOwner);
 }
 
 static inline BOOL IsGiantPower(s8 power) {
@@ -4331,11 +4331,11 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *ownCollider, Collider *
 
 void ReactiveObject::ResolveEnemyContact(Collider *unusedOwnCollider, ReactiveObject *unusedOtherObject) {}
 
-static inline BOOL HasEitherInvulnerableTimerSet(ReactiveObject *object) {
-    return ((SlotPlayer *) object)->mInvulnerableTimer != 0 || ((SlotPlayer *) object)->mSecondInvulnerableTimer != 0;
+static inline BOOL HasEitherInvulnerableTimerSet(SlotPlayer *object) {
+    return object->mInvulnerableTimer != 0 || object->mSecondInvulnerableTimer != 0;
 }
 
-void ReactiveObject::ResolveContactWithPlayer(Collider *unusedOwnCollider, ReactiveObject *otherObject) {
+void ReactiveObject::ResolveContactWithPlayer(Collider *unusedOwnCollider, SlotPlayer *otherObject) {
     if (HasEitherInvulnerableTimerSet(otherObject)) {
         return;
     }
@@ -4345,7 +4345,7 @@ void ReactiveObject::ResolveContactWithPlayer(Collider *unusedOwnCollider, React
     otherObject->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
-s32 ReactiveObject::ResolveBlueShellSlideContact(Collider *collider, ReactiveObject *other) {
+s32 ReactiveObject::ResolveBlueShellSlideContact(Collider *collider, ColliderObject *other) {
     if (GetBlueShellSlideKind(other) == 1) {
         s32 overlapColumns = collider->mHalfOverlapColumns[0];
         if ((overlapColumns > 0 && other->mMoveSpeed > 0) || (overlapColumns < 0 && other->mMoveSpeed < 0)) {

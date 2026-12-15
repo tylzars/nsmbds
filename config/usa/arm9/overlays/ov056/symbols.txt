@@ -20,7 +20,7 @@ _ZN12ThrowingBros12TakeDueThrowEv kind:function(arm,size=0xa4) addr:0x021737ac
 _ZN12ThrowingBros17UpdateThrowTimersEv kind:function(arm,size=0x30) addr:0x02173850
 _ZN12ThrowingBros15AddPendingThrowEi kind:function(arm,size=0x7c) addr:0x02173880
 _ZN12ThrowingBros12ReactToStompEv kind:function(arm,size=0x10) addr:0x021738fc
-_ZN12ThrowingBros24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0xf4) addr:0x0217390c
+_ZN12ThrowingBros24ResolveContactWithPlayerEP8ColliderP10SlotPlayer kind:function(arm,size=0xf4) addr:0x0217390c
 _ZN12ThrowingBros19ResolveEnemyContactEP8ColliderP14ReactiveObject kind:function(arm,size=0x4) addr:0x02173a00
 _ZN12ThrowingBros27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02173a04
 _ZN12ThrowingBros14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02173a4c
@@ -57,7 +57,7 @@ _ZN10SledgeBros24ReactToPowerThreeContactEv kind:function(arm,size=0x24) addr:0x
 _ZN10SledgeBros17ReactToProjectileEv kind:function(arm,size=0x24) addr:0x02174fa4
 _ZN10SledgeBros19ReactToEnemyContactEv kind:function(arm,size=0x24) addr:0x02174fc8
 _ZN10SledgeBros12ReactToStompEv kind:function(arm,size=0x24) addr:0x02174fec
-_ZN10SledgeBros24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0xf4) addr:0x02175010
+_ZN10SledgeBros24ResolveContactWithPlayerEP8ColliderP10SlotPlayer kind:function(arm,size=0xf4) addr:0x02175010
 _ZN10SledgeBros27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02175104
 _ZN10SledgeBros14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0217514c
 _Z19LoadSledgeBrosFilesv kind:function(arm,size=0x44) addr:0x021751d8
@@ -78,9 +78,9 @@ __sinit_throwing_bros.cpp kind:function(arm,size=0x68) addr:0x0217532c local
 __sinit_sledge_bros.cpp kind:function(arm,size=0xb0) addr:0x02175394 local
 .p__sinit_throwing_bros.cpp kind:data(word) addr:0x02175444 local
 .p__sinit_sledge_bros.cpp kind:data(word) addr:0x02175448 local
-@2685 kind:data(any) addr:0x02175460 local
-@2681 kind:data(any) addr:0x02175468 local
-@2683 kind:data(any) addr:0x02175470 local
+@3440 kind:data(any) addr:0x02175460 local
+@3436 kind:data(any) addr:0x02175468 local
+@3438 kind:data(any) addr:0x02175470 local
 gThrowingBrosRecord kind:data(any) addr:0x02175478 ambiguous
 gFireBrosRecord kind:data(any) addr:0x02175484 ambiguous
 gBoomerangBrosRecord kind:data(any) addr:0x02175490 ambiguous

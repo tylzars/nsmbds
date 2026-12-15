@@ -51,7 +51,7 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     void RefreshNodeOffsetPosition();
     void UpdateFlash();
     void UpdateChildCreation();

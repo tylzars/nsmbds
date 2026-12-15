@@ -59,7 +59,7 @@ public:
     virtual void ReactToRecordedContact();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *other);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *other);
     void CreateExtraCoin();
     BOOL AdvanceDroppedCoinState();
     BOOL AdvancePlacedCoinState();

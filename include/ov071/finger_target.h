@@ -30,7 +30,7 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     BOOL AdvanceHoldShownThenPatrol(s32 funcArgument);
     BOOL AdvancePatrolHidden(s32 funcArgument);
     void AdvanceCurrentFuncOrDefault(s32 funcArgument);

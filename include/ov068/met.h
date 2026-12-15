@@ -57,13 +57,13 @@ public:
     virtual void StopBeingThrown();
     virtual void StartBeingCarried();
     virtual void StopBeingCarried();
-    virtual void StartSlideFromStriker(ReactiveObject *striker);
+    virtual void StartSlideFromStriker(ColliderObject *striker);
     virtual void StartSlide();
     virtual void StopSlide();
     virtual s32 ReactToHazard();
     virtual void ReactToGroundPoundDive();
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject);
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject);
     virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
     BOOL TryResolveContactAndSetFacing(ReactiveObject *otherObject);
     BOOL AdvanceFlipFacingAndRotateYaw(s32 funcArgument);

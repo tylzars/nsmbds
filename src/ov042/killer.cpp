@@ -161,7 +161,7 @@ void Killer::RequestEndOnEvent(ReactiveObject *touchingObject) {
     }
 }
 
-void Killer::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
+void Killer::ResolveContactWithPlayer(Collider *collider, SlotPlayer *other) {
     BOOL isDefaultFunc = mCurrentFuncEntry == &gAdvanceFlyAndCreateEmitterFunc;
     if (isDefaultFunc == 0) {
         return;

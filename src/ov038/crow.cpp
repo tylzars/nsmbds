@@ -258,7 +258,7 @@ BOOL Crow::AdvanceNormalState() {
     return TRUE;
 }
 
-void Crow::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
+void Crow::ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject) {
     u8 contactSide = (mCollider.mHalfOverlapColumns[0] & 0x80000000) >> 31;
     s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
     if (stompResult != 0) {

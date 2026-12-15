@@ -48,7 +48,7 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void RequestEndOnEvent(ReactiveObject *touchingObject);
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *other);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *other);
     virtual void StartPlayerStompJump(SlotPlayer *player, s32 inputAmount);
     BOOL AdvanceFlyAndCreateEmitter();
     void AdvanceTiltBetweenLimits();

@@ -112,13 +112,13 @@ void PickupCoin::AddCoinAndRequestEnd(SlotPlayer *player, s32 slotIndex) {
     CreateEmitterAt(0xfa, &emitterPos);
 }
 
-void PickupCoin::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
+void PickupCoin::ResolveContactWithPlayer(Collider *collider, SlotPlayer *other) {
     PickupCoin *owner = (PickupCoin *) collider->mOwner;
     if (owner->mContactHandled != 0) {
         return;
     }
     owner->mContactHandled = 1;
-    AddCoinAndRequestEnd((SlotPlayer *) other, other->mOwnerSlot);
+    AddCoinAndRequestEnd(other, other->mOwnerSlot);
 }
 
 void PickupCoin::ReactToPlayerAttack() {

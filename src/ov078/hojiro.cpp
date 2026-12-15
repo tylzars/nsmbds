@@ -88,8 +88,8 @@ void Hojiro::StartDefeatedFlight() {
     RemoveSecondColliderIfAny();
 }
 
-void Hojiro::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
-    SlotPlayer *player = (SlotPlayer *) otherObject;
+void Hojiro::ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject) {
+    SlotPlayer *player = otherObject;
     BOOL isInvulnerable = player->mInvulnerableTimer != 0 || player->mSecondInvulnerableTimer != 0;
     if (isInvulnerable) {
         return;

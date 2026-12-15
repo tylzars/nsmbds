@@ -349,11 +349,11 @@ BOOL KoopaNew::TryClaimContactFromPlayer(Collider *collider, Collider *otherColl
     return FALSE;
 }
 
-void KoopaNew::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
+void KoopaNew::ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject) {
     if (mEndProgress != 0) {
         return;
     }
-    SlotPlayer *slotObject = (SlotPlayer *) otherObject;
+    SlotPlayer *slotObject = otherObject;
     switch (slotObject->mPower) {
         case SLOT_PLAYER_STATE_POWER_GIANT:
             if (IsStompContact(collider, 1) == 1) {

@@ -338,7 +338,7 @@ void NetNokonoko::ReactToStomp() {
     StartDefeatedFlight(0, 0, -0x300, 0);
 }
 
-void NetNokonoko::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void NetNokonoko::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     s32 firstHalfOverlapColumn = collider->mHalfOverlapColumns[0];
     s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
     if (stompResult != 0) {
@@ -465,5 +465,5 @@ void ResolveNetNokonokoContact(Collider *ownCollider, Collider *otherCollider) {
     if ((u16) (otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_PLAYER_SECOND)) {
         return;
     }
-    ownObject->ResolveContactWithPlayer(ownCollider, otherObject);
+    ownObject->ResolveContactWithPlayer(ownCollider, (SlotPlayer *) otherObject);
 }

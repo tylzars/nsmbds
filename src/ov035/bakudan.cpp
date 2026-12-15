@@ -65,8 +65,8 @@ BOOL Bakudan::TryCreateModelsOrLocateTexture() {
 
 void Bakudan::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject) {}
 
-void Bakudan::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
-    if (((SlotPlayer *) reactiveObject)->IsAnyInvulnerableTimerRunning()) {
+void Bakudan::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
+    if (reactiveObject->IsAnyInvulnerableTimerRunning()) {
         return;
     }
     reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);

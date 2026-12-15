@@ -105,11 +105,11 @@ void Bakubaku::UpdateScalePulse() {
     }
 }
 
-void Bakubaku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
+void Bakubaku::ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject) {
     if (mIsPlayerContactIgnored != 0) {
         return;
     }
-    if (IsEitherInvulnerableTimerSet((SlotPlayer *) otherObject)) {
+    if (IsEitherInvulnerableTimerSet(otherObject)) {
         return;
     }
     if (GetBlueShellSlideKind(otherObject) == 1) {

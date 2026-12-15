@@ -54,7 +54,7 @@ public:
     virtual void NudgeUpLight();
     virtual BOOL TryClaimContactFromPlayer(Collider *collider, Collider *otherCollider);
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *other);
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *other);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *other);
     virtual void StartPlayerStompJump(SlotPlayer *player, s32 inputAmount);
 
     /* 3f4 */ GoombaFn mCurrentFunc;

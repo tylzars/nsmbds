@@ -330,7 +330,7 @@ BOOL LoadBombMenboFiles(void) {
     return TRUE;
 }
 
-void BombMenbo::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void BombMenbo::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     if (GetBlueShellSlideKind(reactiveObject) == 1) {
         return;
     }

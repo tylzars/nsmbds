@@ -120,8 +120,8 @@ void Bosspuku::AddDamageAndStartHurt(s32 amount) {
     mAnimationKind = 2;
 }
 
-void Bosspuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
-    SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
+void Bosspuku::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
+    SlotPlayer *slotPlayer = reactiveObject;
     Vector *slotPlayerPosPtr = &slotPlayer->mPos;
     Vector slotPlayerPos;
     slotPlayerPos.x = slotPlayerPosPtr->x;

@@ -103,7 +103,7 @@ s32 FingerTarget::DrawObject() {
     return 1;
 }
 
-void FingerTarget::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void FingerTarget::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
         return;
     }

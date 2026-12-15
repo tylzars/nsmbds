@@ -20,6 +20,7 @@
 #include "angle.h"
 #include "main/sound_ids.h"
 #include "func_step.h"
+#include "ov010/slot_player.h"
 
 // Values of mBroKind, set from the process kind.
 #define THROWING_BROS_KIND_HAMMER 0
@@ -95,7 +96,7 @@ void ThrowingBros::AdvanceCurrentFuncOrDefault() {
 
 void ThrowingBros::ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject) {}
 
-void ThrowingBros::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
+void ThrowingBros::ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject) {
     if (mBehaviorState == REACTIVE_OBJECT_STATE_DEFEATED_FLIGHT) {
         return;
     }

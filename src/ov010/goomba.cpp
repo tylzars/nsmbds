@@ -214,12 +214,12 @@ void Goomba::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
 extern "C" const TileBoundsRecord gGoombaTopBounds = {0, 0, 0};
 extern "C" const u16 gSequenceImagesKindOne[2] = {9, 9};
 extern "C" const s32 gVelocityXByDirection[2] = {0x800, -0x800};
-void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
+void Goomba::ResolveContactWithPlayer(Collider *collider, SlotPlayer *other) {
     if (IsGoombaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_ADVANCE_REMOVE_AFTER_TIMER)) != 0) {
         return;
     }
     s32 stompJumpSpeed = 0x480;
-    if (mIsSmall != 0 && mFallSlowed != 0 && ((SlotPlayer *) other)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
+    if (mIsSmall != 0 && mFallSlowed != 0 && other->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         stompJumpSpeed = 1;
     }
     s32 contactResult = this->ResolveStompContact(collider, stompJumpSpeed, 1, 0);
@@ -238,7 +238,7 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
                 return;
             }
             RequestStomp(other);
-            SlotPlayer *slotPlayer = (SlotPlayer *) other;
+            SlotPlayer *slotPlayer = other;
             if (slotPlayer->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_LIMIT) {
                 slotPlayer->mStompChainCount = slotPlayer->mStompChainCount + 1;
             }

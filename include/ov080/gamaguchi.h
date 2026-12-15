@@ -55,7 +55,7 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     BOOL AdvanceCreateCoinsThenRequestEnd();
     BOOL AdvanceHideThenEndWithContent();
     BOOL AdvancePulseScaleYThenHop();

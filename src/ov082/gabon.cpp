@@ -24,6 +24,7 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 #include "func_step.h"
+#include "ov010/slot_player.h"
 
 Process *CreateGabon(void) {
     return new Gabon;
@@ -266,7 +267,7 @@ BOOL Gabon::AdvanceNormalState() {
     return TRUE;
 }
 
-void Gabon::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
+void Gabon::ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject) {
     u8 contactSide = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
     s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
     switch (stompResult) {
@@ -284,7 +285,7 @@ void Gabon::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherOb
     }
 }
 
-BOOL Gabon::TryResolveContactAndReflect(ReactiveObject *other) {
+BOOL Gabon::TryResolveContactAndReflect(SlotPlayer *other) {
     if (other->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
         u8 side = IsRightOfOther(other);
         mReflectTimer = 2;

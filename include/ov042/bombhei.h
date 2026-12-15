@@ -38,7 +38,7 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToGroundPoundDive();
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *other);
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *other);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *other);
     virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
     BOOL AdvanceSlideAndHalveAtWalls(s32 handlerArg);
     BOOL AdvanceMoveAndCountFuse(s32 handlerArg);

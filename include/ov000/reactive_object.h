@@ -167,7 +167,7 @@ public:
     virtual BOOL func_v34();
     virtual void StartBeingCarried();
     virtual void StopBeingCarried();
-    virtual void StartSlideFromStriker(ReactiveObject *striker);
+    virtual void StartSlideFromStriker(ColliderObject *striker);
     virtual void StartSlide();
     virtual void StopSlide();
     virtual void UpdateScalePulse();
@@ -191,7 +191,7 @@ public:
     virtual void ClearVelocityXYAndAcceleration();
     virtual BOOL TryClaimContactFromPlayer(Collider *ownCollider, Collider *otherCollider);
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject);
     virtual void StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 d);
     virtual void StartDefeatedFlightWithSound(s32 velocityX, s32 velocityY, s32 verticalAcceleration);
     virtual BOOL ClearContactHandler();
@@ -199,7 +199,7 @@ public:
     virtual void StartPlayerStompJump(SlotPlayer *player, s32 extraJumpSpeed);
 
     BOOL IsObjectInRect(WorldObject *other, u32 rectId);
-    s32 ResolveBlueShellSlideContact(Collider *collider, ReactiveObject *other);
+    s32 ResolveBlueShellSlideContact(Collider *collider, ColliderObject *other);
     u8 ComputeStateDrawFlags(u32 rowOverride);
     void ClearIndexBit(u32 bitIndex);
     void SetIndexBit(u32 bitIndex);
@@ -233,7 +233,7 @@ public:
     void RefreshFallSlowdownOrEnd(Vector *position, s32 normalAcceleration);
     void RefreshFallSlowdownAndAddRipple(s32 normalAcceleration);
     void AdvancePositionByAngle();
-    void RequestStomp(ReactiveObject *other);
+    void RequestStomp(ColliderObject *other);
     BOOL TryRecordContactFromPlayer(ReactiveObject *other);
     void CreateCoinAtCenter();
     u32 TryFollowCarrier(s32 depth, s32 vertical, s32 horizontal);

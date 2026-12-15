@@ -122,7 +122,7 @@ void SledgeBros::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void SledgeBros::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void SledgeBros::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     if (mBehaviorState == REACTIVE_OBJECT_STATE_DEFEATED_FLIGHT) {
         return;
     }

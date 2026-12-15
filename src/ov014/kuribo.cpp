@@ -501,14 +501,14 @@ void Kuribo::StartFlash() {
     mFlashRemaining = 0x40;
 }
 
-void Kuribo::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void Kuribo::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     if (GetBlueShellSlideKind(reactiveObject) == 1) {
         u8 nearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos);
         PlaneVector knockBackVector;
         knockBackVector.mX = gKuriboKnockBackSpeed[nearestHorizontalSignBit];
         knockBackVector.mY = 0x2000;
         if (mKnockBackTimer == 0) {
-            ((SlotPlayer *) reactiveObject)->KnockBackOrNudgeLight(&knockBackVector);
+            reactiveObject->KnockBackOrNudgeLight(&knockBackVector);
             mKnockBackTimer = 0x10;
             Vector *pos = &reactiveObject->mPos;
             Vector emitterPos = *pos;

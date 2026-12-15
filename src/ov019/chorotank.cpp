@@ -2069,7 +2069,7 @@ void Chorotank::StartPlayerStompJump(SlotPlayer *slotPlayer, s32 extraJumpSpeed)
     gPostStompTimer = 4;
 }
 
-void Chorotank::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void Chorotank::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     u8 flippedOverlapSign;
     PlaneVector scoreOffset;
     flippedOverlapSign = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31 ^ 1;

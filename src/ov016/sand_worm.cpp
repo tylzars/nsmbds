@@ -203,13 +203,13 @@ void SandWorm::DamageOrKnockBackPlayer(SlotPlayer *slotPlayer) {
     }
 }
 
-void SandWorm::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void SandWorm::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     if (collider == &mCollider) {
         mStompSoundId = 0x6e;
         if (mRiseTimer != 0) {
             mStompSoundId = -1;
         }
-        s8 playerPower = ((SlotPlayer *) reactiveObject)->mPower;
+        s8 playerPower = reactiveObject->mPower;
         if (IsValueEqual(playerPower, 3)) {
             mOwnerSlot = reactiveObject->mOwnerSlot;
             RequestStomp(reactiveObject);
@@ -222,7 +222,7 @@ void SandWorm::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         }
         u32 isPowerFourGroundPoundDive = 0;
         if (IsValueEqual(playerPower, 4)) {
-            if ((((SlotPlayer *) reactiveObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+            if ((reactiveObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 isPowerFourGroundPoundDive = 1;
             }
             mStompSoundId = -1;
@@ -251,14 +251,14 @@ void SandWorm::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
                 StartSoundId(SE_PLY_JUMP_3, &mPos);
             }
         } else {
-            DamageOrKnockBackPlayer((SlotPlayer *) reactiveObject);
+            DamageOrKnockBackPlayer(reactiveObject);
         }
     } else {
-        if (IsValueEqual(((SlotPlayer *) reactiveObject)->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (IsValueEqual(reactiveObject->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             RequestStomp(reactiveObject);
             mGiantContactResult = 2;
         } else {
-            DamageOrKnockBackPlayer((SlotPlayer *) reactiveObject);
+            DamageOrKnockBackPlayer(reactiveObject);
         }
     }
 }

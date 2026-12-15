@@ -387,7 +387,7 @@ BOOL Hanabi::AdvanceNormalState() {
     return TRUE;
 }
 
-void Hanabi::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void Hanabi::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     u8 overlapSignBit = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
     s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
     if (stompResult != 0) {
@@ -415,7 +415,7 @@ void Hanabi::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reacti
     }
 }
 
-BOOL Hanabi::TryResolveContactAndReflect(ReactiveObject *reactiveObject) {
+BOOL Hanabi::TryResolveContactAndReflect(SlotPlayer *reactiveObject) {
     if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
         u8 isRightOfOther = IsRightOfOther(reactiveObject);
         mReflectTimer = 2;

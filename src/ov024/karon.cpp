@@ -90,7 +90,7 @@ void Karon::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObje
     }
 }
 
-void Karon::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+void Karon::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     if (!IsSameFuncEntry(mCurrentFuncEntry, &gKaronDefaultFuncEntry) &&
         !IsSameFuncEntry(mCurrentFuncEntry, &gKaronNodeAngleOscillationFuncEntry) &&
         !IsSameFuncEntry(mCurrentFuncEntry, &gKaronFlipFacingFuncEntry)) {

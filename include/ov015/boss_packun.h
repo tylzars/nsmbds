@@ -146,7 +146,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToPlayerAttack();
-    virtual void ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *other);
+    virtual void ResolveContactWithPlayer(Collider *ownCollider, SlotPlayer *other);
     void RefreshNodePositions();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc callback);
     void SetCallbackUser(void *user);

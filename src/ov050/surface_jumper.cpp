@@ -68,7 +68,7 @@ BOOL SurfaceJumper::TryCreateModelsOrLocateTexture() {
 
 // Row picked by a random value from 0 to 3: the upward speed first, the sideways speed second.
 
-void SurfaceJumper::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *otherObject) {
+void SurfaceJumper::ResolveContactWithPlayer(Collider *ownCollider, SlotPlayer *otherObject) {
     s32 stompResult = 0;
     if (GetBlueShellSlideKind(otherObject) == 1) {
         return;
@@ -83,7 +83,7 @@ void SurfaceJumper::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObje
         mBehaviorState = 0;
         SetCurrentFunc(&SurfaceJumper::AdvanceDefeatedFall, 0);
     } else if (stompResult == 2) {
-        ((SlotPlayer *) otherObject)->TryJumpWithSpeed(0x3480, 0, 0, 1, 0);
+        otherObject->TryJumpWithSpeed(0x3480, 0, 0, 1, 0);
         if (mVelocity.y > 0) {
             mVelocity.y = 0;
         }

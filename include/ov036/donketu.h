@@ -25,7 +25,7 @@ public:
     virtual void ReactToRecordedContact();
     virtual void ReactToGroundPoundDive();
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     BOOL AdvanceRemoveColliderRotateXThenEnd();
     BOOL AdvanceTimerThenEnterByPlayer();
     BOOL AdvanceSlideUntilVelocityZero();

@@ -132,10 +132,10 @@ void BossPackun::AddDamageAndStartBlink(s32 amount) {
     mBlinkTimer = 0x50;
 }
 
-void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *other) {
-    SlotPlayer *player = (SlotPlayer *) other;
+void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, SlotPlayer *other) {
+    SlotPlayer *player = other;
     Vector otherPos;
-    Vector *otherPosPtr = &(other)->mPos;
+    Vector *otherPosPtr = &other->mPos;
     otherPos.x = otherPosPtr->x;
     otherPos.y = otherPosPtr->y;
     otherPos.z = otherPosPtr->z;

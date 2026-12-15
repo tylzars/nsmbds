@@ -40,7 +40,7 @@ public:
     virtual void ReactToStomp();
     virtual BOOL TryClaimContactFromPlayer(Collider *firstCollider, Collider *secondCollider);
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject);
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     BOOL AdvanceFlipFacingAndRotateYaw(s32 funcArgument);
     BOOL AdvanceMoveUntilSideContact(s32 funcArgument);
     void DecayPulseStep();

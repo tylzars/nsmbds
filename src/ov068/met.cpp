@@ -118,7 +118,7 @@ BOOL Met::AdvanceMoveOnGround(s32 funcArgument) {
     return TRUE;
 }
 
-void Met::StartSlideFromStriker(ReactiveObject *striker) {
+void Met::StartSlideFromStriker(ColliderObject *striker) {
     MetFn shellFunc = &Met::AdvanceUpsideDownUntilRecovered;
     BOOL isShellFunc = mCurrentFunc == shellFunc;
     if (isShellFunc != 0) {
@@ -462,7 +462,7 @@ BOOL Met::AdvanceNormalState() {
     return TRUE;
 }
 
-void Met::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
+void Met::ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject) {
     u8 contactSide = ((mCollider.mHalfOverlapColumns[0] & 0x80000000) >> 31) ^ 1;
     MetFn groundFunc = &Met::AdvanceMoveOnGround;
     BOOL isGroundFunc = mCurrentFunc == groundFunc;
@@ -507,7 +507,7 @@ hit: {
         }
         SetCurrentFunc(&Met::AdvanceFlipFacingAndRotateYaw, 0);
     } else {
-        TryResolveContactAndSetFacing(otherObject);
+        TryResolveContactAndSetFacing((ReactiveObject *) otherObject);
     }
     return;
 }
@@ -517,7 +517,7 @@ miss: {
     if (isShellFunc == 0) {
         return;
     }
-    if (TryStartBeingCarriedBy((SlotPlayer *) otherObject) != 0) {
+    if (TryStartBeingCarriedBy(otherObject) != 0) {
         return;
     }
     ReactiveObject::StartSlideFromStriker(otherObject);

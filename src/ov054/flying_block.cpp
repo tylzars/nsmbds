@@ -655,7 +655,7 @@ s32 FlyingBlock::Release() {
     return 1;
 }
 
-void FlyingBlock::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {}
+void FlyingBlock::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {}
 
 BOOL FlyingBlock::TryClaimContactFromPlayer(Collider *ownCollider, Collider *otherCollider) {
     return TRUE;
