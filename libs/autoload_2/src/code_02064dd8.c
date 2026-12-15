@@ -7,8 +7,8 @@
 
 extern u8 gWordBase[];
 #include "autoload_3/vram_bank_masks.h"
-#include "autoload_3/data_02094264.h"
-#include "autoload_3/data_02094384.h"
+#include "autoload_3/thread_and_vram_state.h"
+#include "autoload_3/main_thread_and_idle_thread_stack.h"
 #include "code_01ff8548.h"
 #include "code_02065a28.h"
 

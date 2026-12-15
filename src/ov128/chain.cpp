@@ -34,7 +34,7 @@
 #include "code_02067258.h"
 #include "ov128/drop_bin_scene.h"
 #include "autoload_2/sine_table.h"
-#include "autoload_3/data_0208b4c4.h"
+#include "main/touch_record.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "main/kind_overlays.h"
 #include "main/sub_oam_entries.h"

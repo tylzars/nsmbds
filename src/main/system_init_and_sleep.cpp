@@ -2,9 +2,9 @@
 #include "main/file_slot.h"
 #include "main/sound_requests.h"
 #include "registers.h"
-#include "autoload_3/data_0208589c.h"
-#include "autoload_3/data_0208fb98.h"
-#include "autoload_3/data_0208596c.h"
+#include "autoload_3/halt_thread_state.h"
+#include "autoload_3/sound_player_state_and_kind_records.h"
+#include "autoload_3/sleep_and_startup_state.h"
 #include "main/display_and_geometry_init.h"
 #include "main/save_blocks.h"
 #include "types.h"
@@ -37,7 +37,7 @@
 #include "code_0206f3bc.h"
 #include "code_01ff9010.h"
 #include "code_01ffa438.h"
-#include "autoload_3/data_02094384.h"
+#include "autoload_3/main_thread_and_idle_thread_stack.h"
 
 const s32 gIdentityAffineMatrix[4] = {0x1000, 0x0, 0x0, 0x1000};
 

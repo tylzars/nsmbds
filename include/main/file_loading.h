@@ -35,3 +35,5 @@ void SetFileLoadLevelToStreamed(void);
 void SetFileLoadLevelToTemporaryBuffer(void);
 void SetFileLoadLevel(u8 loadLevel);
 void *LoadOpenFileViaTemporaryBuffer(FSFile *file, s32 storeCache);
+
+extern u32 gExitThreadFunctionName;

@@ -7,7 +7,7 @@
 #include "main/second_startup_screen.h"
 #include "main/sound_requests.h"
 #include "autoload_2/process_create_delete.h"
-#include "autoload_3/data_0208b4c4.h"
+#include "main/touch_record.h"
 #include "main/display_and_geometry_init.h"
 #include "main/text_reader_and_canvas.h"
 #include "main/sub_oam_entries.h"

@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/dice_value_image_list5.h"
 
 OamSourceEntry *gValueImageList5[3] = {gValueImage5Entry0, gValueImage5Entry1, gValueImage5Entry2};

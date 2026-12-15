@@ -1,4 +1,4 @@
-#include "autoload_3/data_0208b320.h"
+#include "autoload_3/slot_and_material_texture_state.h"
 #include "main/rect_records.h"
 #include "types.h"
 #include "main/slot_players.h"
@@ -29,7 +29,6 @@
 #include "main/sub_oam_entries.h"
 #include "main/line_rider.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "code_01ffc968.h"
 #include "ov000/world_object.h"
 

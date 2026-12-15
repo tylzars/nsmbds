@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov011/data_ov011.h"
+#include "ov011/file_table_slot_entry_tables.h"
 #include "main/second_startup_screen.h"
 #include "main/sub_oam_entries.h"
 #include "main/view_bounds_checks.h"

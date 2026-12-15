@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov011/common.h"
 
 struct BoundsRect;
 struct PowerRecord;
@@ -48,3 +49,6 @@ typedef struct AccelerationTable {
 } AccelerationTable;
 
 extern const AccelerationTable gAccelerationTable;
+
+extern const TexturePatternRow gTexturePatternRowsByCharacter1[];
+extern const TexturePatternRow gTexturePatternRowsByCharacter0[];

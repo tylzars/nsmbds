@@ -1,7 +1,7 @@
 #include "code_02067bc8.h"
 #include "code_01ffa438.h"
 
-#include "autoload_3/data_02094610.h"
+#include "autoload_3/sound_command_queue_and_shared_work_buffer.h"
 
 SNDCommand *AllocCommand(void) {
     u32 s = OS_DisableInterrupts();

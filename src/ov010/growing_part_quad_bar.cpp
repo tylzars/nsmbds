@@ -1,6 +1,6 @@
 #include "ov010/growing_part_quad_bar.h"
 #include "main/sound_requests.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov010/tiled_part_quad_bar.h"
 #include "ov010/segment_chain.h"

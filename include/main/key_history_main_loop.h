@@ -26,3 +26,9 @@ s32 StartSoundUnlessState9(s32 soundId, s32 returnValue);
 s32 MuteAndClearSeqCounts(void);
 
 extern u8 gBackupString[8];
+
+extern u8 gIsOverlay130Loaded;
+extern u8 gKeyHistoryWriteIndex;
+extern u32 gLatestDownBits;
+extern s32 gMainLoopStage;
+extern u16 gKeyHistory[32];

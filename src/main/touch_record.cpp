@@ -1,6 +1,6 @@
 #include "main/textured_strip.h"
-#include "autoload_3/data_0208b4c4.h"
-#include "autoload_3/data_020887e0.h"
+#include "main/touch_record.h"
+#include "autoload_3/end_fade_hook.h"
 #include "main/connection_callback_queue.h"
 #include "code_0204430c.h"
 

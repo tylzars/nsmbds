@@ -25,7 +25,7 @@
 #include "code_02057ec0.h"
 #include "ov127/common.h"
 #include "ov127/character.h"
-#include "autoload_3/data_0208b4c4.h"
+#include "main/touch_record.h"
 #include "main/connection_callback_queue.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_2/vector_arithmetic.h"

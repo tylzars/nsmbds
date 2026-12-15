@@ -11,7 +11,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "main/display_and_geometry_init.h"
 #include "main/file_slot_loading.h"
 #include "main/line_attachment.h"

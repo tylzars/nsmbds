@@ -31,11 +31,10 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "main/display_and_geometry_init.h"
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 
 void Dip::NopAdvance() {}
 

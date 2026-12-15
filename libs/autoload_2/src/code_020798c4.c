@@ -1,4 +1,4 @@
-#include "autoload_3/data_02098040.h"
+#include "autoload_3/wireless_buffer_state.h"
 #include "code_020798c4.h"
 #include "code_02072008.h"
 #include "code_02070158.h"

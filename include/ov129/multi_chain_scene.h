@@ -157,3 +157,7 @@ u32 RefreshMultiAppearance(s32 chainIndex, s32 randomMask);
 void RefreshMultiSharedAppearanceIndices(s32 entryCount);
 
 s32 ComputeMultiMoveKind(void);
+
+struct KindTableRecord;
+extern s32 gMultiChainSceneArchiveSlotList[];
+extern KindTableRecord gMultiChainSceneRecord;

@@ -9,7 +9,7 @@
 #include "ov128/ball_scene_not_upper_piece_entries.h"
 #include "ov128/ball_scene_decor_entries.h"
 #include "ov128/ball_scene_drifter_particle_images.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/entries_by_kind_and_rising_gain_entries.h"
 #include "ov127/rising_penalty_entries.h"
 #include "ov127/rising_target_particle_entries.h"

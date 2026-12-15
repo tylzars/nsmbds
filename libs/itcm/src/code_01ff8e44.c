@@ -4,7 +4,7 @@
 #include "code_02055adc.h"
 #include "code_02066e98.h"
 #include "code_0205803c.h"
-#include "autoload_3/data_0208feac.h"
+#include "autoload_3/model_render_state.h"
 
 void NNS_G3dDraw(NNSG3dRenderObj *renderObj) {
     NNSG3dRS b;

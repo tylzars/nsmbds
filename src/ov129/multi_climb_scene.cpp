@@ -15,7 +15,7 @@
 #include "ov129/common.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/file_loading.h"
-#include "ov129/data_ov129.h"
+#include "ov129/multi_climb_scene.h"
 #include "ov129/create_multi_climb_scene.h"
 #include "main/connection_callback_queue.h"
 #include "main/system_init_and_sleep.h"

@@ -22,7 +22,6 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "func_step.h"
 
 ProcessKindRecord gCrowCreatorRecord = {{CreateCrowCreator, 0x9a, 0xb3}, LoadCrowFilesWrapper};

@@ -24,7 +24,7 @@ src/autoload_2/data_0208484c.c:
     .data       start:0x0208484c end:0x020848b0
 
 // provisional: file name and boundaries
-src/autoload_2/data_020848b0.c:
+src/autoload_2/multiboot_load_segments.c:
     complete
     .data       start:0x020848b0 end:0x020848d4
 

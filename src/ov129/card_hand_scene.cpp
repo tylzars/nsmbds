@@ -1,7 +1,6 @@
 #include "ov129/card_hand_scene.h"
 #include "main/course_table.h"
 #include "types.h"
-#include "ov129/data_ov129.h"
 #include "main/connection_callback_queue.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/file_loading.h"

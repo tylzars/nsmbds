@@ -291,3 +291,7 @@ void StartSoundWithVolumeAndFixedXPan(s32 soundId, s32 positionX, s32 volume);
 extern ModelFile gBallModelFile;
 
 extern const u16 gMultiTileEntries[][4];
+
+struct KindTableRecord;
+extern s32 gMultiBallSceneArchiveSlots[];
+extern KindTableRecord gMultiBallSceneRecord;

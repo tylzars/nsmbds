@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/even_actor_images.h"
 
 OamSourceEntry gEvenActorImage1[2] = {{0x81e880f4, 0x3017}, {0x900880f4, 0xffff3017}};

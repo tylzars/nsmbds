@@ -267,3 +267,18 @@ class Process;
 class MultiFindScene;
 
 Process *CreateMultiFindScene(void);
+
+struct KindTableRecord;
+extern u8 gMultiLayoutStylesLevelZero[];
+extern u8 gMultiPatternPieceStatesLevelZero[];
+extern s32 gMultiFindSceneArchiveSlotList[];
+extern u8 gMultiLayoutStylesLevelOne[];
+extern u8 gMultiPatternPieceStatesLevelOne[];
+extern u8 gMultiPatternPieceStatesLevelTwo[];
+extern KindTableRecord gMultiFindSceneRecord;
+extern u8 gMultiTargetFirstFlagsLevelZero[];
+extern u8 gMultiTargetFirstFlagsLevelOne[];
+extern u8 gMultiTargetFirstFlagsLevelTwo[];
+extern u16 gMultiPatternPieceCountsLevelZero[];
+extern u16 gMultiPatternPieceCountsLevelOne[];
+extern u16 gMultiPatternPieceCountsLevelTwo[];

@@ -13,7 +13,7 @@
 #include "code_0204430c.h"
 #include "main/file_slot_loading.h"
 #include "autoload_3/scratch_matrix.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov010/rotating_platform.h"
 #include "ov010/three_part_quad.h"

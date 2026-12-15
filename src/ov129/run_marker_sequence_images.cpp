@@ -1,5 +1,4 @@
 #include "main/sub_oam_entries.h"
-#include "ov129/data_ov129.h"
 #include "ov129/run_marker_sequence_images.h"
 #include "ov129/multi_missile_scene.h"
 #include "ov129/aim_marker_sequence_entries.h"

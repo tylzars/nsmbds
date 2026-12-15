@@ -19,12 +19,9 @@
 #include "code_02097ed8.h"
 
 extern Unk02077340G *mbrsp;
-#include "autoload_3/data_02097ec8.h"
-#include "autoload_3/data_02097ecc.h"
-#include "autoload_3/data_02097f00.h"
-#include "autoload_3/data_02097f80.h"
+#include "autoload_3/multiboot_send_and_receive_state.h"
 extern Unk02098048 *p_mbi_param;
-#include "autoload_3/data_02098040.h"
+#include "autoload_3/wireless_buffer_state.h"
 #include "code_02075688.h"
 #include "code_02070158.h"
 #include "code_020798c4.h"

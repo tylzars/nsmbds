@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/drop_image_spinner_entries.h"
 
 OamSourceEntry gDropImageEntry0[1] = {{0x81f000f0, 0xffff3184}};

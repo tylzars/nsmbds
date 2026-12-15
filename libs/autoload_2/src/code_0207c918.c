@@ -11,7 +11,7 @@
 #include "code_020689fc.h"
 #include "code_02066a60.h"
 
-#include "main/code_02000000.h"
+#include "main/cpu_set_and_wait_loop.h"
 #include "code_02065c44.h"
 #include "main/halt_with_registers.h"
 

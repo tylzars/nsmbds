@@ -4,8 +4,7 @@
 #include "code_0206b7b8.h"
 
 #include "main/halt_with_registers.h"
-#include "autoload_3/data_02096170.h"
-#include "autoload_3/data_02096174.h"
+#include "autoload_3/touch_panel_state.h"
 #include "code_020689f0.h"
 
 void TPi_TpCallback(u32 tag, u32 data, u32 err) {

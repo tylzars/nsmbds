@@ -3,8 +3,6 @@
 #include "ov008/save_slot_scene.h"
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/scratch_matrix.h"
-#include "autoload_3/data_02087630.h"
-#include "autoload_3/data_02087650.h"
 #include "main/display_and_geometry_init.h"
 #include "types.h"
 #include "main/text_reader_and_canvas.h"

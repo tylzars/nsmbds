@@ -11,7 +11,7 @@
 #include "code_02077340.h"
 
 extern Unk02078f50 *p_mbi_param;
-#include "autoload_3/data_02098040.h"
+#include "autoload_3/wireless_buffer_state.h"
 #include "code_02070ccc.h"
 #include "code_02066a60.h"
 #include "code_020798c4.h"

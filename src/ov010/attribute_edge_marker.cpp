@@ -34,7 +34,6 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "ov010/bumping_block.h"
 #include "ov010/timed_bump.h"
 #include "ov010/attribute_edge_row_marker.h"

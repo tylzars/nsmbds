@@ -1,5 +1,4 @@
 #include "main/sub_oam_entries.h"
-#include "ov129/data_ov129.h"
 #include "ov129/board_third_tile_sequence_rows.h"
 #include "ov129/board_tile_sequence_tables.h"
 #include "ov129/board_scene.h"

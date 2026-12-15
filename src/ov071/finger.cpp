@@ -30,7 +30,6 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "autoload_3/scratch_matrix.h"
 #include "ov000/course_scene.h"
 #include "main/screen_transition_process.h"

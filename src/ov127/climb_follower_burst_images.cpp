@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/climb_follower_burst_images.h"
 
 OamSourceEntry gFollowerBurstImage0[1] = {{0x41f800f8, 0xffff01cd}};

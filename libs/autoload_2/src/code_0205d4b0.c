@@ -17,13 +17,13 @@
 #include "code_020679d8.h"
 #include "code_02067ce0.h"
 #include "code_0205ea1c.h"
-#include "autoload_3/data_02093550.h"
-#include "autoload_3/data_02092be0.h"
-#include "autoload_3/data_02093044.h"
+#include "autoload_3/sound_capture_state.h"
+#include "autoload_3/sound_sequence_players_and_locks.h"
+#include "autoload_3/sound_players.h"
 #include "code_02068474.h"
 #include "code_02067a54.h"
 #include "code_020679ac.h"
-#include "autoload_2/data_02084408.h"
+#include "autoload_2/texture_vram_bank_and_sound_volume_tables.h"
 
 void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount) {
     sPlayer[index].mPlayableSeqCount = (u16) seqCount;

@@ -19,7 +19,7 @@
 #include "ov128/roamer_trap_scene_dasher_end_pose_images.h"
 #include "ov128/grid_scene.h"
 #include "autoload_3/scratch_matrix.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "main/kind_overlays.h"
 #include "main/sub_oam_entries.h"
 #include "main/display_and_geometry_init.h"

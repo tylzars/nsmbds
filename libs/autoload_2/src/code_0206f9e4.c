@@ -9,10 +9,10 @@
 #include "code_02070158.h"
 #include "code_02065cb0.h"
 
-#include "autoload_3/data_02096b40.h"
-#include "autoload_3/data_02096b48.h"
+#include "autoload_3/cartridge_pulled_out_state.h"
+#include "autoload_3/wireless_manager_state.h"
 #include "types.h"
-#include "autoload_3/data_02096bdc.h"
+#include "autoload_3/wireless_message_buffers.h"
 #include "code_0206f53c.h"
 #include "code_020689fc.h"
 #include "code_020689f0.h"

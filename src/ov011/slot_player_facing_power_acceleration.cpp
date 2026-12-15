@@ -1,4 +1,4 @@
-#include "ov011/data_ov011.h"
+#include "ov011/common.h"
 #include "main/text_reader_and_canvas.h"
 #include "ov011/slot_player_facing_power_acceleration.h"
 

@@ -1,5 +1,5 @@
 #include "autoload_3/course_tables_rect_entries.h"
-#include "autoload_3/data_0208b320.h"
+#include "autoload_3/slot_and_material_texture_state.h"
 #include "main/main_oam_entries.h"
 #include "main/rect_records.h"
 #include "types.h"

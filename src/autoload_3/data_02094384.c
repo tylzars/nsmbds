@@ -1,4 +1,4 @@
-#include "autoload_3/data_02094384.h"
+#include "autoload_3/main_thread_and_idle_thread_stack.h"
 #include "code_02064dd8.h"
 
 OSThread data_02094384;

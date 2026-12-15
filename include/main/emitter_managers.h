@@ -198,3 +198,16 @@ void SetMgvsEmitterResourceFile(LoadedFile *loadedFile);
 BOOL IsKindNumberWithoutOverlay(u32 kindNumber);
 
 BOOL IsKindNumberInOv128Range(u32 kindNumber);
+
+extern u16 gFirstMaxEmitters;
+extern u16 gSecondMaxEmitters;
+extern u16 gFirstMaxParticles;
+extern u16 gEmitterEntryCount;
+extern u16 gSecondMaxParticles;
+extern u32 *gEmitterPool;
+extern u32 gEmitterPoolCursor;
+extern LoadedFile *gMgvsEmitterResourceFile;
+extern SPLManager *gActiveEmitterManager;
+extern u32 gEmitterPoolEnd;
+extern EmitterManagerHolder *gEmitterManagers;
+extern LoadedFile *gEmitterResourceFile;

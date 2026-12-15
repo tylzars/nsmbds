@@ -92,3 +92,6 @@ public:
 
     /* 0x000 */ ScreenTransition mScreenTransition;
 };
+
+extern s32 gTransitionFrameCountOverride;
+extern vu8 gWindowLineInsets[192];

@@ -1,4 +1,4 @@
-#include "autoload_3/data_02085cfc.h"
+#include "main/file_system_load_state.h"
 
 u16 gFileIdCount;
 s16 gFileIdOffset;

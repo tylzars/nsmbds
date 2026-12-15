@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/image_entry_lists.h"
 
 OamSourceEntry gImageOpponentSecondFrameEntries[2] = {{0xb1f880f8, 0x4}, {0x71f800e8, 0xffff0084}};

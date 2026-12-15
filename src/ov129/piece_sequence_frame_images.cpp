@@ -1,5 +1,4 @@
 #include "main/sub_oam_entries.h"
-#include "ov129/data_ov129.h"
 #include "ov130/model_render_default_scale.h"
 #include "ov129/decor_kind_sequence_tables.h"
 #include "ov129/piece_sequence_frame_images.h"

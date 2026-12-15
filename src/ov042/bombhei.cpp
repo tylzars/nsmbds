@@ -30,7 +30,6 @@
 #include "main/line_rider.h"
 #include "main/slot_players.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "ov019/chorotank.h"
 #include "ov000/collider.h"
 #include "ov010/carrying_segment_chain.h"

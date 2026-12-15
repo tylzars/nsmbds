@@ -7,7 +7,7 @@
 #include "code_02077340.h"
 
 extern Unk02098048 *p_mbi_param;
-#include "autoload_3/data_02098080.h"
+#include "autoload_3/multiboot_task_work.h"
 #include "code_0207a674.h"
 #include "code_02070158.h"
 #include "code_020798c4.h"

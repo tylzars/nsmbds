@@ -14,7 +14,6 @@
 #include "code_0205a340.h"
 #include "code_02059220.h"
 #include "code_0205a70c.h"
-#include "ov129/data_ov129.h"
 #include "main/kind_overlays.h"
 #include "main/sub_oam_entries.h"
 #include "main/display_and_geometry_init.h"

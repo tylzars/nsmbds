@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
 #include "types.h"
 #include "ov129/entries_and_counters.h"
 #include "ov129/common.h"
@@ -311,3 +312,35 @@ extern MultiGridSceneVoidNoArgFn gMultiTouchCounterStepAdvanceFuncs[];
 extern const s32 gMultiLargeStepOffsets[];
 
 extern const s32 gMultiSmallStepOffsets[];
+
+struct KindTableRecord;
+extern s32 gMultiGridSceneArchiveSlots[];
+extern OamSourceEntry gMultiParticleEntry7[];
+extern OamSourceEntry gMultiParticleEntry3[];
+extern OamSourceEntry gMultiParticleEntry6[];
+extern KindTableRecord gMultiGridSceneRecord;
+extern OamSourceEntry gMultiParticleEntry5[];
+extern OamSourceEntry gMultiParticleEntry1[];
+extern OamSourceEntry gMultiParticleEntry2[];
+extern OamSourceEntry gMultiParticleEntry4[];
+extern OamSourceEntry gMultiParticleEntry0[];
+extern u8 gMultiPatternCellsOfIndex2[];
+extern u8 gMultiPatternCellsOfIndex3[];
+extern u8 gMultiPatternCellsOfIndex4[];
+extern u8 gMultiPatternCellsOfIndex5[];
+extern u8 gMultiPatternCellsOfIndex6[];
+extern u8 gMultiPatternCellsOfIndex7[];
+extern u8 gMultiPatternCellsOfIndex0[];
+extern u8 gMultiPatternCellsOfIndex8[];
+extern u8 gMultiPatternCellsOfIndex9[];
+extern u8 gMultiPatternCellsOfIndex11[];
+extern u8 gMultiPatternCellsOfIndex12[];
+extern u8 gMultiPatternCellsOfIndex13[];
+extern u8 gMultiPatternCellsOfIndex14[];
+extern u8 gMultiPatternCellsOfIndex15[];
+extern u16 gMultiCellPosXGridFour[];
+extern u16 gMultiCellPosYGridFour[];
+extern u16 gMultiCellPosXGridFive[];
+extern u16 gMultiCellPosYGridFive[];
+extern u16 gMultiCellPosXGridSix[];
+extern u16 gMultiCellPosYGridSix[];

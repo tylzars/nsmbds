@@ -1,5 +1,5 @@
 #include "ov127/scene.h"
-#include "autoload_3/data_0208fb98.h"
+#include "autoload_3/sound_player_state_and_kind_records.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/course_table.h"

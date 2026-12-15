@@ -1,7 +1,7 @@
 #include "code_020663e4.h"
 
-#include "autoload_3/data_0209450c.h"
-#include "autoload_3/data_020945a0.h"
+#include "autoload_3/system_init_and_exception_handler_state.h"
+#include "autoload_3/tick_counter_state.h"
 #include "code_02065778.h"
 #include "code_0206621c.h"
 

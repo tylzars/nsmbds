@@ -1,7 +1,6 @@
 #include "main/screen_transition.h"
 #include "registers.h"
-#include "autoload_3/data_02085c24.h"
-#include "autoload_3/data_02085a04.h"
+#include "autoload_3/course_and_remembered_game_state.h"
 #include "main/display_and_geometry_init.h"
 #include "types.h"
 #include "code_01ff80e0.h"

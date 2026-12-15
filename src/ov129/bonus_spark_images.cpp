@@ -1,5 +1,4 @@
 #include "main/sub_oam_entries.h"
-#include "ov129/data_ov129.h"
 #include "ov129/bonus_spark_images.h"
 #include "ov129/multi_flyer_shot_scene.h"
 #include "ov129/roamer_burst_contact_spark_images.h"
@@ -9,7 +8,7 @@
 #include "types.h"
 #include "ov129/common.h"
 #include "ov129/entries_and_counters.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 
 OamSourceEntry gBonusSparkImage0[1] = {{0x41f800f8, 0xffff61a8}};
 OamSourceEntry gBonusSparkImage1[1] = {{0x61f700f9, 0xffff61aa}};

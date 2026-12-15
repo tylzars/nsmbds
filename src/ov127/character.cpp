@@ -5,7 +5,7 @@
 #include "ov130/mgvs_sound_ids.h"
 #include "ov127/floater.h"
 #include "types.h"
-#include "autoload_3/data_0208b4c4.h"
+#include "main/touch_record.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/end_fade_process.h"
 #include "main/kind_overlays.h"

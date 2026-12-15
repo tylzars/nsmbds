@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/intro_actor_entries_by_image_index.h"
 
 OamSourceEntry *gIntroActorEntriesByImageIndex[5] = {gIntroActorEntriesForImageIndex0, gIntroActorEntriesForImageIndex1,

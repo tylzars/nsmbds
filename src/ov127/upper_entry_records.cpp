@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 
 OamSourceEntry *gUpperEntryRecordsPointer = gUpperEntryRecords;
 OamSourceEntry gUpperEntryRecords[8] = {{0xc1dc00cc, 0x8},   {0x401c80cc, 0x10},    {0x401c80ec, 0x90},

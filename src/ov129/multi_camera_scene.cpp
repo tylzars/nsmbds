@@ -1,7 +1,6 @@
 #include "ov129/live_scene.h"
 #include "ov129/common.h"
 #include "autoload_2/sine_table.h"
-#include "ov129/data_ov129.h"
 #include "ov129/multi_scene_state_machine.h"
 #include "types.h"
 #include "main/kind_overlays.h"

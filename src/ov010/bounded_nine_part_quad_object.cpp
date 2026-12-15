@@ -27,7 +27,7 @@
 #include "code_0204baf0.h"
 #include "itcm/tile_contact_itcm.h"
 #include "ov000/common.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
 

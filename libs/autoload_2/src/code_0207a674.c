@@ -9,13 +9,13 @@
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
 #include "code_02070944.h"
-#include "autoload_3/data_02098080.h"
-#include "autoload_3/data_02098084.h"
+#include "autoload_3/multiboot_task_work.h"
+#include "autoload_3/multiboot_file_work.h"
 #include "code_02070ccc.h"
 #include "code_02077340.h"
 #include "code_0207012c.h"
 #include "code_01ffd798.h"
-#include "autoload_2/data_020848d4.h"
+#include "autoload_2/multiboot_scan_default_bytes.h"
 
 extern void _Z17HaltWithRegistersv(void);
 

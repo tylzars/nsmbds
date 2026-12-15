@@ -9,8 +9,8 @@
 #include "code_02060510.h"
 #include "code_0206c170.h"
 
-#include "autoload_3/data_020961b0.h"
-#include "autoload_3/data_020961d0.h"
+#include "autoload_3/microphone_state.h"
+#include "autoload_3/power_manager_state.h"
 #include "code_020689f0.h"
 
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info) {

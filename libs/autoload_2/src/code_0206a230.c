@@ -2,8 +2,8 @@
 #include "code_0206a778.h"
 #include "code_0206a618.h"
 
-#include "autoload_3/data_020960e0.h"
-#include "autoload_3/data_020960e4.h"
+#include "autoload_3/sound_shared_work.h"
+#include "autoload_3/file_archive_list_and_fifo_flag.h"
 #include "code_02060510.h"
 
 u32 FS_ChangeDir(const u8 *path) {

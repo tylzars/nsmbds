@@ -88,3 +88,10 @@ void AddSubOamEntriesAtEntryPos(s32 idx, OamSourceEntry *sourceEntries, s32 flag
 
 void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternateEntry, s32 useSubScreen,
                                  PlaneVector *scale, u16 angle, s32 dx, s32 dy, u8 addend, s32 flags);
+
+struct LayoutFile;
+struct RectTable;
+extern u8 gSubBgPaletteFirstBytes[4];
+extern struct RectTable *gRectTables[2];
+extern LayoutFile *gLayoutFiles[2];
+extern struct Unk02055978 *gLayoutBncdFiles[2];

@@ -29,7 +29,6 @@
 #include "main/line_rider.h"
 #include "main/slot_players.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "ov042/bombhei.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/file_slot_loading.h"

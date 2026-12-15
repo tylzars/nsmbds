@@ -12,7 +12,7 @@
 #include "code_0204430c.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "autoload_3/scratch_matrix.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "main/line_attachment.h"
 #include "main/plane_vector.h"
 #include "code_02061d7c.h"

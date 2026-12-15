@@ -3,8 +3,7 @@
 #include "code_020689fc.h"
 #include "code_01ffa438.h"
 
-#include "autoload_3/data_02096170.h"
-#include "autoload_3/data_02096174.h"
+#include "autoload_3/touch_panel_state.h"
 #include "registers.h"
 #include "code_0206c0c4.h"
 #include "code_0206b7b8.h"

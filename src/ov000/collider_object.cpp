@@ -19,7 +19,6 @@
 #include "itcm/irq_wake.h"
 #include "main/line_rider.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "main/screen_transition.h"
 #include "ov000/tile_contact_find.h"
 #include "ov000/world_object.h"

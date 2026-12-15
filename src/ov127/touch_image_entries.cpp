@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/touch_image_entries.h"
 
 OamSourceEntry gTouch0Image0Entries[1] = {{0x81f880f0, 0xffff0000}};

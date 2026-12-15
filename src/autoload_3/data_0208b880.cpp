@@ -1,4 +1,4 @@
-#include "autoload_3/data_0208b880.h"
+#include "autoload_3/multiboot_scan_parameters_and_shared_records.h"
 #include "code_0204ae54.h"
 
 Unk0204ae54C data_0208b880;

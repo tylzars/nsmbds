@@ -7,7 +7,7 @@
 #include "main/second_startup_screen.h"
 #include "ov107/common.h"
 #include "autoload_2/process_create_delete.h"
-#include "autoload_3/data_02087660.h"
+#include "main/slot_input.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "main/plane_vector.h"
 #include "autoload_2/object_lists.h"

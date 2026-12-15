@@ -22,7 +22,6 @@
 #include "itcm/irq_wake.h"
 #include "main/line_rider.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "itcm/tile_contact_itcm.h"
 #include "main/view_bounds_checks.h"
 #include "code_01ffc968.h"

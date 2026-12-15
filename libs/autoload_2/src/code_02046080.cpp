@@ -8,9 +8,9 @@
 #include "code_0204430c.h"
 #include "code_0207a674.h"
 
-#include "autoload_3/data_0208b788.h"
-#include "autoload_3/data_0208c7c0.h"
-#include "autoload_3/data_0208e7e0.h"
+#include "autoload_3/wireless_and_multiboot_state.h"
+#include "autoload_3/multiboot_wireless_work_buffers.h"
+#include "autoload_3/multiboot_fake_parent_game_infos.h"
 #include "main/zero_rotation.h"
 #include "types.h"
 

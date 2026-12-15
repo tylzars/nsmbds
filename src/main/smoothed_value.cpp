@@ -2,7 +2,7 @@
 #include "main/file_slot.h"
 #include "autoload_2/object_lists.h"
 #include "main/sound_requests.h"
-#include "autoload_3/data_02088b4c.h"
+#include "autoload_3/sound_request_state_and_build_time_text.h"
 #include "types.h"
 #include "autoload_3/course_tables_rect_entries.h"
 #include "main/display_and_geometry_init.h"

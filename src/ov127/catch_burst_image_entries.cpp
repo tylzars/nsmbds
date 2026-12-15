@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/catch_burst_image_entries.h"
 
 OamSourceEntry *gCatchBurstImageEntries[4] = {gCatchBurstImage0Entries, gCatchBurstImage1Entries,

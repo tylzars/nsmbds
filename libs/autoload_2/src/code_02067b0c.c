@@ -2,7 +2,7 @@
 #include "code_02065c28.h"
 #include "code_02065a28.h"
 
-#include "autoload_3/data_020945f4.h"
+#include "autoload_3/sound_mutex_state.h"
 #include "code_02064dd8.h"
 #include "code_02068128.h"
 #include "code_02068374.h"

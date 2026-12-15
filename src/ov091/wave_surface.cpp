@@ -10,7 +10,7 @@
 #include "types.h"
 #include "main/second_startup_screen.h"
 #include "autoload_2/process_create_delete.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 
 void WaveSurface::InitSegments() {
     TwoPointLine *segment = mSegments;

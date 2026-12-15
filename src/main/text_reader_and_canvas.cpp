@@ -9,8 +9,6 @@
 #include "code_02056c7c.h"
 #include "main/file_slot.h"
 #include "main/sub_oam_entries.h"
-#include "autoload_3/data_02087630.h"
-#include "autoload_3/data_02087650.h"
 #include "main/save_blocks.h"
 #include "ov011/file_table_slot_oam_entries.h"
 #include "main/halt_screen_and_irq_wait.h"

@@ -31,7 +31,6 @@
 #include "main/line_rider.h"
 #include "main/slot_players.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "main/sound_requests.h"
 
 const PlatformCreationRecord gPlatformCreationRecords[] = {{0, 0}, {1, 1}, {3, 3}, {2, 2}};

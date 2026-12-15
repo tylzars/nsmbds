@@ -2,7 +2,7 @@
 #include "code_02064dd8.h"
 #include "code_01ffa438.h"
 
-#include "autoload_3/data_02096260.h"
+#include "autoload_3/cartridge_common_state.h"
 
 void CARD_Enable(u32 enable) {
     CARDi_EnableFlag = enable;

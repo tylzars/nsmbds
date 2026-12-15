@@ -1,5 +1,5 @@
 #include "code_02063b4c.h"
-#include "autoload_2/data_02084408.h"
+#include "autoload_2/texture_vram_bank_and_sound_volume_tables.h"
 
 u16 data_02084408[8] = {
     0x0, 0x6880, 0x6890, 0x6880, 0x6894, 0x0, 0x6890, 0x6880,

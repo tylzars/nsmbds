@@ -1,4 +1,3 @@
-#include "ov129/data_ov129.h"
 #include "ov129/board_piece_kind_images.h"
 #include "ov129/board_scene.h"
 #include "ov129/board_scene_sequence_images.h"

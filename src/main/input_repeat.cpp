@@ -1,8 +1,6 @@
 #include "main/input_repeat.h"
 #include "main/file_slot.h"
-#include "autoload_3/data_02087630.h"
-#include "autoload_3/data_020887e0.h"
-#include "autoload_3/data_02087650.h"
+#include "autoload_3/end_fade_hook.h"
 #include "main/connection_callback_queue.h"
 #include "main/wireless_connection_stages.h"
 

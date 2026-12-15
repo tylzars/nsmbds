@@ -5,7 +5,7 @@
 #include "ov000/reactive_object.h"
 #include "autoload_2/process_create_delete.h"
 #include "types.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "main/file_slot_loading.h"
 #include "main/line_attachment.h"
 #include "main/plane_vector.h"

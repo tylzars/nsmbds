@@ -44,7 +44,7 @@
 #include "main/file_slot_loading.h"
 #include "main/kind_overlays.h"
 #include "main/sub_oam_entries.h"
-#include "autoload_3/data_0208b4c4.h"
+#include "main/touch_record.h"
 #include "main/connection_callback_queue.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_2/process_create_delete.h"

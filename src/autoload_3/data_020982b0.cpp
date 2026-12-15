@@ -1,4 +1,4 @@
-#include "autoload_3/data_020982b0.h"
+#include "autoload_3/runtime_locks_and_stdio_buffers.h"
 
 u32 data_020982b0;
 s32 data_020982b4[8];

@@ -8,7 +8,6 @@
 #include "code_02063894.h"
 #include "code_020689fc.h"
 #include "code_02061d7c.h"
-#include "autoload_3/data_02085880.h"
 #include "main/connection_callback_queue.h"
 #include "main/remembered_game_state.h"
 #include "main/file_loading.h"

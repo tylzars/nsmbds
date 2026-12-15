@@ -1,6 +1,6 @@
 #include "code_01ffa9a0.h"
 #include "code_01ffa438.h"
-#include "autoload_3/data_020945a0.h"
+#include "autoload_3/tick_counter_state.h"
 #include "registers.h"
 
 u64 OS_GetTick(void) {

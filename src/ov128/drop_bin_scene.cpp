@@ -5,7 +5,7 @@
 #include "ov128/common.h"
 #include "main/course_table.h"
 #include "ov130/mgvs_sound_ids.h"
-#include "autoload_3/data_0208b4c4.h"
+#include "main/touch_record.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/remembered_game_state.h"
 #include "main/file_loading.h"

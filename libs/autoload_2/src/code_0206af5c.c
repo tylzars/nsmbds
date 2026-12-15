@@ -7,7 +7,7 @@
 #include "code_02066e98.h"
 #include "code_0206b1a8.h"
 
-#include "autoload_3/data_020960f8.h"
+#include "autoload_3/file_system_rom_state.h"
 #include "code_0206b180.h"
 
 u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {

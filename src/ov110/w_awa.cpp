@@ -33,7 +33,6 @@
 #include "ov000/common.h"
 #include "main/line_rider.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "autoload_3/scratch_matrix.h"
 #include "code_02044cc8.h"
 #include "timing.h"

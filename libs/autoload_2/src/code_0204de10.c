@@ -1,7 +1,7 @@
 #include "code_0204de10.h"
 #include "code_0205f7fc.h"
-#include "autoload_2/code_0204d428.h"
-#include "autoload_3/data_0208fb98.h"
+#include "autoload_2/value_helpers_player_volume_and_loop_names.h"
+#include "autoload_3/sound_player_state_and_kind_records.h"
 
 s32 data_0208530c = 0x100;
 s32 data_02085308 = 0x100;

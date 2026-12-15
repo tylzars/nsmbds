@@ -16,7 +16,7 @@
 #include "code_0205e9f8.h"
 #include "code_0206a300.h"
 
-#include "autoload_3/data_02093744.h"
+#include "autoload_3/sound_archive_state.h"
 #include "code_020685a8.h"
 
 static inline u32 func_0205f5a8_inline(u32 *q) {

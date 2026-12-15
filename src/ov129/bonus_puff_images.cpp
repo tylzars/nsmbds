@@ -1,5 +1,4 @@
 #include "main/sub_oam_entries.h"
-#include "ov129/data_ov129.h"
 #include "ov129/bonus_puff_images.h"
 #include "ov129/multi_flyer_shot_scene.h"
 #include "ov129/bonus_spark_images.h"
@@ -9,7 +8,7 @@
 #include "types.h"
 #include "ov129/common.h"
 #include "ov129/entries_and_counters.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 
 OamSourceEntry *gBonusImage = gBonusEntries;
 OamSourceEntry gBonusPuffImage1Entries[1] = {{0x1f800f8, 0xffff71a7}};

@@ -22,7 +22,6 @@ extern s32 gUnreadPressToggle;
 
 extern s32 gLinkSessionKind;
 
-extern u8 gCurrentGroup;
 
 extern u8 gCurrentSubgroup;
 

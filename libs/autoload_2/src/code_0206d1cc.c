@@ -4,8 +4,7 @@
 #include "code_0206cc00.h"
 #include "code_02068ad8.h"
 
-#include "autoload_3/data_020961d0.h"
-#include "autoload_3/data_02096210.h"
+#include "autoload_3/power_manager_state.h"
 #include "code_02064dd8.h"
 #include "code_0206d674.h"
 #include "code_0206d66c.h"

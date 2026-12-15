@@ -9,12 +9,12 @@
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
 #include "code_02070944.h"
-#include "autoload_3/data_02098090.h"
+#include "autoload_3/multiboot_request_buffer.h"
 #include "code_020689fc.h"
 #include "code_02064050.h"
 #include "code_02064120.h"
 #include "code_02063fec.h"
-#include "main/code_02000000.h"
+#include "main/cpu_set_and_wait_loop.h"
 
 void CTRDGi_ChangeLatestAccessCycle(Unk0207c89c *a) {
     a->mUnk_00 = (reg_MI_EXMEMCNT & 12) >> 2;

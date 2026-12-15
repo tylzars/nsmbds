@@ -3,7 +3,7 @@
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
 
-#include "autoload_3/data_02094610.h"
+#include "autoload_3/sound_command_queue_and_shared_work_buffer.h"
 #include "code_020689fc.h"
 #include "code_02067c20.h"
 

@@ -35,7 +35,7 @@
 #include "code_01ffc9dc.h"
 #include "code_01ffc918.h"
 #include "code_0206cf30.h"
-#include "autoload_3/data_0208596c.h"
+#include "autoload_3/sleep_and_startup_state.h"
 #include "main/connection_callback_queue.h"
 #include "ov130/common.h"
 #include "ov130/popup_menu.h"

@@ -1,7 +1,6 @@
 #include "code_0206b7b8.h"
 
-#include "autoload_3/data_02096170.h"
-#include "autoload_3/data_02096174.h"
+#include "autoload_3/touch_panel_state.h"
 
 void TP_GetCalibratedPoint(TPData *disp, TPData *raw) {
     Unk02096178Calib *c;

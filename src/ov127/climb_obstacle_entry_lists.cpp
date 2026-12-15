@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/climb_obstacle_entry_lists.h"
 
 OamSourceEntry gObstacle0Entries[1] = {{0x81f800f0, 0xffff0180}};

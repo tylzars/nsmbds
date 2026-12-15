@@ -133,4 +133,4 @@ void StopMatchingSeqArcSlots(s32 firstKey, s32 secondKey);
 
 extern ObjectLink *gCurrentObject;
 
-#include "autoload_2/code_0204d428.h"
+#include "autoload_2/value_helpers_player_volume_and_loop_names.h"

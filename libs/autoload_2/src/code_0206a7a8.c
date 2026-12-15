@@ -15,7 +15,7 @@
 extern void CARDi_ReadRom(u32 dma, u32 src, u32 dst, u32 len, void (*callback)(void *dma), void *callbackArg,
                           s32 isAsync);
 
-#include "autoload_3/data_020960f8.h"
+#include "autoload_3/file_system_rom_state.h"
 #include "code_0206e074.h"
 #include "main/file_loading.h"
 extern u8 SDK_OVERLAYTABLE_DIGEST[];

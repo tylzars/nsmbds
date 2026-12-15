@@ -35,7 +35,7 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
+#include "ov011/file_table_slot_entry_tables.h"
 #include "ov010/bumping_block.h"
 #include "ov010/scrolling_quad_grid.h"
 #include "ov010/coin.h"

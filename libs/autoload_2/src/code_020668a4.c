@@ -1,7 +1,7 @@
 #include "code_020668a4.h"
 #include "code_01ffa438.h"
 
-#include "autoload_3/data_020945d4.h"
+#include "autoload_3/reset_and_vram_lock_state.h"
 #include "code_0206689c.h"
 
 void OSi_InitVramExclusive(void) {

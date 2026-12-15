@@ -55,7 +55,7 @@
 #include "ov000/reactive_object.h"
 #include "main/file_slot.h"
 #include "code_0207d1b8.h"
-#include "autoload_3/data_0208b578.h"
+#include "autoload_3/sound_engine_flags.h"
 #include "ov130/common.h"
 #include "code_0205e9f8.h"
 #include "code_0205ea1c.h"

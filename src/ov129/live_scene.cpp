@@ -2,7 +2,6 @@
 #include "ov129/common.h"
 #include "ov129/multi_scene_state_machine.h"
 #include "autoload_2/sine_table.h"
-#include "ov129/data_ov129.h"
 #include "types.h"
 #include "main/brightness_fade.h"
 #include "main/end_fade_process.h"

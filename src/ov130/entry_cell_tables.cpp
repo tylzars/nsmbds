@@ -48,8 +48,8 @@
 #include "ov000/reactive_object.h"
 #include "main/file_slot.h"
 #include "code_0207d1b8.h"
-#include "autoload_3/data_0208fb98.h"
-#include "autoload_3/data_02087650.h"
+#include "autoload_3/sound_player_state_and_kind_records.h"
+#include "main/input_repeat.h"
 #include "ov130/common.h"
 
 s16 gPickedTableIndex = -1;

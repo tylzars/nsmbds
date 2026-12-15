@@ -1,7 +1,7 @@
 #include "code_02067ce0.h"
 #include "code_01ffa438.h"
 
-#include "autoload_3/data_02094610.h"
+#include "autoload_3/sound_command_queue_and_shared_work_buffer.h"
 
 s32 SND_GetCurrentCommandTag(void) {
     u32 r;

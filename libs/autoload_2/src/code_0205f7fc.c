@@ -10,10 +10,10 @@
 #include "code_01ffa438.h"
 #include "code_0205ea1c.h"
 
-#include "autoload_3/data_02093744.h"
-#include "autoload_3/data_02093784.h"
-#include "autoload_3/data_02093c74.h"
-#include "autoload_3/data_02093c5c.h"
+#include "autoload_3/sound_archive_state.h"
+#include "autoload_3/sound_command_list.h"
+#include "autoload_3/sound_stream_player_slots.h"
+#include "autoload_3/sound_stream_player_mutex.h"
 #include "code_0205d4b0.h"
 
 struct NNSSndHeap;

@@ -25,7 +25,6 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "ov010/rider_platform.h"
 #include "ov010/platform_ref.h"
 #include "ov010/load_three_part_quad_texture_file.h"

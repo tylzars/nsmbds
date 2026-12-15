@@ -5,9 +5,8 @@
 #include "code_02072230.h"
 #include "code_02072498.h"
 
-#include "autoload_3/data_02097660.h"
-#include "autoload_3/data_02097664.h"
-#include "autoload_3/data_02097ec8.h"
+#include "autoload_3/multiboot_block_transfer_state.h"
+#include "autoload_3/multiboot_send_and_receive_state.h"
 #include "code_020729fc.h"
 #include "code_02075688.h"
 #include "code_02074b6c.h"

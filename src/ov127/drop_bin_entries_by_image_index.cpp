@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/drop_bin_entries_by_image_index.h"
 
 OamSourceEntry *gEntriesByImageIndex[6] = {gEntriesForImageIndex0, gEntriesForImageIndex1, gEntriesForImageIndex2,

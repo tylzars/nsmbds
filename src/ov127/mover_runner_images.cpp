@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/mover_runner_images.h"
 
 OamSourceEntry gMoverRunnerImage0[1] = {{0x81f000f0, 0xffff0004}};

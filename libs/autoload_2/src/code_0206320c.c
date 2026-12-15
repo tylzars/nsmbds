@@ -5,7 +5,7 @@
 #include "code_02060f04.h"
 
 #include "autoload_3/vram_bank_masks.h"
-#include "autoload_3/data_02094264.h"
+#include "autoload_3/thread_and_vram_state.h"
 #include "code_02062530.h"
 #include "code_01ffa358.h"
 #include "code_02061d7c.h"

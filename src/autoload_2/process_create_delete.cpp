@@ -23,8 +23,8 @@
 #include "code_02064050.h"
 #include "main/remembered_game_state.h"
 
-#include "autoload_3/data_0208fae0.h"
-#include "autoload_3/data_0208fb98.h"
+#include "autoload_3/backup_block_string.h"
+#include "autoload_3/sound_player_state_and_kind_records.h"
 
 extern s32 gNextProcessId;
 // Heap.mStart bit 0x10: when set, 16 bytes are allocated before the create call, otherwise after it.

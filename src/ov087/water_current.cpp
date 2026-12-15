@@ -37,7 +37,6 @@
 #include "main/line_rider.h"
 #include "main/slot_players.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "ov054/file_table_slot_image_oam_entries.h"
 #include "main/sound_requests.h"
 #include "main/sound_ids.h"

@@ -1,7 +1,6 @@
 #include "ov129/multi_ribbon.h"
-#include "ov129/data_ov129.h"
 #include "autoload_3/scratch_matrix.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "types.h"
 #include "ov129/multi_token_scene.h"
 #include "ov129/common.h"

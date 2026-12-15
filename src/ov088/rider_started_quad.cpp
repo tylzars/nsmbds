@@ -45,7 +45,6 @@
 #include "main/line_rider.h"
 #include "main/slot_players.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "main/sound_requests.h"
 #include "ov010/tiled_part_quad_bar.h"
 #include "main/remembered_game_state.h"
@@ -55,7 +54,7 @@
 #include "ov012/yajirusi.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "main/view_bounds_checks.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "func_step.h"
 
 inline ThreePartQuadObject::~ThreePartQuadObject() {}

@@ -40,7 +40,7 @@
 #include "code_02061ac4.h"
 #include "code_020625d8.h"
 #include "code_02063894.h"
-#include "autoload_3/data_0208b4c4.h"
+#include "main/touch_record.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/brightness_fade.h"
 #include "main/end_fade_process.h"

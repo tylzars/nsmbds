@@ -1,12 +1,12 @@
     .bss        start:0x02085880 end:0x020986e0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/autoload_3/data_02085bc0.cpp:
+src/autoload_3/bg_scroll_affine_state.cpp:
     complete
     .bss        start:0x02085bc0 end:0x02085c24
 
 // provisional: file name and boundaries
-src/autoload_3/data_02088b4c.cpp:
+src/autoload_3/sound_request_state_and_build_time_text.cpp:
     complete
     .bss        start:0x02088b4c end:0x02088bd4
 
@@ -21,12 +21,12 @@ src/autoload_3/data_0208e7e0.c:
     .bss        start:0x0208e7e0 end:0x0208fae0
 
 // provisional: file name and boundaries
-src/autoload_3/data_0208fae0.cpp:
+src/autoload_3/backup_block_string.cpp:
     complete
     .bss        start:0x0208fae0 end:0x0208fae8
 
 // provisional: file name and boundaries
-src/autoload_3/data_0208fe88.cpp:
+src/autoload_3/root_list_and_random_state.cpp:
     complete
     .bss        start:0x0208fe88 end:0x0208fe9c
 
@@ -36,12 +36,12 @@ src/autoload_3/data_0208fe9c.cpp:
     .bss        start:0x0208fe9c end:0x0208feac
 
 // provisional: file name and boundaries
-src/autoload_3/data_02093744.cpp:
+src/autoload_3/sound_archive_state.cpp:
     complete
     .bss        start:0x02093744 end:0x02093784
 
 // provisional: file name and boundaries
-src/autoload_3/data_02093784.cpp:
+src/autoload_3/sound_command_list.cpp:
     complete
     .bss        start:0x02093784 end:0x02093c5c
 
@@ -56,12 +56,12 @@ src/autoload_3/data_02094240.cpp:
     .bss        start:0x02094240 end:0x02094248
 
 // provisional: file name and boundaries
-src/autoload_3/data_020945a0.cpp:
+src/autoload_3/tick_counter_state.cpp:
     complete
     .bss        start:0x020945a0 end:0x020945b4
 
 // provisional: file name and boundaries
-src/autoload_3/data_020945b4.cpp:
+src/autoload_3/alarm_queue_state.cpp:
     complete
     .bss        start:0x020945b4 end:0x020945c0
 
@@ -71,17 +71,17 @@ src/autoload_3/data_020945c0.cpp:
     .bss        start:0x020945c0 end:0x020945d4
 
 // provisional: file name and boundaries
-src/autoload_3/data_020945d4.cpp:
+src/autoload_3/reset_and_vram_lock_state.cpp:
     complete
     .bss        start:0x020945d4 end:0x020945f4
 
 // provisional: file name and boundaries
-src/autoload_3/data_020960f8.cpp:
+src/autoload_3/file_system_rom_state.cpp:
     complete
     .bss        start:0x020960f8 end:0x02096170
 
 // provisional: file name and boundaries
-src/autoload_3/data_020961b0.cpp:
+src/autoload_3/microphone_state.cpp:
     complete
     .bss        start:0x020961b0 end:0x020961d0
 
@@ -91,7 +91,7 @@ src/autoload_3/data_02098380.cpp:
     .bss        start:0x02098380 end:0x020986b0
 
 // provisional: file name and boundaries
-src/autoload_3/data_02085b10.cpp:
+src/autoload_3/transition_view_and_toon_state.cpp:
     complete
     .bss        start:0x02085b10 end:0x02085bc0
 
@@ -101,7 +101,7 @@ src/autoload_3/course_tables_rect_entries.cpp:
     .bss        start:0x0208b0f4 end:0x0208b320
 
 // provisional: file name and boundaries
-src/autoload_3/data_0208b320.cpp:
+src/autoload_3/slot_and_material_texture_state.cpp:
     complete
     .bss        start:0x0208b320 end:0x0208b494
 
@@ -111,7 +111,7 @@ src/autoload_3/data_0208b788.cpp:
     .bss        start:0x0208b788 end:0x0208b838
 
 // provisional: file name and boundaries
-src/autoload_3/data_0208fb98.cpp:
+src/autoload_3/sound_player_state_and_kind_records.cpp:
     complete
     .bss        start:0x0208fb98 end:0x0208fc08
 
@@ -121,27 +121,27 @@ src/autoload_3/data_020986b0.cpp:
     .bss        start:0x020986b0 end:0x020986cc
 
 // provisional: file name and boundaries
-src/autoload_3/data_020887e0.cpp:
+src/autoload_3/end_fade_hook.cpp:
     complete
     .bss        start:0x020887e0 end:0x020887e8
 
 // provisional: file name and boundaries
-src/autoload_3/data_0208b578.cpp:
+src/autoload_3/sound_engine_flags.cpp:
     complete
     .bss        start:0x0208b578 end:0x0208b580
 
 // provisional: file name and boundaries
-src/autoload_3/data_02085a04.cpp:
+src/autoload_3/course_and_remembered_game_state.cpp:
     complete
     .bss        start:0x02085a04 end:0x02085a6c
 
 // provisional: file name and boundaries
-src/autoload_3/data_0208b838.cpp:
+src/autoload_3/multiboot_parent_state.cpp:
     complete
     .bss        start:0x0208b838 end:0x0208b880
 
 // provisional: file name and boundaries
-src/autoload_3/data_02096174.cpp:
+src/autoload_3/touch_panel_state.cpp:
     complete
     .bss        start:0x02096174 end:0x020961b0
 
@@ -161,12 +161,12 @@ src/autoload_3/data_0208b880.cpp:
     .bss        start:0x0208b880 end:0x0208b8e0
 
 // provisional: file name and boundaries
-src/autoload_3/data_0208596c.cpp:
+src/autoload_3/sleep_and_startup_state.cpp:
     complete
     .bss        start:0x0208596c end:0x02085998
 
 // provisional: file name and boundaries
-src/autoload_3/data_02092bb0.cpp:
+src/autoload_3/geometry_buffer_state.cpp:
     complete
     .bss        start:0x02092bb0 end:0x02092bbc
 
@@ -181,7 +181,7 @@ src/autoload_3/halt_screen_state.cpp:
     .bss        start:0x020859dc end:0x02085a04
 
 // provisional: file name and boundaries
-src/autoload_3/data_02085998.cpp:
+src/autoload_3/irq_wait_and_sub_bg_scroll_state.cpp:
     complete
     .bss        start:0x02085998 end:0x020859dc
 
@@ -201,17 +201,17 @@ src/autoload_3/data_020982d4.cpp:
     .bss        start:0x020982d4 end:0x02098380
 
 // provisional: file name and boundaries
-src/autoload_3/data_02094610.c:
+src/autoload_3/sound_command_queue_and_shared_work_buffer.c:
     complete
     .bss        start:0x02094610 end:0x020960e0
 
 // provisional: file name and boundaries
-src/autoload_3/data_020960e0.cpp:
+src/autoload_3/sound_shared_work.cpp:
     complete
     .bss        start:0x020960e0 end:0x020960e4
 
 // provisional: file name and boundaries
-src/autoload_3/data_020960e4.cpp:
+src/autoload_3/file_archive_list_and_fifo_flag.cpp:
     complete
     .bss        start:0x020960e4 end:0x020960f8
 
@@ -226,12 +226,12 @@ src/autoload_3/bg_scroll_dispcnt_fades_scene_hooks.cpp:
     .bss        start:0x0208b584 end:0x0208b5e8
 
 // provisional: file name and boundaries
-src/autoload_3/data_0208feac.c:
+src/autoload_3/model_render_state.c:
     complete
     .bss        start:0x0208feac end:0x02090cb0
 
 // provisional: file name and boundaries
-src/autoload_3/data_02090cb0.c:
+src/autoload_3/model_render_scale_cache_and_state_records.c:
     complete
     .bss        start:0x02090cb0 end:0x02092bb0
 
@@ -251,27 +251,27 @@ src/autoload_3/data_02093c74.c:
     .bss        start:0x02093c74 end:0x02094240
 
 // provisional: file name and boundaries
-src/autoload_3/data_0209450c.c:
+src/autoload_3/system_init_and_exception_handler_state.c:
     complete
     .bss        start:0x0209450c end:0x020945a0
 
 // provisional: file name and boundaries
-src/autoload_3/data_020961d0.c:
+src/autoload_3/power_manager_state.c:
     complete
     .bss        start:0x020961d0 end:0x02096238
 
 // provisional: file name and boundaries
-src/autoload_3/data_02096238.c:
+src/autoload_3/real_time_clock_state.c:
     complete
     .bss        start:0x02096238 end:0x02096260
 
 // provisional: file name and boundaries
-src/autoload_3/data_02096260.c:
+src/autoload_3/cartridge_common_state.c:
     complete
     .bss        start:0x02096260 end:0x02096900
 
 // provisional: file name and boundaries
-src/autoload_3/data_02096900.c:
+src/autoload_3/cartridge_rom_state.c:
     complete
     .bss        start:0x02096900 end:0x02096b40
 
@@ -281,12 +281,12 @@ src/autoload_3/data_02097664.c:
     .bss        start:0x02097664 end:0x02097ec8
 
 // provisional: file name and boundaries
-src/autoload_3/data_02098040.c:
+src/autoload_3/wireless_buffer_state.c:
     complete
     .bss        start:0x02098040 end:0x02098080
 
 // provisional: file name and boundaries
-src/autoload_3/data_02094264.cpp:
+src/autoload_3/thread_and_vram_state.cpp:
     complete
     .bss        start:0x02094264 end:0x02094384
 
@@ -296,11 +296,11 @@ src/autoload_3/data_02094384.c:
     .bss        start:0x02094384 end:0x0209450c
 
 // provisional: file name and boundaries
-src/autoload_3/data_0208589c.cpp:
+src/autoload_3/halt_thread_state.cpp:
     complete
     .bss        start:0x0208589c end:0x0208596c
 
 // provisional: file name and boundaries
-src/autoload_3/data_02097ecc.c:
+src/autoload_3/multiboot_send_and_receive_state.c:
     complete
     .bss        start:0x02097ecc end:0x02098040

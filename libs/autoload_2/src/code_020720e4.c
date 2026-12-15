@@ -3,7 +3,7 @@
 #include "code_0206f9e4.h"
 #include "code_02065cb0.h"
 
-#include "autoload_3/data_020975e0.h"
+#include "autoload_3/game_info_buffer.h"
 #include "code_0206f558.h"
 
 s32 WM_SetGameInfo(void (*callback)(void *), void *userGameInfo, u32 userGameInfoSize, u32 ggid, u16 tgid, u8 attr) {

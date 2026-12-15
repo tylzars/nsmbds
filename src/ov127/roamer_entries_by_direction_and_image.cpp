@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/roamer_entries_by_direction_and_image.h"
 
 OamSourceEntry gRoamerMovingRightImage6Entries[2] = {{0x41f600f8, 0x31ae}, {0x680f8, 0xffff31b0}};

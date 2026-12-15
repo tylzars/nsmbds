@@ -5,7 +5,7 @@
 #include "main/file_slot.h"
 #include "autoload_2/vector.h"
 #include "autoload_3/scratch_matrix.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "main/plane_vector.h"
 #include "autoload_2/object_lists.h"

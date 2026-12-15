@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/chain_oam_entries_by_image_index.h"
 
 OamSourceEntry gOamEntryOfImageIndex0[1] = {{0x81f000f0, 0xffff3104}};

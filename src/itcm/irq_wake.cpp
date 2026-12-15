@@ -13,7 +13,7 @@
 #include "main/plane_vector.h"
 #include "main/file_slot.h"
 #include "ov009/common.h"
-#include "autoload_3/data_02085998.h"
+#include "autoload_3/irq_wait_and_sub_bg_scroll_state.h"
 #include "main/common.h"
 #include "code_01ff8548.h"
 

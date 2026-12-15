@@ -383,3 +383,27 @@ extern MultiCatcherSceneFn gRectangleStepAdvanceFuncs[];
 extern MultiCatcherSceneFn gTwoAngleStepAdvanceFuncs[];
 
 extern MultiCatcherSceneFn gEllipseStepAdvanceFuncs[];
+
+struct KindTableRecord;
+extern const u16 gMultiRunnerStandImage0[];
+extern const u16 gMultiRunnerStandImage1[];
+extern s32 gMultiCatcherSceneArchiveSlots[];
+extern KindTableRecord gMultiCatcherSceneRecord;
+extern const s32 gRectangleStartRowsYTwoPlayers[];
+extern const s32 gEllipseStartRowsYTwoPlayers[];
+extern const s32 gTwoAngleStartRowsYTwoPlayers[];
+extern const s32 gTwoAngleStartRowsYThreePlayers[];
+extern const s32 gRectangleStartRowsYThreePlayers[];
+extern const s32 gEllipseStartRowsYThreePlayers[];
+extern const s32 gTwoAngleStartRowsYFourPlayers[];
+extern const s32 gEllipseStartRowsYFourPlayers[];
+extern const s32 gRectangleStartRowsYFourPlayers[];
+extern const s32 gRectangleStartTwoPlayers[];
+extern const s32 gTwoAngleStartTwoPlayers[];
+extern const s32 gEllipseStartTwoPlayers[];
+extern const s32 gRectangleStartThreePlayers[];
+extern const s32 gRectangleStartFourPlayers[];
+extern const s32 gTwoAngleStartThreePlayers[];
+extern const s32 gEllipseStartThreePlayers[];
+extern const s32 gTwoAngleStartFourPlayers[];
+extern const s32 gEllipseStartFourPlayers[];

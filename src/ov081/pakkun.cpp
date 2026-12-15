@@ -13,7 +13,6 @@
 #include "itcm/irq_wake.h"
 #include "ov010/transient.h"
 #include "ov010/projectile.h"
-#include "ov011/data_ov011.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/file_slot_loading.h"
 #include "main/file_slot.h"

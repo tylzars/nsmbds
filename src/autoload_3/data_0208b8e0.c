@@ -2,9 +2,7 @@
 #include "code_020711a0.h"
 #include "code_02046080.h"
 #include "code_020472a8.h"
-#include "autoload_3/data_0208b8e0.h"
-#include "autoload_3/data_0208b920.h"
-#include "autoload_3/data_0208c7c0.h"
+#include "autoload_3/multiboot_wireless_work_buffers.h"
 #include "code_0204ae54.h"
 
 ParentParameter data_0208b8e0;

@@ -1,4 +1,4 @@
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 
 u8 gKind22Chars[376] = {
     0x10, 0,    8,    0,    0x3d, 0,    0,    0xf0, 1,    0xf0, 0x13, 0xf0, 0x25, 0,    0x37, 0x10, 0x40, 3,    0x80,

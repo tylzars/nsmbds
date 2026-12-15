@@ -1,5 +1,4 @@
 #include "main/sub_oam_entries.h"
-#include "ov129/data_ov129.h"
 #include "ov129/playable_card_hint_alternating_touch_entries.h"
 #include "ov129/multi_draggable_card_scene.h"
 #include "types.h"

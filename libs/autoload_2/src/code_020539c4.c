@@ -2,7 +2,7 @@
 #include "code_01ffc968.h"
 #include "code_02054a64.h"
 #include "code_0205582c.h"
-#include "autoload_3/data_0208fe88.h"
+#include "autoload_3/root_list_and_random_state.h"
 #include "code_0205339c.h"
 
 static inline u32 func_020539c4_inline(void) {

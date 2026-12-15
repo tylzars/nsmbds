@@ -19,7 +19,7 @@
 #include "code_02061d7c.h"
 #include "code_0204430c.h"
 #include "autoload_3/scratch_matrix.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "main/sound_requests.h"
 #include "ov010/rotating_platform.h"
 #include "ov010/three_part_quad.h"

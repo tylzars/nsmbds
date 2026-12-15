@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/touch_button_particle_entry_lists.h"
 
 OamSourceEntry gParticleEntryList0[1] = {{0x1fc00fc, 0xffffe2b0}};

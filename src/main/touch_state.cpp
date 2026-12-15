@@ -1,5 +1,5 @@
 #include "main/textured_strip.h"
-#include "autoload_3/data_0208b4e8.h"
+#include "main/touch_state.h"
 
 void ClearTouchState(void) {
     s32 i;

@@ -4,7 +4,7 @@
 
 #include "main/halt_with_registers.h"
 
-#include "autoload_3/data_0208fe9c.h"
+#include "autoload_3/texture_and_palette_vram_manager_state.h"
 #include "code_02055adc.h"
 extern u32 (*gAllocTextureVramKeyFunc)(u32, u32);
 extern u32 (*gAllocPaletteVramKeyFunc)(u32, u32, u32);

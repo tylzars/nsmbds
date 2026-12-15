@@ -21,7 +21,6 @@
 #include "main/line_rider.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "ov078/hojiro.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/kind_overlays.h"

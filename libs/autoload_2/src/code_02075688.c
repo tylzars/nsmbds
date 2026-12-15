@@ -1,4 +1,4 @@
-#include "autoload_3/data_02098040.h"
+#include "autoload_3/wireless_buffer_state.h"
 #include "code_02075688.h"
 #include "code_0206a300.h"
 #include "code_0206a778.h"
@@ -17,15 +17,14 @@
 
 extern Unk02097edc *mbrsp;
 #include "main/autoload_callback.h"
-#include "autoload_3/data_02097ec8.h"
-#include "autoload_3/data_02097ecc.h"
+#include "autoload_3/multiboot_send_and_receive_state.h"
 #include "code_02077340.h"
 #include "code_0207a13c.h"
 #include "code_01ffd798.h"
 
 #include "main/halt_with_registers.h"
 #include "code_0207e138.h"
-#include "autoload_2/data_020848b0.h"
+#include "autoload_2/multiboot_load_segments.h"
 
 Unk02076718L *data_0208574c = data_020848bc;
 u8 data_02085750[4] = {'r', 'o', 'm', 0};

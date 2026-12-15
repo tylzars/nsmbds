@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/touch_counter_beside_number_entries.h"
 
 OamSourceEntry *gTouchCounterBesideNumberEntries[2] = {gTouchCounterBesideNumberEntries0,

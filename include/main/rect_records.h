@@ -23,7 +23,6 @@ struct ZoneRect {
 
 extern u8 gCurrentSubgroup;
 
-extern u8 gCurrentGroup;
 
 extern u8 gUnreadEntranceSlotMask;
 

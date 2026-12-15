@@ -20,8 +20,8 @@
 
 extern "C" {
 
-#include "autoload_3/data_0208b718.h"
-#include "autoload_3/data_02094264.h"
+#include "autoload_3/main_heap_settings.h"
+#include "autoload_3/thread_and_vram_state.h"
 #include "main/halt_screen_and_irq_wait.h"
 }
 

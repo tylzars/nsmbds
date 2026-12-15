@@ -30,7 +30,6 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "ov010/hanging_strip.h"
 #include "autoload_3/scratch_matrix.h"
 #include "itcm/tile_contact_itcm.h"

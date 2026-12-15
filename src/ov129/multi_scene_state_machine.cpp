@@ -1,5 +1,4 @@
 #include "types.h"
-#include "ov129/data_ov129.h"
 #include "main/connection_callback_queue.h"
 #include "main/brightness_fade.h"
 #include "main/end_fade_process.h"

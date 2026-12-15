@@ -22,7 +22,6 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "main/sound_requests.h"
 #include "main/display_and_geometry_init.h"
 #include "main/main_oam_entries.h"

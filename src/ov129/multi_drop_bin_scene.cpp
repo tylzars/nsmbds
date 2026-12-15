@@ -2,7 +2,6 @@
 #include "main/course_table.h"
 #include "ov130/mgvs_sound_ids.h"
 #include "autoload_2/sine_table.h"
-#include "ov129/data_ov129.h"
 #include "ov129/multi_ring_piece_scene.h"
 #include "ov129/ring_piece_sequence_tables.h"
 #include "ov129/ring_piece_next_player_box_entries.h"

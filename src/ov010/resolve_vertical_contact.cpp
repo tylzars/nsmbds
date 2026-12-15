@@ -33,7 +33,6 @@
 #include "main/line_rider.h"
 #include "main/slot_players.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "main/smoothed_value.h"
 #include "ov000/course_scene.h"

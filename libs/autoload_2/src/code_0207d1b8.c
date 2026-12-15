@@ -3,11 +3,9 @@
 #include "code_02065a28.h"
 
 
-#include "autoload_3/data_02098290.h"
-#include "autoload_3/data_02098380.h"
-#include "autoload_3/data_020986b0.h"
-#include "autoload_3/data_02094264.h"
-#include "autoload_3/data_020982b0.h"
+#include "autoload_3/runtime_locks_and_stdio_buffers.h"
+#include "autoload_3/signal_handler_table.h"
+#include "autoload_3/thread_and_vram_state.h"
 #include "code_02064dd8.h"
 #include "code_0207d184.h"
 

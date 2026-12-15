@@ -20,7 +20,7 @@
 #include "main/model_render.h"
 #include "main/second_startup_screen.h"
 #include "ov000/reactive_object.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "ov012/s_flag.h"
 #include "ov012/tile_follower_platform.h"
 #include "ov010/tile_follower.h"

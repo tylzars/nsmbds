@@ -13,7 +13,7 @@
 #include "code_02065cb0.h"
 #include "code_020659f8.h"
 #include "code_02067510.h"
-#include "autoload_3/data_02093550.h"
+#include "autoload_3/sound_capture_state.h"
 #include "code_02067ce0.h"
 #include "code_02067e84.h"
 #include "code_02067df4.h"

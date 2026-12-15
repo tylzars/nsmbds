@@ -7,7 +7,7 @@
 #include "ov128/piece_zone_scene.h"
 #include "main/view_bounds_checks.h"
 #include "main/textured_strip.h"
-#include "autoload_3/data_0208b4c4.h"
+#include "main/touch_record.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/remembered_game_state.h"
 #include "main/file_loading.h"

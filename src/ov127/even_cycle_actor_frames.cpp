@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/even_cycle_actor_frames.h"
 
 OamSourceEntry *gEvenCycleActorFrames[4] = {gEvenCycleActorFrame0, gEvenCycleActorFrame1, gEvenCycleActorFrame2,

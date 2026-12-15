@@ -3,7 +3,7 @@
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
 
-#include "autoload_3/data_02096b40.h"
+#include "autoload_3/cartridge_pulled_out_state.h"
 #include "code_020689f0.h"
 #include "code_0206f37c.h"
 

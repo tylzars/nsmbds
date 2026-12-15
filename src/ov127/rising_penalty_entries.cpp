@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/rising_penalty_entries.h"
 
 OamSourceEntry gRisingPenaltyRiseFirstEntries[1] = {{0x81f040e0, 0xffff1018}};

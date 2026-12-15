@@ -1,4 +1,4 @@
-#include "autoload_3/data_020945c0.h"
+#include "autoload_3/vertical_alarm_state.h"
 
 u16 data_020945c0;
 u32 data_020945c4;

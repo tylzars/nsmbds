@@ -2,7 +2,6 @@
 #include "types.h"
 #include "ov010/content_object_value_tables.h"
 #include "ov010/content_object.h"
-#include "ov011/data_ov011.h"
 #include "main/main_oam_entries.h"
 #include "main/sound_requests.h"
 #include "ov010/content_block.h"

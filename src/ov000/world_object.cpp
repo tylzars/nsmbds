@@ -25,7 +25,6 @@
 #include "itcm/irq_wake.h"
 #include "main/line_rider.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "main/display_and_geometry_init.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "main/remembered_game_state.h"

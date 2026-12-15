@@ -1,11 +1,11 @@
-#include "autoload_3/data_02098040.h"
+#include "autoload_3/wireless_buffer_state.h"
 #include "code_02075178.h"
 #include "code_02072fc4.h"
 #include "code_02066e98.h"
 #include "code_0207a674.h"
 #include "code_02075688.h"
 
-#include "autoload_3/data_02097ec8.h"
+#include "autoload_3/multiboot_send_and_receive_state.h"
 
 void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
     Unk02075178 c;

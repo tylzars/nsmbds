@@ -20,7 +20,7 @@
 #include "main/line_attachment.h"
 #include "code_0204baf0.h"
 #include "itcm/tile_contact_itcm.h"
-#include "ov011/data_ov011.h"
+#include "ov011/common.h"
 
 const u16 gTileTrailValues[2] = {7, 8};
 const u8 gDrawToggleValues[4] = {0, 1, 0, 0};

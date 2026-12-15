@@ -22,7 +22,7 @@
 #include "main/line_rider.h"
 #include "main/slot_players.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
+#include "ov011/file_table_slot_entry_tables.h"
 #include "main/course_table.h"
 #include "main/common.h"
 #include "code_0204baf0.h"

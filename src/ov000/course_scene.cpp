@@ -1,10 +1,8 @@
 #include "autoload_3/course_node_bits.h"
 #include "main/display_and_geometry_init.h"
 #include "types.h"
-#include "autoload_3/data_02085c24.h"
-#include "autoload_3/data_0208fb98.h"
-#include "autoload_3/data_02085a04.h"
-#include "autoload_3/data_02087630.h"
+#include "autoload_3/sound_player_state_and_kind_records.h"
+#include "autoload_3/course_and_remembered_game_state.h"
 #include "ov000/course_scene.h"
 #include "fixed12.h"
 #include "main/smoothed_value.h"
@@ -45,11 +43,9 @@
 #include "main/sub_oam_entries.h"
 #include "main/line_rider.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "ov052/file_table_slot8_oam_entries.h"
 #include "ov054/counter_digit_gauge_cell_oam_entries.h"
-#include "autoload_3/data_02087650.h"
-#include "autoload_3/data_02088b4c.h"
+#include "autoload_3/sound_request_state_and_build_time_text.h"
 #include "main/sub_screen_animation.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/remembered_game_state.h"
@@ -70,7 +66,7 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 #include "main/input_repeat.h"
-#include "autoload_3/data_0208596c.h"
+#include "autoload_3/sleep_and_startup_state.h"
 #include "timing.h"
 #include "ov052/two_player_course_intro_screen.h"
 #include "code_0204de10.h"
@@ -1109,8 +1105,8 @@ void UnblockExecuteAndSetUnblockedFlag(void) {
 }
 
 #include "ov000/sub_screen_panel.h"
-#include "autoload_3/data_02087660.h"
-#include "autoload_3/data_02085b10.h"
+#include "main/slot_input.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 
 struct CourseSceneKind {
     CourseScene *(*mUnk_00)(void);

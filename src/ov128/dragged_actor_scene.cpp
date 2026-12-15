@@ -16,7 +16,7 @@
 #include "code_0205a390.h"
 #include "code_02057b94.h"
 #include "code_02057ec0.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/dragged_actor_entries.h"
 #include "ov127/touch_image_entries.h"
 #include "ov127/dropper_sequence_rows.h"

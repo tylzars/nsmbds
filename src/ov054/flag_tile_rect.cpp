@@ -23,7 +23,6 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "main/emitter_managers.h"
 #include "main/textured_strip.h"
 #include "code_0204f4e0.h"

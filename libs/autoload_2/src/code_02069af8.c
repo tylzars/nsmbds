@@ -3,8 +3,8 @@
 #include "code_01ff8378.h"
 #include "code_02060510.h"
 
-#include "autoload_3/data_020960e0.h"
-#include "autoload_3/data_020960e4.h"
+#include "autoload_3/sound_shared_work.h"
+#include "autoload_3/file_archive_list_and_fifo_flag.h"
 #include "code_02069ca0.h"
 
 FSArchive *FS_FindArchive(const u8 *name, s32 nameLen) {

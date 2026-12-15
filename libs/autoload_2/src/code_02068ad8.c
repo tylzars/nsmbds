@@ -5,12 +5,12 @@
 #include "code_02064dd8.h"
 #include "code_01ffa438.h"
 
-#include "autoload_3/data_020960e0.h"
-#include "autoload_3/data_020960e4.h"
+#include "autoload_3/sound_shared_work.h"
+#include "autoload_3/file_archive_list_and_fifo_flag.h"
 #include "code_02068dcc.h"
 #include "code_0206f53c.h"
 #include "code_02060510.h"
-#include "autoload_2/data_0208484c.h"
+#include "autoload_2/file_system_command_handlers_and_digest_key.h"
 
 static inline s32 IsFileSync_inline(FSFile *a) {
     if (a->mStat & FILE_STATUS_BIT_SYNC) {

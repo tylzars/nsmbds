@@ -1,11 +1,11 @@
-#include "autoload_3/data_0208feac.h"
+#include "autoload_3/model_render_state.h"
 #include "code_0205bf08.h"
 #include "code_01ff8f20.h"
 #include "code_01ffc3d8.h"
 #include "code_01ffc808.h"
 #include "code_02066e98.h"
 
-#include "autoload_3/data_02090cb0.h"
+#include "autoload_3/model_render_scale_cache_and_state_records.h"
 
 void (*data_020855f8[8])(s32 *a, NNSG3dMatAnmResult *b) = {func_0205c9fc, func_0205c908, func_0205c884, func_0205c83c,
                                                            func_0205c73c, func_0205c65c, func_0205c60c, func_0205c5e8};

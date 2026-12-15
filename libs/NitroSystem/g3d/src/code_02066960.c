@@ -1,5 +1,5 @@
 #include "code_02066960.h"
-#include "autoload_3/data_020945a0.h"
+#include "autoload_3/tick_counter_state.h"
 #include "registers.h"
 #include "code_0206f53c.h"
 #include "code_02055adc.h"

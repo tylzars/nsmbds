@@ -2,7 +2,7 @@
 #include "code_02055b08.h"
 #include "code_02055ca0.h"
 
-#include "autoload_3/data_0208fe88.h"
+#include "autoload_3/root_list_and_random_state.h"
 
 u16 NNS_FndGetGroupIDForExpHeap(NNSFndHeapHandle a) {
     return EXP_HEAP_BODY(a)->mGroupID;

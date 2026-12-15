@@ -7,7 +7,7 @@
 #include "code_0206b7b8.h"
 #include "code_0206be58.h"
 #include "code_01ffa438.h"
-#include "autoload_3/data_0208b690.h"
+#include "autoload_3/touch_history_and_file_callback.h"
 #include "registers.h"
 #include "code_0205339c.h"
 #include "code_0206c170.h"

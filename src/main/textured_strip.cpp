@@ -3,7 +3,7 @@
 #include "ov010/slot_player.h"
 #include "registers.h"
 #include "autoload_3/scratch_matrix.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "main/view_bounds_checks.h"
 #include "code_01ffbcac.h"
 #include "code_02061d7c.h"

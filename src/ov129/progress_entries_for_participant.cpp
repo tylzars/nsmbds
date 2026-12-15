@@ -1,5 +1,4 @@
 #include "main/sub_oam_entries.h"
-#include "ov129/data_ov129.h"
 #include "ov129/progress_entries_for_participant.h"
 #include "ov129/multi_ball_scene.h"
 #include "ov129/multi_ball_drifter_start_pos_entries.h"

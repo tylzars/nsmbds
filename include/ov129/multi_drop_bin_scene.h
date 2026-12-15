@@ -397,3 +397,7 @@ extern const s32 gMultiRiseExitRowY[];
 extern const s32 gPlayerColumnStartSpacingXByCount[];
 
 Process *CreateMultiDropBinScene(void);
+
+struct KindTableRecord;
+extern s32 gMultiDropBinSceneArchiveSlots[];
+extern KindTableRecord gMultiDropBinSceneRecord;

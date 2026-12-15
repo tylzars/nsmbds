@@ -12,7 +12,7 @@
 #include "ov128/ball_scene_not_upper_piece_entries.h"
 #include "ov128/ball_scene_decor_entries.h"
 #include "ov128/ball_scene_drifter_particle_images.h"
-#include "autoload_3/data_0208b4c4.h"
+#include "main/touch_record.h"
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_2/vector_arithmetic.h"
@@ -44,7 +44,10 @@
 #include "ov128/oam_source_entries.h"
 #include "fixed12.h"
 #include "timing.h"
-#include "ov128/code_020f0a8c_ov128.h"
+// declarations kept out of the headers of the cpps that define these objects (the cpps define them as pointers)
+extern OamSourceEntry *gNotUpperPieceOamEntry[];
+extern OamSourceEntry *gDecorOamEntry[];
+extern OamSourceEntry *gStartPosOamEntry[];
 
 static inline void ClearHalfwords(void *dest, u16 value, u32 size) {
     MIi_CpuClear16(value, dest, size);

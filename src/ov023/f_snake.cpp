@@ -21,7 +21,6 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "ov023/f_snake.h"
 #include "main/model_render.h"
 #include "code_0205339c.h"

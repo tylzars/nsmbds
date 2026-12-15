@@ -4,7 +4,7 @@
 #include "ov059/bellows_cork_parent.h"
 #include "ov059/obj_bellows.h"
 #include "ov059/obj_cork.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/smoothed_value.h"
 #include "main/rect_records.h"
@@ -38,7 +38,6 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "timing.h"
 #include "func_step.h"
 

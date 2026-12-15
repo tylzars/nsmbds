@@ -4,12 +4,12 @@
 #include "code_01ffa438.h"
 
 #include "autoload_3/vram_bank_masks.h"
-#include "autoload_3/data_02094264.h"
+#include "autoload_3/thread_and_vram_state.h"
 #include "code_0206f53c.h"
 #include "code_020640f0.h"
 #include "code_020671bc.h"
 
-#include "main/code_02000000.h"
+#include "main/cpu_set_and_wait_loop.h"
 
 void OS_InitLock(void) {
     OSLockWord *p;

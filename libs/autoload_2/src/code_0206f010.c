@@ -5,14 +5,14 @@
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
 
-#include "autoload_3/data_02096260.h"
+#include "autoload_3/cartridge_common_state.h"
 #include "code_0206dfdc.h"
 #include "code_0206e074.h"
 #include "code_020689fc.h"
 #include "code_0206f3bc.h"
 #include "code_01ffd798.h"
 
-#include "main/code_02000000.h"
+#include "main/cpu_set_and_wait_loop.h"
 
 void CARDi_CheckPulledOutCore(u32 id) {
     volatile u32 b;

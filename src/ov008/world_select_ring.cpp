@@ -17,8 +17,6 @@
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
 #include "fixed12.h"
-#include "autoload_3/data_02087630.h"
-#include "autoload_3/data_02087650.h"
 #include "main/file_slot_loading.h"
 #include "main/sound_requests.h"
 #include "main/save_blocks.h"

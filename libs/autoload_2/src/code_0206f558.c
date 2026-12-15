@@ -5,9 +5,9 @@
 #include "code_02065cb0.h"
 #include "code_0206f3bc.h"
 
-#include "autoload_3/data_02096b40.h"
-#include "autoload_3/data_02096b48.h"
-#include "autoload_3/data_02096b98.h"
+#include "autoload_3/cartridge_pulled_out_state.h"
+#include "autoload_3/wireless_manager_state.h"
+#include "autoload_3/wireless_port_callback_record.h"
 #include "code_0206f53c.h"
 
 #include "main/halt_with_registers.h"

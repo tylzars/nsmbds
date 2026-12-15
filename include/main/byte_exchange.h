@@ -114,3 +114,6 @@ void ResetHeapAndLoadFixedSeqs(void);
 #define MESSAGE_BYTE_STATE_HANDLER_INDEX 0
 
 extern MessageQueue gSendQueue;
+
+struct ExchangeHandler;
+extern ExchangeHandler gExchangeHandlers[4];

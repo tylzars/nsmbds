@@ -4,7 +4,7 @@
 #include "code_01ffa438.h"
 
 extern Unk0206d6dc rtcWork;
-#include "autoload_3/data_02096238.h"
+#include "autoload_3/real_time_clock_state.h"
 #include "code_0206de50.h"
 #include "code_020689f0.h"
 #include "code_020689fc.h"

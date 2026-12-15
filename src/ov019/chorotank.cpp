@@ -24,7 +24,6 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "code_02059220.h"
 #include "itcm/tile_contact_itcm.h"
 #include "main/sub_screen_animation.h"

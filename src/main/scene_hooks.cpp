@@ -14,7 +14,6 @@
 #include "types.h"
 #include "code_020624c8.h"
 #include "registers.h"
-#include "autoload_3/data_0208b580.h"
 #include "main/brightness_fade.h"
 #include "main/end_fade_process.h"
 #include "main/kind_overlays.h"

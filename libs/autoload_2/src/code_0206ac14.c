@@ -8,8 +8,8 @@
 #include "main/file_loading.h"
 #include "code_0206b208.h"
 
-#include "main/code_02000934.h"
-#include "autoload_2/data_0208484c.h"
+#include "main/uncompress_backward.h"
+#include "autoload_2/file_system_command_handlers_and_digest_key.h"
 
 extern Unk0206ac14 *data_020986cc;
 extern Unk0206ae18 SDK_OVERLAY_DIGEST_END;

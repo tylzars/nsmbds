@@ -34,7 +34,6 @@ extern ScreenTransitionHolder gScreenTransitionHolder;
 extern s32 gLoopProcNumber;
 extern void (*gWrapPositionFunc)(void *position, s32 applyLimit);
 extern void (*gWrapPositionFuncs[3])(void *position, s32 applyLimit);
-extern u8 gCurrentGroup;
 extern u8 gCurrentSubgroup;
 extern s32 gCurrentSlot;
 

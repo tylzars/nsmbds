@@ -1,5 +1,4 @@
 #include "main/sub_oam_entries.h"
-#include "ov129/data_ov129.h"
 #include "ov129/paddle_ball_scene_entries.h"
 
 OamSourceEntry gBallImage1[1] = {{0x81f880ec, 0xffff1000}};

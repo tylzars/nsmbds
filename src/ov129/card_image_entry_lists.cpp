@@ -1,5 +1,4 @@
 #include "main/sub_oam_entries.h"
-#include "ov129/data_ov129.h"
 #include "ov129/card_image_entry_lists.h"
 #include "ov129/common.h"
 

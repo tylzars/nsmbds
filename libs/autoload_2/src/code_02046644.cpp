@@ -30,7 +30,7 @@
 #include "code_0207077c.h"
 #include "code_0207a674.h"
 #include "code_02065cb0.h"
-#include "autoload_3/data_0208b788.h"
+#include "autoload_3/wireless_and_multiboot_state.h"
 #include "code_0206a284.h"
 #include "code_02069af8.h"
 #include "code_02075688.h"
@@ -44,10 +44,9 @@
 #include "code_02063ff8.h"
 #include "code_02064050.h"
 
-#include "autoload_3/data_0208b838.h"
-#include "autoload_3/data_0208b920.h"
-#include "autoload_3/data_0208e7e0.h"
-#include "autoload_3/data_0208b880.h"
+#include "autoload_3/multiboot_parent_state.h"
+#include "autoload_3/multiboot_fake_parent_game_infos.h"
+#include "autoload_3/multiboot_scan_parameters_and_shared_records.h"
 #include "code_020696d0.h"
 #include "code_02070944.h"
 #include "code_020711a0.h"
@@ -67,9 +66,8 @@ u16 *data_02085208[6] = {&gMultiBootParentState.mUnk_02, &gMultiBootParentState.
                          &gMultiBootParentState.mUnk_06, &gMultiBootParentState.mUnk_08,
                          &gMultiBootParentState.mUnk_0a, &gMultiBootParentState.mUnk_0c};
 
-#include "autoload_3/data_0208fae0.h"
-#include "autoload_3/data_0208b8e0.h"
-#include "autoload_3/data_0208c7c0.h"
+#include "autoload_3/backup_block_string.h"
+#include "autoload_3/multiboot_wireless_work_buffers.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "code_0207e138.h"
 

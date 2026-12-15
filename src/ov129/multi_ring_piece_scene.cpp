@@ -35,7 +35,6 @@
 #include "code_02061d7c.h"
 #include "code_02063894.h"
 #include "code_02067258.h"
-#include "ov129/data_ov129.h"
 #include "main/connection_callback_queue.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/remembered_game_state.h"

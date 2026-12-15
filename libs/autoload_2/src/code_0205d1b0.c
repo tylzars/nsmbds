@@ -10,10 +10,10 @@
 #include "code_02067ce0.h"
 #include "code_0206c648.h"
 
-#include "autoload_3/data_02092bb0.h"
-#include "autoload_3/data_02092bbc.h"
-#include "autoload_3/data_02092be0.h"
-#include "autoload_3/data_02093044.h"
+#include "autoload_3/geometry_buffer_state.h"
+#include "autoload_3/sound_sleep_callbacks.h"
+#include "autoload_3/sound_sequence_players_and_locks.h"
+#include "autoload_3/sound_players.h"
 #include "code_0206054c.h"
 #include "code_02067b0c.h"
 

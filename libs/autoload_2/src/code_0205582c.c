@@ -1,5 +1,5 @@
 #include "code_0205582c.h"
-#include "autoload_3/data_0208fe88.h"
+#include "autoload_3/root_list_and_random_state.h"
 #include "code_01ffc9dc.h"
 
 u16 RectTableGetCount(RectTable *table) {

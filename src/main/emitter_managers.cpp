@@ -1,6 +1,5 @@
 #include "main/textured_strip.h"
-#include "autoload_3/data_02085b10.h"
-#include "autoload_3/data_0208b4f8.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "ov000/tile_contact.h"
 #include "types.h"
 #include "main/halt_screen_and_irq_wait.h"

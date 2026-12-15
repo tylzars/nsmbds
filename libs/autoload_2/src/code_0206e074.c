@@ -11,9 +11,9 @@
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
 
-#include "autoload_3/data_02096260.h"
-#include "autoload_3/data_02096900.h"
-#include "autoload_3/data_02094264.h"
+#include "autoload_3/cartridge_common_state.h"
+#include "autoload_3/cartridge_rom_state.h"
+#include "autoload_3/thread_and_vram_state.h"
 #include "code_01ff8548.h"
 #include "code_01ff8378.h"
 #include "code_0206dfdc.h"

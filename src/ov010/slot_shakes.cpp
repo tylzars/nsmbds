@@ -1,4 +1,4 @@
-#include "autoload_3/data_0208b320.h"
+#include "autoload_3/slot_and_material_texture_state.h"
 #include "main/file_slot_loading.h"
 #include "main/kind_overlays.h"
 #include "types.h"
@@ -38,7 +38,6 @@
 #include "main/text_reader_and_canvas.h"
 #include "main/line_rider.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 
 const ChainParams gDefaultChainParams[2] = {{0x8000, 0x4000, 0x4000, 0x30, 0}, {0xa000, 0x2000, 0x4000, 0x12, 0}};
 const u32 gNinePartQuadFileIds[5] = {0xc7130618, 0xc7020557, 0xc7030558, 0xc7000555, 0xc7010556};

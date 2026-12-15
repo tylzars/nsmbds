@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/dice_scene_upper_row_entries.h"
 
 OamSourceEntry gDiceSceneUpperRowEntry0[2] = {{0x81e040f8, 0x0}, {0x800040f8, 0xffff0004}};

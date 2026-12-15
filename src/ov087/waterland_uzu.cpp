@@ -36,7 +36,6 @@
 #include "main/line_rider.h"
 #include "main/slot_players.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "code_0205a094.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/sound_requests.h"

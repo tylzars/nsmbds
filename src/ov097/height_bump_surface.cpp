@@ -29,7 +29,6 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "ov010/rotating_platform.h"
 #include "ov010/three_part_quad.h"
 #include "ov010/tile_follower_platform_scale.h"
@@ -38,7 +37,7 @@
 #include "code_02066e64.h"
 #include "main/main_oam_entries.h"
 #include "ov000/reactive_object.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "code_02044cc8.h"
 #include "timing.h"
 

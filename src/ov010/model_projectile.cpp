@@ -8,7 +8,6 @@
 #include "ov010/model_projectile_third_kind_model.h"
 #include "ov010/model_projectile_fourth_kind_model.h"
 #include "ov010/model_projectile_bone_0_kind_model.h"
-#include "ov011/data_ov011.h"
 #include "main/sound_requests.h"
 #include "main/frame_counter.h"
 #include "ov000/reactive_object.h"

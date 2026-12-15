@@ -198,3 +198,7 @@ extern const YByPlayerCountTable gGroupSpacingYByPlayerCount;
 extern s32 data_ov129_02121d98;
 
 Process *CreateMultiDiceScene(void);
+
+struct KindTableRecord;
+extern s32 gMultiDiceSceneArchiveSlots[];
+extern KindTableRecord gMultiDiceSceneRecord;

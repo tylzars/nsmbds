@@ -12,7 +12,6 @@
 #include "autoload_2/process_create_delete.h"
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
-#include "ov129/data_ov129.h"
 #include "ov129/decor_kind_sequence_tables.h"
 #include "main/connection_callback_queue.h"
 #include "autoload_2/vector.h"

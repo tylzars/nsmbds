@@ -29,7 +29,6 @@
 #include "ov129/player_cycle.h"
 #include "ov129/paddle_ball_scene.h"
 #include "registers.h"
-#include "ov129/data_ov129.h"
 #include "main/connection_callback_queue.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_2/vector_arithmetic.h"

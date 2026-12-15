@@ -6,7 +6,7 @@
 #include "ov128/digit_glyph_entries.h"
 #include "ov128/attempts_remaining_entries.h"
 #include "ov128/common.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/flyer_entries_for_index.h"
 #include "ov127/piece_burst_entries.h"
 #include "ov127/mover_runner_images.h"
@@ -18,7 +18,7 @@
 #include "ov128/shot_scene_shot_oam_entries.h"
 #include "ov128/piece_scene.h"
 #include "ov128/shot_scene_catcher_oam_entries.h"
-#include "autoload_3/data_0208b4c4.h"
+#include "main/touch_record.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "main/plane_vector.h"
@@ -41,7 +41,8 @@
 #include "code_02066e64.h"
 #include "code_0206320c.h"
 #include "code_02067258.h"
-#include "ov128/code_020db970_ov128.h"
+// declarations kept out of the headers of the cpps that define these objects (the cpps define them as pointers)
+extern OamSourceEntry *gFallerOamEntry[];
 
 enum {
     HANDLER_ADVANCE_FALLER_ACCELERATING_FALL,

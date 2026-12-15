@@ -1,5 +1,4 @@
 #include "main/sub_oam_entries.h"
-#include "ov129/data_ov129.h"
 #include "ov129/life_icon_entries.h"
 #include "ov129/multi_dragged_actor_scene.h"
 #include "ov129/multi_missile_scene.h"
@@ -20,7 +19,7 @@
 #include "code_0205a390.h"
 #include "code_02057b94.h"
 #include "code_02057ec0.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 
 OamSourceEntry gLifeIcon0Entries[1] = {{0x81f880e8, 0xffff001a}};
 OamSourceEntry gLifeIcon1Entries[1] = {{0x81f880e8, 0xffff401a}};

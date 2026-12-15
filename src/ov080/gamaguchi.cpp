@@ -30,7 +30,7 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
+#include "ov011/file_table_slot_entry_tables.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "code_01ffe660.h"
 #include "main/emitter_managers.h"

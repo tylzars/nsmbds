@@ -1,5 +1,4 @@
 #include "main/sub_oam_entries.h"
-#include "ov129/data_ov129.h"
 #include "ov129/multi_lives_rise_sway_marker_entries.h"
 #include "ov129/common.h"
 

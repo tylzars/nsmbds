@@ -1,6 +1,6 @@
 #include "code_02065f2c.h"
 #include "code_02065778.h"
-#include "autoload_3/data_0209450c.h"
+#include "autoload_3/system_init_and_exception_handler_state.h"
 
 extern u8 gWordBase[];
 extern void SDK_SYS_STACKSIZE(void);

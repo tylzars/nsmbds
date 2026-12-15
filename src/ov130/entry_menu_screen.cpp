@@ -56,7 +56,7 @@
 #include "ov000/reactive_object.h"
 #include "main/file_slot.h"
 #include "code_0207d1b8.h"
-#include "autoload_3/data_02088b4c.h"
+#include "autoload_3/sound_request_state_and_build_time_text.h"
 #include "ov130/common.h"
 #include "ov130/entry_menu_screen.h"
 #include "code_02061d7c.h"

@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/drop_bin_actor_image_clear_entries.h"
 
 OamSourceEntry *gDropBinClearEntryTable[1] = {gDropBinClearEntryTable0};

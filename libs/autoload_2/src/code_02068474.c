@@ -1,7 +1,7 @@
 #include "code_02068474.h"
 #include "code_02065cb0.h"
-#include "autoload_3/data_020960e0.h"
-#include "autoload_2/data_02084408.h"
+#include "autoload_3/sound_shared_work.h"
+#include "autoload_2/texture_vram_bank_and_sound_volume_tables.h"
 
 
 u16 SND_CalcChannelVolume(s32 dB) {

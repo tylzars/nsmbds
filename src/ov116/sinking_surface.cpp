@@ -40,7 +40,6 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "main/sound_requests.h"
 #include "main/smoothed_value.h"
 #include "main/emitter_managers.h"
@@ -48,7 +47,7 @@
 #include "code_0204f4e0.h"
 #include "code_0204e924.h"
 #include "code_01ffef50.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "main/line_attachment.h"
 #include "code_02044cc8.h"
 

@@ -1,5 +1,4 @@
 #include "main/sub_oam_entries.h"
-#include "ov129/data_ov129.h"
 #include "ov129/board_non_highest_piece_images.h"
 #include "ov129/multi_grid_scene.h"
 #include "types.h"

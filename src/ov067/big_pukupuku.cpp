@@ -28,7 +28,6 @@
 #include "main/line_rider.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "main/display_and_geometry_init.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "code_0205a050.h"

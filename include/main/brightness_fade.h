@@ -20,3 +20,5 @@ public:
     /* 04 */ s32 mFadeLevel;
     /* 08 */ s32 mFadeLevelPerFrame;
 };
+
+extern u16 gBrightnessFadeBgPlttEntry;

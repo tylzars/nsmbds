@@ -33,7 +33,6 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "ov010/bumping_block.h"
 #include "ov010/timed_bump.h"
 #include "ov010/attribute_edge_row_marker.h"
@@ -42,7 +41,7 @@
 #include "ov010/scroll_zone_marker.h"
 #include "ov010/path_scroll_marker.h"
 #include "ov010/scroll_edge_marker.h"
-#include "autoload_3/data_02085a04.h"
+#include "autoload_3/course_and_remembered_game_state.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "ov010/common.h"
 

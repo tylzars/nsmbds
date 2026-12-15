@@ -1,5 +1,5 @@
 #include "ov010/quad_grid.h"
-#include "autoload_3/data_02085b10.h"
+#include "autoload_3/transition_view_and_toon_state.h"
 #include "main/display_and_geometry_init.h"
 #include "types.h"
 #include "ov010/tiled_part_quad_bar.h"

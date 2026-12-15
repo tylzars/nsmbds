@@ -4,7 +4,7 @@
 #include "code_02065f2c.h"
 #include "code_02065778.h"
 #include "code_0206621c.h"
-#include "autoload_3/data_0209450c.h"
+#include "autoload_3/system_init_and_exception_handler_state.h"
 
 void OS_InitArena(void) {
     if (OSi_Initialized != 0) {

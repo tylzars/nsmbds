@@ -3,11 +3,11 @@
 #include "code_02066e98.h"
 #include "code_01ff80e0.h"
 #include "code_02060f04.h"
-#include "autoload_2/data_02084408.h"
+#include "autoload_2/texture_vram_bank_and_sound_volume_tables.h"
 
 extern u8 gWordBase[];
 #include "autoload_3/vram_bank_masks.h"
-#include "autoload_3/data_02094264.h"
+#include "autoload_3/thread_and_vram_state.h"
 #include "code_02062530.h"
 #include "code_01ffa358.h"
 

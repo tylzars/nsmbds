@@ -42,7 +42,6 @@
 #include "code_020625d8.h"
 #include "code_02066e64.h"
 #include "code_02067258.h"
-#include "ov129/data_ov129.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "ov129/multi_find_scene.h"
 #include "main/textured_strip.h"

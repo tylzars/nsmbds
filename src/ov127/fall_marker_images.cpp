@@ -1,5 +1,5 @@
 #include "main/sub_oam_entries.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 #include "ov127/fall_marker_images.h"
 
 OamSourceEntry *gFallMarkerImageByImageIndex[3] = {gFallMarkerImageByImageIndex0, gFallMarkerImageByImageIndex1,

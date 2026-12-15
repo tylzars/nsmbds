@@ -1,5 +1,4 @@
 #include "main/sub_oam_entries.h"
-#include "ov129/data_ov129.h"
 #include "ov129/reflecting_image_entries.h"
 #include "ov129/multi_roamer_trap_scene.h"
 #include "ov129/extra_entries_by_image_index.h"
@@ -10,7 +9,7 @@
 #include "ov129/entries_and_counters.h"
 #include "main/common.h"
 #include "main/byte_exchange.h"
-#include "ov127/data_ov127.h"
+#include "ov127/upper_entry_records.h"
 
 OamSourceEntry *gReflectingImageEntriesPointer = gReflectingImageEntries;
 OamSourceEntry gReflectingImageEntries[4] = {

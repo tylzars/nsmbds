@@ -36,7 +36,6 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "ov011/data_ov011.h"
 #include "main/sub_screen_animation.h"
 #include "ov000/collider.h"
 #include "main/emitter_managers.h"
