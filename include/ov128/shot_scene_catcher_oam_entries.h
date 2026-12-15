@@ -1,6 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200b8c8.h"
+
+struct OamSourceEntry;
 
 extern OamSourceEntry gCatcherOamEntries[4];
+
+extern OamSourceEntry *gCatcherOamEntry;

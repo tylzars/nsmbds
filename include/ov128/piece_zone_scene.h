@@ -2,10 +2,16 @@
 
 #include "types.h"
 #include "ov128/unk_types.h"
+#include "code_0206f53c.h"
+#include "code_0206f3bc.h"
+#include "code_02047f30.h"
 
 class PieceZoneScene;
+
 struct KindTableRecord;
+
 typedef void (PieceZoneScene::*PieceZoneSceneIndexFn)(s32);
+
 typedef void (PieceZoneScene::*PieceZoneSceneVoidNoArgFn)();
 
 typedef struct PieceZoneActor {
@@ -20,24 +26,37 @@ typedef struct PieceZoneActor {
 } PieceZoneActor;
 
 #define PIECE_ZONE_PIECE_STATE_MOVING 1
+
 #define PIECE_ZONE_PIECE_STATE_DRAG_UNTIL_RELEASE 2
+
 #define PIECE_ZONE_PIECE_STATE_TIMER_THEN_START_REMOVAL 3
+
 #define PIECE_ZONE_PIECE_STATE_HOLD_ON_REMOVAL 4
+
 #define PIECE_ZONE_PIECE_STATE_MOVE_IN_ZONE 5
+
 #define PIECE_ZONE_PIECE_STATE_BY_STEP 6
 
 #define PIECE_ZONE_PIECE_STEP_MOVE_OFF_SCREEN 1
+
 #define PIECE_ZONE_PIECE_STEP_IDLE_AFTER_OFFSCREEN 2
+
 #define PIECE_ZONE_PIECE_STEP_MOVE_TO_GRID_SLOT 3
+
 #define PIECE_ZONE_PIECE_STEP_IDLE_AT_GRID_SLOT 4
 
 #define PIECE_ZONE_PIECE_SLOT_STATE_GAINED 2
 
 #define PIECE_ZONE_PIECE_FRAME_KIND_EXPIRING 2
+
 #define PIECE_ZONE_PIECE_FRAME_KIND_REMOVAL 3
+
 #define PIECE_ZONE_ACTOR_STATE_CLEAR_COUNTER 0
+
 #define PIECE_ZONE_ACTOR_STATE_FRAME_UP 1
+
 #define PIECE_ZONE_ACTOR_STATE_FRAME_UP_HELD 2
+
 #define PIECE_ZONE_ACTOR_STATE_FRAME_DOWN 3
 
 typedef struct PieceZonePiece {
@@ -71,12 +90,17 @@ typedef struct PieceZonePiece {
 } PieceZonePiece;
 
 #define PIECE_ZONE_SCENE_STATE_SET_FLAGS_ONCE_AND_ENTER_STATE 1
+
 #define PIECE_ZONE_SCENE_STATE_ENTRANCE_ACTORS_AND_PIECES 2
+
 #define PIECE_ZONE_SCENE_STATE_STEP_AND_ACTORS 3
+
 #define PIECE_ZONE_SCENE_STATE_TIMER_THEN_FINISH 4
 
 #define PIECE_ZONE_SCENE_STEP_PIECES_THEN_ASSIGN_SLOTS 1
+
 #define PIECE_ZONE_SCENE_STEP_GAIN_PER_PIECE 2
+
 #define PIECE_ZONE_SCENE_STEP_TIMER_THEN_ADD_GAINED_TO_VALUE 3
 
 // PieceZoneScene: 112 pieces with a side are dragged by touch; side 0 zone x < 64, side 1 zone x > 192, y 64 to 128.
@@ -191,18 +215,37 @@ public:
 };
 
 extern PieceZoneSceneVoidNoArgFn gMainStepAdvanceFuncs[];
+
 extern PieceZoneSceneVoidNoArgFn gMainStateAdvanceFuncs[];
+
 extern const u16 gPieceAddDelays[];
+
 extern PieceZoneSceneIndexFn gTopActorStateAdvanceFuncs[];
+
 extern PieceZoneSceneIndexFn gZoneActorStateAdvanceFuncs[];
+
 extern PieceZoneSceneIndexFn gEntranceActorStateAdvanceFuncs[];
+
 extern PieceZoneSceneIndexFn gPieceStepAdvanceFuncs[];
+
 extern PieceZoneSceneIndexFn gPieceStateAdvanceFuncs[];
+
 extern u8 *gPieceFrameIndicesSideZero[];
+
 extern u8 *gPieceFrameIndicesSideOne[];
+
 extern u8 *gPieceFrameLengths[];
+
 extern u8 gPieceFrameCounts[];
+
 extern void *gPieceEntries[];
+
 extern KindTableRecord gPieceZoneSceneRecord;
 
 extern s32 gPieceZoneSceneArchiveSlots[2];
+
+class Process;
+
+class PieceZoneScene;
+
+Process *CreatePieceZoneScene(void);

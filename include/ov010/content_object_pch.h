@@ -31,7 +31,7 @@
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
-#include "autoload_2/code_02045760.h"
+#include "autoload_2/vector_arithmetic.h"
 #include "main/code_02009560.h"
 #include "main/code_0200c7d4.h"
 #include "main/code_0200da60.h"

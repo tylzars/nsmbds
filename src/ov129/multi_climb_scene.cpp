@@ -14,7 +14,7 @@
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02007f70.h"
 #include "ov129/data_ov129.h"
-#include "ov129/code_020d0ae8_ov129.h"
+#include "ov129/create_multi_climb_scene.h"
 #include "main/code_02010094.h"
 #include "main/code_020046d8.h"
 #include "main/code_0200da60.h"
@@ -23,7 +23,7 @@
 #include "main/unk_types.h"
 #include "ov127/matrix_entry.h"
 #include "ov129/live_scene.h"
-#include "ov129/code_020b9e04_ov129.h"
+#include "ov129/multi_scene_state_machine.h"
 #include "code_02066e64.h"
 
 u8 gMultiFallImages[4] = {6, 7, 9, 0xa};
@@ -219,7 +219,6 @@ s32 MultiClimbScene::TryInitOnCreate() {
 #define MULTI_CLIMB_FOLLOWER_MAX_AMPLITUDE_X 49152
 // MultiPlayer.mFollowerAmplitudeY: upper limit.
 #define MULTI_CLIMB_FOLLOWER_MAX_AMPLITUDE_Y 65536
-#include "registers.h"
 
 s32 MultiClimbScene::AdvanceOnExecute() {
     (this->*gMultiClimbStateAdvanceFuncs[mState])();

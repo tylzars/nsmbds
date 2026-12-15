@@ -1,11 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "ov129/unk_types.h"
-#include "ov127/code_0209dcac_ov127.h"
 #include "ov129/card.h"
+#include "ov127/dealer.h"
+#include "ov129/unk_types.h"
 #include "ov129/player_cycle.h"
-#include "main/code_020030d8.h"
 
 class DrawPosCard : public Card {
 public:
@@ -38,6 +37,7 @@ public:
 };
 
 class CardHandScene;
+
 typedef void (CardHandScene::*CardHandSceneFn)();
 
 class CardHandScene : public MultiSingleCameraScene {
@@ -149,3 +149,9 @@ public:
 };
 
 BOOL SetLowMusicTargetBigStepFlagOn();
+
+class Process;
+
+class CardHandScene;
+
+Process *CreateCardHandScene(void);

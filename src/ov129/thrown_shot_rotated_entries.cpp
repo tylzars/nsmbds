@@ -1,6 +1,15 @@
 #include "ov129/data_ov129.h"
-#include "ov129/code_020f08d4_ov129.h"
-#include "ov129/code_020f4dec_ov129.h"
+#include "ov129/multi_flyer_shot_scene.h"
+#include "ov129/bonus_spark_images.h"
+#include "ov129/roamer_burst_contact_spark_images.h"
+#include "ov129/bonus_puff_images.h"
+#include "ov129/thrown_shot_rotated_entries.h"
+#include "ov129/multi_piece_scene.h"
+#include "types.h"
+#include "ov129/unk_types.h"
+#include "ov129/entries_and_counters.h"
+#include "ov127/data_ov127.h"
+#include "ov129/multi_catcher_scene.h"
 
 s32 gShotImageForPlayerIndex1[2] = {0x41f800f8, -0xcfe8};
 s32 gThrownShotRotatedEntriesKind0[2] = {-0x7e0fff10, -0x8ea8};

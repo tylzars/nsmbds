@@ -1,8 +1,13 @@
 #include "ov121/iron_ball_starter.h"
 #include "ov000/reactive_object.h"
-#include "autoload_2/code_0204d23c.h"
-#include "ov121/unk_types.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
 #include "autoload_2/process_create_delete.h"
+#include "types.h"
+#include "autoload_2/process_kinds.h"
+#include "autoload_2/code_0204d428.h"
+#include "itcm/irq_wake.h"
+#include "ov121/unk_types.h"
 
 Process *CreateIronBallStarter(void) {
     return new IronBallStarter;

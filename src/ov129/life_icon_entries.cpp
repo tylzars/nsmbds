@@ -1,5 +1,18 @@
 #include "ov129/data_ov129.h"
-#include "ov129/code_0210cde8_ov129.h"
+#include "ov129/multi_dragged_actor_scene.h"
+#include "ov129/multi_missile_scene.h"
+#include "ov129/life_icon_entries.h"
+#include "ov129/participant_kind_entries.h"
+#include "types.h"
+#include "ov129/unk_types.h"
+#include "ov129/entries_and_counters.h"
+#include "ov130/model_render_default_scale.h"
+#include "main/code_020030d8.h"
+#include "main/code_02018fb8.h"
+#include "main/code_0201fe74.h"
+#include "code_02057b94.h"
+#include "code_0205339c.h"
+#include "ov127/data_ov127.h"
 
 s32 gLifeIcon0Entries[2] = {-0x7e077f18, -0xffe6};
 s32 gLifeIcon1Entries[2] = {-0x7e077f18, -0xbfe6};

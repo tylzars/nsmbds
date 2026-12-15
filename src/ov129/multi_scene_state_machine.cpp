@@ -2,7 +2,7 @@
 #include "ov129/data_ov129.h"
 #include "main/code_02010094.h"
 #include "main/code_02025f50.h"
-#include "ov129/code_020b9e04_ov129.h"
+#include "ov129/multi_scene_state_machine.h"
 #include "ov129/unk_types.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02008a6c.h"

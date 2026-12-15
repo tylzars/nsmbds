@@ -1,5 +1,7 @@
 #include "ov129/data_ov129.h"
-#include "ov129/code_020ffc98_ov129.h"
+#include "ov129/board_cell_switch_images.h"
+#include "ov129/board_scene.h"
+#include "types.h"
 
 FrameSequenceTable gCellSwitchImage = {gCellSwitchImageRows, 6};
 s32 gCellSwitchImage4Entries[4] = {0x1f300f8, 0x209f, 0x10001, -0xdf61};

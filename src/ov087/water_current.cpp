@@ -11,7 +11,7 @@
 #include "main/code_0200c7d4.h"
 #include "main/code_0200da60.h"
 #include "main/code_02015590.h"
-#include "autoload_2/code_02043380.h"
+#include "autoload_2/approach_target_values.h"
 #include "code_0204430c.h"
 #include "ov087/unk_types.h"
 #include "ov010/slot_zoom.h"

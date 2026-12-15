@@ -1,16 +1,16 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/reactive_object.h"
 #include "main/code_02018fb8.h"
-#include "main/code_02018b1c.h"
-#include "autoload_2/code_0204d23c.h"
-#include "main/file_slot.h"
 #include "ov000/unk_types.h"
+#include "ov000/reactive_object.h"
+
+struct TileBoundsRecord;
 
 struct ProcessKindRecord;
 
 class Bosspuku;
+
 class SlotPlayer;
 
 typedef BOOL (Bosspuku::*BosspukuFn)(s32);
@@ -20,13 +20,20 @@ class SurfaceJumper;
 class Collider;
 
 #define BOSSPUKU_DEFEAT_STEP_WAIT_FIRST_ANIMATION_END 0
+
 #define BOSSPUKU_DEFEAT_STEP_WAIT_SECOND_ANIMATION_END 1
+
 #define BOSSPUKU_DEFEAT_STEP_FALL 2
+
 #define BOSSPUKU_DEFEAT_STEP_FALL_AFTER_KEY 3
 
 #define BOSSPUKU_FOG_STATE_PULSE_RAISE 1
+
 #define BOSSPUKU_FOG_STATE_PULSE_LOWER 2
+
 #define BOSSPUKU_FOG_STATE_RAISE_TO_FULL 3
+
+class Process;
 
 class Bosspuku : public ReactiveObject {
 public:
@@ -123,18 +130,31 @@ public:
 };
 
 extern const s32 gBosspukuKnockBackSpeed[2];
+
 extern const u16 gBosspukuJumpVelocities[4];
+
 extern const s32 gBosspukuActionTimerMinimums[3];
+
 extern const TileBoundsRecord gBosspukuBoundsRecord;
+
 extern const Vec3 gNodeOffset;
+
 extern const s32 gBosspukuScoreKindByDamageLevel[4];
+
 extern const s32 gBosspukuFogStartAdjustments[11];
+
 extern const s32 gBosspukuMoveVelocityByLevel[3][2];
+
 extern const ColliderParams gBosspukuColliderParams;
+
 extern const u8 gBosspukuActionOrders[8][4];
 
 void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue);
+
 s32 LoadKoopaKeyNsbmd(void);
+
 s32 LoadPukupukuFiles(void);
 
 extern ProcessKindRecord gBosspukuRecord;
+
+Process *CreateBosspuku(void);

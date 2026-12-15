@@ -12,7 +12,8 @@
 #include "main/code_020119e8.h"
 #include "main/code_02012638.h"
 #include "ov004/unk_types.h"
-#include "ov004/code_020cc5e4_ov004.h"
+#include "ov004/game_over_screen.h"
+#include "types.h"
 #include "main/input_repeat.h"
 #include "timing.h"
 

@@ -1,11 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/reactive_object.h"
 #include "ov000/unk_types.h"
 #include "main/code_02018fb8.h"
-#include "main/code_020030d8.h"
-#include "main/file_slot.h"
+#include "ov000/reactive_object.h"
 
 struct ProcessKindRecord;
 
@@ -69,26 +67,59 @@ public:
 void WriteVPakkunNodeRotationX(NNSG3dRS *renderState);
 
 extern const s16 gVPakkunTimerFrameCounts[];
+
 extern const s16 gVPakkunAngleYPerCall[];
+
 extern const s16 gVPakkunAngleYTargets[];
+
 extern const s16 gVPakkunAngleZByKindIndex[];
+
 extern const s32 gVPakkunAnimationIndices[];
+
 extern const s32 gVPakkunMoveVelocities[];
+
 extern const Vec3 gVPakkunLocalPoint;
+
 extern const s32 gVPakkunCoinOffsetsX[];
+
 extern const s32 gVPakkunCoinOffsetsY[];
+
 extern const s32 gVPakkunSecondColliderOffsetsX[];
+
 extern const s32 gVPakkunCoinVelocityXByKind[];
+
 extern const s32 gVPakkunSecondColliderOffsetsY[];
+
 extern const s32 gVPakkunCenterOffsetsY[];
+
 extern const s32 gVPakkunTileCheckOffsetsX[];
+
 extern const s32 gVPakkunTileCheckOffsetsY[];
+
 extern const s32 gVPakkunCenterOffsetsX[];
+
 extern const s32 gVPakkunCoinVelocityYByKind[];
+
 extern const ColliderParams gVPakkunColliderParams;
+
 extern const s16 gVPakkunNodeAngleXTargets[];
 
 extern ProcessKindRecord gKindRecord23;
+
 extern ProcessKindRecord gKindRecord24;
+
 extern ProcessKindRecord gKindRecord25;
+
 extern ProcessKindRecord gKindRecord26;
+
+class Process;
+
+BOOL LoadVPakkunFiles(void);
+
+Process *CreateVPakkunKind26(void);
+
+Process *CreateVPakkun(void);
+
+Process *CreateVPakkunKind24(void);
+
+Process *CreateVPakkunKind23(void);

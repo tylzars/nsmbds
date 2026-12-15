@@ -19,7 +19,7 @@
 #include "main/code_020a0edc.h"
 #include "ov011/unk_types.h"
 #include "ov011/data_ov011.h"
-#include "autoload_2/code_02045760.h"
+#include "autoload_2/vector_arithmetic.h"
 
 static inline BOOL func_ov000_020ac7bc_inline1(ReactiveObject *object) {
     return object->mGroup == 1;

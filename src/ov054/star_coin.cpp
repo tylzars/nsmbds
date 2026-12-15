@@ -24,7 +24,15 @@
 #include "main/code_02022a50.h"
 #include "ov000/tile_contact_find.h"
 #include "ov000/code_020c090c.h"
-#include "ov054/code_02153db4_ov054.h"
+#include "ov054/jump_step.h"
+#include "ov010/course_camera.h"
+#include "ov010/model_object.h"
+#include "ov010/animated_model_object.h"
+#include "ov010/bulge_curve_strip.h"
+#include "ov010/transient.h"
+#include "ov010/unk_types.h"
+#include "main/code_02018fb8.h"
+#include "code_02057b94.h"
 #include "code_02044cc8.h"
 
 // StarCoin.mCollider.mContactCategoryBits: the bits that collect the coin.

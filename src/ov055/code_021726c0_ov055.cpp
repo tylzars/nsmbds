@@ -1,4 +1,5 @@
-#include "ov055/code_021726c0_ov055.h"
+#include "ov055/file_buffer_array.h"
+#include "types.h"
 #include "main/code_02009560.h"
 
 u8 gFileBufferArray[0x19000];

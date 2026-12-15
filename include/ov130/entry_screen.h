@@ -5,3 +5,9 @@
 struct ProcessKind;
 
 extern ProcessKind gEntryScreenRecord;
+
+class Process;
+
+class EntryScreen;
+
+Process *CreateEntryScreen(void);

@@ -1,11 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/reactive_object.h"
 #include "ov000/unk_types.h"
-#include "main/second_startup_screen.h"
-#include "main/code_020030d8.h"
 #include "main/code_02018fb8.h"
+#include "ov000/reactive_object.h"
+
+struct TileBoundsRecord;
 
 struct ProcessKindRecord;
 
@@ -14,6 +14,7 @@ class Sanbo;
 typedef BOOL (Sanbo::*SanboFn)(s32);
 
 extern const s16 gSanboVelocityXBySegmentCount[9][2];
+
 extern const s32 gSegmentVelocityOffsets[9][2];
 
 class Sanbo : public ReactiveObject {
@@ -67,3 +68,23 @@ public:
 };
 
 extern ProcessKindRecord gSanboRecord;
+
+class Process;
+
+class FSnake;
+
+typedef BOOL (FSnake::*FSnakeFn)(s32);
+
+extern const s16 gSanboAngleYTargetBySign[2];
+
+extern const TileBoundsRecord gSanboTopBounds;
+
+extern const TileBoundsRecord gSanboSideBounds;
+
+extern const ColliderParams gSanboColliderParams;
+
+BOOL LoadSanboFiles(void);
+
+Process *CreateSanbo(void);
+
+void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider);

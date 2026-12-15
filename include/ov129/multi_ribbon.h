@@ -1,15 +1,38 @@
 #pragma once
 
 #include "types.h"
-#include "main/file_slot.h"
 #include "autoload_2/vector.h"
+#include "main/file_slot.h"
 
 class MultiRibbon;
 
 #define MULTI_RIBBON_STATUS_FREE 0
+
 #define MULTI_RIBBON_STATUS_NO_CROSSING 1
+
 #define MULTI_RIBBON_STATUS_CROSSING_APPLIED 3
+
 typedef void (MultiRibbon::*MultiRibbonFn)();
+
+extern MultiRibbon *gMultiRibbonSlots[];
+
+extern s32 gMultiRibbonApplySmallPitchEnd;
+
+extern s32 gMultiRibbonApplySmallPitchCenter;
+
+extern s32 gMultiRibbonApplyCrossedPitchEnd;
+
+extern s32 gMultiRibbonApplyCrossedPitchCenter;
+
+extern s32 gMultiRibbonSetupCrossedPitchCenter;
+
+extern s32 gMultiRibbonSetupSmallPitchCenter;
+
+extern s32 gMultiRibbonSetupSmallPitchEnd;
+
+extern s32 gMultiRibbonSetupCrossedPitchEnd;
+
+struct TouchPoint;
 
 // MultiRibbon: a 4x4 grid of vertices between two touch points; a target that crosses its line is written a contact
 // kind, and once the crossing is used up or the timer runs out the slot fades and frees itself.
@@ -61,4 +84,42 @@ public:
     /* 345 */ u8 mDoubledAlpha;
 };
 
-extern MultiRibbon *gMultiRibbonSlots[];
+class MultiRibbon;
+
+extern u16 gMultiRibbonTextureImage[512];
+
+extern u16 gMultiRibbonTexPlttColors[16];
+
+#define TOKEN_DIRECTION_MINUS_X_MINUS_Y 0
+
+#define TOKEN_DIRECTION_MINUS_Y 1
+
+#define TOKEN_DIRECTION_PLUS_X_MINUS_Y 2
+
+#define TOKEN_DIRECTION_MINUS_X 3
+
+#define TOKEN_DIRECTION_PLUS_X 4
+
+#define TOKEN_DIRECTION_MINUS_X_PLUS_Y 5
+
+#define TOKEN_DIRECTION_PLUS_Y 6
+
+#define TOKEN_DIRECTION_PLUS_X_PLUS_Y 7
+
+#define TOKEN_SCENE_STATE_SETUP_THEN_MOVE_TOKENS 0
+
+#define TOKEN_SCENE_STATE_MOVE_TOKENS_AND_DRAW_BRIDGES 1
+
+#define TOKEN_SCENE_STATE_END_TIMER 2
+
+#define TOKEN_SCENE_STATE_COUNT_DOWN_AFTER_END 3
+
+void DrawMultiRibbons(void);
+
+void AdvanceMultiRibbons(void);
+
+void ClearMultiRibbonStatusesAndCounts(s32 i);
+
+void InitMultiRibbons(MultiRibbon *slots, s32 count);
+
+MultiRibbon *TryAllocMultiRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint, s32 isMirrored);

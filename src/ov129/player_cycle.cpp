@@ -1,6 +1,7 @@
 #include "ov129/player_cycle.h"
 #include "main/code_02010094.h"
-#include "autoload_2/code_02043380.h"
+#include "autoload_2/approach_target_values.h"
+#include "types.h"
 #include "main/minigames_text_screen.h"
 #include "ov127/scene.h"
 #include "ov129/live_scene.h"

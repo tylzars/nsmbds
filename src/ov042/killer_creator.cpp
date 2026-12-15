@@ -19,7 +19,12 @@
 #include "main/code_0200da60.h"
 #include "main/code_0201e64c.h"
 #include "main/code_0201ff20.h"
-#include "ov042/code_02147af0_ov042.h"
+#include "ov042/killer_cannon.h"
+#include "ov042/killer.h"
+#include "ov000/reactive_object.h"
+#include "ov000/code_020abcfc.h"
+#include "main/code_02018fb8.h"
+#include "main/second_startup_screen.h"
 #include "timing.h"
 
 struct KillerCreatorStartup {

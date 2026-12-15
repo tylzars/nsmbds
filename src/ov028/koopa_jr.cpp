@@ -18,7 +18,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/code_02025a44.h"
-#include "autoload_2/code_02045760.h"
+#include "autoload_2/vector_arithmetic.h"
 #include "main/screen_transition.h"
 #include "main/code_02009560.h"
 #include "main/code_0200a6e4.h"

@@ -1,5 +1,11 @@
 #include "ov129/data_ov129.h"
-#include "ov129/code_020f6328_ov129.h"
+#include "ov129/multi_catcher_scene.h"
+#include "ov129/catcher_marker_entries.h"
+#include "ov129/catcher_entries.h"
+#include "types.h"
+#include "ov129/thrown_shot_rotated_entries.h"
+#include "ov129/multi_flyer_shot_scene.h"
+#include "ov127/data_ov127.h"
 
 void *gCatcherEntries[4] = {gCatcherEntry0, gCatcherEntry1, gCatcherEntry2, gCatcherEntry3};
 s32 gCatcherEntry1[10] = {-0x7ff80000, 0x1090,      -0x6e27bfff, 0x1090,      -0x7e27bfef,

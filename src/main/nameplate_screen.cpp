@@ -1,4 +1,7 @@
-#include "ov130/code_021226e0_ov130.h"
+#include "ov130/sound_engine.h"
+#include "ov130/object_archive_loading.h"
+#include "types.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "ov130/unk_types.h"
 #include "main/nameplate_screen.h"
 #include "main/code_02025f50.h"

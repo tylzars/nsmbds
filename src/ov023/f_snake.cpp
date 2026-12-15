@@ -15,15 +15,14 @@
 #include "ov011/unk_types.h"
 #include "types.h"
 #include "ov011/data_ov011.h"
-#include "ov023/code_0213d2c0_ov023.h"
-#include "ov023/code_0213e7a0_ov023.h"
+#include "ov023/f_snake.h"
+#include "main/code_02018fb8.h"
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/code_02009560.h"
 #include "main/code_0200da60.h"
 #include "code_02044cc8.h"
 #include "code_01ffcedc.h"
-#include "ov023/f_snake.h"
 #include "timing.h"
 
 Process *CreateSecondFSnake() {

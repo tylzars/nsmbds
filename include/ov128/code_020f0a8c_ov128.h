@@ -2,11 +2,7 @@
 
 #include "types.h"
 
-struct OamSourceEntry;
-
-extern OamSourceEntry *gBallProgressAndFixedOamEntries[];
-extern OamSourceEntry *gPieceOamEntriesByFrame[];
+// declarations kept out of the headers of the cpps that define these objects (the cpps define them as pointers)
 extern OamSourceEntry *gNotUpperPieceOamEntry[];
 extern OamSourceEntry *gDecorOamEntry[];
-extern OamSourceEntry *gDecorOamEntriesBySide[];
 extern OamSourceEntry *gStartPosOamEntry[];

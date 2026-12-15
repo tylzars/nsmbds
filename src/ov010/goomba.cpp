@@ -37,7 +37,7 @@
 #include "main/code_0201cd7c.h"
 #include "autoload_3/data_02088b4c.h"
 #include "main/code_02025a44.h"
-#include "autoload_2/code_02045760.h"
+#include "autoload_2/vector_arithmetic.h"
 #include "main/code_02006b64.h"
 #include "main/code_0200c7d4.h"
 #include "main/code_0201ff20.h"

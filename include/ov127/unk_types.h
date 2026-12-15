@@ -390,7 +390,7 @@ public:
     }
 };
 
-#include "ov130/code_02123944_ov130.h"
+#include "ov130/animation_file.h"
 
 extern ModelFile gFloaterModelFile;
 extern AnimationFile gFloaterAnimationFile;

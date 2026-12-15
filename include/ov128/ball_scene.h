@@ -2,12 +2,10 @@
 
 #include "types.h"
 #include "ov128/unk_types.h"
-#include "main/file_slot.h"
-#include "main/code_020030d8.h"
-#include "main/code_020a0edc.h"
 #include "main/unk_types.h"
-#include "code_0204430c.h"
-#include "ov130/code_02124a70_ov130.h"
+#include "code_0206f3bc.h"
+
+struct OamSourceEntry;
 
 struct NNSG3dResFileHeader;
 
@@ -17,24 +15,37 @@ typedef struct TileEntryQuad {
     /* 04 */ u16 mBottomLeft;
     /* 06 */ u16 mBottomRight;
 } TileEntryQuad;
+
 extern const TileEntryQuad gTileEntries[];
+
 extern OamSourceEntry *gDrifterParticleImages[];
 
 void WriteQuaternionBetweenVectors(Quaternion *quat, Vector *firstVector, Vector *secondVector);
 
 class BallScene;
+
 struct KindTableRecord;
+
 typedef void (BallScene::*BallSceneFn)(s32);
+
 extern BallSceneFn gDrifterVerticalStepAdvanceFuncs[];
+
 extern BallSceneFn gDrifterSlowStepAdvanceFuncs[];
+
 extern BallSceneFn gDrifterStateAdvanceFuncs[];
+
 extern BallSceneFn gDrifterFastStepAdvanceFuncs[];
+
 extern const u8 gDrifterFastNextStep[];
+
 extern const s32 gDrifterNextState[];
+
 extern const u8 gDrifterSlowNextStep[];
+
 extern KindTableRecord gBallSceneRecord;
 
 #define DRIFTER_HORIZONTAL_STEP_BRAKE 3
+
 #define DRIFTER_VERTICAL_STEP_REMAINING_THEN_LOWER 2
 
 typedef struct Drifter {
@@ -70,43 +81,78 @@ public:
 };
 
 #define TILE_KIND_EMPTY 0
+
 #define TILE_KIND_SOLID_FULL 1
+
 #define TILE_KIND_SOLID_LEFT_HALF 2
+
 #define TILE_KIND_SOLID_ALL_BUT_BOTTOM_RIGHT_TRIANGLE 3
+
 #define TILE_KIND_SOLID_TOP_LEFT_TRIANGLE 4
+
 #define TILE_KIND_SOLID_ALL_BUT_TOP_RIGHT_TRIANGLE 5
+
 #define TILE_KIND_SOLID_BOTTOM_LEFT_TRIANGLE 6
+
 #define TILE_KIND_SOLID_RIGHT_HALF 7
+
 #define TILE_KIND_SOLID_TOP_RIGHT_TRIANGLE 8
+
 #define TILE_KIND_SOLID_ALL_BUT_BOTTOM_LEFT_TRIANGLE 9
+
 #define TILE_KIND_SOLID_BOTTOM_RIGHT_TRIANGLE 10
+
 #define TILE_KIND_SOLID_ALL_BUT_TOP_LEFT_TRIANGLE 11
+
 #define TILE_KIND_PIECE 12
+
 #define TILE_KIND_FINISH_ROW_EMPTY 13
+
 #define TILE_KIND_FINISH_ROW_SOLID_LEFT_HALF 14
+
 #define TILE_KIND_FINISH_ROW_SOLID_RIGHT_HALF 15
+
 #define TILE_KIND_BLOCKED_FULL 16
+
 #define TILE_KIND_BLOCKED_LEFT_HALF 17
+
 #define TILE_KIND_BLOCKED_ALL_BUT_BOTTOM_RIGHT_TRIANGLE 18
+
 #define TILE_KIND_BLOCKED_TOP_LEFT_TRIANGLE 19
+
 #define TILE_KIND_BLOCKED_ALL_BUT_TOP_RIGHT_TRIANGLE 20
+
 #define TILE_KIND_BLOCKED_BOTTOM_LEFT_TRIANGLE 21
+
 #define TILE_KIND_BLOCKED_RIGHT_HALF 22
+
 #define TILE_KIND_BLOCKED_TOP_RIGHT_TRIANGLE 23
+
 #define TILE_KIND_BLOCKED_ALL_BUT_BOTTOM_LEFT_TRIANGLE 24
+
 #define TILE_KIND_BLOCKED_BOTTOM_RIGHT_TRIANGLE 25
+
 #define TILE_KIND_BLOCKED_ALL_BUT_TOP_LEFT_TRIANGLE 26
+
 #define TILE_KIND_FINISH_ROW_BLOCKED_LEFT_HALF 27
+
 #define TILE_KIND_FINISH_ROW_BLOCKED_RIGHT_HALF 28
 
 #define BALL_SCENE_STATE_GOAL_REACHED 2
+
 #define BALL_SCENE_STATE_RESULT_REMAINING 3
+
 #define BALL_SCENE_STATE_FAIL_END_FRAMES 4
+
 #define BALL_SCENE_STATE_AFTER_FAIL 5
+
 #define BALL_SCENE_DECOR_KIND_BY_SIDE 3
+
 // Values of the wall slope of a row in the corridor: the corridor gets narrower or wider on the next row.
 #define BALL_SCENE_WALL_SLOPE_NONE 0
+
 #define BALL_SCENE_WALL_SLOPE_NARROWS 1
+
 #define BALL_SCENE_WALL_SLOPE_WIDENS 2
 
 class BallScene : public CameraScene {
@@ -200,3 +246,9 @@ public:
     /* 6f30 */ BallParticle mParticles[32];
     /* 74b0 */ Drifter mDrifters[50];
 };
+
+class Process;
+
+class BallScene;
+
+Process *CreateBallScene(void);

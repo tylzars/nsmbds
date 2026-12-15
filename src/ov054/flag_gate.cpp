@@ -15,7 +15,6 @@
 #include "ov011/data_ov011.h"
 #include "ov054/unk_types.h"
 #include "ov000/reactive_object.h"
-#include "ov054/code_02168bac_ov054.h"
 #include "autoload_3/course_tables_rect_entries.h"
 #include "autoload_3/data_0208b320.h"
 #include "main/code_02010094.h"

@@ -1,17 +1,26 @@
 #pragma once
 
 #include "types.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/second_startup_screen.h"
+#include "code_0206f3bc.h"
 
 struct ProcessKind;
 
 #define STARTUP_SCREEN_STATE_SELECT_SECOND_INDEX 2
+
 #define STARTUP_SCREEN_STATE_UNTIL_SELECTION_AFTER_SECOND_INDEX 3
+
 #define STARTUP_SCREEN_STATE_START_BACKGROUND_CONTROL_WRITE 4
+
 #define STARTUP_SCREEN_STATE_UNTIL_DISPCNT_TIMER 5
+
 #define STARTUP_SCREEN_STATE_SET_LAYER_BITS_THEN_CHECK_RESULTS 6
+
 #define STARTUP_SCREEN_STATE_UNTIL_TIMER_CHECK_RESULTS 7
+
 #define STARTUP_SCREEN_STATE_TIMER_THEN_RESET_AND_WRITE_BLOCKS 8
+
 #define STARTUP_SCREEN_STATE_SLOT_AND_VALUE_WRITE_FAILED 9
 
 class StartupScreen : public ScreenTransitionProcess {
@@ -37,3 +46,9 @@ public:
 };
 
 extern ProcessKind gStartupScreenRecord;
+
+Process *CreateStartupScreen(void);
+
+extern "C" {
+void InitFileIdRangeFromBuildtime(void);
+}

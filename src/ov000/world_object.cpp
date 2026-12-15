@@ -19,7 +19,7 @@
 #include "types.h"
 #include "ov011/data_ov011.h"
 #include "main/code_02025a44.h"
-#include "autoload_2/code_02045760.h"
+#include "autoload_2/vector_arithmetic.h"
 #include "main/code_02005eb0.h"
 #include "main/code_02006b64.h"
 #include "main/code_0201ff20.h"

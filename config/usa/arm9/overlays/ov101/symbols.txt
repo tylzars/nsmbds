@@ -59,15 +59,15 @@ gITekkyuAngleZPerFrameByOptionBit kind:data(any) addr:0x0218742c
 gITekkyuPointDistances kind:data(any) addr:0x02187430
 gITekkyuAngleZTable kind:data(any) addr:0x02187438
 gITekkyuColliderParams kind:data(any) addr:0x02187440
-@2454 kind:data(any) addr:0x02187460 local
+@2552 kind:data(any) addr:0x02187460 local
 gBurner1x3Record kind:data(any) addr:0x02187468 ambiguous
-@3384 kind:data(any) addr:0x02187588 local
-@3336 kind:data(any) addr:0x02187590 local
-@3259 kind:data(any) addr:0x02187598 local
-@3270 kind:data(any) addr:0x021875a0 local
-@3364 kind:data(any) addr:0x021875a8 local
+@3482 kind:data(any) addr:0x02187588 local
+@3434 kind:data(any) addr:0x02187590 local
+@3357 kind:data(any) addr:0x02187598 local
+@3368 kind:data(any) addr:0x021875a0 local
+@3462 kind:data(any) addr:0x021875a8 local
 gBurner1x6Record kind:data(any) addr:0x021875b0 ambiguous
-@3120 kind:data(any) addr:0x021876d0 local
+@3218 kind:data(any) addr:0x021876d0 local
 gITekkyuRecord kind:data(any) addr:0x021876d8 ambiguous
 _ZTV9Burner1x3 kind:data(word[69]) addr:0x02187474
 _ZTV9Burner1x6 kind:data(word[69]) addr:0x021875bc

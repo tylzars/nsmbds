@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "ov128/unk_types.h"
 #include "main/code_020030d8.h"
+#include "ov128/unk_types.h"
+#include "code_0206f3bc.h"
 
 struct KindTableRecord;
 
@@ -23,15 +24,23 @@ public:
 #define LANE_BRIDGE_SCENE_CURRENT_VALUE_MAX 9999
 
 #define LANE_BRIDGE_STATE_END_TIMER 2
+
 #define LANE_BRIDGE_STATE_RESULT_TIMER 3
 
 #define LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_MINUS_Y 0
+
 #define LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_Y 1
+
 #define LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_MINUS_Y 2
+
 #define LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X 3
+
 #define LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X 4
+
 #define LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_PLUS_Y 5
+
 #define LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_Y 6
+
 #define LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_PLUS_Y 7
 
 class LaneBridgeScene : public ValueTableScene {
@@ -121,3 +130,9 @@ public:
     /* 36ec */ s32 mCurrentValue;
     /* 36f0 */ u8 pad_36f0[0x10];
 };
+
+class Process;
+
+class LaneBridgeScene;
+
+Process *CreateLaneBridgeScene(void);

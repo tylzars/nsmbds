@@ -5,3 +5,7 @@
 struct ProcessKindRecord;
 
 extern ProcessKindRecord gThunderJugemLightningRecord;
+
+class Process;
+
+Process *CreateThunderJugemLightning(void);

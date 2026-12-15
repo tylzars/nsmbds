@@ -1,5 +1,10 @@
 #include "ov129/data_ov129.h"
-#include "ov129/code_02107dfc_ov129.h"
+#include "ov129/multi_missile_scene.h"
+#include "ov129/multi_missile_scene_entries.h"
+#include "types.h"
+#include "ov129/unk_types.h"
+#include "ov129/player_counter_tally.h"
+#include "main/code_020030d8.h"
 
 void *gTeamLineupEntryLists[1] = {gTeamLineupEntries};
 s32 gTeamLineupEntries[48] = {-0x7fffff0b, 0x611c, -0x7e1bff15, 0x6118, 0x1e04008,  0x71b5, 0x1f00008,  0x71b7,

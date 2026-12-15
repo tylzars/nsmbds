@@ -5,3 +5,7 @@
 struct ProcessKindRecord;
 
 extern ProcessKindRecord gChildBlockRecord;
+
+class Process;
+
+Process *CreateChildBlock(void);

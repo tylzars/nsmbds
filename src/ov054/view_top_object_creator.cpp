@@ -22,7 +22,9 @@
 #include "main/code_0201e64c.h"
 #include "main/code_0201ff20.h"
 #include "ov000/code_020a0500.h"
-#include "ov054/code_021565ac_ov054.h"
+#include "ov054/flag_tile_rect.h"
+#include "ov054/coin_creator.h"
+#include "ov054/entrance_collider.h"
 
 ViewTopObjectCreatorFn gViewTopInRectFuncEntry = &ViewTopObjectCreator::AdvanceCreateInRect;
 ViewTopObjectCreatorFn gViewTopOnceFuncEntry = &ViewTopObjectCreator::AdvanceCreateOnce;

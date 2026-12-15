@@ -1,7 +1,10 @@
 #include "ov008/world_map_character_model.h"
 #include "main/code_02009560.h"
 #include "ov008/world_map.h"
-#include "ov011/code_0212d6a0.h"
+#include "ov011/character_model.h"
+#include "ov011/slot_player_facing_power_acceleration.h"
+#include "ov011/cap_model.h"
+#include "types.h"
 #include "ov011/slot_player_state.h"
 
 const s32 gThirdRecordEntryByCharacter[2] = {0, 6};

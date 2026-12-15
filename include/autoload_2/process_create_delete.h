@@ -1,9 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "autoload_2/process_kinds.h"
+#include "autoload_2/object_lists.h"
+#include "itcm/irq_wake.h"
+#include "code_0206b1a8.h"
 
 struct ObjectLinks;
+
 class Process;
 
 typedef struct ProcessKind {
@@ -18,16 +21,94 @@ typedef struct ProcessKindRecord {
 } ProcessKindRecord;
 
 s32 WriteBackupBlockToBothHalves(u8 *data, u32 dataSize, u32 unitIndex);
+
 s32 InitBackupAndStoreString(void *backupType, u8 *sourceString);
+
 u64 GetScaledTick(void);
+
 void InitTick(void);
+
 Process *CreateRootProcessOfKind(u16 kindNumber, u32 creationParam, u32 category);
+
 Process *CreateChildProcessOfKind(u16 kindNumber, Process *parentProcess, u32 creationParam, u32 category);
+
 void RunReleaseKindOverlaysHook(u16 kindNumber);
+
 s32 RunLoadKindOverlaysHook(u16 kindNumber);
+
 Process *CreateProcessOfKind(u16 kindNumber, ObjectLinks *parentLinks, u32 creationParam, u32 category);
+
 void SetPendingCreation(u16 kindNumber, ObjectLinks *parentLinks, u32 creationParam, u32 category);
+
 extern u8 gCreatingObjectStep;
+
 extern u8 gPendingCategory;
+
 extern u16 gCreatingObjectId;
+
 extern u16 gPendingKindNumber;
+
+class Unk0204d82c;
+
+class Process;
+
+class Heap;
+
+class Process {
+public:
+    static void *operator new(unsigned long size);
+    static void operator delete(void *memory);
+    Process();
+    virtual s32 TryInitOnCreate();
+    virtual BOOL TryPassCreateGate();
+    virtual void ProcessCreateResult(s32 state);
+    virtual s32 Release();
+    virtual BOOL TryPassDeleteGate();
+    virtual void ProcessDeleteResult(s32 state);
+    virtual s32 AdvanceOnExecute();
+    virtual BOOL TryPassExecuteGate();
+    virtual void ProcessExecuteResult(s32 result);
+    virtual s32 DrawObject();
+    virtual s32 TryPassDrawGate();
+    virtual void ProcessDrawResult(s32 result);
+    virtual void NotifyEndRequested();
+    virtual BOOL TryCreateFittedHeap(u32 size, Heap *parentHeap);
+    virtual BOOL TryCreateExactHeap(u32 size, Heap *parentHeap);
+    virtual BOOL TryCreateModelsOrLocateTexture();
+    virtual ~Process() = 0;
+    BOOL IsAnyChildCreating();
+    s32 RunDeletePass();
+    s32 RunExecutePass();
+    s32 RunDrawPass();
+    s32 RunCreatePass();
+    void RunCreateOrQueue();
+    static ProcessS32NoArgFn TryInitOnCreateFunc();
+    Process *GetParent();
+    void RequestEnd();
+    s32 AdvanceListMembership();
+    s32 RunGatedPass(ProcessS32NoArgFn action, ProcessS32NoArgFn gate, ProcessVoidS32ArgFn processResult);
+
+    /* 04 */ s32 mId;
+    /* 08 */ u32 mCreationParam;
+    /* 0c */ u16 mKindNumber;
+    /* 0e */ u8 mLifecycleState;
+    /* 0f */ u8 mEndRequested;
+    /* 10 */ u8 mJoinPending;
+    /* 11 */ u8 mQueuePending;
+    /* 12 */ u8 mCategory;
+    /* 13 */ u8 mGateBlockFlags;
+    /* 14 */ ObjectLinks mLinks;
+    /* 54 */ Unk0204d82c *mUnk_54;
+    /* 58 */ Heap *mHeap;
+};
+
+class EndOnFailedCreateProcess : public Process {
+public:
+    EndOnFailedCreateProcess() {}
+    virtual ~EndOnFailedCreateProcess() {}
+    virtual void ProcessCreateResult(s32 createResult);
+};
+
+extern ObjectLinks *gPendingParentLinks;
+
+extern u32 gPendingCreationParam;

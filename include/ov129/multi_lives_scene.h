@@ -2,10 +2,9 @@
 
 #include "types.h"
 #include "ov129/unk_types.h"
+#include "ov129/multi_character.h"
 #include "ov129/pen_markers.h"
-#include "ov129/code_020bdbb0_ov129.h"
 #include "ov129/live_pool.h"
-#include "main/code_020030d8.h"
 
 class RiseSwayMarker : public PosIndexLiveItem {
 public:
@@ -26,6 +25,7 @@ public:
 };
 
 class MultiLivesScene;
+
 typedef void (MultiLivesScene::*MultiLivesSceneHandlerFn)();
 
 class MultiLivesScene : public MultiCameraScene {
@@ -76,3 +76,11 @@ public:
 };
 
 void SetGlobalLight(void);
+
+class Process;
+
+class MultiCharacter;
+
+Process *CreateMultiLivesScene(void);
+
+void RemoveLifeAndStartMarkerOfCharacter(MultiCharacter *character);

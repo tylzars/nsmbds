@@ -1,5 +1,7 @@
 #include "ov129/data_ov129.h"
-#include "ov129/code_02101a74_ov129.h"
+#include "ov129/playable_card_hint_alternating_touch_entries.h"
+#include "ov129/multi_draggable_card_scene.h"
+#include "types.h"
 #include "ov129/unk_types.h"
 
 void *gPlayableCardHintEntry = gPlayableCardHintEntryArray;

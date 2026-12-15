@@ -18,7 +18,9 @@
 #include "ov011/data_ov011.h"
 #include "autoload_3/data_02088b4c.h"
 #include "autoload_2/process_create_delete.h"
-#include "ov054/code_021565ac_ov054.h"
+#include "ov054/view_top_object_creator.h"
+#include "ov054/flag_tile_rect.h"
+#include "ov054/entrance_collider.h"
 
 ProcessKindRecord gCoinCreatorRecord = {{CreateCoinCreator, 0x5c, 0x77}, 0};
 

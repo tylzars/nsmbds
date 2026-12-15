@@ -5,3 +5,9 @@
 struct ProcessKind;
 
 extern ProcessKind gLobbyKindScreenRecord;
+
+class Process;
+
+class LobbyKindScreen;
+
+Process *CreateLobbyKindScreen(void);

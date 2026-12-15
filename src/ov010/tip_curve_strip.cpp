@@ -23,7 +23,7 @@
 #include "ov011/data_ov011.h"
 #include "ov010/hanging_strip.h"
 #include "autoload_3/data_02085b10.h"
-#include "autoload_2/code_02045760.h"
+#include "autoload_2/vector_arithmetic.h"
 #include "registers.h"
 #include "code_01ffc918.h"
 #include "code_02061d7c.h"

@@ -6,7 +6,7 @@
 #include "main/code_02010094.h"
 #include "types.h"
 #include "overlay_ids.h"
-#include "ov055/code_021726c0_ov055.h"
+#include "ov055/file_buffer_array.h"
 #include "autoload_2/vector.h"
 #include "main/code_02005230.h"
 #include "main/code_02008a6c.h"

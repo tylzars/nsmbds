@@ -1,6 +1,6 @@
 #include "ov052/opponent_search_screen.h"
 #include "types.h"
-#include "ov052/code_02158fe8.h"
+#include "ov052/player_panel.h"
 #include "autoload_3/data_02085880.h"
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/data_02087630.h"

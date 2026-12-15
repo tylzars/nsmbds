@@ -1,12 +1,17 @@
 #pragma once
 
 #include "types.h"
-#include "ov128/unk_types.h"
 #include "main/code_020030d8.h"
+#include "ov128/unk_types.h"
+#include "code_0206f53c.h"
+#include "code_0206f3bc.h"
 
 #define RISING_TARGET_STATE_GAIN_RISE 1
+
 #define RISING_TARGET_STATE_GAIN_PRESSED 3
+
 #define RISING_TARGET_STATE_PENALTY_RISE 4
+
 #define RISING_TARGET_STATE_PENALTY_PRESSED 6
 
 class RisingTarget {
@@ -75,7 +80,9 @@ public:
 };
 
 class RisingTargetScene;
+
 struct KindTableRecord;
+
 typedef void (RisingTargetScene::*RisingTargetSceneFn)();
 
 extern KindTableRecord gRisingTargetSceneRecord;
@@ -110,3 +117,7 @@ public:
     /* 3c5c */ s32 mShownTopValue;
     /* 3c60 */ RisingTargetSceneFn mHandlerFunc;
 };
+
+class Process;
+
+Process *CreateRisingTargetScene();

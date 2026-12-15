@@ -1,5 +1,9 @@
 #include "ov129/data_ov129.h"
-#include "ov129/code_0210bce8_ov129.h"
+#include "ov129/multi_missile_scene.h"
+#include "ov129/run_marker_sequence_images.h"
+#include "ov129/aim_marker_sequence_entries.h"
+#include "types.h"
+#include "ov129/multi_missile_scene_entries.h"
 
 FrameSequenceTable gRunMarkerSequenceTable = {gRunMarkerSequenceRows, 4};
 s32 gRunMarkerSequenceRepeatedImage[10] = {0x11f280f7, 0x30c2,    0x680f7, 0x30c2,      0x21f74006,

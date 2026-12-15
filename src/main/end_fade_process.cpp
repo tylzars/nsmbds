@@ -16,7 +16,10 @@
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02025f50.h"
 #include "main/unk_types.h"
-#include "ov130/code_021226e0_ov130.h"
+#include "ov130/sound_engine.h"
+#include "ov130/object_archive_loading.h"
+#include "types.h"
+#include "ov130/mgvs_sound_ids.h"
 
 u8 gRequestedObjectLatch = 1;
 u16 gRequestedObjectId = 0x181;

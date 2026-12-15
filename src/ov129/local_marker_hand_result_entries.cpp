@@ -1,5 +1,7 @@
 #include "ov129/data_ov129.h"
-#include "ov129/code_020cb658_ov129.h"
+#include "ov129/local_marker_hand_result_entries.h"
+#include "ov129/card_hand_scene_after_lines_entries.h"
+#include "types.h"
 #include "ov129/unk_types.h"
 
 s32 gLocalMarkerEntry1[2] = {0x1f880f8, -0x7dab};

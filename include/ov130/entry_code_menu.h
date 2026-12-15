@@ -5,3 +5,7 @@
 struct ProcessKind;
 
 extern ProcessKind gKindRecord338;
+
+class Process;
+
+Process *CreateEntryCodeMenu(void);

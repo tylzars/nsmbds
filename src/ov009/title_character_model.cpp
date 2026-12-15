@@ -9,7 +9,9 @@
 #include "main/code_020119e8.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/code_02009560.h"
-#include "ov011/code_0212d6a0.h"
+#include "ov011/character_model.h"
+#include "ov011/slot_player_facing_power_acceleration.h"
+#include "ov011/cap_model.h"
 #include "code_0205a70c.h"
 
 const s8 gTitleCharacterBodyRows[2][2] = {{1, 0}, {0, 0}};

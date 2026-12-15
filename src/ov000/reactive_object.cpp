@@ -21,7 +21,7 @@
 #include "autoload_3/data_0208b320.h"
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
-#include "autoload_2/code_02045760.h"
+#include "autoload_2/vector_arithmetic.h"
 #include "main/screen_transition.h"
 #include "main/code_0200a6e4.h"
 #include "main/code_0200da60.h"

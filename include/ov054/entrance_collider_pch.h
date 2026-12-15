@@ -21,8 +21,11 @@
 #include "autoload_2/process_create_delete.h"
 #include "main/screen_transition.h"
 #include "main/code_0201e64c.h"
-#include "ov054/code_021550b8_ov054.h"
-#include "ov054/code_021565ac_ov054.h"
+#include "ov054/jump_step.h"
+#include "ov054/star_coin.h"
+#include "ov054/view_top_object_creator.h"
+#include "ov054/flag_tile_rect.h"
+#include "ov054/coin_creator.h"
 
 static inline BOOL func_ov054_02156274_inline1(SlotPlayer *slotPlayer, SlotPlayerFn expectedFunc) {
     return slotPlayer->mCurrentFunc == expectedFunc;

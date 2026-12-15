@@ -1,5 +1,21 @@
 #include "ov129/data_ov129.h"
-#include "ov129/code_020ddc4c_ov129.h"
+#include "ov129/multi_drop_bin_scene.h"
+#include "ov129/multi_ring_piece_scene.h"
+#include "ov129/ring_piece_sequence_tables.h"
+#include "ov129/ring_piece_next_player_box_entries.h"
+#include "ov129/ring_piece_taken_count_entries.h"
+#include "ov129/ring_piece_center_image_entries.h"
+#include "types.h"
+#include "ov129/unk_types.h"
+#include "ov127/part_dropper.h"
+#include "main/code_020030d8.h"
+#include "ov130/model_render_default_scale.h"
+#include "main/code_02018fb8.h"
+#include "main/code_0201fe74.h"
+#include "code_02057b94.h"
+#include "code_0205339c.h"
+#include "ov129/player_cycle.h"
+#include "ov129/entries_and_counters.h"
 
 void *gTakenCountEntries[4] = {gTakenCount0Entries, gTakenCount1Entries, gTakenCount2Entries, gTakenCount3Entries};
 s32 gTakenCount1Entries[8] = {0x1080f8, 0x3154, 0x400000f0, 0x3118, 0x400500f7, 0x3156, 0x41ef00f0, -0xdee2};

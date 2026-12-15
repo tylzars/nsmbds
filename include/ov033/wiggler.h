@@ -1,11 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/reactive_object.h"
-#include "ov000/unk_types.h"
 #include "main/code_02018fb8.h"
-#include "main/second_startup_screen.h"
+#include "ov000/unk_types.h"
 #include "ov000/code_020a6c28.h"
+#include "ov000/reactive_object.h"
+
+struct TileBoundsRecord;
 
 struct ProcessKindRecord;
 
@@ -104,17 +105,35 @@ public:
 };
 
 extern const s16 gReverseAngleSteps[2];
+
 extern const s16 gFacingAnglesY[2];
+
 extern const s16 gMoveSpeeds[2][2];
+
 extern const s32 gDrawCenterOffsets[2];
+
 extern const TileBoundsRecord gZeroTileBounds;
+
 extern const FixedTileBoundsRecord gSegmentSpanBounds;
+
 extern const u32 gWigglerModelFileIds[5];
+
 extern const u32 gAnimationFileIds[5];
+
 extern const u32 gTexturePatternAnimationFileIds[5];
+
 extern const s32 gTileBoundsBySize[2][3];
+
 extern const ColliderParams gWigglerColliderParams;
+
 extern const s32 gSegmentSpacings[2][5];
+
 extern const SegmentColliderRow gSegmentColliderRows[5];
 
 extern ProcessKindRecord gWigglerRecord;
+
+class Process;
+
+BOOL LoadWigglerFiles(void);
+
+Process *CreateWiggler(void);

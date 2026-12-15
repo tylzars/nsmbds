@@ -20,7 +20,9 @@
 #include "main/code_02022a50.h"
 #include "ov000/code_020a6d3c.h"
 #include "ov000/code_020b2408.h"
-#include "ov054/code_021565ac_ov054.h"
+#include "ov054/view_top_object_creator.h"
+#include "ov054/coin_creator.h"
+#include "ov054/entrance_collider.h"
 
 ProcessKindRecord gFlagTileRectRecord = {{CreateFlagTileRect, 0xce, 0x78}, 0};
 

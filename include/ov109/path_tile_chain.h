@@ -9,3 +9,5 @@ extern ProcessKindRecord gPathTileChainRecord;
 class Process;
 
 Process *CreatePathTileChain(void);
+
+BOOL NopLoadPathTileChainFiles();

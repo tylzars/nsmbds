@@ -1,40 +1,108 @@
 #pragma once
 
 #include "types.h"
-#include "ov129/unk_types.h"
-#include "ov129/live_pool.h"
 #include "ov129/entries_and_counters.h"
+#include "ov129/unk_types.h"
 #include "ov129/pen_markers.h"
-#include "main/code_02010c18.h"
-#include "main/code_020030d8.h"
+#include "ov129/live_pool.h"
+#include "code_02072498.h"
+#include "code_0206f3bc.h"
 
 extern void *gMultiParticleEntries[];
+
+#define MULTI_GRID_STATE_SHOW_CELLS 1
+
+#define MULTI_GRID_STATE_TOUCH 2
+
+#define MULTI_GRID_STATE_MISMATCH 3
+
+#define MULTI_GRID_STATE_UNDO 4
+
+#define MULTI_GRID_STATE_ROUND_END 5
+
+#define MULTI_GRID_STATE_HINT 6
+
+#define MULTI_GRID_STATE_SOLVED_BLINK 7
+
+#define MULTI_GRID_STATE_SYNC 8
+
+#define MULTI_GRID_STATE_SCROLL 9
+
+#define MULTI_GRID_CELL_STATE_FLIP 1
+
+#define MULTI_GRID_CELL_STATE_BLINK 2
+
+#define MULTI_GRID_CELL_STATE_SLIDE 3
+
+#define MULTI_TOUCH_COUNTER_STEP_SLIDE_IN 1
+
+#define MULTI_TOUCH_COUNTER_STEP_HOLD 2
+
+#define MULTI_TOUCH_COUNTER_STEP_SLIDE_OUT 3
+
+#define MULTI_GRID_OFFSET_STEP_LARGE 1
+
+#define MULTI_GRID_OFFSET_STEP_SMALL 2
+
+class RisingToken : public PosIndexLiveItem {
+public:
+    RisingToken();
+    ~RisingToken();
+    virtual void UpdateLiveItem();
+    virtual void DrawLiveItem();
+    virtual void StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex);
+
+    /* 20 */ s16 mPlayerIndex;
+    /* 22 */ u8 pad_22[0x2];
+    /* 24 */ PlaneVector mTargetPos;
+};
+
+class SinkingToken : public PosIndexLiveItem {
+public:
+    SinkingToken();
+    ~SinkingToken();
+    virtual void UpdateLiveItem();
+    virtual void DrawLiveItem();
+    virtual void StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex);
+
+    /* 20 */ s16 mPlayerIndex;
+    /* 22 */ u8 pad_22[0x2];
+    /* 24 */ PlaneVector mTargetPos;
+};
+
+extern void *gMultiCellEntries[];
+
+extern u8 gMultiCellFlipEntryIndices[];
+
+extern u16 *gMultiCellPosXTables[];
+
+extern u16 *gMultiCellPosYTables[];
+
+extern u8 gMultiLevelNewPatternValues[];
+
+extern u8 gMultiScrambleTouchCountByLevel[];
+
+extern u8 gMultiGridSideByLevel[];
+
+extern u8 *gMultiPatternCells[];
+
+class Process;
+
+Process *CreateMultiGridScene(void);
+
 // MultiGridScene.mState: the index of the handler in gMultiGridStateAdvanceFuncs that runs each frame.
 #define MULTI_GRID_STATE_ENTER_SHOW_CELLS 0
-#define MULTI_GRID_STATE_SHOW_CELLS 1
-#define MULTI_GRID_STATE_TOUCH 2
-#define MULTI_GRID_STATE_MISMATCH 3
-#define MULTI_GRID_STATE_UNDO 4
-#define MULTI_GRID_STATE_ROUND_END 5
-#define MULTI_GRID_STATE_HINT 6
-#define MULTI_GRID_STATE_SOLVED_BLINK 7
-#define MULTI_GRID_STATE_SYNC 8
-#define MULTI_GRID_STATE_SCROLL 9
+
 // MultiGridScene.mCellStates: the index of the handler in gMultiGridCellStateAdvanceFuncs that runs for a cell.
 #define MULTI_GRID_CELL_STATE_NONE 0
-#define MULTI_GRID_CELL_STATE_FLIP 1
-#define MULTI_GRID_CELL_STATE_BLINK 2
-#define MULTI_GRID_CELL_STATE_SLIDE 3
+
 // MultiGridScene.mTouchCounterStep: the index of the handler in gMultiTouchCounterStepAdvanceFuncs; step 4 is only a
 // table slot and is never assigned.
 #define MULTI_TOUCH_COUNTER_STEP_START 0
-#define MULTI_TOUCH_COUNTER_STEP_SLIDE_IN 1
-#define MULTI_TOUCH_COUNTER_STEP_HOLD 2
-#define MULTI_TOUCH_COUNTER_STEP_SLIDE_OUT 3
+
 // MultiGridOffsetStep.mStep: the index of the handler in gMultiGridOffsetStepAdvanceFuncs.
 #define MULTI_GRID_OFFSET_STEP_STOPPED 0
-#define MULTI_GRID_OFFSET_STEP_LARGE 1
-#define MULTI_GRID_OFFSET_STEP_SMALL 2
+
 // The number of records in MultiGridScene.mParticles.
 #define MULTI_GRID_PARTICLE_COUNT 64
 
@@ -56,19 +124,6 @@ struct MultiGridParticle {
     /* 17 */ u8 pad_17[0x1];
 };
 
-class RisingToken : public PosIndexLiveItem {
-public:
-    RisingToken();
-    ~RisingToken();
-    virtual void UpdateLiveItem();
-    virtual void DrawLiveItem();
-    virtual void StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex);
-
-    /* 20 */ s16 mPlayerIndex;
-    /* 22 */ u8 pad_22[0x2];
-    /* 24 */ PlaneVector mTargetPos;
-};
-
 // MultiGridOffsetStep: the record of mOffsetSteps; mStep indexes the handler table (step 0 does nothing) and the
 // handlers of steps 1 and 2 pass mOffsetY to the sub screen scroll.
 struct MultiGridOffsetStep {
@@ -80,24 +135,13 @@ struct MultiGridOffsetStep {
     /* 0b */ u8 mStep;
 };
 
-class SinkingToken : public PosIndexLiveItem {
-public:
-    SinkingToken();
-    ~SinkingToken();
-    virtual void UpdateLiveItem();
-    virtual void DrawLiveItem();
-    virtual void StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex);
-
-    /* 20 */ s16 mPlayerIndex;
-    /* 22 */ u8 pad_22[0x2];
-    /* 24 */ PlaneVector mTargetPos;
-};
-
 // MultiGridScene: a grid of cells whose values a touch toggles together with the neighbouring cells until they equal
 // the target values; the cells are scrambled from a pattern, a 60 second countdown runs and mState selects one of ten
 // handlers.
 class MultiGridScene;
+
 typedef void (MultiGridScene::*MultiGridSceneVoidNoArgFn)();
+
 typedef void (MultiGridScene::*MultiGridSceneIndexFn)(s32);
 
 class MultiGridScene : public LiveScene {
@@ -261,16 +305,13 @@ public:
 };
 
 extern MultiGridSceneIndexFn gMultiGridCellStateAdvanceFuncs[];
+
 extern MultiGridSceneVoidNoArgFn gMultiGridStateAdvanceFuncs[];
+
 extern MultiGridSceneIndexFn gMultiGridOffsetStepAdvanceFuncs[];
+
 extern MultiGridSceneVoidNoArgFn gMultiTouchCounterStepAdvanceFuncs[];
-extern void *gMultiCellEntries[];
+
 extern const s32 gMultiLargeStepOffsets[];
+
 extern const s32 gMultiSmallStepOffsets[];
-extern u8 gMultiCellFlipEntryIndices[];
-extern u16 *gMultiCellPosXTables[];
-extern u16 *gMultiCellPosYTables[];
-extern u8 gMultiLevelNewPatternValues[];
-extern u8 gMultiScrambleTouchCountByLevel[];
-extern u8 gMultiGridSideByLevel[];
-extern u8 *gMultiPatternCells[];

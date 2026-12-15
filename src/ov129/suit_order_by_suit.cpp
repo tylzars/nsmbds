@@ -1,4 +1,21 @@
-#include "ov129/code_020d8980_ov129.h"
+#include "ov129/multi_player_card_scene.h"
+#include "ov129/multi_dice_scene.h"
+#include "ov129/suit_order_by_suit.h"
+#include "types.h"
+#include "ov129/unk_types.h"
+#include "main/code_020030d8.h"
+#include "ov127/dealer.h"
+#include "ov127/unk_types.h"
+#include "ov130/model_render_default_scale.h"
+#include "main/code_02018fb8.h"
+#include "main/code_0201fe74.h"
+#include "code_02057b94.h"
+#include "code_0205339c.h"
+#include "main/file_slot.h"
+#include "main/code_020a0edc.h"
+#include "ov129/player_counter_tally.h"
+#include "ov129/player_cycle.h"
+#include "ov129/paddle_ball_scene.h"
 
 // Defined apart from the file that reads it: the order of that file's data shows it is not made there.
 const u8 gSuitOrderBySuit[8] = {0, 3, 2, 1, 4, 0, 0, 0};

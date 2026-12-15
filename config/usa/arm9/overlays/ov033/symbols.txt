@@ -49,27 +49,27 @@ gTileBoundsBySize kind:data(any) addr:0x02144568
 gWigglerColliderParams kind:data(any) addr:0x02144580
 gSegmentSpacings kind:data(any) addr:0x0214459c
 gSegmentColliderRows kind:data(any) addr:0x021445c4
-@4201 kind:data(any) addr:0x02144620 local
-@4226 kind:data(any) addr:0x02144628 local
-@4223 kind:data(any) addr:0x02144630 local
-@4079 kind:data(any) addr:0x02144638 local
-@4348 kind:data(any) addr:0x02144640 local
-@3873 kind:data(any) addr:0x02144648 local
-@4185 kind:data(any) addr:0x02144650 local
-@4178 kind:data(any) addr:0x02144658 local
-@3778 kind:data(any) addr:0x02144660 local
-@4188 kind:data(any) addr:0x02144668 local
-@4206 kind:data(any) addr:0x02144670 local
-@4082 kind:data(any) addr:0x02144678 local
-@4240 kind:data(any) addr:0x02144680 local
-@3898 kind:data(any) addr:0x02144688 local
-@3957 kind:data(any) addr:0x02144690 local
-@3850 kind:data(any) addr:0x02144698 local
-@3829 kind:data(any) addr:0x021446a0 local
-@3795 kind:data(any) addr:0x021446a8 local
-@3784 kind:data(any) addr:0x021446b0 local
-@4089 kind:data(any) addr:0x021446b8 local
-@4165 kind:data(any) addr:0x021446c0 local
-@4162 kind:data(any) addr:0x021446c8 local
+@4239 kind:data(any) addr:0x02144620 local
+@4264 kind:data(any) addr:0x02144628 local
+@4261 kind:data(any) addr:0x02144630 local
+@4117 kind:data(any) addr:0x02144638 local
+@4386 kind:data(any) addr:0x02144640 local
+@3911 kind:data(any) addr:0x02144648 local
+@4223 kind:data(any) addr:0x02144650 local
+@4216 kind:data(any) addr:0x02144658 local
+@3816 kind:data(any) addr:0x02144660 local
+@4226 kind:data(any) addr:0x02144668 local
+@4244 kind:data(any) addr:0x02144670 local
+@4120 kind:data(any) addr:0x02144678 local
+@4278 kind:data(any) addr:0x02144680 local
+@3936 kind:data(any) addr:0x02144688 local
+@3995 kind:data(any) addr:0x02144690 local
+@3888 kind:data(any) addr:0x02144698 local
+@3867 kind:data(any) addr:0x021446a0 local
+@3833 kind:data(any) addr:0x021446a8 local
+@3822 kind:data(any) addr:0x021446b0 local
+@4127 kind:data(any) addr:0x021446b8 local
+@4203 kind:data(any) addr:0x021446c0 local
+@4200 kind:data(any) addr:0x021446c8 local
 gWigglerRecord kind:data(any) addr:0x021446d0
 _ZTV7Wiggler kind:data(word[69]) addr:0x021446dc

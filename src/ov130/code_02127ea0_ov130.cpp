@@ -1,8 +1,11 @@
-#include "ov130/code_02127ea0_ov130.h"
+#include "ov130/mode_menu_screen.h"
+#include "types.h"
 #include "main/nameplate_screen.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov130/unk_types.h"
-#include "ov130/code_021226e0_ov130.h"
+#include "ov130/sound_engine.h"
+#include "ov130/object_archive_loading.h"
+#include "ov130/mgvs_sound_ids.h"
 
 inline EntryMenuScreen::~EntryMenuScreen() {}
 

@@ -10,7 +10,9 @@
 #include "autoload_3/data_02087660.h"
 #include "autoload_3/data_02087650.h"
 #include "autoload_3/data_020876b0.h"
-#include "autoload_2/code_02045760.h"
+#include "autoload_2/vector_arithmetic.h"
+#include "types.h"
+#include "main/code_020030d8.h"
 #include "code_01ffc968.h"
 #include "main/code_020a0edc.h"
 

@@ -1,7 +1,15 @@
-#include "ov001/code_020ccb1c.h"
+#include "ov001/no_level_fade.h"
+#include "ov001/startup_screen.h"
+#include "ov001/main_bg0_char_data.h"
+#include "ov001/main_bg_palette.h"
+#include "ov001/main_bg0_scr_data.h"
+#include "ov001/sub_bg2_char_data.h"
+#include "ov001/sub_bg_palette.h"
+#include "ov001/sub_bg2_scr_data.h"
+#include "types.h"
+#include "main/code_020046d8.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov001/unk_types.h"
-#include "ov001/no_level_fade.h"
 
 NoLevelFade::NoLevelFade() {
     StartFadeIn(0, 0);

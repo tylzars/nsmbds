@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200b8c8.h"
+
+struct OamSourceEntry;
 
 extern OamSourceEntry gNotUpperPieceEntries[2];
+

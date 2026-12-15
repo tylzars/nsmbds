@@ -1,44 +1,80 @@
 #pragma once
 
 #include "types.h"
-#include "ov129/unk_types.h"
 #include "ov129/entries_and_counters.h"
+#include "ov129/unk_types.h"
 #include "ov129/player_cycle.h"
-#include "ov130/mgvs_sound_ids.h"
-#include "ov127/data_ov127.h"
+#include "code_0206f3bc.h"
+#include "code_02048890.h"
 
 #define MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED 2
+
 #define MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_THEN_END_MESSAGE 3
+
 #define MULTI_DROP_BIN_SCENE_STATE_TIMER_THEN_BLANK_BIN_TILES 4
+
 #define MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE 5
 
 #define MULTI_DROP_STATE_FALL_THROUGH_ROWS 1
+
 #define MULTI_DROP_STATE_SEEK_BIN 2
+
 #define MULTI_DROP_STATE_INTO_BIN 3
+
 #define MULTI_DROP_STATE_HIDDEN_NO_ADVANCE 4
+
 #define MULTI_DROP_STATE_RISE_THEN_START_MOVE 5
 
 #define MULTI_BIN_STATE_JUMP 1
+
 #define MULTI_BIN_STATE_TIMER_THEN_START_COUNT_NUMBER 2
+
 #define MULTI_BIN_STATE_TIMER_THEN_FINISH_STEP 3
+
 #define MULTI_BIN_STATE_CLEAR_ACTIVE 4
 
 #define MULTI_ACTOR_STATE_TIMER 0
+
 #define MULTI_ACTOR_STATE_SEQUENCE_THEN_NEXT_STATE 1
+
 #define MULTI_ACTOR_STATE_CYCLE_THEN_TIMER 2
+
 #define MULTI_ACTOR_STATE_CLEAR_IMAGE_INDEX 3
+
 #define MULTI_ACTOR_STATE_SEQUENCE_AND_UNBLOCK 4
 
 #define MULTI_ACTOR_SEQUENCE_INDEX_SET_ALTERNATING_OFFSET_TIMER 4
+
 #define MULTI_ACTOR_SEQUENCE_INDEX_START_SPINNER_RISE 5
+
 #define MULTI_ACTOR_SEQUENCE_LENGTH 14
+
 #define MULTI_ACTOR_CYCLE_SEQUENCE_MASK 3
+
 #define MULTI_ACTOR_UNBLOCK_SEQUENCE_LENGTH 12
+
 #define MULTI_ACTOR_UNBLOCK_SEQUENCE_LOOP_START 7
 
 #define MULTI_SPINNER_STATE_RISE 1
+
 #define MULTI_SPINNER_STATE_TIMER_THEN_FALL 2
+
 #define MULTI_SPINNER_STATE_FALL 3
+
+struct MultiActor {
+    /* 00 */ u16 mTimer;
+    /* 02 */ u16 mImageShownFrames;
+    /* 04 */ u8 mIsActive;
+    /* 05 */ u8 mState;
+    /* 06 */ u8 mIsShown;
+    /* 07 */ u8 mImageIndex;
+    /* 08 */ u8 mSequenceIndex;
+    /* 09 */ u8 pad_09[0xb];
+};
+
+class MultiDropBinScene;
+
+typedef void (MultiDropBinScene::*MultiDropBinSceneIndexFn)(s32);
 
 struct MultiBin {
     /* 00 */ s32 mPosX;
@@ -58,17 +94,6 @@ struct MultiBin {
     /* 1c */ u8 mImageIndex;
     /* 1d */ u8 mUnk_1d;
     /* 1e */ u8 pad_1e[0x2];
-};
-
-struct MultiActor {
-    /* 00 */ u16 mTimer;
-    /* 02 */ u16 mImageShownFrames;
-    /* 04 */ u8 mIsActive;
-    /* 05 */ u8 mState;
-    /* 06 */ u8 mIsShown;
-    /* 07 */ u8 mImageIndex;
-    /* 08 */ u8 mSequenceIndex;
-    /* 09 */ u8 pad_09[0xb];
 };
 
 struct MultiSpinner {
@@ -133,8 +158,6 @@ struct MultiDrop {
     /* 1d */ u8 pad_1d[0x3];
 };
 
-class MultiDropBinScene;
-typedef void (MultiDropBinScene::*MultiDropBinSceneIndexFn)(s32);
 typedef void (MultiDropBinScene::*MultiDropBinSceneVoidNoArgFn)();
 
 #define PENALTY_REMOVAL_COUNT 2
@@ -288,19 +311,77 @@ public:
 };
 
 extern const u16 gBinMarkerTileByPlayer[];
+
 extern const u8 gMultiActorCycleImages[];
+
 extern const u8 gMultiActorCycleFrameCounts[];
+
 extern const s32 gMultiSpinnerVelocityChoicesX[];
+
 extern const s32 gMultiBinRowY[];
+
 extern const u8 gMultiActorUnblockFrameCounts[];
+
 extern const u8 gMultiActorUnblockImages[];
+
 extern const u8 gMultiActorSequenceImages[];
+
 extern const s32 gMultiSpinnerRowExtent[];
+
 extern const s32 gMultiSpinnerRowY[];
+
 extern const u16 gMultiActorSequenceFrameCounts[];
+
 extern MultiDropBinSceneIndexFn gMultiSpinnerStateAdvanceFuncs[];
+
 extern MultiDropBinSceneIndexFn gMultiBinStateAdvanceFuncs[];
+
 extern MultiDropBinSceneIndexFn gMultiActorStateAdvanceFuncs[];
+
 extern MultiDropBinSceneVoidNoArgFn gMultiGameStateAdvanceFuncs[];
+
 extern MultiDropBinSceneIndexFn gMultiDropStateAdvanceFuncs[];
+
 void StartSoundSeqArcAndSetTrackPan(s32 archiveIndex, s32 index, s32 tracks, s32 pan);
+
+class Process;
+
+struct RingPiece {
+    RingPiece();
+    ~RingPiece();
+
+    /* 00 */ u8 mIsActive;
+    /* 01 */ u8 mIsReleased;
+    /* 02 */ u8 mIsDragged;
+    /* 03 */ u8 mIsTaken;
+    /* 04 */ s32 mPlayerIndex;
+    /* 08 */ PlaneVector mPos;
+    /* 14 */ PlaneVector mVelocity;
+    /* 20 */ PlaneVector mDragTouchPos;
+    /* 2c */ u16 mAngle;
+    /* 2e */ u8 pad_2e[0x2];
+};
+
+class MultiRingPieceScene;
+
+typedef void (MultiRingPieceScene::*MultiRingPieceSceneFn)();
+
+extern const s32 gMultiFallVelocityChoicesX[];
+
+extern const u16 gMultiDropImageFrameCounts[];
+
+extern const s32 gMultiFallRowY[];
+
+extern const s32 gMultiFallRowExtent[];
+
+extern const s32 gMultiSeekRowY[];
+
+extern const s32 gMultiSeekRowExtent[];
+
+extern const s32 gMultiIntoBinRowY[];
+
+extern const s32 gMultiRiseExitRowY[];
+
+extern const s32 gPlayerColumnStartSpacingXByCount[];
+
+Process *CreateMultiDropBinScene(void);

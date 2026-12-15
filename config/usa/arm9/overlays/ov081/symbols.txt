@@ -60,27 +60,27 @@ gPakkunNodePositionOffset kind:data(any) addr:0x0217b674
 gPakkunColliderNodeOffset kind:data(any) addr:0x0217b680
 gPakkunBoundsRecord kind:data(any) addr:0x0217b68c
 gPakkunColliderParams kind:data(any) addr:0x0217b698
-@3848 kind:data(any) addr:0x0217b6c0 local
-@3720 kind:data(any) addr:0x0217b6c8 local
-@3874 kind:data(any) addr:0x0217b6d0 local
-@3892 kind:data(any) addr:0x0217b6d8 local
-@3885 kind:data(any) addr:0x0217b6e0 local
-@3855 kind:data(any) addr:0x0217b6e8 local
-@3843 kind:data(any) addr:0x0217b6f0 local
-@3799 kind:data(any) addr:0x0217b6f8 local
-@3862 kind:data(any) addr:0x0217b700 local
+@3886 kind:data(any) addr:0x0217b6c0 local
+@3758 kind:data(any) addr:0x0217b6c8 local
+@3912 kind:data(any) addr:0x0217b6d0 local
+@3930 kind:data(any) addr:0x0217b6d8 local
+@3923 kind:data(any) addr:0x0217b6e0 local
+@3893 kind:data(any) addr:0x0217b6e8 local
+@3881 kind:data(any) addr:0x0217b6f0 local
+@3837 kind:data(any) addr:0x0217b6f8 local
+@3900 kind:data(any) addr:0x0217b700 local
 gKindRecord100 kind:data(any) addr:0x0217b708 ambiguous
 gKindRecord99 kind:data(any) addr:0x0217b714 ambiguous
-@3917 kind:data(any) addr:0x0217b834 local
-@3894 kind:data(any) addr:0x0217b83c local
-@3887 kind:data(any) addr:0x0217b844 local
-@3880 kind:data(any) addr:0x0217b84c local
-@3906 kind:data(any) addr:0x0217b854 local
-@3924 kind:data(any) addr:0x0217b85c local
-@3875 kind:data(any) addr:0x0217b864 local
-@3828 kind:data(any) addr:0x0217b86c local
-@3789 kind:data(any) addr:0x0217b874 local
-@3765 kind:data(any) addr:0x0217b87c local
+@3955 kind:data(any) addr:0x0217b834 local
+@3932 kind:data(any) addr:0x0217b83c local
+@3925 kind:data(any) addr:0x0217b844 local
+@3918 kind:data(any) addr:0x0217b84c local
+@3944 kind:data(any) addr:0x0217b854 local
+@3962 kind:data(any) addr:0x0217b85c local
+@3913 kind:data(any) addr:0x0217b864 local
+@3866 kind:data(any) addr:0x0217b86c local
+@3827 kind:data(any) addr:0x0217b874 local
+@3803 kind:data(any) addr:0x0217b87c local
 gSmallPakkunRecord kind:data(any) addr:0x0217b884 ambiguous
 gLargePakkunRecord kind:data(any) addr:0x0217b890 ambiguous
 _ZTV16PakkunWithBubble kind:data(word[69]) addr:0x0217b720

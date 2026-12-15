@@ -14,7 +14,7 @@
 #include "types.h"
 #include "ov011/data_ov011.h"
 #include "main/code_02025a44.h"
-#include "autoload_2/code_02045760.h"
+#include "autoload_2/vector_arithmetic.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02006b64.h"
 #include "main/code_02009560.h"

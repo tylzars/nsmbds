@@ -1,5 +1,11 @@
 #include "ov127/data_ov127.h"
-#include "ov130/code_02124a70_ov130.h"
+#include "ov130/model_render_default_scale.h"
+#include "types.h"
+#include "main/code_020030d8.h"
+#include "main/code_02018fb8.h"
+#include "main/code_0201fe74.h"
+#include "code_02057b94.h"
+#include "code_0205339c.h"
 
 FrameSequenceRow gDropperSequence0Rows = {gDropperFirstRowEntries, 4, 0};
 FrameSequenceRow gDropperSequence2Rows = {gDropperSequence2Row0Entries, 4, 0};

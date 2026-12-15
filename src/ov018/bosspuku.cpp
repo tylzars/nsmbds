@@ -16,7 +16,6 @@
 #include "ov011/unk_types.h"
 #include "types.h"
 #include "ov011/data_ov011.h"
-#include "ov018/code_021313b8_ov018.h"
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/code_02025a44.h"

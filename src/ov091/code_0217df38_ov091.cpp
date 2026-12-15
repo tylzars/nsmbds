@@ -8,7 +8,8 @@
 #include "code_01ff9010.h"
 #include "ov091/unk_types.h"
 #include "autoload_2/process_create_delete.h"
-#include "ov091/code_0217df38_ov091.h"
+#include "ov091/sine_wave_surface.h"
+#include "types.h"
 
 inline WaveSurface::~WaveSurface() {}
 

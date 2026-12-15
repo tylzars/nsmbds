@@ -4,7 +4,12 @@
 #include "ov127/floater.h"
 #include "main/file_slot.h"
 #include "main/code_020a0edc.h"
-#include "ov130/code_02124a70_ov130.h"
+#include "ov130/model_render_default_scale.h"
+#include "main/code_020030d8.h"
+#include "main/code_02018fb8.h"
+#include "main/code_0201fe74.h"
+#include "code_02057b94.h"
+#include "code_0205339c.h"
 
 class Character;
 typedef void (Character::*CharacterFn)();

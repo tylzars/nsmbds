@@ -1,5 +1,16 @@
 #include "ov129/data_ov129.h"
-#include "ov129/code_020fb814_ov129.h"
+#include "ov129/board_non_highest_piece_images.h"
+#include "ov129/multi_grid_scene.h"
+#include "types.h"
+#include "ov129/board_scene.h"
+#include "ov129/board_scene_sequence_images.h"
+#include "ov129/board_elimination_drop_queue_images.h"
+#include "ov129/board_tile_sequence_tables.h"
+#include "ov129/board_frame_sequence_entries.h"
+#include "ov129/board_placed_cell_marker_images.h"
+#include "ov129/board_piece_kind_images.h"
+#include "ov129/board_hint_marker_image.h"
+#include "ov129/board_queue_piece_images_by_kind.h"
 
 FrameSequenceTable gNonHighestPieceImage = {gNonHighestPieceImageRows, 6};
 s32 gNonHighestPieceImageRow0Entries[2] = {0x41f800f8, -0xbfaa};

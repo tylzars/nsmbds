@@ -1,11 +1,33 @@
 #pragma once
 
 #include "types.h"
-#include "ov129/unk_types.h"
-#include "ov129/player_cycle.h"
-#include "ov129/pen_markers.h"
+#include "ov127/dealer.h"
 #include "ov129/entries_and_counters.h"
-#include "ov127/code_0209dcac_ov127.h"
+#include "ov129/unk_types.h"
+#include "ov129/pen_markers.h"
+#include "ov129/player_cycle.h"
+#include "code_0206f3bc.h"
+#include "code_02048890.h"
+#include "code_02097ed8.h"
+#include "code_02072498.h"
+
+#define MULTI_PAIR_CARD_STATE_TO_SLOT 0
+
+#define MULTI_PAIR_CARD_STATE_WAIT 1
+
+#define MULTI_PAIR_CARD_STATE_UNTIL_PRESSED 2
+
+#define MULTI_PAIR_CARD_STATE_OPEN_THEN_HIDE_MARKERS 3
+
+#define MULTI_PAIR_CARD_STATE_OPEN_FINISHED 4
+
+#define MULTI_PAIR_CARD_STATE_SLIDE_OFF 6
+
+#define MULTI_PAIR_CARD_IMAGE_FULLY_OPEN 4
+
+class MultiPairScene;
+
+typedef void (MultiPairScene::*MultiPairSceneIndexFn)(s32);
 
 struct MultiPairCard {
     /* 00 */ s32 mPosX;
@@ -35,30 +57,32 @@ struct Unk020ead90B {
     /* 13 */ u8 pad_13[0x1];
 };
 
-#define MULTI_PAIR_CARD_STATE_TO_SLOT 0
-#define MULTI_PAIR_CARD_STATE_WAIT 1
-#define MULTI_PAIR_CARD_STATE_UNTIL_PRESSED 2
-#define MULTI_PAIR_CARD_STATE_OPEN_THEN_HIDE_MARKERS 3
-#define MULTI_PAIR_CARD_STATE_OPEN_FINISHED 4
-#define MULTI_PAIR_CARD_STATE_SLIDE_OFF 6
-#define MULTI_PAIR_CARD_IMAGE_FULLY_OPEN 4
-
-class MultiPairScene;
-typedef void (MultiPairScene::*MultiPairSceneIndexFn)(s32);
 typedef void (MultiPairScene::*MultiPairSceneVoidNoArgFn)();
 
 extern MultiPairSceneIndexFn gMultiPairCardStateAdvanceFuncs[];
+
 extern MultiPairSceneVoidNoArgFn gMultiPairResultStepAdvanceFuncs[];
+
 extern MultiPairSceneVoidNoArgFn gMultiPairStateAdvanceFuncs[];
+
 extern MultiPairSceneVoidNoArgFn gMultiPairDealStepAdvanceFuncs[];
+
 extern void *gMultiCardImages[];
+
 extern const s32 gMultiThirdRowEndCounts[];
+
 extern const s32 gMultiFourthRowEndCounts[];
+
 extern const s32 gMultiFirstRowEndCounts[];
+
 extern const s32 gMultiSecondRowEndCounts[];
+
 extern const s32 gMultiSlideRowLengths[];
+
 extern u16 gMultiCardImageShownFrames[];
+
 extern u16 *gMultiCardSlotTables[];
+
 extern u16 gMultiCardImageIndices[];
 
 class MultiPairScene : public MultiSingleCameraScene {
@@ -129,3 +153,7 @@ public:
     /* 10a0 */ u8 mTier;
     /* 10a1 */ u8 mCurrentPlayer;
 };
+
+class Process;
+
+Process *CreateMultiPairScene(void);

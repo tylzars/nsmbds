@@ -2,7 +2,8 @@
 #include "ov129/unk_types.h"
 #include "autoload_2/sine_table.h"
 #include "ov129/data_ov129.h"
-#include "ov129/code_020b9e04_ov129.h"
+#include "ov129/multi_scene_state_machine.h"
+#include "types.h"
 #include "main/code_02025f50.h"
 #include "main/code_02010094.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
@@ -23,7 +24,9 @@
 #include "code_02061ac4.h"
 #include "code_0206320c.h"
 #include "code_02067258.h"
-#include "ov130/code_021226e0_ov130.h"
+#include "ov130/sound_engine.h"
+#include "ov130/object_archive_loading.h"
+#include "ov130/mgvs_sound_ids.h"
 
 static inline s32 LookupLevelNumber(s32 level) {
     s32 result = 3;

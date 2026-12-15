@@ -2,39 +2,67 @@
 
 #include "types.h"
 #include "ov128/unk_types.h"
-#include "ov127/code_0209dcac_ov127.h"
+#include "code_0206f3bc.h"
 
 #define PAIR_STATE_DEAL_STEP_AND_CARDS 1
+
 #define PAIR_STATE_CARDS_AND_RESOLVE_PAIR 2
+
 #define PAIR_STATE_RESULT_STEP 3
+
 #define PAIR_STATE_CARDS_AND_TIMER 4
 
 #define PAIR_DEAL_STEP_FIRST_ROW 1
+
 #define PAIR_DEAL_STEP_SECOND_ROW 2
+
 #define PAIR_DEAL_STEP_THIRD_ROW 3
+
 #define PAIR_DEAL_STEP_FOURTH_ROW 4
+
 #define PAIR_DEAL_STEP_OPEN_REVEAL_CARDS 5
+
 #define PAIR_DEAL_STEP_CLOSE_REVEAL_CARDS 6
+
 #define PAIR_DEAL_STEP_CARDS_BACK_TO_SLOT 7
+
 #define PAIR_DEAL_STEP_ENTER_MATCH_STATE_WHEN_CARDS_AT_SLOT 8
 
 #define PAIR_RESULT_STEP_TIMER_THEN_CHANGE_TALLY 0
+
 #define PAIR_RESULT_STEP_TIMER_THEN_START_ADD_AMOUNT 1
+
 #define PAIR_RESULT_STEP_OPEN_REMAINING_CARDS_AND_SHOW_PROMPT 2
+
 #define PAIR_RESULT_STEP_UNTIL_TOUCH_THEN_END 3
 
 #define PAIR_CARD_IMAGE_FULLY_OPEN 4
+
 #define PAIR_CARD_STATE_TO_SLOT 0
+
 #define PAIR_CARD_STATE_IDLE 1
+
 #define PAIR_CARD_STATE_UNTIL_PRESSED 2
+
 #define PAIR_CARD_STATE_OPEN 3
+
 #define PAIR_CARD_STATE_OPENED_IDLE 4
+
 #define PAIR_CARD_STATE_CLOSE 5
+
 #define PAIR_CARD_STATE_SLIDE_OFF 6
 
 #define PAIR_MISTAKE_ICON_STATE_WAIT 0
+
 #define PAIR_MISTAKE_ICON_STATE_FLY 1
+
 #define PAIR_MISTAKE_ICON_STATE_IDLE 2
+
+class PairScene;
+
+struct KindTableRecord;
+
+typedef void (PairScene::*PairSceneIndexFn)(s32);
 
 struct PairCard {
     /* 00 */ s32 mPosX;
@@ -64,25 +92,36 @@ struct MistakeIcon {
     /* 13 */ u8 pad_13[0x1];
 };
 
-class PairScene;
-struct KindTableRecord;
-typedef void (PairScene::*PairSceneIndexFn)(s32);
 extern PairSceneIndexFn gPairCardStateAdvanceFuncs[];
+
 extern PairSceneIndexFn gPairIconStateAdvanceFuncs[];
+
 extern u16 gCardImageIndices[];
+
 extern void *gPairCardImageEntryLists[];
+
 extern u16 gCardImageShownFrames[];
+
 extern u16 *gCardSlotTables[];
+
 extern u16 gCardSlotsEight[];
+
 extern u16 gCardSlotsTwelve[];
+
 extern u16 gCardSlotsSixteen[];
+
 extern u16 gCardSlotsTwenty[];
+
 extern s32 gPairSceneArchiveSlots[];
 
 typedef void (PairScene::*PairSceneVoidNoArgFn)();
+
 extern PairSceneVoidNoArgFn gPairResultStepAdvanceFuncs[];
+
 extern PairSceneVoidNoArgFn gPairStateAdvanceFuncs[];
+
 extern PairSceneVoidNoArgFn gPairDealStepAdvanceFuncs[];
+
 extern KindTableRecord gPairSceneRecord;
 
 class PairScene : public CameraScene {
@@ -177,3 +216,9 @@ public:
     /* 33b4 */ u8 mHasOpened;
     /* 33b5 */ u8 pad_33b5[0x3];
 };
+
+class Process;
+
+class PairScene;
+
+Process *CreatePairScene(void);

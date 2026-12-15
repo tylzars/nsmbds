@@ -1,17 +1,21 @@
 #pragma once
 
 #include "types.h"
-#include "ov127/code_020a4f6c_ov127.h"
+#include "ov127/mic_sampling.h"
+#include "main/file_slot.h"
 #include "ov127/unk_types.h"
 #include "ov127/dealer.h"
 #include "main/code_02010c18.h"
 #include "main/code_02022a50.h"
 #include "code_0204430c.h"
-#include "main/file_slot.h"
 #include "main/code_020a0edc.h"
 #include "code_0204baf0.h"
-#include "ov130/code_02124a70_ov130.h"
+#include "ov130/model_render_default_scale.h"
 #include "main/code_020030d8.h"
+#include "main/code_02018fb8.h"
+#include "main/code_0201fe74.h"
+#include "code_02057b94.h"
+#include "code_0205339c.h"
 #include "ov130/mgvs_sound_ids.h"
 #include "ov127/data_ov127.h"
 
@@ -49,7 +53,7 @@ extern LiveScene *gLiveScene;
 class LivePool;
 extern LivePool *gLivePool;
 
-#include "ov130/code_02123944_ov130.h"
+#include "ov130/animation_file.h"
 
 extern AnimationFile gCharacterJumpAnmFile;
 extern ModelFile gModelFileForFirstPlayer;

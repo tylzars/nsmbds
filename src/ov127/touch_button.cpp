@@ -1,6 +1,7 @@
 #include "autoload_2/sine_table.h"
-#include "ov127/code_0209c96c_ov127.h"
+#include "ov127/touch_button.h"
 #include "types.h"
+#include "main/code_020030d8.h"
 #include "ov127/matrix_entry.h"
 #include "main/code_02007f70.h"
 #include "main/code_02010094.h"

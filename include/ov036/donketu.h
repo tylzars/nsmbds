@@ -1,17 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "ov010/course_camera.h"
-#include "ov010/model_object.h"
 #include "ov010/animated_model_object.h"
-#include "ov010/bulge_curve_strip.h"
-#include "ov010/transient.h"
-#include "ov010/unk_types.h"
-#include "ov000/reactive_object.h"
-#include "main/code_02018fb8.h"
-#include "main/code_020030d8.h"
-#include "autoload_2/process_create_delete.h"
-#include "ov000/unk_types.h"
+
+struct TileBoundsRecord;
 
 struct ProcessKindRecord;
 
@@ -74,20 +66,41 @@ public:
 };
 
 extern const s32 gDonketuAccelTargetXByFacing[2];
+
 extern const s32 gDonketuMoveVelocityXByFacing[2];
+
 extern const s32 gDonketuSpeedPerCallBySurfaceFlag[2];
+
 extern const TileBoundsRecord gDonketuTopBounds;
+
 extern const TileBoundsRecord gDonketuSideBounds;
+
 extern const ColliderParams gDonketuColliderParams;
+
 extern DonketuFn gDonketuInitialFuncEntry;
+
 extern DonketuFn gDonketuDefaultFuncEntry;
+
 extern DonketuFn gUnreadRemoveColliderRotateXThenEnd;
+
 extern DonketuFn gDonketuTimerThenEnterFuncEntry;
+
 extern DonketuFn gDonketuSlideUntilZeroFuncEntry;
+
 extern DonketuFn gDonketuFlipFacingAndBoxFuncEntry;
+
 extern DonketuFn gDonketuApproachZeroVelocityXFuncEntry;
+
 extern DonketuFn gDonketuAccelerateInFacingFuncEntry;
+
 extern DonketuFn gDonketuJumpUntilGroundFuncEntry;
+
 extern DonketuFn gDonketuHandler;
 
 extern ProcessKindRecord gDonketuRecord;
+
+class Process;
+
+BOOL LoadDonketuFiles();
+
+Process *CreateDonketu();

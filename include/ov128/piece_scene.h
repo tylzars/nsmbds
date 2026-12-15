@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov128/unk_types.h"
-#include "ov127/code_0209dcac_ov127.h"
+#include "code_0206f3bc.h"
 
 extern s32 gKindCountsRemaining[];
 
@@ -30,8 +30,19 @@ public:
 };
 
 void AdvancePiecesAndRemovePair(void);
+
 void StartAllPiecesMoveOffLeft(void);
+
 u8 ComputeWeightedKindAndLowerCount(void);
+
 BOOL IsEveryPieceReady(void);
+
 BOOL IsAnyPieceBusy(void);
+
 BOOL DoesAnyPiecePairMatch(void);
+
+class Process;
+
+void InitPiecesUntilPairExists(Piece *pieces);
+
+Process *CreatePieceScene(void);
