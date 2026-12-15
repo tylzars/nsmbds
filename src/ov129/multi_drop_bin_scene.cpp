@@ -223,7 +223,7 @@ void MultiDropBinScene::ResetForStartCode(s32 startCode) {
     InitBins();
     InitActor();
     InitSpinner();
-    mState = MULTI_DROP_BIN_SCENE_STATE_NOP;
+    mState = MULTI_DROP_BIN_STATE_NOP;
 }
 
 void MultiDropBinScene::NopHandler() {}
@@ -245,7 +245,7 @@ void MultiDropBinScene::AdvanceDropsBinsUntilAllTouched() {
     }
     AdvanceBins();
     AdvanceBinPuffs();
-    if (mState == MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_THEN_END_MESSAGE) {
+    if (mState == MULTI_DROP_BIN_STATE_END_MESSAGE) {
         return;
     }
     s32 filledBinsRemaining = 0;
@@ -260,7 +260,7 @@ void MultiDropBinScene::AdvanceDropsBinsUntilAllTouched() {
     if (filledBinsRemaining != 0) {
         return;
     }
-    mState = MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_THEN_END_MESSAGE;
+    mState = MULTI_DROP_BIN_STATE_END_MESSAGE;
     mCounterGroup.StopEntryBlinking(-1);
     ClearButtons();
     mEndTimer = 48;
@@ -318,7 +318,7 @@ void MultiDropBinScene::AdvanceDropsBinsThenEndMessage() {
         mTimer = 0;
     } else {
         mTimer = 112;
-        mState = MULTI_DROP_BIN_SCENE_STATE_TIMER_THEN_BLANK_BIN_TILES;
+        mState = MULTI_DROP_BIN_STATE_BLANK_BIN_TILES;
         mCounterGroup.StartOffsetMove(786432);
     }
 }
@@ -332,7 +332,7 @@ void MultiDropBinScene::AdvanceTimerThenBlankBinTiles() {
         return;
     }
     mTimer = 1;
-    mState = MULTI_DROP_BIN_SCENE_STATE_RANK_MESSAGE;
+    mState = MULTI_DROP_BIN_STATE_RANK_MESSAGE;
     for (s32 i = 0; i < 24; i++) {
         if (mBins[i].mIsActive != 0) {
             mBins[i].mImageIndex = 9;
@@ -399,7 +399,7 @@ void MultiDropBinScene::ResetAllRecords() {
     }
     mAreDropsInitialized = 0;
     mDropKind = 0;
-    mState = MULTI_DROP_BIN_SCENE_STATE_NOP;
+    mState = MULTI_DROP_BIN_STATE_NOP;
     mTimer = 0;
     mIsActorCycleBlocked = 0;
     ResetActorFlags();
@@ -471,7 +471,7 @@ void MultiDropBinScene::AdvanceDropsThenAllowTouch() {
     if (movingDropCount != 0) {
         return;
     }
-    mState = MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED;
+    mState = MULTI_DROP_BIN_STATE_UNTIL_ALL_TOUCHED;
     StartSound2(NCS_SE_MGM_C_CHANGE);
     mCounterGroup.StartEntryBlinking(mCurrentPlayer);
     OpenButton(mCurrentPlayer + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 80, 0, -1, 4);
@@ -663,7 +663,7 @@ void MultiDropBinScene::AdvanceDropRiseThenStartMove(s32 dropIndex) {
 }
 
 void MultiDropBinScene::DrawDrops() {
-    if (mState == MULTI_DROP_BIN_SCENE_STATE_RANK_MESSAGE && mTimer == 0) {
+    if (mState == MULTI_DROP_BIN_STATE_RANK_MESSAGE && mTimer == 0) {
         return;
     }
     for (s32 i = 0; i < 40; i++) {
@@ -761,7 +761,7 @@ void MultiDropBinScene::AdvanceBinImageAndHandleTouch(s32 binIndex) {
             WriteBinTiles(binIndex);
         }
     }
-    if (mState != MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED) {
+    if (mState != MULTI_DROP_BIN_STATE_UNTIL_ALL_TOUCHED) {
         return;
     }
     if (mStep != MULTI_DROP_BIN_STEP_WAIT_FOR_TOUCH) {
@@ -828,7 +828,7 @@ void MultiDropBinScene::AdvanceBinJump(s32 binIndex) {
     AddToCounterIfLive(mBins[binIndex].mPlayerIndex, 1);
     StartActorCycleUnlessBlocked();
     if (mBins[binIndex].mDropCount == mBins[binIndex].mReleasedCount) {
-        mBins[binIndex].mState = MULTI_BIN_STATE_TIMER_THEN_START_COUNT_NUMBER;
+        mBins[binIndex].mState = MULTI_BIN_STATE_TIMER_THEN_COUNT_NUMBER;
         mBins[binIndex].mTimer = 16;
         mStep = MULTI_DROP_BIN_STEP_NEXT_PLAYER;
     } else {
@@ -863,17 +863,17 @@ void MultiDropBinScene::ClearBinActive(s32 binIndex) {
 }
 
 void MultiDropBinScene::DrawBinsAndCounts() {
-    if (mState == MULTI_DROP_BIN_SCENE_STATE_RANK_MESSAGE && mTimer == 0) {
+    if (mState == MULTI_DROP_BIN_STATE_RANK_MESSAGE && mTimer == 0) {
         return;
     }
     for (s32 i = 0; i < 24; i++) {
         s32 drawLeft = mBins[i].mPosX >> 12;
         s32 drawTop = mBins[i].mPosY >> 12;
-        s32 drawArg = (mState == MULTI_DROP_BIN_SCENE_STATE_RANK_MESSAGE) ? (1) : (0);
+        s32 drawArg = (mState == MULTI_DROP_BIN_STATE_RANK_MESSAGE) ? (1) : (0);
         if (mBins[i].mState == MULTI_BIN_STATE_CLEAR_ACTIVE) {
             drawArg = 1;
         }
-        if (mState != MULTI_DROP_BIN_SCENE_STATE_RANK_MESSAGE) {
+        if (mState != MULTI_DROP_BIN_STATE_RANK_MESSAGE) {
             if (mBins[i].mIsShown != 0) {
                 DrawEntriesOnBoth(gDropBinClearEntryTable[0], drawLeft, drawTop, -1, drawArg);
             }
@@ -943,7 +943,7 @@ void MultiDropBinScene::AdvanceCountNumbers() {
 }
 
 void MultiDropBinScene::DrawCountNumbers() {
-    if (mState == MULTI_DROP_BIN_SCENE_STATE_RANK_MESSAGE && mTimer == 0) {
+    if (mState == MULTI_DROP_BIN_STATE_RANK_MESSAGE && mTimer == 0) {
         return;
     }
     for (s32 i = 0; i < 24; i++) {
@@ -955,7 +955,7 @@ void MultiDropBinScene::DrawCountNumbers() {
 }
 
 void MultiDropBinScene::DrawAlternatingEntryNearEnd() {
-    if (mState != MULTI_DROP_BIN_SCENE_STATE_RANK_MESSAGE) {
+    if (mState != MULTI_DROP_BIN_STATE_RANK_MESSAGE) {
         return;
     }
     if (mTimer > 128) {
@@ -1003,7 +1003,7 @@ void MultiDropBinScene::AdvanceActorTimer(s32 actorIndex) {
         }
         return;
     }
-    mActors[actorIndex].mState = MULTI_ACTOR_STATE_SEQUENCE_THEN_NEXT_STATE;
+    mActors[actorIndex].mState = MULTI_ACTOR_STATE_SEQUENCE_THEN_CYCLE;
     mActors[actorIndex].mImageShownFrames = 0;
 }
 
@@ -1014,10 +1014,10 @@ void MultiDropBinScene::AdvanceActorSequenceThenNextState(s32 actorIndex) {
     }
     mActors[actorIndex].mImageShownFrames = 0;
     mActors[actorIndex].mSequenceIndex++;
-    if (mActors[actorIndex].mSequenceIndex == MULTI_ACTOR_SEQUENCE_INDEX_SET_ALTERNATING_OFFSET_TIMER) {
+    if (mActors[actorIndex].mSequenceIndex == MULTI_ACTOR_SEQUENCE_INDEX_OFFSET_TIMER) {
         mAlternatingOffsetTimer = 64;
     }
-    if (mActors[actorIndex].mSequenceIndex == MULTI_ACTOR_SEQUENCE_INDEX_START_SPINNER_RISE) {
+    if (mActors[actorIndex].mSequenceIndex == MULTI_ACTOR_SEQUENCE_INDEX_SPINNER_RISE) {
         StartSpinnerRise();
         StartSound2(NCS_SE_MGT_COIN_WARIO_PUNCH);
     }
@@ -1040,7 +1040,7 @@ void MultiDropBinScene::AdvanceActorCycleThenTimer(s32 actorIndex) {
         mActors[actorIndex].mSequenceIndex &= MULTI_ACTOR_CYCLE_SEQUENCE_MASK;
     }
     mActors[actorIndex].mImageIndex = gMultiActorCycleImages[mActors[actorIndex].mSequenceIndex];
-    if (mState >= MULTI_DROP_BIN_SCENE_STATE_TIMER_THEN_BLANK_BIN_TILES) {
+    if (mState >= MULTI_DROP_BIN_STATE_BLANK_BIN_TILES) {
         return;
     }
     if (mActors[actorIndex].mTimer != 0) {
@@ -1065,7 +1065,7 @@ void MultiDropBinScene::AdvanceActorSequenceAndUnblock(s32 actorIndex) {
     mActors[actorIndex].mImageShownFrames = 0;
     mActors[actorIndex].mSequenceIndex++;
     if (mActors[actorIndex].mSequenceIndex >= MULTI_ACTOR_UNBLOCK_SEQUENCE_LENGTH) {
-        if (mState == MULTI_DROP_BIN_SCENE_STATE_RANK_MESSAGE) {
+        if (mState == MULTI_DROP_BIN_STATE_RANK_MESSAGE) {
             mActors[actorIndex].mSequenceIndex = MULTI_ACTOR_UNBLOCK_SEQUENCE_LOOP_START;
             return;
         }
@@ -1333,7 +1333,7 @@ void MultiDropBinScene::AdvanceButtons() {
         if (mButtons[i].mIsEnabled != 0) {
             if (mButtons[i].mIsTouched == 0) {
                 if (mButtons[i].mIsEnabled != 0 && mCurrentPlayer == i &&
-                    mState == MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED && mStep == MULTI_DROP_BIN_STEP_WAIT_FOR_TOUCH) {
+                    mState == MULTI_DROP_BIN_STATE_UNTIL_ALL_TOUCHED && mStep == MULTI_DROP_BIN_STEP_WAIT_FOR_TOUCH) {
                     BOOL isPressed = FALSE;
                     if (gTouchRecords[mCurrentPlayer].mDown != 0 && gTouchRecords[mCurrentPlayer].mDownChanged != 0) {
                         isPressed = TRUE;
@@ -1399,7 +1399,7 @@ void MultiDropBinScene::ResetCurrentPlayer() {
 }
 
 void MultiDropBinScene::AdvanceNextPlayerAfterStepFrames() {
-    if (mState != MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED) {
+    if (mState != MULTI_DROP_BIN_STATE_UNTIL_ALL_TOUCHED) {
         return;
     }
     if (mStep == MULTI_DROP_BIN_STEP_TOUCHED_UNTIL_DONE) {

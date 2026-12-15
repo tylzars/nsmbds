@@ -270,23 +270,23 @@ s32 BoardScene::AdvanceOnExecute() {
         }
     }
     switch (mBannerState) {
-        case BOARD_SCENE_BANNER_STATE_MOVE_TO_HOLD_POSITION:
+        case BOARD_BANNER_STATE_MOVE_TO_HOLD:
             mBannerPosX -= 8;
             if (mBannerPosX <= 128) {
-                mBannerState = BOARD_SCENE_BANNER_STATE_HOLD_UNTIL_TIMER_END;
+                mBannerState = BOARD_BANNER_STATE_HOLD_UNTIL_TIMER_END;
                 mBannerTimer = 90;
             }
             break;
-        case BOARD_SCENE_BANNER_STATE_HOLD_UNTIL_TIMER_END:
+        case BOARD_BANNER_STATE_HOLD_UNTIL_TIMER_END:
             mBannerTimer--;
             if (mBannerTimer <= 0) {
-                mBannerState = BOARD_SCENE_BANNER_STATE_MOVE_OFF;
+                mBannerState = BOARD_BANNER_STATE_MOVE_OFF;
             }
             break;
-        case BOARD_SCENE_BANNER_STATE_MOVE_OFF:
+        case BOARD_BANNER_STATE_MOVE_OFF:
             mBannerPosX -= 8;
             if (mBannerPosX <= -128) {
-                mBannerState = BOARD_SCENE_BANNER_STATE_AFTER_MOVE_OFF;
+                mBannerState = BOARD_BANNER_STATE_AFTER_MOVE_OFF;
             }
             break;
     }
@@ -294,8 +294,8 @@ s32 BoardScene::AdvanceOnExecute() {
 }
 
 s32 BoardScene::DrawObject() {
-    if (mBannerState >= BOARD_SCENE_BANNER_STATE_MOVE_TO_HOLD_POSITION &&
-        mBannerState <= BOARD_SCENE_BANNER_STATE_MOVE_OFF) {
+    if (mBannerState >= BOARD_BANNER_STATE_MOVE_TO_HOLD &&
+        mBannerState <= BOARD_BANNER_STATE_MOVE_OFF) {
         AddOamEntriesToSecondListEx(gBannerImage, mBannerPosX, 96, -1, 0);
     }
     if (mEliminationTimer > 0) {
@@ -972,7 +972,7 @@ void BoardScene::StartNextPlayer() {
         mNextPlayerTimer = 5;
     }
     if (mCurrentPlayer == gOwnParticipantIndex && mBannerState == 1) {
-        mBannerState = BOARD_SCENE_BANNER_STATE_MOVE_TO_HOLD_POSITION;
+        mBannerState = BOARD_BANNER_STATE_MOVE_TO_HOLD;
         mBannerPosX = 384;
         mBannerTimer = 0;
         StartSound2(NCS_SE_VS_REV_BLACKBOMB);

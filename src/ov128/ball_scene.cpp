@@ -108,7 +108,7 @@ void BallScene::ResetDrifters() {
         mDrifters[i].mIsActive = 0;
         mDrifters[i].mState = DRIFTER_STATE_TO_RANDOM_STATE;
         mDrifters[i].mHorizontalStep = DRIFTER_HORIZONTAL_STEP_PAUSE;
-        mDrifters[i].mVerticalStep = DRIFTER_VERTICAL_STEP_TO_RANDOM_TARGET;
+        mDrifters[i].mVerticalStep = DRIFTER_VERTICAL_STEP_PICK_TARGET;
         mDrifters[i].mIsVisible = 0;
         mDrifters[i].mFirstImage = 0;
         mDrifters[i].mSecondImage = 1;
@@ -143,7 +143,7 @@ void BallScene::AdvanceDrifters() {
                 mDrifters[i].mPosY = mScrollPos.mY - 0x8000;
                 mDrifters[i].mHorizontalStep = DRIFTER_HORIZONTAL_STEP_PAUSE;
                 mDrifters[i].mState = DRIFTER_STATE_TO_RANDOM_STATE;
-                mDrifters[i].mVerticalStep = DRIFTER_VERTICAL_STEP_TO_RANDOM_TARGET;
+                mDrifters[i].mVerticalStep = DRIFTER_VERTICAL_STEP_PICK_TARGET;
             }
         }
     }
@@ -375,7 +375,7 @@ void BallScene::AdvanceVerticalToTarget(s32 drifterIndex) {
             mDrifters[drifterIndex].mVerticalRemaining = 0;
         }
     } else {
-        mDrifters[drifterIndex].mVerticalStep = DRIFTER_VERTICAL_STEP_REMAINING_THEN_LOWER;
+        mDrifters[drifterIndex].mVerticalStep = DRIFTER_VERTICAL_STEP_LOWER;
         mDrifters[drifterIndex].mVerticalRemaining =
             (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) + 32);
     }
@@ -393,7 +393,7 @@ void BallScene::AdvanceVerticalRemainingThenLower(s32 drifterIndex) {
             mDrifters[drifterIndex].mVelocityY = 256;
         }
     } else {
-        mDrifters[drifterIndex].mVerticalStep = DRIFTER_VERTICAL_STEP_TO_RANDOM_TARGET;
+        mDrifters[drifterIndex].mVerticalStep = DRIFTER_VERTICAL_STEP_PICK_TARGET;
     }
 }
 
@@ -1084,41 +1084,41 @@ void BallScene::ResetMapPiecesAndDecor() {
                 break;
         }
         for (s32 j = 0; j < leftWall; j++) {
-            mTileKinds[j][i] = TILE_KIND_SOLID_FULL;
+            mTileKinds[j][i] = TILE_SOLID_FULL;
         }
         switch (leftSlope) {
             case BALL_SCENE_WALL_SLOPE_NONE:
-                mTileKinds[leftWall][i] = TILE_KIND_SOLID_LEFT_HALF;
-                mTileKinds[leftWall + 1][i] = TILE_KIND_EMPTY;
+                mTileKinds[leftWall][i] = TILE_SOLID_LEFT_HALF;
+                mTileKinds[leftWall + 1][i] = TILE_EMPTY;
                 break;
             case BALL_SCENE_WALL_SLOPE_NARROWS:
-                mTileKinds[leftWall][i] = TILE_KIND_SOLID_ALL_BUT_BOTTOM_RIGHT_TRIANGLE;
-                mTileKinds[leftWall + 1][i] = TILE_KIND_SOLID_TOP_LEFT_TRIANGLE;
+                mTileKinds[leftWall][i] = TILE_SOLID_NOT_BOTTOM_RIGHT;
+                mTileKinds[leftWall + 1][i] = TILE_SOLID_TOP_LEFT;
                 break;
             case BALL_SCENE_WALL_SLOPE_WIDENS:
-                mTileKinds[leftWall][i] = TILE_KIND_SOLID_ALL_BUT_TOP_RIGHT_TRIANGLE;
-                mTileKinds[leftWall + 1][i] = TILE_KIND_SOLID_BOTTOM_LEFT_TRIANGLE;
+                mTileKinds[leftWall][i] = TILE_SOLID_NOT_TOP_RIGHT;
+                mTileKinds[leftWall + 1][i] = TILE_SOLID_BOTTOM_LEFT;
                 break;
         }
         for (s32 j = leftWall + 2; j < rightWall - 1; j++) {
-            mTileKinds[j][i] = TILE_KIND_EMPTY;
+            mTileKinds[j][i] = TILE_EMPTY;
         }
         switch (rightSlope) {
             case BALL_SCENE_WALL_SLOPE_NONE:
-                mTileKinds[rightWall - 1][i] = TILE_KIND_EMPTY;
-                mTileKinds[rightWall][i] = TILE_KIND_SOLID_RIGHT_HALF;
+                mTileKinds[rightWall - 1][i] = TILE_EMPTY;
+                mTileKinds[rightWall][i] = TILE_SOLID_RIGHT_HALF;
                 break;
             case BALL_SCENE_WALL_SLOPE_NARROWS:
-                mTileKinds[rightWall - 1][i] = TILE_KIND_SOLID_TOP_RIGHT_TRIANGLE;
-                mTileKinds[rightWall][i] = TILE_KIND_SOLID_ALL_BUT_BOTTOM_LEFT_TRIANGLE;
+                mTileKinds[rightWall - 1][i] = TILE_SOLID_TOP_RIGHT;
+                mTileKinds[rightWall][i] = TILE_SOLID_NOT_BOTTOM_LEFT;
                 break;
             case BALL_SCENE_WALL_SLOPE_WIDENS:
-                mTileKinds[rightWall - 1][i] = TILE_KIND_SOLID_BOTTOM_RIGHT_TRIANGLE;
-                mTileKinds[rightWall][i] = TILE_KIND_SOLID_ALL_BUT_TOP_LEFT_TRIANGLE;
+                mTileKinds[rightWall - 1][i] = TILE_SOLID_BOTTOM_RIGHT;
+                mTileKinds[rightWall][i] = TILE_SOLID_NOT_TOP_LEFT;
                 break;
         }
         for (s32 j = rightWall + 1; j < 16; j++) {
-            mTileKinds[j][i] = TILE_KIND_SOLID_FULL;
+            mTileKinds[j][i] = TILE_SOLID_FULL;
         }
         if (leftSlope == BALL_SCENE_WALL_SLOPE_NARROWS) {
             leftWall++;
@@ -1141,7 +1141,7 @@ void BallScene::ResetMapPiecesAndDecor() {
                                  (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) >>
                              15) +
                             2;
-                        mTileKinds[randomPieceColumn][i] = TILE_KIND_PIECE;
+                        mTileKinds[randomPieceColumn][i] = TILE_PIECE_SPOT;
                         pieceCooldown = 16;
                         for (s32 j = 0; j < 128; j++) {
                             if (mPieceActive[j] == 0) {
@@ -1163,7 +1163,7 @@ void BallScene::ResetMapPiecesAndDecor() {
                         } else {
                             edgePieceColumn = rightWall - 2;
                         }
-                        mTileKinds[edgePieceColumn][i] = TILE_KIND_PIECE;
+                        mTileKinds[edgePieceColumn][i] = TILE_PIECE_SPOT;
                         pieceCooldown = 16;
                         for (s32 j = 0; j < 128; j++) {
                             if (mPieceActive[j] == 0) {
@@ -1183,19 +1183,19 @@ void BallScene::ResetMapPiecesAndDecor() {
     }
     for (s32 k = mFinishY / 16 - 1; k <= mFinishY / 16; k++) {
         for (s32 j = 0; j < 16; j++) {
-            if (mTileKinds[j][k] == TILE_KIND_EMPTY) {
-                mTileKinds[j][k] = TILE_KIND_FINISH_ROW_EMPTY;
-            } else if (mTileKinds[j][k] == TILE_KIND_SOLID_LEFT_HALF) {
-                mTileKinds[j][k] = TILE_KIND_FINISH_ROW_SOLID_LEFT_HALF;
-            } else if (mTileKinds[j][k] == TILE_KIND_SOLID_RIGHT_HALF) {
-                mTileKinds[j][k] = TILE_KIND_FINISH_ROW_SOLID_RIGHT_HALF;
+            if (mTileKinds[j][k] == TILE_EMPTY) {
+                mTileKinds[j][k] = TILE_FINISH_ROW_EMPTY;
+            } else if (mTileKinds[j][k] == TILE_SOLID_LEFT_HALF) {
+                mTileKinds[j][k] = TILE_FINISH_ROW_SOLID_LEFT_HALF;
+            } else if (mTileKinds[j][k] == TILE_SOLID_RIGHT_HALF) {
+                mTileKinds[j][k] = TILE_FINISH_ROW_SOLID_RIGHT_HALF;
             }
         }
     }
     s32 decorCount = 0;
     for (row = mRowCount - 1; row >= 0; row--) {
         for (s32 j = 0; j < 16; j++) {
-            if (mTileKinds[j][row] == TILE_KIND_SOLID_FULL) {
+            if (mTileKinds[j][row] == TILE_SOLID_FULL) {
                 s32 randomValue = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15;
                 if (randomValue < 4) {
                     mTileKinds[j][row] = randomValue + 29;
@@ -1497,64 +1497,64 @@ BOOL BallScene::IsPointSolid(PlaneVector *point) {
     s32 inTileSum = localColumn + localRow;
     s32 inTileDiff = localColumn - localRow;
     switch (tileKind) {
-        case TILE_KIND_EMPTY:
-        case TILE_KIND_FINISH_ROW_EMPTY:
+        case TILE_EMPTY:
+        case TILE_FINISH_ROW_EMPTY:
             return FALSE;
-        case TILE_KIND_SOLID_FULL:
+        case TILE_SOLID_FULL:
             return TRUE;
-        case TILE_KIND_SOLID_LEFT_HALF:
-        case TILE_KIND_FINISH_ROW_SOLID_LEFT_HALF:
+        case TILE_SOLID_LEFT_HALF:
+        case TILE_FINISH_ROW_SOLID_LEFT_HALF:
             if ((pixelColumn & 8) == 0) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_SOLID_ALL_BUT_BOTTOM_RIGHT_TRIANGLE:
+        case TILE_SOLID_NOT_BOTTOM_RIGHT:
             if (inTileSum < 24) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_SOLID_TOP_LEFT_TRIANGLE:
+        case TILE_SOLID_TOP_LEFT:
             if (inTileSum < 8) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_SOLID_ALL_BUT_TOP_RIGHT_TRIANGLE:
+        case TILE_SOLID_NOT_TOP_RIGHT:
             if (inTileDiff < 8) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_SOLID_BOTTOM_LEFT_TRIANGLE:
+        case TILE_SOLID_BOTTOM_LEFT:
             if (inTileDiff < -8) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_SOLID_RIGHT_HALF:
-        case TILE_KIND_FINISH_ROW_SOLID_RIGHT_HALF:
+        case TILE_SOLID_RIGHT_HALF:
+        case TILE_FINISH_ROW_SOLID_RIGHT_HALF:
             if ((pixelColumn & 8) != 0) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_SOLID_TOP_RIGHT_TRIANGLE:
+        case TILE_SOLID_TOP_RIGHT:
             if (inTileDiff >= 8) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_SOLID_ALL_BUT_BOTTOM_LEFT_TRIANGLE:
+        case TILE_SOLID_NOT_BOTTOM_LEFT:
             if (inTileDiff >= -8) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_SOLID_BOTTOM_RIGHT_TRIANGLE:
+        case TILE_SOLID_BOTTOM_RIGHT:
             if (inTileSum >= 24) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_SOLID_ALL_BUT_TOP_LEFT_TRIANGLE:
+        case TILE_SOLID_NOT_TOP_LEFT:
             if (inTileSum >= 8) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_PIECE:
+        case TILE_PIECE_SPOT:
             return FALSE;
         default:
             return FALSE;
@@ -1624,64 +1624,64 @@ BOOL BallScene::IsPointBlocked(PlaneVector *point) {
     s32 inTileSum = localColumn + localRow;
     s32 inTileDiff = localColumn - localRow;
     switch (tileKind) {
-        case TILE_KIND_EMPTY:
-        case TILE_KIND_FINISH_ROW_EMPTY:
+        case TILE_EMPTY:
+        case TILE_FINISH_ROW_EMPTY:
             return FALSE;
-        case TILE_KIND_BLOCKED_FULL:
+        case TILE_BLOCKED_FULL:
             return TRUE;
-        case TILE_KIND_BLOCKED_LEFT_HALF:
-        case TILE_KIND_FINISH_ROW_BLOCKED_LEFT_HALF:
+        case TILE_BLOCKED_LEFT_HALF:
+        case TILE_FINISH_ROW_BLOCKED_LEFT_HALF:
             if ((pixelColumn & 8) == 0) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_BLOCKED_ALL_BUT_BOTTOM_RIGHT_TRIANGLE:
+        case TILE_BLOCKED_NOT_BOTTOM_RIGHT:
             if (inTileSum < 24) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_BLOCKED_TOP_LEFT_TRIANGLE:
+        case TILE_BLOCKED_TOP_LEFT:
             if (inTileSum < 8) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_BLOCKED_ALL_BUT_TOP_RIGHT_TRIANGLE:
+        case TILE_BLOCKED_NOT_TOP_RIGHT:
             if (inTileDiff < 8) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_BLOCKED_BOTTOM_LEFT_TRIANGLE:
+        case TILE_BLOCKED_BOTTOM_LEFT:
             if (inTileDiff < -8) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_BLOCKED_RIGHT_HALF:
-        case TILE_KIND_FINISH_ROW_BLOCKED_RIGHT_HALF:
+        case TILE_BLOCKED_RIGHT_HALF:
+        case TILE_FINISH_ROW_BLOCKED_RIGHT_HALF:
             if ((pixelColumn & 8) != 0) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_BLOCKED_TOP_RIGHT_TRIANGLE:
+        case TILE_BLOCKED_TOP_RIGHT:
             if (inTileDiff >= 8) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_BLOCKED_ALL_BUT_BOTTOM_LEFT_TRIANGLE:
+        case TILE_BLOCKED_NOT_BOTTOM_LEFT:
             if (inTileDiff >= -8) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_BLOCKED_BOTTOM_RIGHT_TRIANGLE:
+        case TILE_BLOCKED_BOTTOM_RIGHT:
             if (inTileSum >= 24) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_BLOCKED_ALL_BUT_TOP_LEFT_TRIANGLE:
+        case TILE_BLOCKED_NOT_TOP_LEFT:
             if (inTileSum >= 8) {
                 return TRUE;
             }
             return FALSE;
-        case TILE_KIND_PIECE:
+        case TILE_PIECE_SPOT:
             return FALSE;
         default:
             return FALSE;

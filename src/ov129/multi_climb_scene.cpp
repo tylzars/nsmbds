@@ -257,7 +257,7 @@ void MultiClimbScene::ResetForStartCode(s32 startCode) {
     SetupPlayersOnGround();
     SetupRandomObstacles();
     SetupDecors();
-    mState = MULTI_CLIMB_STATE_START_COUNTDOWN_AND_LOCAL_MARKER;
+    mState = MULTI_CLIMB_STATE_START_COUNTDOWN;
 }
 
 MultiClimbScene::MultiClimbScene() {}
@@ -301,7 +301,7 @@ void MultiClimbScene::ResetAll() {
 void MultiClimbScene::StartCountdownAndLocalMarker() {
     StartCountdown();
     StartLocalMarker();
-    mState = MULTI_CLIMB_STATE_COUNTDOWN_THEN_START_RUN;
+    mState = MULTI_CLIMB_STATE_COUNTDOWN_THEN_RUN;
 }
 
 void MultiClimbScene::AdvanceCountdownThenStartRun() {
@@ -316,7 +316,7 @@ void MultiClimbScene::AdvanceCountdownThenStartRun() {
         return;
     }
     RemoveButtonsOfKind(13);
-    mState = MULTI_CLIMB_STATE_ENTER_END_STATE_OR_ADVANCE_RUN;
+    mState = MULTI_CLIMB_STATE_END_OR_ADVANCE_RUN;
     SetupFollowersAndFlyImageSequence();
     StartTimeLimit();
     StartMicPrompt();
@@ -333,7 +333,7 @@ void MultiClimbScene::EnterEndStateOrAdvanceRun() {
         ClearMarkers();
         RemoveButtonsOfKind(47);
         mRankRows.StartRanking();
-        mState = MULTI_CLIMB_STATE_COUNTER_THEN_SHOW_RANK_MESSAGE;
+        mState = MULTI_CLIMB_STATE_SHOW_RANK_MESSAGE;
         mCounter = 32;
         ClearMicPrompt();
         RemoveButtonsOfKind(27);
@@ -402,7 +402,7 @@ BOOL MultiClimbScene::TryAssignRanksAndStartRankTimer() {
                     mRankByPlayer[i] = mNextRank;
                     tiedCount++;
                     s32 heightValue = ((0x3e0000 - mPlayers[i].mPosY) >> 16) * 220 >> 8;
-                    if (mPlayers[i].mState != MULTI_PLAYER_STATE_TIMER_THEN_SET_CRASH_END_IMAGES) {
+                    if (mPlayers[i].mState != MULTI_PLAYER_STATE_CRASH_END_IMAGES) {
                         mRankRows.mRows[i].mSecondValue = heightValue;
                         mRankRows.mRows[i].mHasSecondValue = 1;
                     } else {
@@ -416,14 +416,14 @@ BOOL MultiClimbScene::TryAssignRanksAndStartRankTimer() {
             s32 groundedCount = 0;
             for (s32 i = 0; i < 4; i++) {
                 if ((mPlayers[i].mPosY >> 12) == 992 &&
-                    mPlayers[i].mState != MULTI_PLAYER_STATE_TIMER_THEN_SET_CRASH_END_IMAGES) {
+                    mPlayers[i].mState != MULTI_PLAYER_STATE_CRASH_END_IMAGES) {
                     groundedCount++;
                 }
             }
             if (groundedCount != 0) {
                 for (s32 i = 0; i < 4; i++) {
                     if ((mPlayers[i].mPosY >> 12) == 992 &&
-                        mPlayers[i].mState == MULTI_PLAYER_STATE_TIMER_THEN_SET_CRASH_END_IMAGES) {
+                        mPlayers[i].mState == MULTI_PLAYER_STATE_CRASH_END_IMAGES) {
                         mRankByPlayer[i] += groundedCount;
                     }
                 }
@@ -448,7 +448,7 @@ BOOL MultiClimbScene::TryAssignRanksAndStartRankTimer() {
         if (GetParticipantByte(i, mRankTimerDoneByte.mReservedByteIndex) == 0 && (gParticipantFlags[i] & 2) != 0) {
             pendingCount++;
         }
-        if (mPlayers[i].mState == MULTI_PLAYER_STATE_TIMER_THEN_SET_CRASH_END_IMAGES) {
+        if (mPlayers[i].mState == MULTI_PLAYER_STATE_CRASH_END_IMAGES) {
             pendingCount--;
         }
     }
@@ -654,7 +654,7 @@ void MultiClimbScene::DrawPlayersAndFollowers() {
 }
 
 void MultiClimbScene::EnterFlyStateAfterCountdown(s32 playerIndex) {
-    if (mState == MULTI_CLIMB_STATE_COUNTDOWN_THEN_START_RUN) {
+    if (mState == MULTI_CLIMB_STATE_COUNTDOWN_THEN_RUN) {
         return;
     }
     mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_MIC_FLY_UNTIL_TOP;
@@ -671,7 +671,7 @@ void MultiClimbScene::AdvanceMicFlyUntilTop(s32 playerIndex) {
         return;
     }
     mPlayers[playerIndex].mPosY = 0x40000;
-    mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_RISE_THEN_STAND_AT_TOP;
+    mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_RISE_STAND_AT_TOP;
     mPlayers[playerIndex].mVelocityY = -3072;
     mPlayers[playerIndex].mFramesRemainingAtTop = (mTimeLimitSecondsRemaining + 1) * 60 - mTimeLimitSecondFrames;
     mPlayers[playerIndex].mInvulnerableTimer = 0;
@@ -727,7 +727,7 @@ void MultiClimbScene::AdvanceFallUntilGround(s32 playerIndex) {
         return;
     }
     mPlayers[playerIndex].mPosY = 0x3e0000;
-    mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_TIMER_THEN_SET_CRASH_END_IMAGES;
+    mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_CRASH_END_IMAGES;
     mPlayers[playerIndex].mInvulnerableTimer = 0;
     mPlayers[playerIndex].mCrashEndTimer = 96;
     StartSound2(NCS_SE_VS_BAL_FALL);
@@ -836,7 +836,7 @@ void MultiClimbScene::AdvanceInvulnerableOrStartHurt(s32 playerIndex) {
             if (horizontalGap > 15 || horizontalGap < -15 || verticalGap > 32 || verticalGap < -24) {
                 continue;
             }
-            mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_ENTER_FLY_STATE_WHEN_HURT_IMAGES_END;
+            mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_HURT_IMAGES_THEN_FLY;
             mPlayers[playerIndex].mImageSequence = 2;
             mPlayers[playerIndex].mImageIndex = 0;
             mPlayers[playerIndex].mImageShownFrames = 0;
@@ -1000,7 +1000,7 @@ void MultiClimbScene::AdvanceFollowers(s32 playerIndex) {
     s32 notFollowingCount = 0;
     for (s32 i = 0; i < 2; i++) {
         if (mPlayers[playerIndex].mFollowerIsLive[i] != 0 &&
-            mPlayers[playerIndex].mFollowerState[i] != MULTI_FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS) {
+            mPlayers[playerIndex].mFollowerState[i] != MULTI_FOLLOWER_STATE_ADVANCE_OFFSETS) {
             notFollowingCount++;
         }
     }
@@ -1022,7 +1022,7 @@ void MultiClimbScene::AdvanceFollowers(s32 playerIndex) {
         if (mPlayers[playerIndex].mFollowerIsLive[i] != 0) {
             (this->*gMultiFollowerStateAdvanceFuncs[mPlayers[playerIndex].mFollowerState[i]])(playerIndex, i);
             AdvanceFollowerBurst(playerIndex, i);
-            if (mPlayers[playerIndex].mFollowerState[i] != MULTI_FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS) {
+            if (mPlayers[playerIndex].mFollowerState[i] != MULTI_FOLLOWER_STATE_ADVANCE_OFFSETS) {
                 notFollowingCountAfter = (s32) (notFollowingCountAfter + 1);
                 notFollowingCountAfter = (s32) notFollowingCountAfter;
             }
@@ -1077,7 +1077,7 @@ void MultiClimbScene::StartFallAndBurstLiveFollowers(s32 playerIndex) {
 }
 
 void MultiClimbScene::EnterFollowStateAtPlayer(s32 playerIndex, s32 followerIndex) {
-    mPlayers[playerIndex].mFollowerState[followerIndex] = MULTI_FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS;
+    mPlayers[playerIndex].mFollowerState[followerIndex] = MULTI_FOLLOWER_STATE_ADVANCE_OFFSETS;
     mPlayers[playerIndex].mFollowerPosX[followerIndex] =
         mPlayers[playerIndex].mPosX + mPlayers[playerIndex].mFollowerOffsetX[followerIndex];
     mPlayers[playerIndex].mFollowerPosY[followerIndex] =
@@ -1234,7 +1234,7 @@ void MultiClimbScene::AdvanceMicStateSteps(s32 playerIndex, s32 followerIndex) {
             mPlayers[playerIndex].mFollowerOffsetY[followerIndex] =
                 ComputeFollowerTargetOffsetY(playerIndex, followerIndex) << 12;
             mPlayers[playerIndex].mFollowerState[followerIndex] =
-                MULTI_FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS;
+                MULTI_FOLLOWER_STATE_ADVANCE_OFFSETS;
             mPlayers[playerIndex].mFollowerOffsetSpeedPerCall[followerIndex] = 768;
             mPlayers[playerIndex].mFollowerMicVelocityY[followerIndex] = 1024;
             s32 micLevelFourth = mPlayers[playerIndex].mFollowerMicLevel[followerIndex];
@@ -1419,7 +1419,7 @@ void MultiClimbScene::SetupRandomObstacles() {
         }
         mObstacles[i].mVariant = variant;
         mObstacles[i].mImageIndex = 0;
-        mObstacles[i].mState = MULTI_OBSTACLE_STATE_TIMER_THEN_ENTER_MOVE_STATE;
+        mObstacles[i].mState = MULTI_OBSTACLE_STATE_TIMER_THEN_MOVE;
         mObstacles[i].mTimer = 0;
         orbitChosen = 0;
         if (orbitKind != 0) {
@@ -1466,7 +1466,7 @@ void MultiClimbScene::SetupRandomObstacles() {
         mObstacles[i + 1].mPosY = rowFixed;
         mObstacles[i + 1].mVariant = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
         mObstacles[i + 1].mImageIndex = 0;
-        mObstacles[i + 1].mState = MULTI_OBSTACLE_STATE_TIMER_THEN_ENTER_MOVE_STATE;
+        mObstacles[i + 1].mState = MULTI_OBSTACLE_STATE_TIMER_THEN_MOVE;
         mObstacles[i + 1].mTimer = 0;
         mObstacles[i + 1].mVariant = variant;
         i += 2;
@@ -1542,7 +1542,7 @@ void MultiClimbScene::AdvanceMoveToSideEdge(s32 obstacleIndex) {
         edgeCount++;
     }
     if (edgeCount != 0) {
-        mObstacles[obstacleIndex].mState = MULTI_OBSTACLE_STATE_TIMER_THEN_ENTER_MOVE_STATE;
+        mObstacles[obstacleIndex].mState = MULTI_OBSTACLE_STATE_TIMER_THEN_MOVE;
         mObstacles[obstacleIndex].mDirection ^= 1;
         mObstacles[obstacleIndex].mTimer = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15) << 4;
     }
@@ -1557,7 +1557,7 @@ void MultiClimbScene::AdvanceTimerFlippingDirection(s32 obstacleIndex) {
     if (mObstacles[obstacleIndex].mTimer != 0) {
         mObstacles[obstacleIndex].mTimer--;
     } else {
-        mObstacles[obstacleIndex].mState = MULTI_OBSTACLE_STATE_TIMER_THEN_ENTER_MOVE_STATE;
+        mObstacles[obstacleIndex].mState = MULTI_OBSTACLE_STATE_TIMER_THEN_MOVE;
     }
 }
 

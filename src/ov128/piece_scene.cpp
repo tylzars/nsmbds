@@ -183,7 +183,7 @@ BOOL PieceScene::TryAllowSceneFinish(s32 callerState) {
             RemoveButtonsOfKind(47);
             mState++;
             break;
-        case PIECE_SCENE_STATE_UNTIL_DEALER_READY_THEN_START_AMOUNT_CHANGE:
+        case PIECE_SCENE_STATE_START_AMOUNT_CHANGE:
             if (mDealer.IsReady() != 0) {
                 if (gPiecesRemaining != 0) {
                     StartRemoveFromFront(gPiecesRemaining);
@@ -195,7 +195,7 @@ BOOL PieceScene::TryAllowSceneFinish(s32 callerState) {
                 mState++;
             }
             break;
-        case PIECE_SCENE_STATE_HIDE_PIECES_UNTIL_STATUS:
+        case PIECE_SCENE_STATE_HIDE_PIECES_ON_TIMER:
             if (gFirstPiece != NULL && gFirstPiece->mIsShown != 0) {
                 if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
                     mTimer = 16;
@@ -218,7 +218,7 @@ BOOL PieceScene::TryAllowSceneFinish(s32 callerState) {
                 mState++;
             }
             break;
-        case PIECE_SCENE_STATE_MOVE_PIECES_OFF_UNLESS_TARGET_AMOUNT:
+        case PIECE_SCENE_STATE_MOVE_PIECES_OFF_LEFT:
             targetAmount = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
             if (targetAmount != 0) {
                 return TRUE;

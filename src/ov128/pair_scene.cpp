@@ -171,7 +171,7 @@ BOOL PairScene::TryAllowSceneFinish(s32 callerState) {
         if (mDealer.IsReady() == 0) {
             return FALSE;
         }
-        mStep = PAIR_RESULT_STEP_TIMER_THEN_START_ADD_AMOUNT;
+        mStep = PAIR_RESULT_STEP_START_ADD_AMOUNT;
         RemoveButtonsOfKind(47);
     }
     return mState == PAIR_STATE_CARDS_AND_TIMER;
@@ -514,7 +514,7 @@ void PairScene::AdvanceOpenRevealCards() {
     s32 openedCount = 0;
     s32 entryLimit = 4;
     if (mTier == 0) {
-        mStep = PAIR_DEAL_STEP_ENTER_MATCH_STATE_WHEN_CARDS_AT_SLOT;
+        mStep = PAIR_DEAL_STEP_ENTER_MATCH_STATE;
         return;
     }
     if (mTier == 2) {
@@ -603,7 +603,7 @@ void PairScene::AdvanceCardsBackToSlot() {
         }
     }
     if (notIdleCount == 0) {
-        mStep = PAIR_DEAL_STEP_ENTER_MATCH_STATE_WHEN_CARDS_AT_SLOT;
+        mStep = PAIR_DEAL_STEP_ENTER_MATCH_STATE;
     }
 }
 
@@ -699,7 +699,7 @@ void PairScene::AdvanceTimerThenStartAddAmount() {
     }
     if (gStatus == 1) {
         mTimer = 0;
-        mStep = PAIR_RESULT_STEP_OPEN_REMAINING_CARDS_AND_SHOW_PROMPT;
+        mStep = PAIR_RESULT_STEP_OPEN_CARDS_SHOW_PROMPT;
     }
 }
 

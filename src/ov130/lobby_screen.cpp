@@ -199,13 +199,13 @@ s32 LobbyScreen::AdvanceOnExecute() {
             if (playerCount == 4 || (playerCount > 1 && mStartButton.TryTakeStartPress(0) != 0)) {
                 if (mKind == LOBBY_SCREEN_KIND_START_PARENT) {
                     StartParentSessionStepTimer();
-                    mState = LOBBY_SCREEN_STATE_START_PRESS_RENEW_SOUND;
+                    mState = LOBBY_SCREEN_STATE_RENEW_SOUND_PARENT;
                     mStateCounter = 0;
                     gEndFadeRequestBlocked = 1;
                 } else {
                     ClearEntryResetStagesStartState5();
                     mIsStartCounting = 1;
-                    mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_START_FRAMES;
+                    mState = LOBBY_SCREEN_STATE_RENEW_SOUND_FRAMES;
                 }
                 PrintMainScreenMessage(151);
                 mStartButton.mIsEnabled = 0;
@@ -226,7 +226,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             }
             if (mKind == 2) {
                 PrintMainScreenMessage(147);
-                mState = LOBBY_SCREEN_STATE_SLOT_PRESS_AFTER_BACK_PRESS;
+                mState = LOBBY_SCREEN_STATE_SLOT_PRESS_AFTER_BACK;
                 for (s32 slotButtonIndex = 0; slotButtonIndex < 4; slotButtonIndex++) {
                     mSlotButtons[slotButtonIndex].ResetAndSlideOut();
                 }
@@ -239,7 +239,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             }
             break;
         }
-        case LOBBY_SCREEN_STATE_SLOT_PRESS_AFTER_BACK_PRESS:
+        case LOBBY_SCREEN_STATE_SLOT_PRESS_AFTER_BACK:
         case LOBBY_SCREEN_STATE_SLOT_PRESS: {
             if (mBackButton.TryTakeBackPress(-1) != 0) {
                 StartShutDownConnection();
@@ -297,11 +297,11 @@ s32 LobbyScreen::AdvanceOnExecute() {
             if (IsFakeChildStateOneOfFour() != 0) {
                 PrintMainScreenMessage(148);
                 mStateCounter = 180;
-                mState = LOBBY_SCREEN_STATE_COUNT_DOWN_THEN_SLOT_PRESS;
+                mState = LOBBY_SCREEN_STATE_COUNT_DOWN_SLOT_PRESS;
                 break;
             }
             if (IsConnectionStateFakeScan() == 0) {
-                mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_CONNECTION_LEVEL_2;
+                mState = LOBBY_SCREEN_STATE_RENEW_SOUND_LEVEL_TWO;
                 mStateCounter = 0;
                 PrintMainScreenMessage(151);
                 mBackButton.mIsShown = 0;
@@ -318,16 +318,16 @@ s32 LobbyScreen::AdvanceOnExecute() {
             mBackButton.mIsAlternateImage = 0;
             mBackButton.FlipImageAndStartTimer();
             break;
-        case LOBBY_SCREEN_STATE_COUNT_DOWN_THEN_SLOT_PRESS:
+        case LOBBY_SCREEN_STATE_COUNT_DOWN_SLOT_PRESS:
             mStateCounter -= 1;
             if (mStateCounter == 0) {
                 ResetToSlotPressState();
             }
             break;
-        case LOBBY_SCREEN_STATE_START_PRESS_RENEW_SOUND:
+        case LOBBY_SCREEN_STATE_RENEW_SOUND_PARENT:
             RenewPlayingSound();
             if (IsConnectionStateParentSessionStep() == 0) {
-                mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_CONNECTION_LEVEL_2;
+                mState = LOBBY_SCREEN_STATE_RENEW_SOUND_LEVEL_TWO;
                 mStateCounter = 0;
                 TryLoadUnloadableArchiveSlotList();
                 mUnloadsArchiveSlotList = 1;
@@ -338,7 +338,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 gStatusBits |= 0x8000;
             }
             break;
-        case LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_CONNECTION_LEVEL_2:
+        case LOBBY_SCREEN_STATE_RENEW_SOUND_LEVEL_TWO:
             RenewPlayingSound();
             if (IsConnectionLevelTwo() != 0) {
                 if (IsMultiBootParentActive() != 0) {
@@ -346,7 +346,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 }
                 gSubDispcntFlags &= ~5;
                 RequestStageUnlessInStage2(2);
-                mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_START_FRAMES;
+                mState = LOBBY_SCREEN_STATE_RENEW_SOUND_FRAMES;
                 mStateCounter = 0;
                 mIsMessageTimerActive = 1;
                 mIsStartCounting = 1;
@@ -357,7 +357,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 gStatusBits |= 0x8000;
             }
             break;
-        case LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_START_FRAMES:
+        case LOBBY_SCREEN_STATE_RENEW_SOUND_FRAMES:
             RenewPlayingSound();
             if (mStartFrames >= 5 * FRAMES_PER_SECOND) {
                 if (IsConnectionLevelTwo() != 0) {
@@ -397,7 +397,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             RequestObjectIfChangedWithValue(gObjectIdToRequest, 0, 0x7fff);
             mState = LOBBY_SCREEN_STATE_OBJECT_REQUESTED;
             break;
-        case LOBBY_SCREEN_STATE_AFTER_SHUT_DOWN_CONNECTION: {
+        case LOBBY_SCREEN_STATE_AFTER_SHUT_DOWN: {
             BOOL shutDownFlag = FALSE;
             BOOL isConnectionActive = FALSE;
             u8 connectionState = gConnectionState;
@@ -419,7 +419,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             }
             break;
     }
-    if (mState >= LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_START_FRAMES &&
+    if (mState >= LOBBY_SCREEN_STATE_RENEW_SOUND_FRAMES &&
         mState < LOBBY_SCREEN_STATE_RESTART_OUTPUT_EFFECT) {
         mStateCounter += 1;
         if (mStateCounter >= 0x1518) {
@@ -517,7 +517,7 @@ void LobbyScreen::ResetToSlotPressState() {
 
 void LobbyScreen::StartShutDownConnection() {
     ShutDownConnection();
-    mState = LOBBY_SCREEN_STATE_AFTER_SHUT_DOWN_CONNECTION;
+    mState = LOBBY_SCREEN_STATE_AFTER_SHUT_DOWN;
 }
 
 void LobbyScreen::RenewPlayingSound() {

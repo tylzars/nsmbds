@@ -165,10 +165,10 @@ s32 EntryScreen::AdvanceOnExecute() {
         case ENTRY_SCREEN_STATE_WAIT_FADE_CLEAR:
             if (gLastSetObjectFade->IsFadeClear() != 0) {
                 mTimer = FRAMES_PER_SECOND / 2;
-                mState = ENTRY_SCREEN_STATE_SLIDE_IN_ENTRY_BUTTONS;
+                mState = ENTRY_SCREEN_STATE_SLIDE_IN_BUTTONS;
             }
             break;
-        case ENTRY_SCREEN_STATE_SLIDE_IN_ENTRY_BUTTONS:
+        case ENTRY_SCREEN_STATE_SLIDE_IN_BUTTONS:
             if (mTimer == 0) {
                 if (mNextEntryButtonIndex == 5) {
                     if (mEntryButtons[mNextEntryButtonIndex - 1].IsAtSlideTarget() == 0) {
@@ -199,10 +199,10 @@ s32 EntryScreen::AdvanceOnExecute() {
             if (gSubBg2ScrollX >= 256) {
                 SetSubBg2Scroll(256, 0);
                 mTimer = FRAMES_PER_SECOND / 2;
-                mState = ENTRY_SCREEN_STATE_WAIT_BACK_BUTTON_MOVE_STATE_ZERO;
+                mState = ENTRY_SCREEN_STATE_WAIT_BACK_BUTTON_MOVE;
             }
             break;
-        case ENTRY_SCREEN_STATE_WAIT_BACK_BUTTON_MOVE_STATE_ZERO:
+        case ENTRY_SCREEN_STATE_WAIT_BACK_BUTTON_MOVE:
             if (IsWidgetMoveStateZero(&mBackButton)) {
                 mState = ENTRY_SCREEN_STATE_TAKE_ENTRY_PRESS;
             }

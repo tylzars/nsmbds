@@ -561,7 +561,7 @@ void MultiPiece::StartFlyToReserve(PlayerPieces *receivingPlayerPieces, s32 time
     }
     mPrevPiece = NULL;
     mNextPiece = NULL;
-    mState = MULTI_PIECE_STATE_FLY_TO_RESERVE_THEN_ADD;
+    mState = MULTI_PIECE_STATE_FLY_TO_RESERVE;
     receivingPlayerPieces->AddFlyingPiece(this);
 }
 
@@ -734,12 +734,12 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
             mSpeedPerCall.mX = 0;
             mSpeedPerCall.mY = 0;
             break;
-        case MULTI_PIECE_STATE_TIMER_THEN_APPROACH_NEGATIVE_X:
+        case MULTI_PIECE_STATE_APPROACH_NEGATIVE_X:
             if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
                 ApproachTargetValue(&mPos.mX, -196608, 65536);
             }
             break;
-        case MULTI_PIECE_STATE_FLY_TO_RESERVE_THEN_ADD:
+        case MULTI_PIECE_STATE_FLY_TO_RESERVE:
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
             ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
             ApproachTargetValue(&mImageIndexFixed, 0, 0x300);

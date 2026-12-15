@@ -14,7 +14,7 @@ class MultiMissileScene;
 
 #define MULTI_DRAGGED_ACTOR_STATE_CYCLE_IMAGES 1
 
-#define MULTI_DRAGGED_ACTOR_STATE_HURT_TIMER_THEN_SOUND 2
+#define MULTI_DRAGGED_ACTOR_STATE_HURT_SOUND 2
 
 #define MULTI_DRAGGED_ACTOR_STATE_HURT_IMAGES 3
 
@@ -112,13 +112,13 @@ typedef void (MultiDraggedActorScene::*MultiDraggedActorSceneHandlerFn)();
 
 #define MULTI_DRAGGED_ACTOR_TRAIL_LEFT_ENDING 5
 
-#define MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_TOP 0
+#define MULTI_DRAGGED_ACTOR_SHOT_EDGE_TOP 0
 
-#define MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_BOTTOM 1
+#define MULTI_DRAGGED_ACTOR_SHOT_EDGE_BOTTOM 1
 
-#define MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_LEFT 2
+#define MULTI_DRAGGED_ACTOR_SHOT_EDGE_LEFT 2
 
-#define MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_RIGHT 3
+#define MULTI_DRAGGED_ACTOR_SHOT_EDGE_RIGHT 3
 
 // MultiDraggedActorScene: up to four touch-dragged actors with a life count, hurt by edge shots and fallers; the round
 // ends when all but one actor have no life left.

@@ -117,7 +117,7 @@ u8 PopupMenu::UpdateMenu() {
                     AdvanceOkButtonThenPowerOff();
                     break;
 
-                case POPUP_MENU_STATE_CONFIRM_RESET_VALUE_TABLE:
+                case POPUP_MENU_STATE_CONFIRM_RESET_TABLE:
                     AdvanceConfirmPrintMessageOrMenu();
                     break;
 
@@ -217,7 +217,7 @@ void PopupMenu::AdvanceOutputLevelButtons() {
 
 void PopupMenu::AdvanceConfirmEndWirelessOrMenu() {
     if (mConfirmButtons[0].TryTakeConfirmPress(mSlotIndex) != 0) {
-        StartStateTimer(POPUP_MENU_STATE_END_WIRELESS_RESET_AND_REQUEST_TITLE, 20);
+        StartStateTimer(POPUP_MENU_STATE_RESET_AND_REQUEST_TITLE, 20);
         StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
         StopMusic(16);
     } else if (mConfirmButtons[1].TryTakeConfirmPress(mSlotIndex) != 0) {
@@ -323,7 +323,7 @@ void PopupMenu::EnterMenuState(s32 menuState) {
             break;
         case POPUP_MENU_STATE_AFTER_CONFIRM: {
             u8 previousState = mState;
-            if (previousState == POPUP_MENU_STATE_CONFIRM_RESET_VALUE_TABLE) {
+            if (previousState == POPUP_MENU_STATE_CONFIRM_RESET_TABLE) {
                 PrintSubScreenMessage(159);
                 if (TryResetAndWriteMarkedValueTable() == 0) {
                     ShowTextScreenAndRestoreLcd(167, 0, 1);
@@ -340,7 +340,7 @@ void PopupMenu::EnterMenuState(s32 menuState) {
             mState = POPUP_MENU_STATE_AFTER_CONFIRM;
             return;
         }
-        case POPUP_MENU_STATE_END_WIRELESS_RESET_AND_REQUEST_TITLE:
+        case POPUP_MENU_STATE_RESET_AND_REQUEST_TITLE:
             if (TryEndWirelessResetAndRequestTitle() != 0) {
                 break;
             }
@@ -385,7 +385,7 @@ void PopupMenu::SetupStateWidgets(s32 menuState) {
             mActiveCount = 1;
             PrintSubScreenMessage(157);
             return;
-        case POPUP_MENU_STATE_CONFIRM_RESET_VALUE_TABLE:
+        case POPUP_MENU_STATE_CONFIRM_RESET_TABLE:
             PrintSubScreenMessage(158);
             goto widgetsDone;
         case POPUP_MENU_STATE_CONFIRM_POWER_OFF:

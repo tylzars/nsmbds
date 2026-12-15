@@ -162,12 +162,12 @@ void DiceScene::ResetForStartCode(s32 startCode) {
     data_ov128_02105c18 = 0;
     mUnk_33de = 0;
     gRerollsRemaining = 1;
-    mState = DICE_SCENE_STATE_ENABLE_ENTRY_THEN_WAIT_FOR_DEAL;
+    mState = DICE_SCENE_STATE_ENABLE_ENTRY;
 }
 
 BOOL DiceScene::TryAllowSceneFinish(s32 callerState) {
     switch (mState) {
-        case DICE_SCENE_STATE_REMOVE_BUTTONS_BY_COMPARE_THEN_ADVANCE: {
+        case DICE_SCENE_STATE_REMOVE_COMPARE_BUTTONS: {
             s32 repeatComparison = mTouchDice->CompareByRepeats(mNoTouchDice);
             if (repeatComparison == -1) {
                 RemoveButtonsOfKind(11);
@@ -178,7 +178,7 @@ BOOL DiceScene::TryAllowSceneFinish(s32 callerState) {
             mState++;
             break;
         }
-        case DICE_SCENE_STATE_UNTIL_READY_THEN_START_AMOUNT_CHANGE:
+        case DICE_SCENE_STATE_START_AMOUNT_CHANGE:
             if (mDealer.IsReady() != 0) {
                 s32 repeatComparison = mTouchDice->CompareByRepeats(mNoTouchDice);
                 if (repeatComparison == -1) {
@@ -195,7 +195,7 @@ BOOL DiceScene::TryAllowSceneFinish(s32 callerState) {
                 mState++;
             }
             break;
-        case DICE_SCENE_STATE_TIMER_REMOVE_BUTTON_UNTIL_STATUS:
+        case DICE_SCENE_STATE_REMOVE_BUTTON_ON_TIMER:
             if (gStatus == 1) {
                 s32 repeatComparison = mTouchDice->CompareByRepeats(mNoTouchDice);
                 mTouchDice->ComputeRepeatKindAndTopValues(NULL);
@@ -208,7 +208,7 @@ BOOL DiceScene::TryAllowSceneFinish(s32 callerState) {
                 RemoveButtonsOfKind(47);
             }
             break;
-        case DICE_SCENE_STATE_MOVE_DICE_OFF_LEFT_WHEN_AMOUNT_ZERO: {
+        case DICE_SCENE_STATE_MOVE_DICE_OFF_LEFT: {
             s32 targetAmount = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
             if (targetAmount != 0) {
                 return TRUE;
@@ -248,7 +248,7 @@ void DiceScene::NotifyDealCycleReached() {
 
 void DiceScene::AdvanceStateAndDice() {
     switch (mState) {
-        case DICE_SCENE_STATE_ENABLE_ENTRY_THEN_WAIT_FOR_DEAL:
+        case DICE_SCENE_STATE_ENABLE_ENTRY:
             if (mBlinkCycles == 0) {
                 mIsEntryEnabled = 1;
                 mBlinkCycles = 1;
@@ -279,7 +279,7 @@ void DiceScene::AdvanceStateAndDice() {
             }
             break;
 
-        case DICE_SCENE_STATE_TIMER_THEN_WAIT_FOR_CONFIRM:
+        case DICE_SCENE_STATE_TIMER_THEN_WAIT_CONFIRM:
             mTimer--;
             if (mTimer == 0) {
                 mState++;
@@ -366,7 +366,7 @@ void DiceScene::AdvanceStateAndDice() {
             break;
         }
 
-        case DICE_SCENE_STATE_REPLACE_DICE_UNTIL_READY:
+        case DICE_SCENE_STATE_REPLACE_UNTIL_READY:
             if (gConfirmLatch != 0) {
                 if (mTouchDice->DoesEveryDieHaveState(DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) != 0) {
                     if (mDealer.IsReady() != 0) {
@@ -394,7 +394,7 @@ void DiceScene::AdvanceStateAndDice() {
             }
             break;
 
-        case DICE_SCENE_STATE_START_REROLL_SINGLE_VALUES:
+        case DICE_SCENE_STATE_START_REROLL_SINGLES:
             mNoTouchDice->StartRerollSingleValues();
             mState++;
             break;
@@ -430,7 +430,7 @@ void DiceScene::AdvanceStateAndDice() {
             }
             break;
 
-        case DICE_SCENE_STATE_SETTLE_ALL_NO_TOUCH_DICE: {
+        case DICE_SCENE_STATE_SETTLE_NO_TOUCH_DICE: {
             mIsEntryEnabled = 0;
             for (s32 dieIndex = 0; dieIndex < 5; dieIndex++) {
                 mNoTouchDice[dieIndex].mState = DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED;
@@ -459,7 +459,7 @@ void DiceScene::AdvanceStateAndDice() {
             }
             break;
 
-        case DICE_SCENE_STATE_TIMER_THEN_REVEAL_AND_MOVE_TO_ROW_Y:
+        case DICE_SCENE_STATE_REVEAL_AND_MOVE_ROW_Y:
             mTimer--;
             if (mTimer == 0) {
                 for (s32 dieIndex = 0; dieIndex < 5; dieIndex++) {
@@ -475,7 +475,7 @@ void DiceScene::AdvanceStateAndDice() {
             }
             break;
 
-        case DICE_SCENE_STATE_TIMER_THEN_COMPARE_BY_REPEATS: {
+        case DICE_SCENE_STATE_TIMER_THEN_COMPARE: {
             mTimer--;
             if (mTimer != 0) {
                 break;
@@ -576,9 +576,9 @@ s32 DiceScene::AdvanceOnExecute() {
 
 s32 DiceScene::DrawObject() {
     mCamera.ResetView();
-    if (mState > DICE_SCENE_STATE_TIMER_THEN_WAIT_FOR_CONFIRM && mState < DICE_SCENE_STATE_MOVE_DICE_OFF_LEFT_WHEN_AMOUNT_ZERO) {
+    if (mState > DICE_SCENE_STATE_TIMER_THEN_WAIT_CONFIRM && mState < DICE_SCENE_STATE_MOVE_DICE_OFF_LEFT) {
         s32 skippedEntryIndex = -1;
-        if (mState > DICE_SCENE_STATE_REMOVE_BUTTONS_BY_COMPARE_THEN_ADVANCE && (mAlternatingFrames & 8) != 0) {
+        if (mState > DICE_SCENE_STATE_REMOVE_COMPARE_BUTTONS && (mAlternatingFrames & 8) != 0) {
             if (mTouchDice->CompareByRepeats(mNoTouchDice) == 1) {
                 skippedEntryIndex = 6 - mTouchDice->ComputeRepeatKindAndTopValues(0);
             }
@@ -844,7 +844,7 @@ void Die::StartRerollSingleValues() {
     s32 checkIndex;
     for (checkIndex = 0; checkIndex < 5; checkIndex++) {
         if (valueCounts[this[checkIndex].mValue] == 1) {
-            this[checkIndex].mState = DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE;
+            this[checkIndex].mState = DIE_STATE_OFFSCREEN_AND_REPLACE;
         }
     }
 }
@@ -1032,7 +1032,7 @@ void Die::AdvanceState() {
         }
     } else if (currentState == DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) {
         ApproachTargetValue(&mPos.mY, mHomePos.mY, 0x4000);
-    } else if (currentState == DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE && mImageIndexFixed == 0) {
+    } else if (currentState == DIE_STATE_OFFSCREEN_AND_REPLACE && mImageIndexFixed == 0) {
         if (ApproachTargetValue(&mPos.mY, GetOffscreenPosY(), 0x8000) != 0) {
             mPos.mX = 0x80000;
             mState = DIE_STATE_REPLACED_OFFSCREEN;
@@ -1044,14 +1044,14 @@ void Die::AdvanceState() {
         }
     } else if (currentState == DIE_STATE_MOVE_TO_ROW_Y) {
         ApproachTargetValue(&mPos.mY, 0x80000, 0x6000);
-    } else if (currentState == DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X) {
+    } else if (currentState == DIE_STATE_TIMER_THEN_MOVE_TARGET_X) {
         if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
         }
     }
     if (gConfirmEvent != 0) {
         if (mState == DIE_STATE_RAISED_UNTIL_CONFIRMED) {
-            mState = DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE;
+            mState = DIE_STATE_OFFSCREEN_AND_REPLACE;
             mIsRevealed = 0;
         }
         return;
@@ -1101,7 +1101,7 @@ s32 Die::GetOffscreenPosY() {
 }
 
 void DiceScene::DrawValueColumnAndConfirmButton() {
-    if (mState > DICE_SCENE_STATE_TIMER_THEN_WAIT_FOR_CONFIRM && mState < DICE_SCENE_STATE_MOVE_DICE_OFF_LEFT_WHEN_AMOUNT_ZERO) {
+    if (mState > DICE_SCENE_STATE_TIMER_THEN_WAIT_CONFIRM && mState < DICE_SCENE_STATE_MOVE_DICE_OFF_LEFT) {
         s32 drawY = 176;
         s32 valueIndex;
         for (valueIndex = 0; valueIndex < 6; valueIndex++) {
@@ -1151,7 +1151,7 @@ void Die::StartMoveOffLeft() {
     mTimer = (0x80000 - mPos.mX) / 0x10000;
     mSpeedPerCall.mX = 0x10000;
     mSpeedPerCall.mY = 0;
-    mState = DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X;
+    mState = DIE_STATE_TIMER_THEN_MOVE_TARGET_X;
 }
 
 s32 NoTouchDie::GetOffscreenPosY() {
@@ -1177,7 +1177,7 @@ void NoTouchDie::AdvanceState() {
         if (reachedX != 0) {
             mState = DIE_STATE_TIMER_THEN_APPROACH_HOME;
         }
-    } else if (currentState == DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE && mImageIndexFixed == 0) {
+    } else if (currentState == DIE_STATE_OFFSCREEN_AND_REPLACE && mImageIndexFixed == 0) {
         if (ApproachTargetValue(&mPos.mY, GetOffscreenPosY(), 0x8000) == 0) {
             return;
         }
@@ -1197,7 +1197,7 @@ void NoTouchDie::AdvanceState() {
             ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
             ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
         }
-    } else if (currentState == DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X) {
+    } else if (currentState == DIE_STATE_TIMER_THEN_MOVE_TARGET_X) {
         if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
         }

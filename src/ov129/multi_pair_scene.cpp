@@ -495,7 +495,7 @@ void MultiPairScene::AdvanceCardUntilPressed(s32 cardIndex) {
             mOpenedKinds[mOpenedCount] = mCards[cardIndex].mKind;
             mOpenedIndices[mOpenedCount] = cardIndex;
             mOpenedCount++;
-            mCards[cardIndex].mState = MULTI_PAIR_CARD_STATE_OPEN_THEN_HIDE_MARKERS;
+            mCards[cardIndex].mState = MULTI_PAIR_CARD_STATE_OPEN_HIDE_MARKERS;
             mCards[cardIndex].mOpenedByPlayer = i;
             StartSoundWithPanFromFixedX(NCS_SE_MGM_C_TURN, mCards[cardIndex].mPosX);
             mPenMarkers.PlaceMarker(i, gTouchRecords[i].mX, gTouchRecords[i].mY);

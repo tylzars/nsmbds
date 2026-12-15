@@ -1311,7 +1311,7 @@ void MultiDie::AdvanceState() {
     }
     if (mState == MULTI_DIE_STATE_RAISED_UNTIL_CONFIRMED) {
         ApproachTargetValue(&mPos.mY, mHomePos.mY - 65536, 8192);
-    } else if (mState == MULTI_DIE_STATE_RETURN_TO_HOME_THEN_SETTLE) {
+    } else if (mState == MULTI_DIE_STATE_RETURN_HOME_THEN_SETTLE) {
         BOOL isRowReachedAgain = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
         if (ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX) != 0 && isRowReachedAgain != 0) {
             StartSound2(NCS_SE_MGM_C_TURN_ONLY);
@@ -1320,7 +1320,7 @@ void MultiDie::AdvanceState() {
         }
     } else if (mState == MULTI_DIE_STATE_SETTLE_UNTIL_TAPPED) {
         ApproachTargetValue(&mPos.mY, mHomePos.mY, 16384);
-    } else if (mState == MULTI_DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE && mImageIndexFixed == 0) {
+    } else if (mState == MULTI_DIE_STATE_OFFSCREEN_AND_REPLACE && mImageIndexFixed == 0) {
         if (ApproachTargetValue(&mPos.mY, GetOffscreenPosY(), 32768) != 0) {
             mPos.mX = 524288;
             mState = MULTI_DIE_STATE_REPLACED_OFFSCREEN;
@@ -1333,7 +1333,7 @@ void MultiDie::AdvanceState() {
         }
     } else if (mState == MULTI_DIE_STATE_MOVE_TO_ROW_Y) {
         ApproachTargetValue(&mPos.mY, 524288, 24576);
-    } else if (mState == MULTI_DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X) {
+    } else if (mState == MULTI_DIE_STATE_TIMER_THEN_MOVE_TARGET_X) {
         if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
         }
@@ -1341,7 +1341,7 @@ void MultiDie::AdvanceState() {
     PlayerDice *owner = mOwner;
     if (owner->mIsConfirmed != 0) {
         if (mState == MULTI_DIE_STATE_RAISED_UNTIL_CONFIRMED) {
-            mState = MULTI_DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE;
+            mState = MULTI_DIE_STATE_OFFSCREEN_AND_REPLACE;
             mIsRevealed = 0;
         }
         return;
@@ -1466,7 +1466,7 @@ void MultiDie::StartMoveOffLeft() {
     mTimer = (524288 - mPos.mX) / 65536;
     mSpeedPerCall.mX = 65536;
     mSpeedPerCall.mY = 0;
-    mState = MULTI_DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X;
+    mState = MULTI_DIE_STATE_TIMER_THEN_MOVE_TARGET_X;
 }
 
 PlayerDice::PlayerDice() : mDice(0), mPos(0, 0), mTargetPos(0, 0) {}
@@ -1621,7 +1621,7 @@ BOOL PlayerDice::AdvanceDiceRerollsAndIsDone(Dealer *rerollSource) {
         s32 rerolledIndex = mDice->GetFirstIndexByState(MULTI_DIE_STATE_REPLACED_OFFSCREEN);
         if (rerolledIndex > -1) {
             if (mDiceRerollsRemaining != 0) {
-                mDice[rerolledIndex].mState = MULTI_DIE_STATE_RETURN_TO_HOME_THEN_SETTLE;
+                mDice[rerolledIndex].mState = MULTI_DIE_STATE_RETURN_HOME_THEN_SETTLE;
                 mDiceRerollsRemaining--;
             }
         }

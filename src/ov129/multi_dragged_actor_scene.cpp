@@ -386,7 +386,7 @@ void MultiDraggedActor::AdvanceState() {
                 mImageIndex = 0;
             }
             break;
-        case MULTI_DRAGGED_ACTOR_STATE_HURT_TIMER_THEN_SOUND:
+        case MULTI_DRAGGED_ACTOR_STATE_HURT_SOUND:
             mImageShownFrames++;
             if (mImageShownFrames < 12) {
                 return;
@@ -470,7 +470,7 @@ void MultiDraggedActor::StartHurt() {
     mLivesRemaining--;
     mImageShownFrames = 0;
     mImageIndex = 0;
-    mState = MULTI_DRAGGED_ACTOR_STATE_HURT_TIMER_THEN_SOUND;
+    mState = MULTI_DRAGGED_ACTOR_STATE_HURT_SOUND;
     mVelocity.mX = 0;
     mVelocity.mY = 0;
 }
@@ -487,7 +487,7 @@ void MultiDraggedActor::Draw() {
             DrawEntriesOnLower(gImageEntriesByTouch[mImageIndex + mTouchIndex * 2], mPos.mX / 4096, mPos.mY / 4096, -1,
                                -1);
             break;
-        case MULTI_DRAGGED_ACTOR_STATE_HURT_TIMER_THEN_SOUND:
+        case MULTI_DRAGGED_ACTOR_STATE_HURT_SOUND:
             DrawEntriesOnLower(gDraggedActorEntries[mTouchIndex * 2 + 1], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
             break;
         case MULTI_DRAGGED_ACTOR_STATE_HURT_IMAGES:
@@ -825,22 +825,22 @@ void MultiDraggedActorScene::AdvanceRound() {
                 s32 shotStartColumn;
                 s32 shotStartRow;
                 switch ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15) {
-                    case MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_TOP:
+                    case MULTI_DRAGGED_ACTOR_SHOT_EDGE_TOP:
                         shotStartColumn = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0x120 >> 15;
                         shotStartColumn -= 16;
                         shotStartRow = -16;
                         break;
-                    case MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_BOTTOM:
+                    case MULTI_DRAGGED_ACTOR_SHOT_EDGE_BOTTOM:
                         shotStartColumn = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0x120 >> 15;
                         shotStartColumn -= 16;
                         shotStartRow = 0xd0;
                         break;
-                    case MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_LEFT:
+                    case MULTI_DRAGGED_ACTOR_SHOT_EDGE_LEFT:
                         shotStartColumn = -16;
                         shotStartRow = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0xe0 >> 15;
                         shotStartRow -= 16;
                         break;
-                    case MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_RIGHT:
+                    case MULTI_DRAGGED_ACTOR_SHOT_EDGE_RIGHT:
                         shotStartColumn = 0x110;
                         shotStartRow = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0xe0 >> 15;
                         shotStartRow -= 16;

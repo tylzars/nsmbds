@@ -322,7 +322,7 @@ void GridScene::ResetForStartCode(s32 isReset) {
     RefreshCellsAndScramble();
     EnableOffsetSteps();
     mAttemptsRemaining = 3;
-    mState = GRID_STATE_START_TOUCH_COUNTER_AND_ENTER_NEXT;
+    mState = GRID_STATE_START_TOUCH_COUNTER;
     OpenButton(14, 128, 64, 0, -1, 16);
     SetSubBg0Scroll(0, 0);
     gSubDispcntFlags &= ~1;
@@ -581,7 +581,7 @@ void GridScene::ResetRoundState() {
         mIsCellVisible[index] = 0;
         mUnk_2e4a[index] = 0;
     }
-    mState = GRID_STATE_START_TOUCH_COUNTER_AND_ENTER_NEXT;
+    mState = GRID_STATE_START_TOUCH_COUNTER;
     mBusyCellCount = 0;
     mStateTimer = 0;
     mUnk_2d82 = 0;
@@ -1114,7 +1114,7 @@ void GridScene::AdvanceToggleAllCells() {
         mCellValues[cell] ^= 1;
         mUnk_2e4a[cell] = 1;
     }
-    mSolutionStep = GRID_SOLUTION_STEP_REBUILD_SCRAMBLED_CELLS;
+    mSolutionStep = GRID_SOLUTION_STEP_REBUILD_SCRAMBLED;
     mSequenceTimer = 32;
 }
 
@@ -1284,7 +1284,7 @@ void GridScene::StartMismatchWhenTouchesUsed() {
     StartSound(NCS_SE_SYS_BUZZER);
     StartOffsetStepIfStopped();
     if (mAttemptsRemaining > 1) {
-        mState = GRID_STATE_MISMATCH_THEN_ENTER_UNDO;
+        mState = GRID_STATE_MISMATCH_THEN_UNDO;
         StartBlinkingMismatchedCells();
     } else {
         mIsSolved = 0;

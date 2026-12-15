@@ -186,8 +186,8 @@ void MultiRisingTarget::Advance() {
             mState = 0;
             mStateFrames = 0;
         }
-    } else if (mState == MULTI_RISING_TARGET_STATE_GAIN_PRESSED_LOWER ||
-               mState == MULTI_RISING_TARGET_STATE_PENALTY_PRESSED_LOWER) {
+    } else if (mState == MULTI_RISING_TARGET_STATE_GAIN_LOWER ||
+               mState == MULTI_RISING_TARGET_STATE_PENALTY_LOWER) {
         if (mLowerTimer > 0) {
             mLowerTimer--;
         } else {
@@ -316,7 +316,7 @@ void MultiRisingTarget::Draw() {
             break;
         }
 
-        case MULTI_RISING_TARGET_STATE_GAIN_PRESSED_LOWER: {
+        case MULTI_RISING_TARGET_STATE_GAIN_LOWER: {
             if (mPlayerIndex != gOwnParticipantIndex) {
                 DrawMatrixEntryOnLower(gMultiEntryLists[30], (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                        (mHomePos.mY >> 12) + (mOffset.mY >> 12) - 20, -1, 0, NULL);
@@ -366,7 +366,7 @@ void MultiRisingTarget::Draw() {
             break;
         }
 
-        case MULTI_RISING_TARGET_STATE_PENALTY_PRESSED_LOWER: {
+        case MULTI_RISING_TARGET_STATE_PENALTY_LOWER: {
             if (mPlayerIndex != gOwnParticipantIndex) {
                 DrawMatrixEntryOnLower(gMultiEntryLists[30], (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                        (mHomePos.mY >> 12) + (mOffset.mY >> 12) - 28, -1, 0, NULL);
@@ -423,11 +423,11 @@ BOOL MultiRisingTarget::IsPenaltyPressed(s32 playerIndex) {
 
 void MultiRisingTarget::EnterPressedState() {
     if (mState == 1) {
-        mState = MULTI_RISING_TARGET_STATE_GAIN_PRESSED_LOWER;
+        mState = MULTI_RISING_TARGET_STATE_GAIN_LOWER;
         StartSoundWithPanFromFixedX(NCS_SE_VS_MOG_CHOROHIT, mHomePos.mX);
         mLowerTimer = 20;
     } else if (mState == MULTI_RISING_TARGET_STATE_PENALTY_RISE) {
-        mState = MULTI_RISING_TARGET_STATE_PENALTY_PRESSED_LOWER;
+        mState = MULTI_RISING_TARGET_STATE_PENALTY_LOWER;
         gMultiPenaltyTouchCount++;
         if (gMultiPenaltyTouchCount < 10) {
             StartSoundWithPanFromFixedX(NCS_SE_VS_MOG_LUIGIHIT_0, mHomePos.mX);

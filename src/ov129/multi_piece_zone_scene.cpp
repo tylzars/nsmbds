@@ -653,7 +653,7 @@ void MultiPieceZoneScene::AdvancePieceImage(s32 pieceIndex) {
         *shownFramesPtr = 0;
         imageIndex++;
         if (imageGroup != MULTI_ZONE_PIECE_IMAGE_GROUP_REMOVAL &&
-            mPieces[pieceIndex].mState != MULTI_ZONE_PIECE_STATE_DRAG_UNTIL_RELEASE &&
+            mPieces[pieceIndex].mState != MULTI_ZONE_PIECE_STATE_DRAGGING &&
             (imageGroup != 0 || mPieces[pieceIndex].mState != MULTI_ZONE_PIECE_STATE_MOVE_IN_ZONE) && mIsEnding == 0 &&
             mPieces[pieceIndex].mPresent == 1) {
             if (mPieces[pieceIndex].mSide != 0) {
@@ -763,7 +763,7 @@ void MultiPieceZoneScene::ReflectAtWallsAndCorners(s32 pieceIndex) {
     if (cornerNumber == 0) {
         return;
     }
-    if (mPieces[pieceIndex].mState != MULTI_ZONE_PIECE_STATE_DRAG_UNTIL_RELEASE) {
+    if (mPieces[pieceIndex].mState != MULTI_ZONE_PIECE_STATE_DRAGGING) {
         return;
     }
     cornerNumber--;
@@ -793,7 +793,7 @@ void MultiPieceZoneScene::StartDragIfPressed(s32 pieceIndex) {
                 mIsTouchDragging[i] = 1;
                 mPieces[pieceIndex].mTouchIndex = i;
                 mPieces[pieceIndex].mImageGroup = MULTI_ZONE_PIECE_IMAGE_GROUP_MOVING;
-                mPieces[pieceIndex].mState = MULTI_ZONE_PIECE_STATE_DRAG_UNTIL_RELEASE;
+                mPieces[pieceIndex].mState = MULTI_ZONE_PIECE_STATE_DRAGGING;
                 mPieces[pieceIndex].mGrabOffsetX = columnOffset << 12;
                 mPieces[pieceIndex].mGrabOffsetY = lineOffset << 12;
                 StartSoundWithPanFromFixedX(NCS_SE_MGS_TUKAMU, mPieces[pieceIndex].mPosX);
@@ -878,7 +878,7 @@ void MultiPieceZoneScene::StartEndingIfInOtherZone(s32 pieceIndex) {
 void MultiPieceZoneScene::StartRemovalOfPiecesOnSide(s32 pieceIndex) {
     for (s32 i = 0; i < 84; i++) {
         if (mPieces[i].mPresent != 0 && i != pieceIndex && mPieces[i].mPlayerSide == mPieces[pieceIndex].mPlayerSide) {
-            mPieces[i].mState = MULTI_ZONE_PIECE_STATE_TIMER_THEN_START_REMOVAL;
+            mPieces[i].mState = MULTI_ZONE_PIECE_STATE_TIMER_THEN_REMOVE;
             mPieces[i].mTimer = MULTI_ZONE_PIECE_REMOVAL_DELAY_FRAMES;
         }
     }

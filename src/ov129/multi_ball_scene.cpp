@@ -71,9 +71,6 @@
 #define MULTI_BALL_SCENE_MAIN_ON_BOTTOM_MIN_Y 0xe8000
 // Camera.mFovAngle of both cameras.
 #define MULTI_BALL_SCENE_CAMERA_FOV_ANGLE 0x200
-// MultiBallScene.mPieceKind: a piece drawn as an animation sequence that is removed when touched; set by a random roll
-// in the scene setup.
-#define MULTI_BALL_SCENE_PIECE_KIND_REMOVABLE 2
 #include "code_01ffc968.h"
 #include "fixed12.h"
 
@@ -82,7 +79,7 @@ enum {
     HANDLER_ADVANCE_FAST_RIGHT_THEN_BRAKE,
 };
 
-const s32 gMultiDrifterNextState[2] = {MULTI_DRIFTER_STATE_FAST_STEPS, MULTI_DRIFTER_STATE_SLOW_AND_VERTICAL_STEPS};
+const s32 gMultiDrifterNextState[2] = {MULTI_DRIFTER_STATE_FAST_STEPS, MULTI_DRIFTER_STATE_SLOW_AND_VERTICAL};
 s32 gMultiBallSceneArchiveSlots[3] = {0x1f, 0x29, 0x2f};
 u8 gIsSwitchSoundStarted;
 const u16 gMultiTileEntries[33][4] = {
@@ -135,7 +132,7 @@ void MultiBallScene::ResetDrifters() {
         mDrifters[i].mIsActive = FALSE;
         mDrifters[i].mState = MULTI_DRIFTER_STATE_TO_RANDOM_STATE;
         mDrifters[i].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE;
-        mDrifters[i].mVerticalStep = MULTI_DRIFTER_VERTICAL_STEP_TO_RANDOM_TARGET;
+        mDrifters[i].mVerticalStep = MULTI_DRIFTER_VERTICAL_STEP_PICK_TARGET;
         mDrifters[i].mIsVisible = FALSE;
         mDrifters[i].mFirstImage = 0;
         mDrifters[i].mSecondImage = 1;
@@ -169,7 +166,7 @@ void MultiBallScene::AdvanceDrifters() {
                 mDrifters[i].mPosY = mScrollPosByPlayer[gOwnParticipantIndex].mY - 0x8000;
                 mDrifters[i].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE;
                 mDrifters[i].mState = MULTI_DRIFTER_STATE_TO_RANDOM_STATE;
-                mDrifters[i].mVerticalStep = MULTI_DRIFTER_VERTICAL_STEP_TO_RANDOM_TARGET;
+                mDrifters[i].mVerticalStep = MULTI_DRIFTER_VERTICAL_STEP_PICK_TARGET;
             }
         }
     }
@@ -410,7 +407,7 @@ void MultiBallScene::AdvanceVerticalToTarget(s32 drifterIndex) {
         }
         return;
     }
-    mDrifters[drifterIndex].mVerticalStep = MULTI_DRIFTER_VERTICAL_STEP_REMAINING_THEN_LOWER;
+    mDrifters[drifterIndex].mVerticalStep = MULTI_DRIFTER_VERTICAL_STEP_LOWER;
     mDrifters[drifterIndex].mVerticalRemaining =
         (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) + 32);
 }
@@ -430,7 +427,7 @@ void MultiBallScene::AdvanceVerticalRemainingThenLower(s32 drifterIndex) {
         }
         return;
     }
-    mDrifters[drifterIndex].mVerticalStep = MULTI_DRIFTER_VERTICAL_STEP_TO_RANDOM_TARGET;
+    mDrifters[drifterIndex].mVerticalStep = MULTI_DRIFTER_VERTICAL_STEP_PICK_TARGET;
 }
 
 void MultiBallScene::DrawDrifters() {
@@ -893,50 +890,50 @@ BOOL MultiBall::IsPointSolid(PlaneVector *pointPtr) {
     s32 inTileTotal = localColumn + localRow;
     s32 inTileDifference = localColumn - localRow;
     switch (tileKind) {
-        case MULTI_TILE_KIND_EMPTY:
+        case MULTI_TILE_EMPTY:
             return FALSE;
 
-        case MULTI_TILE_KIND_FINISH_ROW_EMPTY:
+        case MULTI_TILE_FINISH_ROW_EMPTY:
             return FALSE;
 
-        case MULTI_TILE_KIND_SOLID_FULL:
+        case MULTI_TILE_SOLID_FULL:
             return TRUE;
 
-        case MULTI_TILE_KIND_SOLID_LEFT_HALF:
+        case MULTI_TILE_SOLID_LEFT_HALF:
 
-        case MULTI_TILE_KIND_FINISH_ROW_SOLID_LEFT_HALF:
+        case MULTI_TILE_FINISH_ROW_SOLID_LEFT_HALF:
             return (fixedColumn >> 12 & 8) == 0;
 
-        case MULTI_TILE_KIND_SOLID_ALL_BUT_BOTTOM_RIGHT:
+        case MULTI_TILE_SOLID_NOT_BOTTOM_RIGHT:
             return inTileTotal < 24;
 
-        case MULTI_TILE_KIND_SOLID_TOP_LEFT_TRIANGLE:
+        case MULTI_TILE_SOLID_TOP_LEFT:
             return inTileTotal < 8;
 
-        case MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_RIGHT:
+        case MULTI_TILE_SOLID_NOT_TOP_RIGHT:
             return inTileDifference < 8;
 
-        case MULTI_TILE_KIND_SOLID_BOTTOM_LEFT_TRIANGLE:
+        case MULTI_TILE_SOLID_BOTTOM_LEFT:
             return inTileDifference < -8;
 
-        case MULTI_TILE_KIND_SOLID_RIGHT_HALF:
+        case MULTI_TILE_SOLID_RIGHT_HALF:
 
-        case MULTI_TILE_KIND_FINISH_ROW_SOLID_RIGHT_HALF:
+        case MULTI_TILE_FINISH_ROW_SOLID_RIGHT_HALF:
             return (fixedColumn >> 12 & 8) != 0;
 
-        case MULTI_TILE_KIND_SOLID_TOP_RIGHT_TRIANGLE:
+        case MULTI_TILE_SOLID_TOP_RIGHT:
             return inTileDifference >= 8;
 
-        case MULTI_TILE_KIND_SOLID_ALL_BUT_BOTTOM_LEFT:
+        case MULTI_TILE_SOLID_NOT_BOTTOM_LEFT:
             return inTileDifference >= -8;
 
-        case MULTI_TILE_KIND_SOLID_BOTTOM_RIGHT_TRIANGLE:
+        case MULTI_TILE_SOLID_BOTTOM_RIGHT:
             return inTileTotal >= 24;
 
-        case MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_LEFT:
+        case MULTI_TILE_SOLID_NOT_TOP_LEFT:
             return inTileTotal >= 8;
 
-        case MULTI_TILE_KIND_PIECE_SPOT:
+        case MULTI_TILE_PIECE_SPOT:
             return FALSE;
 
         default:
@@ -958,12 +955,12 @@ BOOL MultiBall::TryMarkPieceTouchedOrRemoved(PlaneVector *pointPtr) {
                     if (MUL_FIXED12_ROUNDED(columnDelta, columnDelta) + MUL_FIXED12_ROUNDED(rowDelta, rowDelta) / 4 <=
                         0x100000) {
                         mScene->mPieceTouched[i] = TRUE;
-                        if (mScene->mPieceKind[i] == MULTI_BALL_PIECE_KIND_CYCLE_AND_RECORD_UPPER) {
+                        if (mScene->mPieceKind[i] == MULTI_BALL_PIECE_KIND_CYCLE_UPPER) {
                             mUpperPieceTouched = TRUE;
                             PlaneVector *piecePtr = &mScene->mPiecePos[i];
                             mUpperPiecePos.mX = piecePtr->mX;
                             mUpperPiecePos.mY = piecePtr->mY;
-                        } else if (mScene->mPieceKind[i] == MULTI_BALL_PIECE_KIND_SEQUENCE_REMOVED_ON_TOUCH) {
+                        } else if (mScene->mPieceKind[i] == MULTI_BALL_PIECE_KIND_SEQUENCE_REMOVED) {
                             mScene->mPieceIsRemoved[i] = TRUE;
                             mScene->mPieceSequences[i].mIsRunning = TRUE;
                         }
@@ -1002,34 +999,34 @@ BOOL MultiBall::IsPointBlocked(PlaneVector *pointPtr) {
     s32 inTileTotal = localColumn + localRow;
     s32 inTileDifference = localColumn - localRow;
     switch (tileKind) {
-        case MULTI_TILE_KIND_EMPTY:
-        case MULTI_TILE_KIND_FINISH_ROW_EMPTY:
+        case MULTI_TILE_EMPTY:
+        case MULTI_TILE_FINISH_ROW_EMPTY:
             return FALSE;
-        case MULTI_TILE_KIND_BLOCKED_FULL:
+        case MULTI_TILE_BLOCKED_FULL:
             return TRUE;
-        case MULTI_TILE_KIND_BLOCKED_LEFT_HALF:
-        case MULTI_TILE_KIND_FINISH_ROW_BLOCKED_LEFT_HALF:
+        case MULTI_TILE_BLOCKED_LEFT_HALF:
+        case MULTI_TILE_FINISH_ROW_BLOCKED_LEFT_HALF:
             return (pixelColumn & 8) == 0;
-        case MULTI_TILE_KIND_BLOCKED_ALL_BUT_BOTTOM_RIGHT:
+        case MULTI_TILE_BLOCKED_NOT_BOTTOM_RIGHT:
             return inTileTotal < 24;
-        case MULTI_TILE_KIND_BLOCKED_TOP_LEFT_TRIANGLE:
+        case MULTI_TILE_BLOCKED_TOP_LEFT:
             return inTileTotal < 8;
-        case MULTI_TILE_KIND_BLOCKED_ALL_BUT_TOP_RIGHT:
+        case MULTI_TILE_BLOCKED_NOT_TOP_RIGHT:
             return inTileDifference < 8;
-        case MULTI_TILE_KIND_BLOCKED_BOTTOM_LEFT_TRIANGLE:
+        case MULTI_TILE_BLOCKED_BOTTOM_LEFT:
             return inTileDifference < -8;
-        case MULTI_TILE_KIND_BLOCKED_RIGHT_HALF:
-        case MULTI_TILE_KIND_FINISH_ROW_BLOCKED_RIGHT_HALF:
+        case MULTI_TILE_BLOCKED_RIGHT_HALF:
+        case MULTI_TILE_FINISH_ROW_BLOCKED_RIGHT_HALF:
             return (pixelColumn & 8) != 0;
-        case MULTI_TILE_KIND_BLOCKED_TOP_RIGHT_TRIANGLE:
+        case MULTI_TILE_BLOCKED_TOP_RIGHT:
             return inTileDifference >= 8;
-        case MULTI_TILE_KIND_BLOCKED_ALL_BUT_BOTTOM_LEFT:
+        case MULTI_TILE_BLOCKED_NOT_BOTTOM_LEFT:
             return inTileDifference >= -8;
-        case MULTI_TILE_KIND_BLOCKED_BOTTOM_RIGHT_TRIANGLE:
+        case MULTI_TILE_BLOCKED_BOTTOM_RIGHT:
             return inTileTotal >= 24;
-        case MULTI_TILE_KIND_BLOCKED_ALL_BUT_TOP_LEFT:
+        case MULTI_TILE_BLOCKED_NOT_TOP_LEFT:
             return inTileTotal >= 8;
-        case MULTI_TILE_KIND_PIECE_SPOT:
+        case MULTI_TILE_PIECE_SPOT:
             return FALSE;
         default:
             return FALSE;
@@ -1525,7 +1522,7 @@ s32 MultiBallScene::DrawObject() {
             ownParticipantIndex = mPiecePos[i].mY;
             if (ownParticipantIndex >= mScrollPosByPlayer[gOwnParticipantIndex].mY - 0x20000) {
                 if (ownParticipantIndex < mScrollPosByPlayer[localPlayerIndex].mY + 0x1a0000 + (GetScreenGap() << 12)) {
-                    if (mPieceKind[i] == MULTI_BALL_PIECE_KIND_CYCLE_AND_RECORD_UPPER) {
+                    if (mPieceKind[i] == MULTI_BALL_PIECE_KIND_CYCLE_UPPER) {
                         s32 imageIndex = (mPieceCycleFrames / 4) & 7;
                         if (mPieceTouched[i] == TRUE) {
                             imageIndex += 8;
@@ -1534,7 +1531,7 @@ s32 MultiBallScene::DrawObject() {
                             gKind1PieceCycleEntries[imageIndex],
                             (mPiecePos[i].mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
                             ((ownParticipantIndex - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272, -1, -1);
-                    } else if (mPieceKind[i] == MULTI_BALL_PIECE_KIND_SEQUENCE_REMOVED_ON_TOUCH) {
+                    } else if (mPieceKind[i] == MULTI_BALL_PIECE_KIND_SEQUENCE_REMOVED) {
                         mPieceSequences[i].DrawImage(
                             (mPiecePos[i].mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
                             ((ownParticipantIndex - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272);
@@ -1790,41 +1787,41 @@ void MultiBallScene::ResetMapPiecesAndDecor() {
                 break;
         }
         for (s32 i = 0; i < leftWall; i++) {
-            mTileKinds[i][row] = MULTI_TILE_KIND_SOLID_FULL;
+            mTileKinds[i][row] = MULTI_TILE_SOLID_FULL;
         }
         switch (leftSlope) {
             case MULTI_BALL_SCENE_WALL_SLOPE_NONE:
-                mTileKinds[leftWall][row] = MULTI_TILE_KIND_SOLID_LEFT_HALF;
-                mTileKinds[leftWall + 1][row] = MULTI_TILE_KIND_EMPTY;
+                mTileKinds[leftWall][row] = MULTI_TILE_SOLID_LEFT_HALF;
+                mTileKinds[leftWall + 1][row] = MULTI_TILE_EMPTY;
                 break;
             case MULTI_BALL_SCENE_WALL_SLOPE_NARROWS:
-                mTileKinds[leftWall][row] = MULTI_TILE_KIND_SOLID_ALL_BUT_BOTTOM_RIGHT;
-                mTileKinds[leftWall + 1][row] = MULTI_TILE_KIND_SOLID_TOP_LEFT_TRIANGLE;
+                mTileKinds[leftWall][row] = MULTI_TILE_SOLID_NOT_BOTTOM_RIGHT;
+                mTileKinds[leftWall + 1][row] = MULTI_TILE_SOLID_TOP_LEFT;
                 break;
             case MULTI_BALL_SCENE_WALL_SLOPE_WIDENS:
-                mTileKinds[leftWall][row] = MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_RIGHT;
-                mTileKinds[leftWall + 1][row] = MULTI_TILE_KIND_SOLID_BOTTOM_LEFT_TRIANGLE;
+                mTileKinds[leftWall][row] = MULTI_TILE_SOLID_NOT_TOP_RIGHT;
+                mTileKinds[leftWall + 1][row] = MULTI_TILE_SOLID_BOTTOM_LEFT;
                 break;
         }
         for (s32 i = leftWall + 2; i < rightWall - 1; i++) {
-            mTileKinds[i][row] = MULTI_TILE_KIND_EMPTY;
+            mTileKinds[i][row] = MULTI_TILE_EMPTY;
         }
         switch (rightSlope) {
             case MULTI_BALL_SCENE_WALL_SLOPE_NONE:
-                mTileKinds[rightWall - 1][row] = MULTI_TILE_KIND_EMPTY;
-                mTileKinds[rightWall][row] = MULTI_TILE_KIND_SOLID_RIGHT_HALF;
+                mTileKinds[rightWall - 1][row] = MULTI_TILE_EMPTY;
+                mTileKinds[rightWall][row] = MULTI_TILE_SOLID_RIGHT_HALF;
                 break;
             case MULTI_BALL_SCENE_WALL_SLOPE_NARROWS:
-                mTileKinds[rightWall - 1][row] = MULTI_TILE_KIND_SOLID_TOP_RIGHT_TRIANGLE;
-                mTileKinds[rightWall][row] = MULTI_TILE_KIND_SOLID_ALL_BUT_BOTTOM_LEFT;
+                mTileKinds[rightWall - 1][row] = MULTI_TILE_SOLID_TOP_RIGHT;
+                mTileKinds[rightWall][row] = MULTI_TILE_SOLID_NOT_BOTTOM_LEFT;
                 break;
             case MULTI_BALL_SCENE_WALL_SLOPE_WIDENS:
-                mTileKinds[rightWall - 1][row] = MULTI_TILE_KIND_SOLID_BOTTOM_RIGHT_TRIANGLE;
-                mTileKinds[rightWall][row] = MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_LEFT;
+                mTileKinds[rightWall - 1][row] = MULTI_TILE_SOLID_BOTTOM_RIGHT;
+                mTileKinds[rightWall][row] = MULTI_TILE_SOLID_NOT_TOP_LEFT;
                 break;
         }
         for (s32 i = rightWall + 1; i < 16; i++) {
-            mTileKinds[i][row] = MULTI_TILE_KIND_SOLID_FULL;
+            mTileKinds[i][row] = MULTI_TILE_SOLID_FULL;
         }
         if (leftSlope == MULTI_BALL_SCENE_WALL_SLOPE_NARROWS) {
             leftWall++;
@@ -1883,22 +1880,22 @@ void MultiBallScene::ResetMapPiecesAndDecor() {
             if (mPiecePos[i].mY < (mRowCount << 16) / 2) {
                 s32 removableRoll = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15;
                 if (removableRoll <= 1) {
-                    mPieceKind[i] = MULTI_BALL_SCENE_PIECE_KIND_REMOVABLE;
+                    mPieceKind[i] = MULTI_BALL_PIECE_KIND_SEQUENCE_REMOVED;
                 }
             } else if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) == 0) {
-                mPieceKind[i] = MULTI_BALL_SCENE_PIECE_KIND_REMOVABLE;
+                mPieceKind[i] = MULTI_BALL_PIECE_KIND_SEQUENCE_REMOVED;
             }
         }
     }
     for (s32 i = mFinishY / 16 - 1; i <= mFinishY / 16; i++) {
         for (s32 pieceColumn = 0; pieceColumn < 16; pieceColumn++) {
             u16 tileKind = mTileKinds[pieceColumn][i];
-            if (tileKind == MULTI_TILE_KIND_EMPTY) {
-                mTileKinds[pieceColumn][i] = MULTI_TILE_KIND_FINISH_ROW_EMPTY;
-            } else if (tileKind == MULTI_TILE_KIND_SOLID_LEFT_HALF) {
-                mTileKinds[pieceColumn][i] = MULTI_TILE_KIND_FINISH_ROW_SOLID_LEFT_HALF;
-            } else if (tileKind == MULTI_TILE_KIND_SOLID_RIGHT_HALF) {
-                mTileKinds[pieceColumn][i] = MULTI_TILE_KIND_FINISH_ROW_SOLID_RIGHT_HALF;
+            if (tileKind == MULTI_TILE_EMPTY) {
+                mTileKinds[pieceColumn][i] = MULTI_TILE_FINISH_ROW_EMPTY;
+            } else if (tileKind == MULTI_TILE_SOLID_LEFT_HALF) {
+                mTileKinds[pieceColumn][i] = MULTI_TILE_FINISH_ROW_SOLID_LEFT_HALF;
+            } else if (tileKind == MULTI_TILE_SOLID_RIGHT_HALF) {
+                mTileKinds[pieceColumn][i] = MULTI_TILE_FINISH_ROW_SOLID_RIGHT_HALF;
             }
         }
     }
@@ -1906,7 +1903,7 @@ void MultiBallScene::ResetMapPiecesAndDecor() {
     s32 i;
     for (i = mRowCount - 1; i >= 0; i--) {
         for (s32 pieceColumn = 0; pieceColumn < 16; pieceColumn++) {
-            if (mTileKinds[pieceColumn][i] == MULTI_TILE_KIND_SOLID_FULL) {
+            if (mTileKinds[pieceColumn][i] == MULTI_TILE_SOLID_FULL) {
                 s32 decorRoll = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15;
                 if (decorRoll < 4) {
                     mTileKinds[pieceColumn][i] = decorRoll + 29;

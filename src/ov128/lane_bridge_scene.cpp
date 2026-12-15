@@ -718,14 +718,14 @@ void LaneBridgeScene::AdvanceTokens() {
                         mCurrentValue = LANE_BRIDGE_SCENE_CURRENT_VALUE_MAX;
                     }
                     switch (gLayouts[mLayoutIndex].mSolvedSpeedUpKind) {
-                        case BRIDGE_LAYOUT_SOLVED_SPEED_UP_NONE:
+                        case BRIDGE_LAYOUT_SPEED_UP_NONE:
                             break;
-                        case BRIDGE_LAYOUT_SOLVED_SPEED_UP_EVERY_OTHER_SOLVED:
+                        case BRIDGE_LAYOUT_SPEED_UP_EVERY_OTHER:
                             if (mSolvedCount % 2 == 0) {
                                 mSpeedPerFrame += 5;
                             }
                             break;
-                        case BRIDGE_LAYOUT_SOLVED_SPEED_UP_EVERY_SOLVED:
+                        case BRIDGE_LAYOUT_SPEED_UP_EVERY:
                             mSpeedPerFrame += 5;
                             break;
                     }

@@ -15,11 +15,12 @@ extern const u16 gContactSparkImageFrameCounts[];
 extern const u8 gContactSparkImageIndices[];
 extern const u8 gBonusPuffImageIndices[];
 
+// ENDING counts the end timer down.
 #define MULTI_FLYER_SHOT_SCENE_STATE_SETUP 0
 
 #define MULTI_FLYER_SHOT_SCENE_STATE_PLAY 1
 
-#define MULTI_FLYER_SHOT_SCENE_STATE_COUNT_END_TIMER 2
+#define MULTI_FLYER_SHOT_SCENE_STATE_ENDING 2
 
 #define MULTI_FLYER_BONUS_INDEX_NONE 255
 
@@ -63,7 +64,7 @@ extern const u8 gBonusPuffImageIndices[];
 
 #define BONUS_STATE_FLOAT_AWAY_THEN_ADD_BONUS 2
 
-#define FLYER_MARKER_STATE_FOLLOW_FLYER_AND_REFRESH_TILT 0
+#define FLYER_MARKER_STATE_FOLLOW_FLYER_TILT 0
 
 class MultiFlyerShotScene;
 

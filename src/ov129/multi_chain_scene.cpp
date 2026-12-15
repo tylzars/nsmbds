@@ -449,7 +449,7 @@ void MultiChain::InitForMoveKind(s32 chainIndex, s32 latestValue) {
         case MULTI_MOVE_KIND_AT_ALTERNATING_SIDE:
             InitAtAlternatingSide(chainIndex);
             break;
-        case MULTI_MOVE_KIND_ROW_WITH_RANDOM_TARGET_ANGLE:
+        case MULTI_MOVE_KIND_ROW_RANDOM_TARGET_ANGLE:
             InitRowWithRandomTargetAngle(chainIndex);
             break;
         case MULTI_MOVE_KIND_RANDOM_POSITIONS:

@@ -175,8 +175,8 @@ s32 MultiTokenScene::AdvanceOnExecute() {
     switch (mState) {
         case TOKEN_SCENE_STATE_SETUP_THEN_MOVE_TOKENS:
             SetupLayout();
-            mState = TOKEN_SCENE_STATE_MOVE_TOKENS_AND_DRAW_BRIDGES;
-        case TOKEN_SCENE_STATE_MOVE_TOKENS_AND_DRAW_BRIDGES: {
+            mState = TOKEN_SCENE_STATE_MOVE_AND_DRAW_BRIDGES;
+        case TOKEN_SCENE_STATE_MOVE_AND_DRAW_BRIDGES: {
             RefreshSpeedUpFromTouch();
             AdvanceBridgeDrawing();
             if (mFailed == 1) {
@@ -192,7 +192,7 @@ s32 MultiTokenScene::AdvanceOnExecute() {
                 s32 stepCount = mTokenSpeedRemainders[i] / 32;
                 mTokenSpeedRemainders[i] = mTokenSpeedRemainders[i] & 31;
                 for (s32 j = 0; j < stepCount; j++) {
-                    if (mState != TOKEN_SCENE_STATE_MOVE_TOKENS_AND_DRAW_BRIDGES) {
+                    if (mState != TOKEN_SCENE_STATE_MOVE_AND_DRAW_BRIDGES) {
                         break;
                     }
                     AdvanceToken(i);
@@ -416,7 +416,7 @@ void MultiTokenScene::SetupLayout() {
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
     mStartTimer = FRAMES_PER_SECOND;
-    mState = TOKEN_SCENE_STATE_MOVE_TOKENS_AND_DRAW_BRIDGES;
+    mState = TOKEN_SCENE_STATE_MOVE_AND_DRAW_BRIDGES;
     for (s32 i = 0; i < 2; i++) {
         for (s32 j = 0; j < 4; j++) {
             mWrongFigureShownFrames[j][i] = 0;

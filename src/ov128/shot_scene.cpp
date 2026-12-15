@@ -1107,7 +1107,7 @@ void ShotScene::AimFallerAtRandomTarget(s32 fallerIndex) {
     scaledLevel = mFallers[fallerIndex].mLevel * 384 / 40;
     soundPan = ComputeSoundPanFromFixedX(mFallers[fallerIndex].mPosX);
     StartSoundAndSetupTracks(NCS_SE_MGM_BOMB_FALL, 6, 0, scaledLevel - 128, soundPan);
-    mFallers[fallerIndex].mState = FALLER_ENTRY_STATE_ANGLE_TOWARD_MOVE_ANGLE;
+    mFallers[fallerIndex].mState = FALLER_ENTRY_STATE_ANGLE_TO_MOVE_ANGLE;
     mFallers[fallerIndex].mTargetIndex = targetIndex;
 }
 
