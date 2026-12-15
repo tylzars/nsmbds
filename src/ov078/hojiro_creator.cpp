@@ -77,9 +77,9 @@ void HojiroCreator::CreateNextRemainingChild() {
     if (mCreateRemaining == 0) {
         return;
     }
-    Vector createPos = mUnk_3f4;
+    Vector createPos = mCreateBasePos;
     createPos.x += gRemainingOffsetXByIndex[mCreateRemaining - 1];
-    createPos.y += gRemainingOffsetYByIndex[mUnk_420];
+    createPos.y += gRemainingOffsetYByIndex[mRemainingOffsetYIndex];
     CreateWithStartValues(PROCESS_KIND_COIN, (mUnk_421 << 28) | 6, &createPos, NULL, NULL, NULL);
     mCreateRemaining--;
 }
@@ -187,7 +187,7 @@ s32 HojiroCreator::TryInitOnCreate() {
     mVisible = 0;
     mPendingReactions = 1;
     mCreateRemaining = 0;
-    mUnk_420 = 0;
+    mRemainingOffsetYIndex = 0;
     mUnk_421 = 0;
     mPickedRow = 0;
     SetCurrentFunc(&gHojiroCreatorInRectFuncEntry);

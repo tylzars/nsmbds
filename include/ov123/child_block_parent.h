@@ -75,7 +75,7 @@ public:
     /* 51b */ u8 mSecondSpecialIndex;
     /* 51c */ u8 mThirdSpecialIndex;
     /* 51d */ u8 mChildCount;
-    /* 51e */ u8 mUnk_51e;
+    /* 51e */ u8 mChildDropDoneMask;
     /* 51f */ u8 mIsGatherStarted;
     /* 520 */ u8 mIsSpreadStarted;
     /* 521 */ u8 mIsBumpReady;

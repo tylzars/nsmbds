@@ -367,30 +367,30 @@ struct RegionRecord {
 
 struct TileMapViewRegionView {
     /* 0000 */ u8 pad_0000[0x7824];
-    /* 7824 */ RegionPart mUnk_7824;
+    /* 7824 */ RegionPart mRegionPart;
 };
 
 extern u8 gRegionEntryPassCount[];
 
 struct TileMapViewSlotView {
     /* 00 */ u8 pad_00[0x38];
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u16 mUnk_3a;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ u16 mUnk_40;
-    /* 42 */ u16 mUnk_42;
-    /* 44 */ u16 mUnk_44;
+    /* 38 */ u16 mBg1AnglePerCall;
+    /* 3a */ u16 mBg1Angle;
+    /* 3c */ s32 mBg1Amplitude;
+    /* 40 */ u16 mBg1AnglePerLine;
+    /* 42 */ u16 mBg1FirstLine;
+    /* 44 */ u16 mBg1EndLine;
     /* 46 */ u8 pad_46[0x58 - 0x46];
-    /* 58 */ u16 mUnk_58;
-    /* 5a */ u16 mUnk_5a;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ u16 mUnk_60;
-    /* 62 */ u16 mUnk_62;
-    /* 64 */ u16 mUnk_64;
+    /* 58 */ u16 mBg3AnglePerCall;
+    /* 5a */ u16 mBg3Angle;
+    /* 5c */ s32 mBg3Amplitude;
+    /* 60 */ u16 mBg3AnglePerLine;
+    /* 62 */ u16 mBg3FirstLine;
+    /* 64 */ u16 mBg3EndLine;
     /* 66 */ u8 pad_66[0x78 - 0x66];
-    /* 78 */ s32 mUnk_78[4];
+    /* 78 */ s32 mBg1LineOffsets[4];
     /* 88 */ u8 pad_88[0x98 - 0x88];
-    /* 98 */ s32 mUnk_98[4];
+    /* 98 */ s32 mBg3LineOffsets[4];
 };
 
 struct BgWave {

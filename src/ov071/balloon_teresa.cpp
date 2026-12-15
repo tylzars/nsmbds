@@ -704,7 +704,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
         mUsesModel = 0;
     } else {
         mKind = BALLOON_TERESA_KIND_MODEL;
-        if (gCreationFlagHandles.mUnk_00b[0] != 0 || gCreationFlagHandles.mUnk_00b[1] != 0) {
+        if (gCreationFlagHandles.mFlagHandleBytes[0] != 0 || gCreationFlagHandles.mFlagHandleBytes[1] != 0) {
             mKind = BALLOON_TERESA_KIND_MODEL_SHRINK_ON_FLAG;
         }
         mUsesModel = 1;

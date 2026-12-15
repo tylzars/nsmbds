@@ -156,7 +156,7 @@ public:
     /* 940 */ s32 mFirstEmitterEntry;
     /* 944 */ s32 mSecondEmitterEntry;
     /* 948 */ s32 mThirdEmitterEntry;
-    /* 94c */ u16 mUnk_94c;
+    /* 94c */ u16 mIsShaking;
     /* 94e */ u16 mSquashHoldTimer;
     /* 950 */ u16 mDefeatPartCount;
     /* 952 */ u16 mDamage;
@@ -189,7 +189,7 @@ public:
     /* 97f */ u8 mPositionIndex;
     /* 980 */ u8 mPositionHalfOffset;
     /* 981 */ u8 mGrabbedSlot;
-    /* 982 */ u8 mUnk_982;
+    /* 982 */ u8 mAimPosShared;
     /* 983 */ u8 mThrownSlot;
     /* 984 */ u8 mFlipDirectionIndex;
     /* 985 */ s8 mCurrentFuncStep;

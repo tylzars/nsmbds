@@ -34,7 +34,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(HojiroCreatorFn *newFuncEntry);
 
-    /* 3f4 */ Vector mUnk_3f4;
+    /* 3f4 */ Vector mCreateBasePos;
     /* 404 */ HojiroCreatorFn *mCurrentFuncEntry;
     /* 408 */ u8 pad_408[8];
     /* 410 */ s32 mUnk_410;
@@ -44,7 +44,7 @@ public:
     /* 41c */ u16 mCreateCount;
     /* 41e */ u8 mPickedRow;
     /* 41f */ u8 mCreateRemaining;
-    /* 420 */ u8 mUnk_420;
+    /* 420 */ u8 mRemainingOffsetYIndex;
     /* 421 */ u8 mUnk_421;
     /* 422 */ u8 mCreatePerSlot;
     /* 423 */ u8 mRectId;

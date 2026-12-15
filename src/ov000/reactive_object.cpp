@@ -1534,7 +1534,7 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 value
                                                        k2 | strikeResultBits | slot << 16 | bitsAt24 | bitsAt18),
         &tilePos, NULL, NULL, NULL);
     if (createdObject != NULL) {
-        createdObject->mUnk_41a = tileValue;
+        createdObject->mStrikeTileValue = tileValue;
     }
     if (tileCode == 3 || tileCode == 15) {
         return FALSE;
@@ -2549,13 +2549,13 @@ ReactiveObject *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow
     Vector entryPos(((entry->mTileX << 4) + kindRow->mPosOffsetX) << 12,
                     -(((entry->mTileY << 4) + kindRow->mPosOffsetY) << 12), 0x80000);
     gLastEntryFlagsPointer = entryFlags;
-    gCreationFlagHandles.mUnk_00 = entry->mCreationFlagHandles;
+    gCreationFlagHandles.mFlagHandles = entry->mCreationFlagHandles;
     gCreationFlagMask = 0;
-    if (gCreationFlagHandles.mUnk_00b[0] != 0) {
-        gCreationFlagMask |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[0] - 1);
+    if (gCreationFlagHandles.mFlagHandleBytes[0] != 0) {
+        gCreationFlagMask |= (u64) 1 << (gCreationFlagHandles.mFlagHandleBytes[0] - 1);
     }
-    if (gCreationFlagHandles.mUnk_00b[1] != 0) {
-        gCreationFlagMask |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
+    if (gCreationFlagHandles.mFlagHandleBytes[1] != 0) {
+        gCreationFlagMask |= (u64) 1 << (gCreationFlagHandles.mFlagHandleBytes[1] - 1);
     }
     createdObject = (ReactiveObject *) CreateWithStartValues(gProcessKindsByKindIndex[entry->mKindIndex],
                                                              entry->mCreationParam, &entryPos, NULL, NULL, NULL);
@@ -2564,7 +2564,7 @@ ReactiveObject *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow
             createdObject->mContainingRectId = containingRectId;
             createdObject->mEntryFlagsPointer = entryFlags;
             createdObject->mEntryTimerPointer = entryTimer;
-            createdObject->mFlagHandles = gCreationFlagHandles.mUnk_00;
+            createdObject->mFlagHandles = gCreationFlagHandles.mFlagHandles;
             createdObject->mFlagMask = gCreationFlagMask;
             createdObject->mFlags = kindRow->mFlags;
             createdObject->mUnk_2c8 = kindRow->mExtraFlags;

@@ -83,17 +83,17 @@ BOOL Crow::AdvanceArcThenPickDiveOrArcCapped() {
     if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCrowNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mMoveSpeed = gVelocityXOrMoveSpeedByFacing[mFacing];
-        mUnk_4d8 = 0;
+        mMoveAngle = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
-        mUnk_4d8 = mUnk_4d8 + 0x100000;
+        mMoveAngle = mMoveAngle + 0x100000;
         ApproachTargetValue(&mMoveSpeed, gMoveSpeedOrTargetByFacing[mFacing], 0x20);
-        mVelocity.x = MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) (mUnk_4d8 >> 12) >> 4) * 2 + 1]);
-        mVelocity.y = MUL_FIXED12_ROUNDED(0x600, data_02080304[((s32) (mUnk_4d8 >> 12) >> 4) * 2]);
+        mVelocity.x = MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) (mMoveAngle >> 12) >> 4) * 2 + 1]);
+        mVelocity.y = MUL_FIXED12_ROUNDED(0x600, data_02080304[((s32) (mMoveAngle >> 12) >> 4) * 2]);
         AdvancePosByVelocity();
         Vector *slotViewVelocity = &gSlotViewVelocity[mTargetSlot];
         mPos.x = mPos.x + slotViewVelocity->x;
-        if (mUnk_4d8 >= 0xc000000) {
+        if (mMoveAngle >= 0xc000000) {
             Vector *slotObjectPos = &GetObjectBySlot(mTargetSlot)->mPos;
             mTargetPos.x = slotObjectPos->x;
             mTargetPos.y = slotObjectPos->y;
@@ -105,7 +105,7 @@ BOOL Crow::AdvanceArcThenPickDiveOrArcCapped() {
             }
             return TRUE;
         }
-        mRotation.mAngleY = gCrowAngleYByFacing[mFacing] + (mUnk_4d8 >> 12);
+        mRotation.mAngleY = gCrowAngleYByFacing[mFacing] + (mMoveAngle >> 12);
         if (mRotation.mAngleZ != -ANGLE_QUARTER_TURN) {
             if (ApproachTargetAngleByDivisor(&mRotation.mAngleZ, -0x4000, 0x40, 0x200, 0x40) == 0) {
                 mRotation.mAngleZ = -ANGLE_QUARTER_TURN;
@@ -131,8 +131,8 @@ BOOL Crow::AdvanceDiveState() {
     } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         SlotPlayer *slotPlayer = GetObjectBySlot(mTargetSlot);
         Vector *slotPlayerPos = &slotPlayer->mPos;
-        if (mUnk_4d8 < 0x10000000) {
-            mUnk_4d8 = mUnk_4d8 + (gCrowDiveAnglePerCall[mDiveTableIndex] << 12);
+        if (mMoveAngle < 0x10000000) {
+            mMoveAngle = mMoveAngle + (gCrowDiveAnglePerCall[mDiveTableIndex] << 12);
         }
         mDiveVelocityYAngle = mDiveVelocityYAngle + (gCrowDiveVelocityYAnglePerCall[mDiveTableIndex] << 12);
         if (mDiveVelocityYAngle > 0x8000000) {
@@ -143,7 +143,7 @@ BOOL Crow::AdvanceDiveState() {
             mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
         }
         mVelocity.x =
-            MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) ((mUnk_4d8 & 0xffff000) >> 12) >> 4) * 2 + 1]);
+            MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) ((mMoveAngle & 0xffff000) >> 12) >> 4) * 2 + 1]);
         mVelocity.y = MUL_FIXED12_ROUNDED(-gCrowDiveSpeedY[mDiveTableIndex],
                                           data_02080304[((s32) ((mDiveVelocityYAngle & 0xffff000) >> 12) >> 4) * 2]);
         Vector *slotViewVelocity = &gSlotViewVelocity[mTargetSlot];
@@ -198,17 +198,17 @@ BOOL Crow::AdvanceArcCapped() {
         mMoveSpeed = gMoveSpeedOrTargetByFacing[mFacing];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
-        mUnk_4d8 = mUnk_4d8 + 0x100000;
-        if (mUnk_4d8 > 0x10000000) {
-            mUnk_4d8 = 0x10000000;
+        mMoveAngle = mMoveAngle + 0x100000;
+        if (mMoveAngle > 0x10000000) {
+            mMoveAngle = 0x10000000;
         }
         mVelocity.x =
-            MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) ((mUnk_4d8 & 0xffff000) >> 12) >> 4) * 2 + 1]);
-        mVelocity.y = MUL_FIXED12_ROUNDED(0x600, data_02080304[((s32) ((mUnk_4d8 & 0xffff000) >> 12) >> 4) * 2]);
+            MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) ((mMoveAngle & 0xffff000) >> 12) >> 4) * 2 + 1]);
+        mVelocity.y = MUL_FIXED12_ROUNDED(0x600, data_02080304[((s32) ((mMoveAngle & 0xffff000) >> 12) >> 4) * 2]);
         AdvancePosByVelocity();
         Vector *slotViewVelocity = &gSlotViewVelocity[mTargetSlot];
         mPos.x = mPos.x + slotViewVelocity->x;
-        mRotation.mAngleY = gCrowAngleYByFacing[mFacing] + (mUnk_4d8 >> 12);
+        mRotation.mAngleY = gCrowAngleYByFacing[mFacing] + (mMoveAngle >> 12);
         if (mRotation.mAngleZ != 0) {
             ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleZ, 0, 0x10, 0x400);
         }
@@ -245,8 +245,8 @@ s32 Crow::TryInitOnCreate() {
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
     mStompSoundId = 0x6f;
-    mUnk_4ac = gCrowColliderParams;
-    mCollider.SetupCollider(this, &mUnk_4ac, 0);
+    mColliderParams = gCrowColliderParams;
+    mCollider.SetupCollider(this, &mColliderParams, 0);
     mCollider.AddToColliderList();
     SetCurrentFunc(&Crow::AdvanceMoveUntilPastViewCenter);
     return TRUE;

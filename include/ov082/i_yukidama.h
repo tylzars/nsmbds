@@ -41,9 +41,9 @@ public:
 
     /* 3f4 */ ModelRender mIYukidamaNsbmd;
     /* 484 */ IYukidamaFn mCurrentFunc;
-    /* 48c */ FixedTileBoundsRecord mUnk_48c;
-    /* 49c */ FixedTileBoundsRecord mUnk_49c;
-    /* 4ac */ FixedTileBoundsRecord mUnk_4ac;
+    /* 48c */ FixedTileBoundsRecord mUndersideBounds;
+    /* 49c */ FixedTileBoundsRecord mTopBounds;
+    /* 4ac */ FixedTileBoundsRecord mSideBounds;
     /* 4bc */ s32 mColliderOffsetX;
     /* 4c0 */ s32 mColliderOffsetY;
     /* 4c4 */ s32 mColliderHalfWidth;

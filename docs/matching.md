@@ -201,7 +201,7 @@
   pointer
   local, and a vector's fields passed as `&e.x` (UpdateTransition).
 - `add rX, rY, #0x7800` for a store made before the stored value, or the strides of nested arrays multiplied in another
-  order -> the real member arrays (`mUnk_7824[i].mUnk_000[j].mUnk_06`), not sums on a byte pointer
+  order -> the real member arrays (`mRegionPart[i].mUnk_000[j].mUnk_06`), not sums on a byte pointer
   (TileMapView::UpdateActiveRegionPart).
 - A byte tested and then used again, where its address otherwise gets a register of its own first -> a local set between
   the statements (`u8 c0 = t[b]; if (c0 == 0) { return; } ... j = c0 - 1;`) (TileMapView::UpdateActiveRegionPart).

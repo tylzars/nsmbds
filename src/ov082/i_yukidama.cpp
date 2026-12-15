@@ -101,17 +101,17 @@ BOOL IYukidama::AdvanceRollAndGrow(s32 funcArgument) {
                     mScale.y = scaleValue;
                     mScale.z = scaleValue;
                     s32 scaledFirst = MUL_FIXED12_ROUNDED(mSizeFactor, -0x4000);
-                    mUnk_48c.mFirst = scaledFirst;
-                    mUnk_49c.mFirst = scaledFirst;
+                    mUndersideBounds.mFirst = scaledFirst;
+                    mTopBounds.mFirst = scaledFirst;
                     s32 scaledSecond = MUL_FIXED12_ROUNDED(mSizeFactor, 0x3000);
-                    mUnk_48c.mSecond = scaledSecond;
-                    mUnk_49c.mSecond = scaledSecond;
-                    mUnk_48c.mThird = MUL_FIXED12_ROUNDED(mSizeFactor, 0x8000);
-                    mUnk_4ac.mFirst = MUL_FIXED12_ROUNDED(mSizeFactor, 0x6000);
-                    mUnk_4ac.mSecond = MUL_FIXED12_ROUNDED(mSizeFactor, 0x7000);
-                    mUnk_4ac.mThird = MUL_FIXED12_ROUNDED(mSizeFactor, 0x7000);
-                    mMainTileContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_49c,
-                                                         (TileBoundsRecord *) &mUnk_48c, (TileBoundsRecord *) &mUnk_4ac,
+                    mUndersideBounds.mSecond = scaledSecond;
+                    mTopBounds.mSecond = scaledSecond;
+                    mUndersideBounds.mThird = MUL_FIXED12_ROUNDED(mSizeFactor, 0x8000);
+                    mSideBounds.mFirst = MUL_FIXED12_ROUNDED(mSizeFactor, 0x6000);
+                    mSideBounds.mSecond = MUL_FIXED12_ROUNDED(mSizeFactor, 0x7000);
+                    mSideBounds.mThird = MUL_FIXED12_ROUNDED(mSizeFactor, 0x7000);
+                    mMainTileContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mTopBounds,
+                                                         (TileBoundsRecord *) &mUndersideBounds, (TileBoundsRecord *) &mSideBounds,
                                                          NULL);
                     s32 scaledColliderValue = MUL_FIXED12_ROUNDED(mSizeFactor, 0x7000);
                     mCollider.mParams.mHalfWidth = scaledColliderValue;
@@ -212,11 +212,11 @@ s32 IYukidama::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
-    mUnk_48c = gIYukidamaUndersideBoundsRecord;
-    mUnk_49c = gIYukidamaTopBoundsRecord;
-    mUnk_4ac = gIYukidamaSideBoundsRecord;
-    mMainTileContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_49c, (TileBoundsRecord *) &mUnk_48c,
-                                         (TileBoundsRecord *) &mUnk_4ac, NULL);
+    mUndersideBounds = gIYukidamaUndersideBoundsRecord;
+    mTopBounds = gIYukidamaTopBoundsRecord;
+    mSideBounds = gIYukidamaSideBoundsRecord;
+    mMainTileContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mTopBounds, (TileBoundsRecord *) &mUndersideBounds,
+                                         (TileBoundsRecord *) &mSideBounds, NULL);
     mVerticalAcceleration = -0x300;
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x4000;

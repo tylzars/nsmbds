@@ -156,7 +156,7 @@ public:
     /* 580 */ u8 mEdgeZoomActive;
     /* 581 */ u8 mSlotIndex;
     /* 582 */ u8 mStomperSlot;
-    /* 583 */ u8 mUnk_583;
+    /* 583 */ u8 mAimPosShared;
     /* 584 */ s8 mCurrentFuncStep;
     /* 585 */ u8 pad_585[0x588 - 0x585];
     /* 588 */ s32 mFogTable[8];

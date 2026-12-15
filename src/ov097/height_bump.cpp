@@ -3,7 +3,7 @@
 #include "ov097/height_bump.h"
 
 static inline BOOL TryStartRiseIfNopHandler(HeightBump *heightBump, s32 bumpColumn, s32 ownerSlot) {
-    BOOL hasNopHandler = heightBump->mUnk_00 == &HeightBump::NopHandler;
+    BOOL hasNopHandler = heightBump->mHandlerFunc == &HeightBump::NopHandler;
     if (hasNopHandler) {
         heightBump->mCenterX = bumpColumn;
         heightBump->mOwnerSlot = ownerSlot;
@@ -27,12 +27,12 @@ void HeightBump::AdvanceRiseAndFall() {
 
 void HeightBump::Reset() {
     mHeight = 0;
-    mUnk_00 = &HeightBump::NopHandler;
+    mHandlerFunc = &HeightBump::NopHandler;
 }
 
 void HeightBump::StartRise() {
     mRiseSpeed = 0x1000;
-    mUnk_00 = &HeightBump::AdvanceRiseAndFall;
+    mHandlerFunc = &HeightBump::AdvanceRiseAndFall;
 }
 
 void HeightBump::Init(s32 bumpColumn) {
@@ -42,7 +42,7 @@ void HeightBump::Init(s32 bumpColumn) {
 }
 
 void HeightBump::AdvanceHandler() {
-    (this->*mUnk_00)();
+    (this->*mHandlerFunc)();
 }
 
 BOOL HeightBump::TryStart(s32 bumpColumn, s32 ownerSlot) {

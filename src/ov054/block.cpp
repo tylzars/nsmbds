@@ -902,8 +902,8 @@ s32 Block::TryInitOnCreate() {
         if (mIsTileKind != 0) {
             if (GetPointValue(mPointValuePos.mX, mPointValuePos.mY) != 0) {
                 alreadyUsed++;
-            } else if (gCreationFlagHandles.mUnk_00b[0] != 0) {
-                if ((gFlags & ((u64) 1 << (gCreationFlagHandles.mUnk_00b[0] - 1))) != 0) {
+            } else if (gCreationFlagHandles.mFlagHandleBytes[0] != 0) {
+                if ((gFlags & ((u64) 1 << (gCreationFlagHandles.mFlagHandleBytes[0] - 1))) != 0) {
                     alreadyUsed++;
                 }
             }
@@ -936,13 +936,13 @@ s32 Block::TryInitOnCreate() {
             mPos.y += 0x1000;
         }
     }
-    if (gCreationFlagHandles.mUnk_00b[0] != 0) {
-        mFlagIndex = gCreationFlagHandles.mUnk_00b[0] - 1;
+    if (gCreationFlagHandles.mFlagHandleBytes[0] != 0) {
+        mFlagIndex = gCreationFlagHandles.mFlagHandleBytes[0] - 1;
     } else {
         mFlagIndex = 0;
     }
-    if (gCreationFlagHandles.mUnk_00b[1] != 0) {
-        gCreationFlagMask &= ~((u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1));
+    if (gCreationFlagHandles.mFlagHandleBytes[1] != 0) {
+        gCreationFlagMask &= ~((u64) 1 << (gCreationFlagHandles.mFlagHandleBytes[1] - 1));
     }
     if (mIsTileKind == 0) {
         mUnk_5e6 = ComputeStateDrawFlags(0);

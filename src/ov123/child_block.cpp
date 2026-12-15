@@ -198,7 +198,7 @@ BOOL ChildBlock::AdvanceOnParentFlags() {
                 mStep = 1;
             }
         } else if (mStep == 1) {
-            if ((1 << mChildIndex) & mParent->mUnk_51e) {
+            if ((1 << mChildIndex) & mParent->mChildDropDoneMask) {
                 mStep = 2;
                 mIsAlternateImage = FALSE;
                 mTargetX = mParent->mChildHomeX[2] + 0x10000;

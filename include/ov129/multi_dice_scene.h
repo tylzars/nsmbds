@@ -80,7 +80,7 @@ public:
     /* 04 */ PlaneVector mPos;
     /* 10 */ PlaneVector mTargetPos;
     /* 1c */ s32 mIsConfirmed;
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ s32 mIsConfirmedByTouch;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mIsTouchEnabled;
     /* 2c */ s32 mIsImageProgressShown;

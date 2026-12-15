@@ -49,9 +49,9 @@ public:
     /* 3f4 */ ModelRenderAnimation mCrowNsbmdAndNsbca;
     /* 49c */ CrowFn mCurrentFunc;
     /* 4a4 */ CrowFn mPrevFunc;
-    /* 4ac */ ColliderParams mUnk_4ac;
+    /* 4ac */ ColliderParams mColliderParams;
     /* 4c8 */ Vector mTargetPos;
-    /* 4d8 */ u32 mUnk_4d8;
+    /* 4d8 */ u32 mMoveAngle;
     /* 4dc */ u32 mDiveVelocityYAngle;
     /* 4e0 */ s32 mAngleZTurnRemaining;
     /* 4e4 */ u16 mDiveTableIndex;

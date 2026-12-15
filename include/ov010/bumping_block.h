@@ -29,8 +29,8 @@ public:
     /* 407 */ s8 mStrikerSlots[2];
     /* 409 */ s8 mUnk_409[2];
     /* 40b */ u8 mSlotLaunched[2];
-    /* 40d */ s8 mUnk_40d[2];
-    /* 40f */ u8 mUnk_40f[2];
+    /* 40d */ s8 mGiantSlots[2];
+    /* 40f */ u8 mGiantVariants[2];
     /* 411 */ u8 mHasGiantContact;
     /* 412 */ u8 mBumpActive;
     /* 413 */ u8 mContactKind;
@@ -38,5 +38,5 @@ public:
     /* 416 */ u8 mUnk_416[2];
     /* 418 */ u8 mBumpDisabled;
     /* 419 */ u8 pad_419;
-    /* 41a */ u16 mUnk_41a;
+    /* 41a */ u16 mStrikeTileValue;
 };

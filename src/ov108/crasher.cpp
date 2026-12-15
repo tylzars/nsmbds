@@ -313,44 +313,44 @@ BOOL Crasher::AdvanceOscillateThenJumpOrFlip() {
         } else if (mStep == CRASHER_OSCILLATE_STEP_ALIGN_ANGLE_Y) {
             if (ApproachTargetAngle(&mRotation.mAngleY, 0, 0x400) != 0) {
                 mStep = CRASHER_OSCILLATE_STEP_POSITIVE;
-                mUnk_50a = 0;
+                mOscillateProgress = 0;
                 mStepTimer = 8;
                 mUnk_528 = 1;
             }
         } else if (mStep == CRASHER_OSCILLATE_STEP_POSITIVE) {
-            mUnk_50a += 0x400;
-            if (mUnk_50a >= 0x8000) {
+            mOscillateProgress += 0x400;
+            if (mOscillateProgress >= 0x8000) {
                 mUnk_508 = 0;
-                mUnk_50a = 0;
+                mOscillateProgress = 0;
                 mStepTimer = 0x10;
                 mStep = CRASHER_OSCILLATE_STEP_NEGATIVE;
-            } else if (mUnk_50a > 0x4000) {
+            } else if (mOscillateProgress > 0x4000) {
                 if (IsPlayerWithinXYDistance(0x80000, 0xa0000) != 0) {
                     if (GetNearestHorizontalSignBit(this, &mPos) == 0) {
                         mStep = CRASHER_OSCILLATE_STEP_JUMP;
                         mStepTimer = 0x20;
                     }
                 }
-                mUnk_508 = 0x8000 - mUnk_50a;
+                mUnk_508 = 0x8000 - mOscillateProgress;
             } else {
-                mUnk_508 = mUnk_50a;
+                mUnk_508 = mOscillateProgress;
             }
         } else if (mStep == CRASHER_OSCILLATE_STEP_NEGATIVE) {
-            mUnk_50a += 0x400;
-            if (mUnk_50a >= 0x8000) {
+            mOscillateProgress += 0x400;
+            if (mOscillateProgress >= 0x8000) {
                 mUnk_508 = 0;
                 mStepTimer = 0x10;
                 mStep = CRASHER_OSCILLATE_STEP_FLIP;
-            } else if (mUnk_50a > 0x4000) {
+            } else if (mOscillateProgress > 0x4000) {
                 if (IsPlayerWithinXYDistance(0x80000, 0xa0000) != 0) {
                     if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
                         mStep = CRASHER_OSCILLATE_STEP_JUMP;
                         mStepTimer = 0x20;
                     }
                 }
-                mUnk_508 = -(0x8000 - mUnk_50a);
+                mUnk_508 = -(0x8000 - mOscillateProgress);
             } else {
-                mUnk_508 = -mUnk_50a;
+                mUnk_508 = -mOscillateProgress;
             }
         } else if (mStep == CRASHER_OSCILLATE_STEP_JUMP) {
             mIsRotationPending = 1;

@@ -205,7 +205,7 @@ s32 IronBall::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
-    if (gCreationFlagHandles.mUnk_00b[0] != 0) {
+    if (gCreationFlagHandles.mFlagHandleBytes[0] != 0) {
         if ((gCreationFlagMask & gFlags) != 0) {
             return 0;
         }

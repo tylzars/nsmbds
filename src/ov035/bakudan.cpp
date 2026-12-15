@@ -128,8 +128,8 @@ BOOL Bakudan::AdvanceFallWithRipple(s32 funcArgument) {
         mVelocity.y = -0x3400;
         mVelocity.z = 0;
         mUnk_4cc = 0;
-        mUnk_4cd = 0;
-        mUnk_4ce = 0;
+        mEmitterStage = 0;
+        mDrawGatePassed = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         ApproachFallVelocityLimit();
@@ -137,7 +137,7 @@ BOOL Bakudan::AdvanceFallWithRipple(s32 funcArgument) {
         s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
         if (mPos.y <= surfaceHeight) {
             Vector effectPos;
-            if (mUnk_4cd == 0) {
+            if (mEmitterStage == 0) {
                 s32 posZ = mPos.z;
                 s32 posX = mPos.x;
                 effectPos.x = posX;
@@ -146,11 +146,11 @@ BOOL Bakudan::AdvanceFallWithRipple(s32 funcArgument) {
                 CreateEmitters165And166At(effectPos);
                 StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 1);
-                mUnk_4cd = 1;
-            } else if (mUnk_4cd == 1) {
+                mEmitterStage = 1;
+            } else if (mEmitterStage == 1) {
                 s32 posY = mPos.y;
                 if (posY <= surfaceHeight - 0x16a00) {
-                    if (mUnk_4ce != 0) {
+                    if (mDrawGatePassed != 0) {
                         s32 posZ = mPos.z;
                         s32 posX = mPos.x;
                         effectPos.x = posX;
@@ -159,7 +159,7 @@ BOOL Bakudan::AdvanceFallWithRipple(s32 funcArgument) {
                         CreateEmitterAt(0xdb, &effectPos);
                         CreateEmitterAt(0xdc, &effectPos);
                     }
-                    mUnk_4cd = 2;
+                    mEmitterStage = 2;
                 }
             }
         } else {
@@ -225,8 +225,8 @@ BOOL Bakudan::AdvanceNormalState() {
 }
 
 s32 Bakudan::TryPassDrawGate() {
-    mUnk_4ce = ReactiveObject::TryPassDrawGate();
-    return mUnk_4ce;
+    mDrawGatePassed = ReactiveObject::TryPassDrawGate();
+    return mDrawGatePassed;
 }
 
 s32 Bakudan::DrawObject() {

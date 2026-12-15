@@ -774,7 +774,7 @@ BOOL ThunderJugem::AdvanceIntroGrow() {
         mPos.x = gViewLeft[ownerSlot] + gViewWidth[ownerSlot] - 0x40000;
         mIntroSwayCenter = mPos.x;
         StartSoundId(SE_EMY_ELCJ_APP, &mPos);
-        mUnk_583 = 1;
+        mAimPosShared = 1;
     } else if (step != -1) {
         mAngleProgress += 0x400;
         mIntroSwayAmplitude -= 0x303;
@@ -1581,7 +1581,7 @@ s32 ThunderJugem::TryInitOnCreate() {
     mGroundPoundCount = 0;
     mStompCount = 0;
     mGiantContactResult = THUNDER_JUGEM_GIANT_CONTACT_NONE;
-    mUnk_583 = 0;
+    mAimPosShared = 0;
     mFlightEmitterEntry = 0;
     mFirstChargeEmitterEntry = 0;
     mSecondChargeEmitterEntry = 0;
@@ -1642,7 +1642,7 @@ BOOL ThunderJugem::AdvanceNormalState() {
         mCollider.AddToColliderList();
     }
     AdvanceCurrentFuncOrDefault();
-    if (mUnk_583 != 0) {
+    if (mAimPosShared != 0) {
         {
             Vector aimPosition(mPos);
             SetAimPosFromVector(&aimPosition);

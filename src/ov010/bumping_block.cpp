@@ -59,8 +59,8 @@ void BumpingBlock::RecordContactSlotAndStrikeObject(BumpingBlock *block, Reactiv
             if (groupBits) {
                 block->mHasGiantContact = 0;
             } else {
-                block->mUnk_40d[slot] = slot;
-                block->mUnk_40f[slot] = 3;
+                block->mGiantSlots[slot] = slot;
+                block->mGiantVariants[slot] = 3;
                 block->mHasGiantContact = 1;
             }
         }
@@ -119,8 +119,8 @@ void BumpingBlock::RecordContactSlotAndMarkContent(BumpingBlock *block, Reactive
             if (groupBits) {
                 block->mHasGiantContact = 0;
             } else {
-                block->mUnk_40d[slot] = slot;
-                block->mUnk_40f[slot] = 3;
+                block->mGiantSlots[slot] = slot;
+                block->mGiantVariants[slot] = 3;
                 block->mHasGiantContact = 1;
             }
         }
@@ -162,8 +162,8 @@ void BumpingBlock::RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveOb
         if (groupBits) {
             block->mHasGiantContact = 0;
         } else {
-            block->mUnk_40d[slot] = slot;
-            block->mUnk_40f[slot] = 2;
+            block->mGiantSlots[slot] = slot;
+            block->mGiantVariants[slot] = 2;
             block->mHasGiantContact = 1;
         }
     }
@@ -183,8 +183,8 @@ void BumpingBlock::RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchi
         if (groupBits) {
             block->mHasGiantContact = 0;
         } else {
-            block->mUnk_40d[slot] = slot;
-            block->mUnk_40f[slot] = 2;
+            block->mGiantSlots[slot] = slot;
+            block->mGiantVariants[slot] = 2;
             block->mHasGiantContact = 1;
         }
     }
@@ -203,8 +203,8 @@ void BumpingBlock::RecordSideContact(BumpingBlock *block, ReactiveObject *touchi
     block->mUnk_409[slot] = slot;
     if (((SlotPlayer *) touchingObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
         if (!(u8) (gExecuteBlockedMask & 0x24)) {
-            block->mUnk_40d[slot] = slot;
-            block->mUnk_40f[slot] = leftSide ^ 1;
+            block->mGiantSlots[slot] = slot;
+            block->mGiantVariants[slot] = leftSide ^ 1;
             block->mHasGiantContact = 1;
         } else {
             block->mHasGiantContact = 0;
@@ -285,10 +285,10 @@ void BumpingBlock::ResetBumpState() {
     mStrikerSlots[1] = -1;
     mUnk_409[0] = -1;
     mUnk_409[1] = -1;
-    mUnk_40d[0] = -1;
-    mUnk_40d[1] = -1;
-    mUnk_40f[0] = 0;
-    mUnk_40f[1] = 0;
+    mGiantSlots[0] = -1;
+    mGiantSlots[1] = -1;
+    mGiantVariants[0] = 0;
+    mGiantVariants[1] = 0;
     mBumpActive = 0;
     mContentStruck = 0;
     mHasGiantContact = 0;

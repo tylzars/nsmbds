@@ -339,7 +339,7 @@ s32 Gesso::TryInitOnCreate() {
     if (mKindNumber == PROCESS_KIND_GESSO) {
         mSegmentCount = 3;
     }
-    if (gCreationFlagHandles.mUnk_00b[0] != 0) {
+    if (gCreationFlagHandles.mFlagHandleBytes[0] != 0) {
         if ((gCreationFlagMask & gFlags) == 0) {
             mVisible = 0;
         }

@@ -121,7 +121,7 @@ BOOL ChildBlockParent::AdvanceCreateItemsThenShuffle() {
         mStep = 0;
         mItemIndex = 0;
         mChildCount = 0;
-        mUnk_51e = 0;
+        mChildDropDoneMask = 0;
         mWaitTimer = 32;
         mIsGatherStarted = 0;
         mCreateStep = 0;

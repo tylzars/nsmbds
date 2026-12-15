@@ -94,9 +94,9 @@ s32 Yajirusi::TryInitOnCreate() {
         return 0;
     }
     u32 creationParam = mCreationParam;
-    mUnk_4a4 = (creationParam >> 16) & 0xf;
+    mIsScaled = (creationParam >> 16) & 0xf;
     mRotation.mAngleZ = gYajirusiAngleZTable[(creationParam >> 4) & 0xf];
-    if (mUnk_4a4 == 0) {
+    if (mIsScaled == 0) {
         mPos.x += gYajirusiOffsetsX[(creationParam >> 12) & 0xf];
         mPos.y += gYajirusiOffsetsY[(creationParam >> 8) & 0xf];
     } else {
@@ -104,7 +104,7 @@ s32 Yajirusi::TryInitOnCreate() {
         mPos.y += gYajirusiScaledOffsetsY[(creationParam >> 8) & 0xf];
     }
     mPos.z = 0;
-    if (mUnk_4a4 != 0) {
+    if (mIsScaled != 0) {
         mScale.x = 0x900;
         mScale.y = 0x900;
         mScale.z = 0x900;

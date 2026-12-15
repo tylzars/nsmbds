@@ -87,8 +87,8 @@ public:
     /* 4c8 */ s16 mCurrentFuncStep;
     /* 4ca */ u8 pad_4ca[2];
     /* 4cc */ u8 mUnk_4cc;
-    /* 4cd */ s8 mUnk_4cd;
-    /* 4ce */ s8 mUnk_4ce;
+    /* 4cd */ s8 mEmitterStage;
+    /* 4ce */ s8 mDrawGatePassed;
     /* 4cf */ u8 pad_4cf;
 };
 

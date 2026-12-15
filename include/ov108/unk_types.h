@@ -56,7 +56,7 @@ public:
     /* 500 */ s32 mPatrolCenterX;
     /* 504 */ s32 mSoundTimer;
     /* 508 */ u16 mUnk_508;
-    /* 50a */ u16 mUnk_50a;
+    /* 50a */ u16 mOscillateProgress;
     /* 50c */ u8 pad_50c[2];
     /* 50e */ u16 mIsRotationPending;
     /* 510 */ u16 mNextStateTimer;

@@ -497,7 +497,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
         mScale.z = 0x1b00;
         mTogezoNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
         Unk02151a7c startYaws = gStartYawByFacing;
-        mRotation.mAngleY = startYaws.mUnk_00[mFacing];
+        mRotation.mAngleY = startYaws.mYawByFacing[mFacing];
         mRotation.mAngleX = -0x8000;
         if (mHasEnteredMoveAlongCeiling == 0) {
             PlaneVector firstNearestOffset;
@@ -748,7 +748,7 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
             Unk02151a7c endYaws = gEndYawByFacing;
             mRotation.mAngleY =
                 mRotation.mAngleY + gYawPerCallByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
-            if (mRotation.mAngleY == endYaws.mUnk_00[mFacing]) {
+            if (mRotation.mAngleY == endYaws.mYawByFacing[mFacing]) {
                 mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
                 SetCurrentFunc(HandlerFor(HANDLER_MOVE_ALONG_CEILING_FROM_FLIP_FACING_AND_ROTATE_YAW));
                 return TRUE;
@@ -795,15 +795,15 @@ BOOL Togezo::AdvanceRotatePitchDown() {
             mScale.y = 0x1b00;
             mScale.z = 0x1b00;
             mRotation.mAngleY = gFacingAngleY[mFacing];
-            mUndersideBounds.mFlags = gPaipoUndersideBounds.mUnk_00;
-            mUndersideBounds.mFirst = gPaipoUndersideBounds.mUnk_04;
-            mUndersideBounds.mSecond = gPaipoUndersideBounds.mUnk_08;
-            mTopBounds.mFlags = gPaipoTopBounds.mUnk_00;
-            mTopBounds.mFirst = gPaipoTopBounds.mUnk_04;
-            mTopBounds.mSecond = gPaipoTopBounds.mUnk_08;
-            mSideBounds.mFlags = gPaipoSideBounds.mUnk_00;
-            mSideBounds.mFirst = gPaipoSideBounds.mUnk_04;
-            mSideBounds.mSecond = gPaipoSideBounds.mUnk_08;
+            mUndersideBounds.mFlags = gPaipoUndersideBounds.mFlags;
+            mUndersideBounds.mFirst = gPaipoUndersideBounds.mFirst;
+            mUndersideBounds.mSecond = gPaipoUndersideBounds.mSecond;
+            mTopBounds.mFlags = gPaipoTopBounds.mFlags;
+            mTopBounds.mFirst = gPaipoTopBounds.mFirst;
+            mTopBounds.mSecond = gPaipoTopBounds.mSecond;
+            mSideBounds.mFlags = gPaipoSideBounds.mFlags;
+            mSideBounds.mFirst = gPaipoSideBounds.mFirst;
+            mSideBounds.mSecond = gPaipoSideBounds.mSecond;
             mCollider.mParams.mHalfWidth = 0x6000;
         }
         mSpeedPerCall = 0;
@@ -930,25 +930,25 @@ s32 Togezo::TryInitOnCreate() {
         mCollider.SetupCollider(this, &mColliderParams, 0);
         mCollider.AddToColliderList();
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
-        mUndersideBounds.mFlags = gTogezoUndersideBounds.mUnk_00;
-        mUndersideBounds.mFirst = gTogezoUndersideBounds.mUnk_04;
-        mUndersideBounds.mSecond = gTogezoUndersideBounds.mUnk_08;
-        mTopBounds.mFlags = gTogezoTopBounds.mUnk_00;
-        mTopBounds.mFirst = gTogezoTopBounds.mUnk_04;
-        mTopBounds.mSecond = gTogezoTopBounds.mUnk_08;
-        mSideBounds.mFlags = gTogezoSideBounds.mUnk_00;
-        mSideBounds.mFirst = gTogezoSideBounds.mUnk_04;
-        mSideBounds.mSecond = gTogezoSideBounds.mUnk_08;
+        mUndersideBounds.mFlags = gTogezoUndersideBounds.mFlags;
+        mUndersideBounds.mFirst = gTogezoUndersideBounds.mFirst;
+        mUndersideBounds.mSecond = gTogezoUndersideBounds.mSecond;
+        mTopBounds.mFlags = gTogezoTopBounds.mFlags;
+        mTopBounds.mFirst = gTogezoTopBounds.mFirst;
+        mTopBounds.mSecond = gTogezoTopBounds.mSecond;
+        mSideBounds.mFlags = gTogezoSideBounds.mFlags;
+        mSideBounds.mFirst = gTogezoSideBounds.mFirst;
+        mSideBounds.mSecond = gTogezoSideBounds.mSecond;
     } else if (mModelKind == 1) {
-        mUndersideBounds.mFlags = gPaipoUndersideBounds.mUnk_00;
-        mUndersideBounds.mFirst = gPaipoUndersideBounds.mUnk_04;
-        mUndersideBounds.mSecond = gPaipoUndersideBounds.mUnk_08;
-        mTopBounds.mFlags = gPaipoTopBounds.mUnk_00;
-        mTopBounds.mFirst = gPaipoTopBounds.mUnk_04;
-        mTopBounds.mSecond = gPaipoTopBounds.mUnk_08;
-        mSideBounds.mFlags = gPaipoSideBounds.mUnk_00;
-        mSideBounds.mFirst = gPaipoSideBounds.mUnk_04;
-        mSideBounds.mSecond = gPaipoSideBounds.mUnk_08;
+        mUndersideBounds.mFlags = gPaipoUndersideBounds.mFlags;
+        mUndersideBounds.mFirst = gPaipoUndersideBounds.mFirst;
+        mUndersideBounds.mSecond = gPaipoUndersideBounds.mSecond;
+        mTopBounds.mFlags = gPaipoTopBounds.mFlags;
+        mTopBounds.mFirst = gPaipoTopBounds.mFirst;
+        mTopBounds.mSecond = gPaipoTopBounds.mSecond;
+        mSideBounds.mFlags = gPaipoSideBounds.mFlags;
+        mSideBounds.mFirst = gPaipoSideBounds.mFirst;
+        mSideBounds.mSecond = gPaipoSideBounds.mSecond;
     } else {
         mColliderParams.mOffsetX = gColliderParams.mOffsetX;
         mColliderParams.mOffsetY = gColliderParams.mOffsetY;
@@ -963,15 +963,15 @@ s32 Togezo::TryInitOnCreate() {
         mCollider.SetupCollider(this, &mColliderParams, 0);
         mCollider.AddToColliderList();
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
-        mUndersideBounds.mFlags = gTogezoUndersideBounds.mUnk_00;
-        mUndersideBounds.mFirst = gTogezoUndersideBounds.mUnk_04;
-        mUndersideBounds.mSecond = gTogezoUndersideBounds.mUnk_08;
-        mTopBounds.mFlags = gTogezoTopBounds.mUnk_00;
-        mTopBounds.mFirst = gTogezoTopBounds.mUnk_04;
-        mTopBounds.mSecond = gTogezoTopBounds.mUnk_08;
-        mSideBounds.mFlags = gTogezoSideBounds.mUnk_00;
-        mSideBounds.mFirst = gTogezoSideBounds.mUnk_04;
-        mSideBounds.mSecond = gTogezoSideBounds.mUnk_08;
+        mUndersideBounds.mFlags = gTogezoUndersideBounds.mFlags;
+        mUndersideBounds.mFirst = gTogezoUndersideBounds.mFirst;
+        mUndersideBounds.mSecond = gTogezoUndersideBounds.mSecond;
+        mTopBounds.mFlags = gTogezoTopBounds.mFlags;
+        mTopBounds.mFirst = gTogezoTopBounds.mFirst;
+        mTopBounds.mSecond = gTogezoTopBounds.mSecond;
+        mSideBounds.mFlags = gTogezoSideBounds.mFlags;
+        mSideBounds.mFirst = gTogezoSideBounds.mFirst;
+        mSideBounds.mSecond = gTogezoSideBounds.mSecond;
     }
     mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);
     mMainTileContact.mPrevPos.mX = mPos.x;
@@ -1046,15 +1046,15 @@ BOOL Togezo::AdvanceNormalState() {
 void Togezo::ResetToKindZero() {
     mModelKind = 0;
     mRotation.mAngleX = 0;
-    mUndersideBounds.mFlags = gTogezoUndersideBounds.mUnk_00;
-    mUndersideBounds.mFirst = gTogezoUndersideBounds.mUnk_04;
-    mUndersideBounds.mSecond = gTogezoUndersideBounds.mUnk_08;
-    mTopBounds.mFlags = gTogezoTopBounds.mUnk_00;
-    mTopBounds.mFirst = gTogezoTopBounds.mUnk_04;
-    mTopBounds.mSecond = gTogezoTopBounds.mUnk_08;
-    mSideBounds.mFlags = gTogezoSideBounds.mUnk_00;
-    mSideBounds.mFirst = gTogezoSideBounds.mUnk_04;
-    mSideBounds.mSecond = gTogezoSideBounds.mUnk_08;
+    mUndersideBounds.mFlags = gTogezoUndersideBounds.mFlags;
+    mUndersideBounds.mFirst = gTogezoUndersideBounds.mFirst;
+    mUndersideBounds.mSecond = gTogezoUndersideBounds.mSecond;
+    mTopBounds.mFlags = gTogezoTopBounds.mFlags;
+    mTopBounds.mFirst = gTogezoTopBounds.mFirst;
+    mTopBounds.mSecond = gTogezoTopBounds.mSecond;
+    mSideBounds.mFlags = gTogezoSideBounds.mFlags;
+    mSideBounds.mFirst = gTogezoSideBounds.mFirst;
+    mSideBounds.mSecond = gTogezoSideBounds.mSecond;
     mCollider.mParams.mHalfWidth = 0x8000;
     mScale.x = 0x1b00;
     mScale.y = 0x1b00;

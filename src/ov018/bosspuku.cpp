@@ -352,7 +352,7 @@ BOOL Bosspuku::AdvanceUntilBitSet(s32 funcArgument) {
             }
             mActionOrderIndex = 4;
             FinishActorAction(3);
-            mUnk_57a = 1;
+            mChildCreateStage = 1;
         }
     }
     return TRUE;
@@ -813,7 +813,7 @@ void Bosspuku::ClearChild(s32 childIndex) {
         mThirdChildId = 0;
         mThirdChild = NULL;
     }
-    if (mUnk_57a >= 4) {
+    if (mChildCreateStage >= 4) {
         mChildCreateTimer = 2 * FRAMES_PER_SECOND;
     }
 }
@@ -877,7 +877,7 @@ void Bosspuku::FinishActorAction(s32 actorIndex) {
 }
 
 void Bosspuku::UpdateChildCreation() {
-    if (mUnk_57a == 0) {
+    if (mChildCreateStage == 0) {
         return;
     }
     SurfaceJumper *createdChild = NULL;
@@ -897,14 +897,14 @@ void Bosspuku::UpdateChildCreation() {
             mThirdChildId = createdChild->mId;
             mThirdChild = FindObjectById(mThirdChildId);
             mChildCreated[2] = 1;
-            mUnk_57a = 0;
+            mChildCreateStage = 0;
         }
         if (createdChild == NULL) {
             return;
         }
         createdChild->mBosspukuId = mId;
-        if (mUnk_57a < 4) {
-            mUnk_57a++;
+        if (mChildCreateStage < 4) {
+            mChildCreateStage++;
             mChildCreateTimer = 80;
         } else {
             mChildCreateTimer = 2 * FRAMES_PER_SECOND;
@@ -965,7 +965,7 @@ s32 Bosspuku::TryInitOnCreate() {
     mFirstChildId = 0;
     mSecondChildId = 0;
     mThirdChildId = 0;
-    mUnk_57a = 0;
+    mChildCreateStage = 0;
     mChildCreateTimer = FRAMES_PER_SECOND;
     mActionOrderTimer = 20;
     mActionOrderIndex = 0;

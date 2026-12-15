@@ -323,7 +323,7 @@ void ContentBlock::FinishBump() {
         tileIndex = 0;
     }
     gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12),
-                                          gContentBlockTileValueByTileIndex[tileIndex], mUnk_41a);
+                                          gContentBlockTileValueByTileIndex[tileIndex], mStrikeTileValue);
     s32 currentContentKind = mContentKind;
     if (currentContentKind == CONTENT_NONE) {
         return;
@@ -498,7 +498,7 @@ BOOL ContentBlock::AdvanceOrbit() {
             if (mOrbitSweep < 0) {
                 mOrbitSweep = 0;
                 gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mHomePosY + 0x10000) >> 12), 1,
-                                                      mUnk_41a);
+                                                      mStrikeTileValue);
                 this->RequestEnd();
             }
         }
@@ -512,7 +512,7 @@ s32 ContentBlock::TryInitOnCreate() {
     mCreationPos.x = mPos.x;
     mCreationPos.y = mPos.y;
     mCreationPos.z = mPos.z;
-    mUnk_41a = 0;
+    mStrikeTileValue = 0;
     mContentKind = creationParams & 0x1f;
     mBlockKind = (creationParams >> 5) & 7;
     mMovementKind = (creationParams >> 8) & 3;

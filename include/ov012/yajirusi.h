@@ -28,7 +28,7 @@ public:
     BOOL SetCurrentFunc(YajirusiFn *newFuncEntry);
 
     /* 4a0 */ YajirusiFn *mCurrentFuncEntry;
-    /* 4a4 */ u8 mUnk_4a4;
+    /* 4a4 */ u8 mIsScaled;
     /* 4a5 */ s8 mCurrentFuncStep;
 };
 

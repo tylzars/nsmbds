@@ -38,7 +38,7 @@ public:
     /* 120 */ ModelRenderAnimation mSFlagNsbmdAndNsbca;
     /* 1c8 */ SFlagFn mCurrentFunc;
     /* 1d0 */ SFlagFn mPrevFunc;
-    /* 1d8 */ s32 mUnk_1d8;
+    /* 1d8 */ s32 mDrawOffsetY;
     /* 1dc */ s8 mCurrentFuncStep;
     /* 1dd */ u8 pad_1dd[0x3];
 };

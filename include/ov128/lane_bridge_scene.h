@@ -127,7 +127,7 @@ public:
     /* 36e1 */ u8 mUnk_36e1;
     /* 36e2 */ u8 mIsTouchInSpeedZone;
     /* 36e3 */ u8 pad_36e3[0x1];
-    /* 36e4 */ s32 mUnk_36e4;
+    /* 36e4 */ s32 mPlayEndCountdown;
     /* 36e8 */ s32 mLineColor;
     /* 36ec */ s32 mCurrentValue;
     /* 36f0 */ u8 pad_36f0[0x10];

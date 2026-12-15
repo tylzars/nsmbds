@@ -361,7 +361,7 @@ s32 RotatingPlatform::TryInitOnCreate() {
     mBoundsRecord.mSideContactFunc = NULL;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.AddToList();
-    u8 flagNumber = gCreationFlagHandles.mUnk_00b[0];
+    u8 flagNumber = gCreationFlagHandles.mFlagHandleBytes[0];
     if (flagNumber != 0) {
         if ((gFlags & ((u64) 1 << (flagNumber - 1))) == 0) {
             mVisible = 0;

@@ -45,7 +45,7 @@ public:
     /* 008 */ u8 pad_008[0x14];
     /* 01c */ PlaneVector mUnk_01c[9];
     /* 088 */ s32 mUnk_088[8];
-    /* 0a8 */ BandPoint mUnk_0a8[9];
+    /* 0a8 */ BandPoint mBandPoints[9];
     /* 138 */ PlaneVector mControlPoints[3];
     /* 15c */ s32 mUnk_15c;
     /* 160 */ s32 mUnk_160;

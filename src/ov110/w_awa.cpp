@@ -349,7 +349,7 @@ s32 WAwa::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mUnk_4ce[0] = -1;
     mUnk_4ce[1] = -1;
-    if (gCreationFlagHandles.mUnk_00 != 0 && (gCreationFlagMask & gFlags) != 0) {
+    if (gCreationFlagHandles.mFlagHandles != 0 && (gCreationFlagMask & gFlags) != 0) {
         SetCurrentFunc(&gWAwaHiddenFuncEntry);
         return 1;
     }

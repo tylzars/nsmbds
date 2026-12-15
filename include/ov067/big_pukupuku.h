@@ -43,7 +43,7 @@ public:
     /* 4bc */ BigPukupukuFn *mCurrentFuncEntry;
     /* 4c0 */ s32 mVariant;
     /* 4c4 */ s32 mBobKind;
-    /* 4c8 */ s32 mUnk_4c8;
+    /* 4c8 */ s32 mIndexBitIndex;
     /* 4cc */ u16 mPaletteIndex;
     /* 4ce */ u8 mUnk_4ce;
     /* 4cf */ u8 mBobTableIndex;

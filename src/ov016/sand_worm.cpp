@@ -649,7 +649,7 @@ BOOL SandWorm::AdvanceUntilFlag() {
         if ((gFlags & ((u64) 1 << (mFirstFlagHandle - 1))) != 0) {
             SetCurrentFunc(&gSandWormIntroRiseFuncEntry);
             StartShakeOnMatchingSlots(7, mContainingRectId);
-            mUnk_94c = 1;
+            mIsShaking = 1;
             s16 scrollLimit = (u16) ((mHomePos.x - 0x20000) >> 12);
             gTileMapView->StoreScrollLimit(scrollLimit, SCROLL_LIMIT_KIND_LEFT);
         }
@@ -662,7 +662,7 @@ BOOL SandWorm::AdvanceIntroRise() {
     if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         mHandlerTimer = 0x40;
-        mUnk_982 = 1;
+        mAimPosShared = 1;
     } else if (currentFuncStep != FUNC_STEP_EXIT) {
         if (mHandlerTimer != 0) {
             mHandlerTimer--;
@@ -687,7 +687,7 @@ BOOL SandWorm::AdvanceIntroRise() {
             }
             if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && reachedRiseLimit != 0) {
                 ClearShakesWrapper();
-                mUnk_94c = 0;
+                mIsShaking = 0;
                 SetCurrentFunc(&gSandWormIntroEndFuncEntry);
             }
             mModel.mFrameIndexCounter.AdvanceFrame();
@@ -811,7 +811,7 @@ BOOL SandWorm::AdvanceRelocateWhileHidden() {
                 SetCurrentFunc(&gSandWormRisePartialFuncEntry);
             }
             StartShakeOnMatchingSlots(7, mContainingRectId);
-            mUnk_94c = 1;
+            mIsShaking = 1;
         }
     }
     return TRUE;
@@ -850,9 +850,9 @@ BOOL SandWorm::AdvanceRisePartial() {
                 reachedRiseLimit = 1;
             }
             if (mPos.y >= mPartialRiseShakeEndPosY) {
-                if (mUnk_94c != 0) {
+                if (mIsShaking != 0) {
                     ClearShakesWrapper();
-                    mUnk_94c = 0;
+                    mIsShaking = 0;
                 }
             }
             if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && reachedRiseLimit != 0) {
@@ -964,9 +964,9 @@ BOOL SandWorm::AdvanceRiseFull() {
                 reachedRiseLimit = 1;
             }
             if (mPos.y >= mFullRiseShakeEndPosY) {
-                if (mUnk_94c != 0) {
+                if (mIsShaking != 0) {
                     ClearShakesWrapper();
-                    mUnk_94c = 0;
+                    mIsShaking = 0;
                 }
             }
             if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && reachedRiseLimit != 0) {
@@ -1084,7 +1084,7 @@ BOOL SandWorm::AdvanceSubmerge() {
         CreateEmittersAtHomeHeight();
         StartSoundId(SE_EMY_SB_DISAPP, &mPos);
         StartShakeOnMatchingSlots(7, mContainingRectId);
-        mUnk_94c = 1;
+        mIsShaking = 1;
     } else if (currentFuncStep == FUNC_STEP_EXIT) {
         RemovePartColliders();
     } else {
@@ -1098,9 +1098,9 @@ BOOL SandWorm::AdvanceSubmerge() {
             RemovePartColliders();
         }
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && reachedHiddenY != 0) {
-            if (mUnk_94c != 0) {
+            if (mIsShaking != 0) {
                 ClearShakesWrapper();
-                mUnk_94c = 0;
+                mIsShaking = 0;
             }
             SetCurrentFunc(&gRelocateWhileHiddenFuncEntry);
         }
@@ -1119,9 +1119,9 @@ BOOL SandWorm::AdvanceFallToHidden() {
         } else {
             mVelocity.y = 0x2000;
         }
-        if (mUnk_94c != 0) {
+        if (mIsShaking != 0) {
             ClearShakesWrapper();
-            mUnk_94c = 0;
+            mIsShaking = 0;
         }
         s32 z = 0;
         mVelocity.x = z;
@@ -1361,9 +1361,9 @@ BOOL SandWorm::AdvanceDefeat() {
         mModel.StartAnimation(6, 0x40000000, 0x800, z);
         mVelocity.x = z;
         mVelocity.y = 0x4000;
-        if (mUnk_94c != 0) {
+        if (mIsShaking != 0) {
             ClearShakesWrapper();
-            mUnk_94c = z;
+            mIsShaking = z;
         }
         gSharedSlotIndex = 0;
         gCourseEndFlags |= COURSE_END_SLOT0_BIT;
@@ -1584,7 +1584,7 @@ s32 SandWorm::TryInitOnCreate() {
     mCollidersInList = 1;
     mFlipping = 0;
     mLastPositionBits = 0;
-    mUnk_94c = 0;
+    mIsShaking = 0;
     mUnk_97e = 1;
     mRiseTimer = 0;
     mAttackTableIndex = 0;
@@ -1596,7 +1596,7 @@ s32 SandWorm::TryInitOnCreate() {
     mStompCount = 0;
     mGiantContactResult = 0;
     mAlwaysInView = 1;
-    mUnk_982 = 0;
+    mAimPosShared = 0;
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0;
     mDrawOffset.mX = 0;
@@ -1688,7 +1688,7 @@ BOOL SandWorm::AdvanceNormalState() {
         UpdateFlash();
     }
     AdvanceCurrentFuncOrDefault();
-    if (mUnk_982 != 0) {
+    if (mAimPosShared != 0) {
         {
             Vector v(mAimNodePos);
             SetAimPosFromVector(&v);

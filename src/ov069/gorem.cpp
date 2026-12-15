@@ -381,10 +381,10 @@ void Gorem::RefreshHeadBoundsFixed() {
         mHeadBoundsRecord.mBottom = 0x10000;
         mHeadBounds.InitFromRecord(this, &mHeadBoundsRecord, 0, 0, &mScale);
         s32 countShiftedSecond = mHeadsRemaining << 12;
-        mUnk_6b4.mSecond = MUL_FIXED12_ROUNDED(countShiftedSecond, 0x10000) + 0xc000;
+        mSideBounds.mSecond = MUL_FIXED12_ROUNDED(countShiftedSecond, 0x10000) + 0xc000;
     } else {
         mAngleLine.SetScaledSideOffset(mNodePos.y - mPos.y + gGoremFixedHeadBoundsOffsetsY[headCount], mScale.y);
-        mUnk_6b4.mSecond = 0x10000;
+        mSideBounds.mSecond = 0x10000;
     }
 }
 
@@ -397,10 +397,10 @@ void Gorem::RefreshHeadBoundsFromNode() {
         mHeadBoundsRecord.mBottom = boundsBase;
         mHeadBounds.InitFromRecord(this, &mHeadBoundsRecord, 0, 0, &mScale);
         s32 countShiftedSecond = mHeadsRemaining << 12;
-        mUnk_6b4.mSecond = MUL_FIXED12_ROUNDED(countShiftedSecond, 0x10000) + 0xc000;
+        mSideBounds.mSecond = MUL_FIXED12_ROUNDED(countShiftedSecond, 0x10000) + 0xc000;
     } else {
         mAngleLine.SetScaledSideOffset(mNodePos.y - mPos.y + gGoremNodeHeadBoundsOffsetsY[headCount], mScale.y);
-        mUnk_6b4.mSecond = 0x10000;
+        mSideBounds.mSecond = 0x10000;
     }
 }
 
@@ -599,14 +599,14 @@ BOOL Gorem::AdvanceCrouchThenLeap() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         mModel.StartAnimation(3, 0x40000000, 0x800, 0);
-        mUnk_702 = 0;
+        mIsLeapForced = 0;
         if (mPlayerContactTimer == 0) {
             mModel.mFrameIndexCounter.mFramePosition = mModel.mFrameIndexCounter.GetFrameCount() << 12;
-            mUnk_702 = 1;
+            mIsLeapForced = 1;
         }
         RefreshHeadBoundsFromNode();
     } else if (step == -1) {
-        mUnk_702 = 0;
+        mIsLeapForced = 0;
     } else {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
@@ -631,7 +631,7 @@ BOOL Gorem::AdvanceCrouchThenLeap() {
                 mCollider.mParams.mOffsetY = mColliderBox.mFirst;
                 mCollider.mParams.mHalfWidth = mColliderBox.mSecond;
                 mCollider.mParams.mHalfHeight = mColliderBox.mThird;
-                if (mUnk_702 != 0) {
+                if (mIsLeapForced != 0) {
                     SetCurrentFunc(&gLeapFuncEntry);
                 } else if (mPlayerContactTimer != 0 || airborneAtLanding != 0 || mAirborne == 0) {
                     SetCurrentFunc(&gHoldThenMatchFacingFuncEntry);
@@ -993,13 +993,13 @@ s32 Gorem::TryInitOnCreate() {
     mHeadBoundsRecord.mSideContactFunc = (BoundsContactFn) RequestRemoveAllHeadsOnContact;
     mHeadBounds.InitFromRecord(this, &mHeadBoundsRecord, 0, 0, &mScale);
     mHeadBounds.AddToList();
-    mUnk_6b4.mFlags = 1;
-    mUnk_6b4.mFirst = 0x8000;
+    mSideBounds.mFlags = 1;
+    mSideBounds.mFirst = 0x8000;
     s32 countShiftedSecond = mHeadsRemaining << 12;
-    mUnk_6b4.mSecond = MUL_FIXED12_ROUNDED(countShiftedSecond, 0x10000) + 0xc000;
-    mUnk_6b4.mThird = 0xc000;
+    mSideBounds.mSecond = MUL_FIXED12_ROUNDED(countShiftedSecond, 0x10000) + 0xc000;
+    mSideBounds.mThird = 0xc000;
     mMainTileContact.SetBoundsFromObject(this, (const TileBoundsRecord *) gGoremTopBounds, NULL,
-                                         (TileBoundsRecord *) &mUnk_6b4, NULL);
+                                         (TileBoundsRecord *) &mSideBounds, NULL);
     mCollider.SetupCollider(this, &gGoremColliderParams, 0);
     mCollider.AddToColliderList();
     mColliderBox.mFlags = 0;

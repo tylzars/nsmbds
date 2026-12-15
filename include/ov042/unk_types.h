@@ -5,9 +5,9 @@
 #include "main/model_render.h"
 
 typedef struct TileBoundsValues {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 00 */ s32 mFlags;
+    /* 04 */ s32 mFirst;
+    /* 08 */ s32 mSecond;
 } TileBoundsValues;
 extern const TileBoundsValues gTogezoUndersideBounds;
 extern const TileBoundsValues gTogezoTopBounds;
@@ -19,7 +19,7 @@ extern const TileBoundsValues gPaipoSideBounds;
 extern const ColliderParams gColliderParams;
 extern const s16 gSlideVelocityXByFacing[2];
 struct Unk02151a7c {
-    s16 mUnk_00[2];
+    s16 mYawByFacing[2];
 };
 extern const Unk02151a7c gEndYawByFacing;
 extern const s16 gYawPerCallByParamBitAndFacing[2][2];

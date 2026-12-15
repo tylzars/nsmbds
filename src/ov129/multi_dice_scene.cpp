@@ -1347,7 +1347,7 @@ void MultiDie::AdvanceState() {
         }
         return;
     }
-    if (owner->mUnk_20 != 0) {
+    if (owner->mIsConfirmedByTouch != 0) {
         return;
     }
     if (owner->mIsTouchEnabled == 0) {
@@ -1442,7 +1442,7 @@ void MultiDiceScene::DrawValueColumnAndConfirmButton() {
     if (mPlayerDice[gOwnParticipantIndex].DoesEveryDieShowFinalImageAtZeroX() == 0) {
         return;
     }
-    if (mPlayerDice[gOwnParticipantIndex].mUnk_20 != 0) {
+    if (mPlayerDice[gOwnParticipantIndex].mIsConfirmedByTouch != 0) {
         return;
     }
     if (IsConfirmHandlerAndGroupsAtTargets() == 0) {
@@ -1487,7 +1487,7 @@ void PlayerDice::InitDiceAtColumns(MultiDie *dice, u8 playerIndex) {
 
 void PlayerDice::ResetFlagsAndDice() {
     mIsConfirmed = 0;
-    mUnk_20 = 0;
+    mIsConfirmedByTouch = 0;
     mIsTouchEnabled = 0;
     mIsImageProgressShown = 0;
     mLayer = 0;
@@ -1541,7 +1541,7 @@ void PlayerDice::StartDieByCount(s32 count) {
 }
 
 BOOL PlayerDice::TryConfirmByTouch() {
-    if (mUnk_20 == 0 && DoesEveryDieShowFinalImageAtZeroX() != 0) {
+    if (mIsConfirmedByTouch == 0 && DoesEveryDieShowFinalImageAtZeroX() != 0) {
         u8 playerIndex = mPlayerIndex;
         BOOL isPressed = FALSE;
         if (gTouchRecords[playerIndex].mDown != 0 && gTouchRecords[playerIndex].mDownChanged != 0) {
@@ -1562,7 +1562,7 @@ BOOL PlayerDice::TryConfirmByTouch() {
                     }
                     if (distTop < 20) {
                         mIsConfirmed = 1;
-                        mUnk_20 = 1;
+                        mIsConfirmedByTouch = 1;
                         StartSound2(NCS_SE_MGM_C_CHANGE);
                         return TRUE;
                     }
@@ -1579,7 +1579,7 @@ BOOL PlayerDice::TryConfirmByTouch() {
                     }
                     if (distTopRaised < 20) {
                         mIsConfirmed = 1;
-                        mUnk_20 = 1;
+                        mIsConfirmedByTouch = 1;
                         StartSound2(NCS_SE_MGM_C_CHANGE);
                         s32 raisedCount = 0;
                         for (s32 i = 0; i < 5; i++) {
@@ -1604,7 +1604,7 @@ BOOL PlayerDice::TryConfirmByTouch() {
 }
 
 BOOL PlayerDice::AdvanceDiceRerollsAndIsDone(Dealer *rerollSource) {
-    if (mUnk_20 != 0) {
+    if (mIsConfirmedByTouch != 0) {
         if (DoesEveryDieHaveState(MULTI_DIE_STATE_SETTLE_UNTIL_TAPPED) != 0) {
             if (DoesEveryDieShowFinalImageAtZeroX() != 0) {
                 return TRUE;

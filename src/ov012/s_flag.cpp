@@ -75,13 +75,13 @@ s32 SFlag::TryInitOnCreate() {
         return 0;
     }
     gIsGoalPoleRunDone = 0;
-    mUnk_1d8 = -0x30000;
+    mDrawOffsetY = -0x30000;
     SetCurrentFunc(&SFlag::AdvanceUntilPoleRunDoneThenRise, 0);
     return 1;
 }
 
 s32 SFlag::DrawObject() {
-    Vector drawPos(mPos.x, mPos.y + mUnk_1d8, mPos.z);
+    Vector drawPos(mPos.x, mPos.y + mDrawOffsetY, mPos.z);
     Rotation drawAngles = mRotation;
     CallWrapPositionFunc(&drawPos, &drawAngles, 1);
     WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
@@ -136,12 +136,12 @@ BOOL SFlag::AdvanceUntilPoleRunDoneThenRise(s32 funcArgument) {
                     if (gIsGoalPoleRunDone != 0) {
                         mCurrentFuncStep = step + 1;
                         StartSoundId(SE_OBJ_FLAG_HATAMEKI, &mPos);
-                        mUnk_1d8 = mUnk_1d8 + 0x2000;
+                        mDrawOffsetY = mDrawOffsetY + 0x2000;
                     }
                 } else {
-                    mUnk_1d8 = mUnk_1d8 + 0x2000;
-                    if (mUnk_1d8 > -0x1000) {
-                        mUnk_1d8 = -0x1000;
+                    mDrawOffsetY = mDrawOffsetY + 0x2000;
+                    if (mDrawOffsetY > -0x1000) {
+                        mDrawOffsetY = -0x1000;
                     }
                 }
                 break;

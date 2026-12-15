@@ -16,7 +16,7 @@ public:
     void AdvanceRiseAndFall();
     void NopHandler();
 
-    /* 00 */ HeightBumpFn mUnk_00;
+    /* 00 */ HeightBumpFn mHandlerFunc;
     /* 08 */ s32 mCenterX;
     /* 0c */ s32 mRiseSpeed;
     /* 10 */ s32 mHeight;

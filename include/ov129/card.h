@@ -36,5 +36,5 @@ public:
     /* 44 */ s32 mOwnerPlayer;
     /* 48 */ u8 mVisibleByPlayer[4];
     /* 4c */ s32 mOpenSpeedPerCall;
-    /* 50 */ s32 mUnk_50;
+    /* 50 */ s32 mDrawPriority;
 };

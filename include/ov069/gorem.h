@@ -75,7 +75,7 @@ public:
     /* 61c */ Bounds mHeadBounds;
     /* 688 */ BoundsRecord mHeadBoundsRecord;
     /* 6a4 */ FixedTileBoundsRecord mColliderBox;
-    /* 6b4 */ FixedTileBoundsRecord mUnk_6b4;
+    /* 6b4 */ FixedTileBoundsRecord mSideBounds;
     /* 6c4 */ Vector mNodePos;
     /* 6d4 */ GoremFn *mCurrentFuncEntry;
     /* 6d8 */ s32 mHeadOffsetY;
@@ -95,7 +95,7 @@ public:
     /* 6fc */ u16 mUnk_6fc;
     /* 6fe */ u16 mPlayerContactTimer;
     /* 700 */ u16 mAirborne;
-    /* 702 */ u16 mUnk_702;
+    /* 702 */ u16 mIsLeapForced;
     /* 704 */ s8 mCurrentFuncStep;
     /* 705 */ u8 pad_705[3];
 };

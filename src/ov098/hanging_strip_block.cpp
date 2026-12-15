@@ -454,7 +454,7 @@ s32 HangingStripBlock::TryInitOnCreate() {
     u16 stretchedCount = 0;
     mIsStretched = 0;
     mUnk_a70 = 0;
-    if (gCreationFlagHandles.mUnk_00 == 0 || (gCreationFlagMask & gFlags) != 0) {
+    if (gCreationFlagHandles.mFlagHandles == 0 || (gCreationFlagMask & gFlags) != 0) {
         stretchedCount++;
     }
     if (mUnk_a70 != 0) {

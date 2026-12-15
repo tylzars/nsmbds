@@ -275,27 +275,27 @@ void EntryMenuProcess::AdvanceRowMenu() {
         case ENTRY_MENU_PROCESS_ROW_CYCLE_VALUE: {
             u32 rowRepeatBits = gRepeatBits[0];
             if ((rowRepeatBits & 0x10) != 0) {
-                mUnk_214++;
-                if (mUnk_214 >= 0x70) {
-                    mUnk_214 = -2;
+                mCycleValueSetting++;
+                if (mCycleValueSetting >= 0x70) {
+                    mCycleValueSetting = -2;
                 }
-                gEntryMenuCycleValue = mUnk_214;
+                gEntryMenuCycleValue = mCycleValueSetting;
             } else if ((rowRepeatBits & 0x20) != 0) {
-                mUnk_214--;
-                if (mUnk_214 < -2) {
-                    mUnk_214 = 0x6f;
+                mCycleValueSetting--;
+                if (mCycleValueSetting < -2) {
+                    mCycleValueSetting = 0x6f;
                 }
-                gEntryMenuCycleValue = mUnk_214;
+                gEntryMenuCycleValue = mCycleValueSetting;
             }
             rowRepeatBits = gRepeatBits[0];
             if ((rowRepeatBits & 0x100) != 0) {
-                mUnk_214 += 0x80;
-                gEntryMenuCycleValue = mUnk_214;
+                mCycleValueSetting += 0x80;
+                gEntryMenuCycleValue = mCycleValueSetting;
             } else if ((rowRepeatBits & 0x200) != 0) {
-                mUnk_214 -= 0x80;
-                gEntryMenuCycleValue = mUnk_214;
+                mCycleValueSetting -= 0x80;
+                gEntryMenuCycleValue = mCycleValueSetting;
             }
-            gEntryMenuCycleValue = mUnk_214;
+            gEntryMenuCycleValue = mCycleValueSetting;
             break;
         }
         case 8: {

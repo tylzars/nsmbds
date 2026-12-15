@@ -102,7 +102,7 @@ void WBouDrawer::DrawAtAngle(Vector *drawPos, u16 angle) {
 }
 
 static inline BOOL HasHeightBumpNopHandler(HeightBump *heightBump) {
-    return heightBump->mUnk_00 == &HeightBump::NopHandler;
+    return heightBump->mHandlerFunc == &HeightBump::NopHandler;
 }
 
 static inline BOOL IsObjectInGroupOne(ReactiveObject *reactiveObject) {

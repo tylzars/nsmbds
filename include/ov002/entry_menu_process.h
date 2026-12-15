@@ -58,7 +58,7 @@ public:
     /* 208 */ u8 pad_208[4];
     /* 20c */ s32 mButtonLayout;
     /* 210 */ s32 mUnk_210;
-    /* 214 */ s32 mUnk_214;
+    /* 214 */ s32 mCycleValueSetting;
     /* 218 */ s32 mLives;
     /* 21c */ s32 mKeySetting;
     /* 220 */ s32 mStuckWatchSetting;

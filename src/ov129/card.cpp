@@ -16,7 +16,7 @@ void Card::SetupSuitRankAtPos(PlaneVector *pos, u8 suit, u8 rank, u8 faceUp) {
     mSpeedPerCall.mY = 0;
     mFramesRemaining = 0;
     mOpenSpeedPerCall = 512;
-    mUnk_50 = -1;
+    mDrawPriority = -1;
     for (s32 i = 0; i < 4; i++) {
         mFaceUpByPlayer[i] = faceUp;
         if (faceUp == 1) {
@@ -79,7 +79,7 @@ void Card::DrawIfVisible() {
         } else {
             entryIndex = (mSuit * 13 + (mRank - 1)) * 2 + 3;
         }
-        DrawEntriesOnBoth(gCardImageEntryLists[entryIndex], drawX, drawY, -1, mUnk_50);
+        DrawEntriesOnBoth(gCardImageEntryLists[entryIndex], drawX, drawY, -1, mDrawPriority);
     }
     NopAfterDraw();
 }

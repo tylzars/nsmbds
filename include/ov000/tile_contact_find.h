@@ -23,12 +23,12 @@ union Bg1ControlWord {
     u16 mRaw;
     struct {
         u16 mUnk_00 : 2;
-        u16 mUnk_02 : 4;
+        u16 mCharBlock : 4;
         u16 mUnk_06 : 1;
-        u16 mUnk_07 : 1;
+        u16 mColorMode : 1;
         u16 mScreenBlock : 5;
-        u16 mUnk_0d : 1;
-        u16 mUnk_0e : 2;
+        u16 mWrap : 1;
+        u16 mScreenSize : 2;
     };
 };
 

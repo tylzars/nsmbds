@@ -1507,7 +1507,7 @@ BOOL ContentObject::AdvanceMoveToChildHome() {
         mScale.y = mScale.x;
         this->AdvancePositionByAngle();
         if (mTargetPosY >= mPos.y) {
-            mParent->mUnk_51e |= 1 << mChildIndex;
+            mParent->mChildDropDoneMask |= 1 << mChildIndex;
             StartSoundId(SE_OBJ_CARD_SET, &mPos);
             this->RequestEnd();
         }

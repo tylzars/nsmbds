@@ -80,7 +80,7 @@ void DrawPosCard::ResetAfterSetup() {
     mDrawSpeedPerCall.mY = 0;
     mDrawTargetPos.mX = mPos.mX;
     mDrawTargetPos.mY = mPos.mY;
-    mUnk_50 = 1;
+    mDrawPriority = 1;
 }
 
 void DrawPosCard::AdvanceAfterMove() {

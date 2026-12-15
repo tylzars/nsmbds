@@ -362,7 +362,7 @@ struct CreatedObjectView {
     /* 000 */ u8 pad_000[4];
     /* 004 */ s32 mId;
     /* 008 */ u8 pad_008[0x412];
-    /* 41a */ u16 mUnk_41a;
+    /* 41a */ u16 mStrikeTileValue;
 };
 
 struct TileStrikeEntry {
@@ -436,8 +436,8 @@ struct ReactiveObjectCreationView {
 };
 
 union CreationFlagHandles {
-    u16 mUnk_00;
-    u8 mUnk_00b[2];
+    u16 mFlagHandles;
+    u8 mFlagHandleBytes[2];
 };
 
 void InitFogAndClearTables(void);

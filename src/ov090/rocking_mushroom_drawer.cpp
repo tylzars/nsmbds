@@ -136,7 +136,7 @@ void StalkBand::InitBand(s32 length, u8 halfWidth, s32 textureHeight, u16 angle)
 
 void StalkBand::DrawAtAngle(Vector *drawPos, s32 angle) {
     RefreshControlPoints(angle);
-    ((CurveBand *) this)->BuildPointsAndDraw(drawPos, mControlPoints, mControlPoints + 3, &mUnk_15c, mUnk_0a8, 0);
+    ((CurveBand *) this)->BuildPointsAndDraw(drawPos, mControlPoints, mControlPoints + 3, &mUnk_15c, mBandPoints, 0);
 }
 
 void LoadCapTextureFileByTableIndex(u32 tableIndex) {

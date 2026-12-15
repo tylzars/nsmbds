@@ -179,9 +179,9 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
             s32 speedTotal = mSpeedRemainder;
             mSpeedRemainder = speedTotal & 15;
             s32 stepCount = speedTotal / 16;
-            if (mUnk_36e4 > 0) {
-                mUnk_36e4--;
-                if (mUnk_36e4 == 0) {
+            if (mPlayEndCountdown > 0) {
+                mPlayEndCountdown--;
+                if (mPlayEndCountdown == 0) {
                     if (mFailed == 1) {
                         mEndTimer = FRAMES_PER_SECOND;
                         mState = LANE_BRIDGE_STATE_END_TIMER;
@@ -638,7 +638,7 @@ void LaneBridgeScene::ShuffleLanesAndResetTokens() {
         mTokenArrived[i] = 0;
     }
     mArrivedCount = 0;
-    mUnk_36e4 = 0;
+    mPlayEndCountdown = 0;
 }
 
 void LaneBridgeScene::SaveBg0Chars() {

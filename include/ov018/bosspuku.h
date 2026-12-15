@@ -119,7 +119,7 @@ public:
     /* 577 */ u8 pad_577;
     /* 578 */ u8 mUnk_578;
     /* 579 */ u8 mUnk_579;
-    /* 57a */ u8 mUnk_57a;
+    /* 57a */ u8 mChildCreateStage;
     /* 57b */ u8 mAnimationKind;
     /* 57c */ u8 mPreviousAnimationKind;
     /* 57d */ u8 mGiantContactHandled;

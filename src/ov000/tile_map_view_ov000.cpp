@@ -1330,16 +1330,16 @@ void TileMapView::RefreshBg1FromBottomAndBg1Control(s32 slotIndex) {
     scrollWithOffset = bottomScroll + mBg1Layers[slotIndex].mVerticalOffset;
     bg1ControlWord = ReadBg1Control();
     if (scrollWithOffset < 0x10000) {
-        if (bg1ControlWord.mUnk_0e == 3) {
-            reg_G2_BG1CNT = (bg1ControlWord.mUnk_07 << 7) | ((reg_G2_BG1CNT & 0x43) | 0x4000) |
-                            (bg1ControlWord.mScreenBlock << 8) | (bg1ControlWord.mUnk_02 << 2) |
-                            (bg1ControlWord.mUnk_0d << 13);
+        if (bg1ControlWord.mScreenSize == 3) {
+            reg_G2_BG1CNT = (bg1ControlWord.mColorMode << 7) | ((reg_G2_BG1CNT & 0x43) | 0x4000) |
+                            (bg1ControlWord.mScreenBlock << 8) | (bg1ControlWord.mCharBlock << 2) |
+                            (bg1ControlWord.mWrap << 13);
         }
     } else {
-        if (bg1ControlWord.mUnk_0e != 3) {
-            reg_G2_BG1CNT = (bg1ControlWord.mUnk_07 << 7) | ((reg_G2_BG1CNT & 0x43) | 0xc000) |
-                            (bg1ControlWord.mScreenBlock << 8) | (bg1ControlWord.mUnk_02 << 2) |
-                            (bg1ControlWord.mUnk_0d << 13);
+        if (bg1ControlWord.mScreenSize != 3) {
+            reg_G2_BG1CNT = (bg1ControlWord.mColorMode << 7) | ((reg_G2_BG1CNT & 0x43) | 0xc000) |
+                            (bg1ControlWord.mScreenBlock << 8) | (bg1ControlWord.mCharBlock << 2) |
+                            (bg1ControlWord.mWrap << 13);
         }
     }
     scroll = scrollWithOffset - ComputeZoomScrollOffset(this, slotIndex);
@@ -1365,19 +1365,19 @@ void TileMapView::RefreshBg1FromTopAndBg1Control(s32 slotIndex) {
     gVerticalScrolls[slotIndex].mBg1Scroll = scroll;
     bg1ControlWord = ReadBg1Control();
     if (scroll + 0xc0000 > 0x1f0000) {
-        if (bg1ControlWord.mUnk_0e != 3) {
+        if (bg1ControlWord.mScreenSize != 3) {
             return;
         }
-        reg_G2_BG1CNT = (bg1ControlWord.mUnk_07 << 7) | ((reg_G2_BG1CNT & 0x43) | 0x8000) |
-                        ((bg1ControlWord.mScreenBlock + 2) << 8) | (bg1ControlWord.mUnk_02 << 2) |
-                        (bg1ControlWord.mUnk_0d << 13);
+        reg_G2_BG1CNT = (bg1ControlWord.mColorMode << 7) | ((reg_G2_BG1CNT & 0x43) | 0x8000) |
+                        ((bg1ControlWord.mScreenBlock + 2) << 8) | (bg1ControlWord.mCharBlock << 2) |
+                        (bg1ControlWord.mWrap << 13);
     } else {
-        if (bg1ControlWord.mUnk_0e == 3) {
+        if (bg1ControlWord.mScreenSize == 3) {
             return;
         }
         s32 screenBlock = mBg1ScreenBlock[slotIndex];
-        reg_G2_BG1CNT = (bg1ControlWord.mUnk_07 << 7) | ((reg_G2_BG1CNT & 0x43) | 0xc000) | (screenBlock << 8) |
-                        (bg1ControlWord.mUnk_02 << 2) | (bg1ControlWord.mUnk_0d << 13);
+        reg_G2_BG1CNT = (bg1ControlWord.mColorMode << 7) | ((reg_G2_BG1CNT & 0x43) | 0xc000) | (screenBlock << 8) |
+                        (bg1ControlWord.mCharBlock << 2) | (bg1ControlWord.mWrap << 13);
     }
 }
 
@@ -5226,13 +5226,13 @@ void TileMapView::ResetBg1LineScroll(s32 slot, u16 screenIndex) {
     if (gSecondBg1LineScrollBuffer == NULL) {
         gSecondBg1LineScrollBuffer = (u16 *) AllocBufferFromCurrentHeap(0x180);
     }
-    GetSlotViewForLineScroll(this, (s64) slot)->mUnk_42 = 0;
+    GetSlotViewForLineScroll(this, (s64) slot)->mBg1FirstLine = 0;
     if (gBg1LineScrollKinds[slot] == 1) {
-        GetSlotViewForLineScroll(this, slot)->mUnk_38 = 0x100;
-        GetSlotViewForLineScroll(this, slot)->mUnk_3a = 0;
-        GetSlotViewForLineScroll(this, slot)->mUnk_3c = 0x2500;
-        GetSlotViewForLineScroll(this, slot)->mUnk_40 = 0x600;
-        GetSlotViewForLineScroll(this, slot)->mUnk_44 = 0x200;
+        GetSlotViewForLineScroll(this, slot)->mBg1AnglePerCall = 0x100;
+        GetSlotViewForLineScroll(this, slot)->mBg1Angle = 0;
+        GetSlotViewForLineScroll(this, slot)->mBg1Amplitude = 0x2500;
+        GetSlotViewForLineScroll(this, slot)->mBg1AnglePerLine = 0x600;
+        GetSlotViewForLineScroll(this, slot)->mBg1EndLine = 0x200;
     }
     for (i = 0; i < 4; i++) {
         mBg1LineOffsets[slot][i] = 0;
@@ -5256,7 +5256,7 @@ void TileMapView::ResetBg3LineScroll(s32 slot, u16 screenIndex) {
     if (gSecondBg3LineScrollBuffer == NULL) {
         gSecondBg3LineScrollBuffer = (s32 *) AllocBufferFromCurrentHeap(0x300);
     }
-    GetSlotViewForLineScroll(this, slot)->mUnk_62 = 0;
+    GetSlotViewForLineScroll(this, slot)->mBg3FirstLine = 0;
     for (i = 0; i < 4; i++) {
         mBg3LineOffsets[slot][i] = 0;
     }
@@ -5442,18 +5442,18 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
 }
 
 void TileMapView::ResetBgWaves(s32 slot) {
-    GetSlotViewForWaves(this, (s32) slot)->mUnk_38 = 0xe0;
-    GetSlotViewForWaves(this, slot)->mUnk_3a = 0;
-    GetSlotViewForWaves(this, slot)->mUnk_3c = 0x2000;
-    GetSlotViewForWaves(this, slot)->mUnk_40 = 0x700;
-    GetSlotViewForWaves(this, slot)->mUnk_42 = 0;
-    GetSlotViewForWaves(this, slot)->mUnk_44 = 0x200;
-    GetSlotViewForWaves(this, slot)->mUnk_58 = 0xe0;
-    GetSlotViewForWaves(this, slot)->mUnk_5a = 0;
-    GetSlotViewForWaves(this, slot)->mUnk_5c = 0x2000;
-    GetSlotViewForWaves(this, slot)->mUnk_60 = 0x700;
-    GetSlotViewForWaves(this, slot)->mUnk_62 = 0;
-    GetSlotViewForWaves(this, slot)->mUnk_64 = 0x200;
+    GetSlotViewForWaves(this, (s32) slot)->mBg1AnglePerCall = 0xe0;
+    GetSlotViewForWaves(this, slot)->mBg1Angle = 0;
+    GetSlotViewForWaves(this, slot)->mBg1Amplitude = 0x2000;
+    GetSlotViewForWaves(this, slot)->mBg1AnglePerLine = 0x700;
+    GetSlotViewForWaves(this, slot)->mBg1FirstLine = 0;
+    GetSlotViewForWaves(this, slot)->mBg1EndLine = 0x200;
+    GetSlotViewForWaves(this, slot)->mBg3AnglePerCall = 0xe0;
+    GetSlotViewForWaves(this, slot)->mBg3Angle = 0;
+    GetSlotViewForWaves(this, slot)->mBg3Amplitude = 0x2000;
+    GetSlotViewForWaves(this, slot)->mBg3AnglePerLine = 0x700;
+    GetSlotViewForWaves(this, slot)->mBg3FirstLine = 0;
+    GetSlotViewForWaves(this, slot)->mBg3EndLine = 0x200;
     gLineScrollBufferIndex = 1;
 }
 
@@ -5632,11 +5632,11 @@ void TileMapView::AddRegionPartEntry(RegionPartBounds *bounds, u8 recordIndex, u
     TileMapViewRegionView *nextEntryBase =
         (TileMapViewRegionView *) ((s32) this + recordIndex * 0x304 + partIndex * 0xc0 + entryCount * 0x14);
     u16 recordIndexWide;
-    nextEntryBase->mUnk_7824.mEntries[0].mNegatedVerticalMin = bounds->mNegatedVerticalMin;
-    nextEntryBase->mUnk_7824.mEntries[0].mNegatedVerticalMax = bounds->mNegatedVerticalMax;
-    nextEntryBase->mUnk_7824.mEntries[0].mHorizontalMin = bounds->mHorizontalMin;
-    nextEntryBase->mUnk_7824.mEntries[0].mHorizontalMax = bounds->mHorizontalMax;
-    nextEntryBase->mUnk_7824.mEntries[0].mIsPassed = 0;
+    nextEntryBase->mRegionPart.mEntries[0].mNegatedVerticalMin = bounds->mNegatedVerticalMin;
+    nextEntryBase->mRegionPart.mEntries[0].mNegatedVerticalMax = bounds->mNegatedVerticalMax;
+    nextEntryBase->mRegionPart.mEntries[0].mHorizontalMin = bounds->mHorizontalMin;
+    nextEntryBase->mRegionPart.mEntries[0].mHorizontalMax = bounds->mHorizontalMax;
+    nextEntryBase->mRegionPart.mEntries[0].mIsPassed = 0;
     recordIndexWide = (u16) recordIndex;
     mRegionRecords[recordIndexWide].mParts[partIndex].mEntryCount++;
 }
@@ -5649,13 +5649,13 @@ void TileMapView::AddRegionPart(RegionPartBounds *bounds, s32 destinationPosX, u
         return;
     }
     TileMapViewRegionView *partBase = (TileMapViewRegionView *) ((u8 *) this + recordIndex * 0x304 + partIndex * 0xc0);
-    partBase->mUnk_7824.mDestinationPosX = destinationPosX;
+    partBase->mRegionPart.mDestinationPosX = destinationPosX;
     recordIndexWide = (u32) recordIndex;
     mRegionRecords[recordIndexWide].mParts[partIndex].mBounds.mNegatedVerticalMin = bounds->mNegatedVerticalMin;
-    partBase->mUnk_7824.mBounds.mNegatedVerticalMax = bounds->mNegatedVerticalMax;
-    partBase->mUnk_7824.mBounds.mHorizontalMin = bounds->mHorizontalMin;
-    partBase->mUnk_7824.mBounds.mHorizontalMax = bounds->mHorizontalMax;
-    partBase->mUnk_7824.mExtendsLeft = extendsLeft;
+    partBase->mRegionPart.mBounds.mNegatedVerticalMax = bounds->mNegatedVerticalMax;
+    partBase->mRegionPart.mBounds.mHorizontalMin = bounds->mHorizontalMin;
+    partBase->mRegionPart.mBounds.mHorizontalMax = bounds->mHorizontalMax;
+    partBase->mRegionPart.mExtendsLeft = extendsLeft;
     ++mRegionRecords[(s32) recordIndex].mPartCount;
     gIsKeyScrollDisabled[gCurrentSlot] = 1;
 }
