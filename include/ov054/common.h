@@ -3,6 +3,7 @@
 #include "main/model_render.h"
 #include "main/s16_point_xy.h"
 #include "ov000/reactive_object.h"
+#include "ov010/bumping_block.h"
 #include "ov010/rotated_strip.h"
 #include "ov054/surface_waves.h"
 
@@ -64,33 +65,11 @@ class Collider;
 
 class Block;
 
-class BumpableBlock : public ReactiveObject {
-public:
-    BumpableBlock() {}
-    virtual ~BumpableBlock() {}
-
-    /* 3f4 */ PlaneVector mBumpScale;
-    /* 400 */ s32 mHomeY;
-    /* 404 */ u8 pad_404;
-    /* 405 */ s8 mContactSlots[2];
-    /* 407 */ s8 mStrikerSlots[2];
-    /* 409 */ s8 mUnk_409[2];
-    /* 40b */ u8 mSlotLaunched[2];
-    /* 40d */ s8 mGiantSlots[2];
-    /* 40f */ s8 mGiantVariants[2];
-    /* 411 */ u8 mHasGiantContact;
-    /* 412 */ u8 mBumpActive;
-    /* 413 */ u8 mContactKind;
-    /* 414 */ u8 pad_414[4];
-    /* 418 */ u8 mBumpDisabled;
-    /* 419 */ u8 pad_419[3];
-};
-
 class RouletteBlock;
 
 typedef BOOL (RouletteBlock::*RouletteBlockFn)();
 
-class RouletteBlock : public BumpableBlock {
+class RouletteBlock : public BumpingBlock {
 public:
     RouletteBlock() {}
     virtual ~RouletteBlock() {}
@@ -127,7 +106,7 @@ class RotatingBlock;
 
 typedef BOOL (RotatingBlock::*RotatingBlockFn)();
 
-class RotatingBlock : public BumpableBlock {
+class RotatingBlock : public BumpingBlock {
 public:
     RotatingBlock() {}
     virtual ~RotatingBlock() {}
@@ -179,7 +158,7 @@ class FlagToggleBlock;
 
 typedef BOOL (FlagToggleBlock::*FlagToggleBlockFn)();
 
-class FlagToggleBlock : public BumpableBlock {
+class FlagToggleBlock : public BumpingBlock {
 public:
     FlagToggleBlock() {}
     virtual ~FlagToggleBlock() {}

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov010/bumping_block.h"
 #include "types.h"
 #include "ov000/reactive_object.h"
 
@@ -11,22 +12,6 @@ Process *CreateGrowingBlock(void);
 
 extern ProcessKindRecord gGrowingBlockRecord;
 
-class GrowingBlockBase : public ReactiveObject {
-public:
-    GrowingBlockBase() {}
-    virtual ~GrowingBlockBase() {}
-
-    /* 3f4 */ PlaneVector mBumpScale;
-    /* 400 */ u8 pad_400[5];
-    /* 405 */ s8 mUnk_405;
-    /* 406 */ s8 mUnk_406;
-    /* 407 */ s8 mUnk_407;
-    /* 408 */ s8 mUnk_408;
-    /* 409 */ u8 pad_409[9];
-    /* 412 */ u8 mBumpActive;
-    /* 413 */ u8 pad_413[9];
-};
-
 class GrowingBlock;
 
 typedef BOOL (GrowingBlock::*GrowingBlockFn)();
@@ -35,7 +20,7 @@ extern GrowingBlockFn gGrowingBlockUntilBumpFuncEntry;
 extern GrowingBlockFn gGrowingBlockHoldFuncEntry;
 extern GrowingBlockFn gGrowingBlockHandler;
 
-class GrowingBlock : public GrowingBlockBase {
+class GrowingBlock : public BumpingBlock {
 public:
     GrowingBlock() {}
     virtual ~GrowingBlock() {}

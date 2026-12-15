@@ -57,11 +57,11 @@ void GrowingBlock::AdvanceCurrentFuncOrDefault() {
 BOOL GrowingBlock::StartBumpUpIfBumped() {
     if (mBumpActive != 0) {
         mUnk_4d7 = 0;
-        s8 strikerSlot = mUnk_407;
+        s8 strikerSlot = mStrikerSlots[0];
         if (strikerSlot != -1) {
             mUnk_4d7 = strikerSlot;
         }
-        strikerSlot = mUnk_408;
+        strikerSlot = mStrikerSlots[1];
         if (strikerSlot != -1) {
             mUnk_4d7 = strikerSlot;
         }
@@ -74,7 +74,7 @@ BOOL GrowingBlock::StartBumpUpIfBumped() {
         }
         StartSoundId(SE_PLY_HIT_BLOCK, &mPos);
     }
-    ((BumpingBlock *) this)->KnockBackContactSlots();
+    KnockBackContactSlots();
     return FALSE;
 }
 
@@ -212,7 +212,7 @@ s32 GrowingBlock::TryInitOnCreate() {
     mBoundsRecord.mBottom = 0;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.AddToList();
-    ((BumpingBlock *) this)->ResetBumpState();
+    ResetBumpState();
     mEndBoundsSize.mX = 0x20;
     mEndBoundsSize.mY = 0x80;
     mBoundsOffset.mX = 0;
@@ -228,10 +228,10 @@ BOOL GrowingBlock::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     mBounds.RefreshBounds();
     mBumpActive = 0;
-    mUnk_405 = -1;
-    mUnk_406 = -1;
-    mUnk_407 = -1;
-    mUnk_408 = -1;
+    mContactSlots[0] = -1;
+    mContactSlots[1] = -1;
+    mStrikerSlots[0] = -1;
+    mStrikerSlots[1] = -1;
     if (IsCurrentFuncEntryEqual(&gGrowingBlockUntilBumpFuncEntry)) {
         RequestEndIfOutOfBounds(0);
     }

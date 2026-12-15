@@ -4,6 +4,8 @@
 # local: the symbol becomes local to that object, for a unit that needs its own copy of an inline function (or vtable)
 #   that another module also has: references inside the object bind to its copy and the global name stays with the
 #   other module. Relocations from other units cannot name a local copy.
+# as <name>: the symbol gets that name (same length) in the object; every unit of an overlay that shares its own
+#   copy of a class's inline destructor and vtable carries the same row, the real name stays with the other module.
 ov088/mirrored_line_pair.o _ZN13ThreePartQuadD1Ev
 ov129/multi_fall_out_scene.o _ZN10S16PointXYC1Ev local
 ov054/value_gauge.o _ZN10S16PointXYC1Ev local
@@ -45,3 +47,15 @@ ov001/no_level_fade.o _ZN11NoLevelFadeD0Ev
 ov001/no_level_fade.o .dwarf._ZN11NoLevelFadeD0Ev
 ov001/no_level_fade.o _ZN11NoLevelFadeD1Ev
 ov001/no_level_fade.o .dwarf._ZN11NoLevelFadeD1Ev
+ov054/rotating_block.o _ZN12BumpingBlockD1Ev as _zN12BumpingBlockD1Ev
+ov054/rotating_block.o _ZN12BumpingBlockD0Ev as _zN12BumpingBlockD0Ev
+ov054/rotating_block.o _ZTV12BumpingBlock as _zTV12BumpingBlock
+ov054/flag_toggle_block.o _ZN12BumpingBlockD1Ev as _zN12BumpingBlockD1Ev
+ov054/flag_toggle_block.o _ZN12BumpingBlockD0Ev as _zN12BumpingBlockD0Ev
+ov054/flag_toggle_block.o _ZTV12BumpingBlock as _zTV12BumpingBlock
+ov054/roulette_block.o _ZN12BumpingBlockD1Ev as _zN12BumpingBlockD1Ev
+ov054/roulette_block.o _ZN12BumpingBlockD0Ev as _zN12BumpingBlockD0Ev
+ov054/roulette_block.o _ZTV12BumpingBlock as _zTV12BumpingBlock
+ov111/growing_block.o _ZN12BumpingBlockD1Ev as _yN12BumpingBlockD1Ev
+ov111/growing_block.o _ZN12BumpingBlockD0Ev as _yN12BumpingBlockD0Ev
+ov111/growing_block.o _ZTV12BumpingBlock as _yTV12BumpingBlock

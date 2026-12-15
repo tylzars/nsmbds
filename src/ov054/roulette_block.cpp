@@ -205,8 +205,8 @@ BOOL RouletteBlock::AdvanceBumpUp() {
         mBumpScale.mY = mBumpScale.mX;
         AdvancePosByVelocity();
         TryResolveContacts();
-        if (mHomeY >= mPos.y) {
-            mPos.y = mHomeY;
+        if (mHomePosY >= mPos.y) {
+            mPos.y = mHomePosY;
             mSlotLaunched[0] = 0;
             mSlotLaunched[1] = 0;
             mBumpScale.mX = 0x1000;
@@ -247,8 +247,8 @@ BOOL RouletteBlock::AdvanceBumpDown() {
         mBumpScale.mY = mBumpScale.mX;
         AdvancePosByVelocity();
         TryResolveContacts();
-        if (mHomeY <= mPos.y) {
-            mPos.y = mHomeY;
+        if (mHomePosY <= mPos.y) {
+            mPos.y = mHomePosY;
             mSlotLaunched[0] = 0;
             mSlotLaunched[1] = 0;
             mBumpScale.mX = 0x1000;
@@ -287,10 +287,10 @@ s32 RouletteBlock::TryInitOnCreate() {
     mBounds.InitFromRecord(this, &gRouletteBlockBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.AddToList();
     mChainCount = 1;
-    mHomeY = mPos.y;
+    mHomePosY = mPos.y;
     mIconIndex = 0;
     mImageIndex = 0;
-    ((BumpingBlock *) this)->ResetBumpState();
+    ResetBumpState();
     SetCurrentFunc(&gRouletteBlockCycleIconFuncEntry);
     RouletteBlock::DrawObject();
     return 1;

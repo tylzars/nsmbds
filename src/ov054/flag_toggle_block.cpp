@@ -64,7 +64,7 @@ BOOL FlagToggleBlock::TryStartBump() {
         return TRUE;
     }
     if (contactKind == 1) {
-        ((BumpingBlock *) this)->KnockBackContactSlots();
+        KnockBackContactSlots();
     }
     return FALSE;
 }
@@ -128,8 +128,8 @@ BOOL FlagToggleBlock::AdvanceBumpUp() {
         }
         mBumpScale.mY = mBumpScale.mX;
         AdvancePosByVelocity();
-        if (mHomeY >= mPos.y) {
-            mPos.y = mHomeY;
+        if (mHomePosY >= mPos.y) {
+            mPos.y = mHomePosY;
             mSlotLaunched[0] = 0;
             mSlotLaunched[1] = 0;
             mBumpScale.mX = 0x1000;
@@ -166,8 +166,8 @@ BOOL FlagToggleBlock::AdvanceBumpDown() {
         }
         mBumpScale.mY = mBumpScale.mX;
         AdvancePosByVelocity();
-        if (mHomeY <= mPos.y) {
-            mPos.y = mHomeY;
+        if (mHomePosY <= mPos.y) {
+            mPos.y = mHomePosY;
             mSlotLaunched[0] = 0;
             mSlotLaunched[1] = 0;
             mBumpScale.mX = 0x1000;
@@ -189,8 +189,8 @@ s32 FlagToggleBlock::TryInitOnCreate() {
     mBounds.InitFromRecord(this, &gFlagToggleBlockBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.AddToList();
     mChainCount = 1;
-    mHomeY = mPos.y;
-    ((BumpingBlock *) this)->ResetBumpState();
+    mHomePosY = mPos.y;
+    ResetBumpState();
     SetCurrentFunc(&gFlagToggleBlockTrackFlagFuncEntry);
     mFlagMask = 0;
     u8 flagHandle = gCreationFlagHandles.mFlagHandleBytes[0];

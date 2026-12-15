@@ -259,13 +259,13 @@ BOOL RotatingBlock::AdvanceBumpUp() {
         }
         mBumpScale.mY = mBumpScale.mX;
         AdvancePosByVelocity();
-        if (mHomeY >= mPos.y) {
+        if (mHomePosY >= mPos.y) {
             if (mContentIndex != 0) {
                 CreateContent();
             }
             mBumpScale.mX = 0x1000;
             mBumpScale.mY = 0x1000;
-            mPos.y = mHomeY;
+            mPos.y = mHomePosY;
             mIsStopped = 1;
             mRotation.mAngleZ = 0;
             mBumpDisabled = 1;
@@ -305,13 +305,13 @@ BOOL RotatingBlock::AdvanceBumpDown() {
         }
         mBumpScale.mY = mBumpScale.mX;
         AdvancePosByVelocity();
-        if (mHomeY <= mPos.y) {
+        if (mHomePosY <= mPos.y) {
             if (mContentIndex != 0) {
                 CreateContent();
             }
             mBumpScale.mX = 0x1000;
             mBumpScale.mY = 0x1000;
-            mPos.y = mHomeY;
+            mPos.y = mHomePosY;
             mIsStopped = 1;
             mBumpDisabled = 1;
             mRotation.mAngleZ = 0;
@@ -371,11 +371,11 @@ s32 RotatingBlock::TryInitOnCreate() {
     mBounds.mTileValue = 0x80000;
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
     mBounds.AddToList();
-    mHomeY = mPos.y;
+    mHomePosY = mPos.y;
     mLimitIndex = 0;
     mRotationAngle = 0;
     mHoldTimer = 0;
-    ((BumpingBlock *) this)->ResetBumpState();
+    ResetBumpState();
     mChainCount = 1;
     SetCurrentFunc(&gRotatingBlockRotateFuncEntry);
     return 1;
