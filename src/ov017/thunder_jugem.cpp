@@ -35,24 +35,12 @@
 #include "ov000/course_scene.h"
 
 enum {
-    HANDLER_ADVANCE_SQUASH,
+    HANDLER_ADVANCE_SPIN_TO_HOME_HEIGHT,
     HANDLER_ADVANCE_INTRO_END,
-};
-
-enum {
     HANDLER_ADVANCE_CIRCLE_AND_SWOOP,
-    HANDLER_ADVANCE_INTRO_LIGHTNING,
-};
-
-enum {
     HANDLER_ADVANCE_INTRO_GROW,
-    HANDLER_ADVANCE_FLIP_FACING,
-};
-
-enum {
-    HANDLER_ADVANCE_FLY_AND_CREATE_LIGHTNING,
-    HANDLER_ADVANCE_HURT_AFTER_STOMP,
-    HANDLER_ADVANCE_KNOCK_BACK_SPIN,
+    HANDLER_ADVANCE_INTRO_LIGHTNING,
+    HANDLER_ADVANCE_SQUASH,
 };
 
 static inline BOOL IsFuncEntryEqual(s32 first, s32 second) {
@@ -63,6 +51,51 @@ static inline BOOL func_ov017_021325a4_inline(s32 first, s32 second) {
     return first == second;
 }
 
+const s32 gThrowEndTargetVelocityX[2] = {0x3000, -0x3000};
+ThunderJugemFn gThunderJugemDefaultFuncEntry = &ThunderJugem::AdvanceUntilFlag;
+const s32 gSwoopKind0TargetVelocityX[2] = {0x3000, -0x3000};
+ThunderJugemFn gIntroGrowFuncEntry = ThunderJugem::HandlerFor(HANDLER_ADVANCE_INTRO_GROW);
+ThunderJugemFn gIntroLightningFuncEntry = ThunderJugem::HandlerFor(HANDLER_ADVANCE_INTRO_LIGHTNING);
+ProcessKindRecord gThunderJugemRecord = {{CreateThunderJugem, 0x81, 0x93}, LoadThunderJugemFiles};
+const s32 gTargetVelocityXByFacing[2] = {0x400, -0x400};
+const s32 gKnockBackVelocityXBySignBit[2] = {0x2000, -0x2000};
+const s32 gCircleCenterOffsetXBySide[2] = {0x10000, -0x10000};
+const s32 gOutsideViewBoxHalfWidthByIndex[3] = {8, 0x20, 0x10};
+ThunderJugemFn gIntroEndFuncEntry = ThunderJugem::HandlerFor(HANDLER_ADVANCE_INTRO_END);
+const s32 gTargetVelocityXByRightOfCenter[2] = {0x2800, -0x2800};
+ThunderJugemFn gCircleAndSwoopFuncEntry = ThunderJugem::HandlerFor(HANDLER_ADVANCE_CIRCLE_AND_SWOOP);
+ThunderJugemFn gFlipFacingFuncEntry = &ThunderJugem::AdvanceFlipFacing;
+ThunderJugemFn gFlyThenThrowFuncEntry = &ThunderJugem::AdvanceFlyThenThrow;
+const s32 gDefeatVelocityXByIndex[2] = {0x2000, -0x2000};
+const s32 gSpinTargetVelocityXByFacing[2] = {0x1800, -0x1800};
+ThunderJugemFn gCreateAndThrowFuncEntry = &ThunderJugem::AdvanceCreateAndThrow;
+ThunderJugemFn gFlyAndCreateLightningFuncEntry = &ThunderJugem::AdvanceFlyAndCreateLightning;
+ThunderJugemFn gHurtAfterStompFuncEntry = &ThunderJugem::AdvanceHurtAfterStomp;
+ThunderJugemFn gKnockBackSpinFuncEntry = &ThunderJugem::AdvanceKnockBackSpin;
+ThunderJugemFn gSquashFuncEntry = ThunderJugem::HandlerFor(HANDLER_ADVANCE_SQUASH);
+const ColliderParams gThunderJugemColliderParams = {0, 0x6000, 0xe000, 0xa000, 4,
+                                                    0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
+const s32 gScoreIndexByDamageLevel[3] = {4, 5, 6};
+const s32 gOwnVelocityXByFlippedSignBit[2] = {0x5000, -0x5000};
+const s16 gAngleYBySide[2] = {0x4000, -0x4000};
+const u8 gAttackKindByTableIndex[12] = {0, 0, 2, 0, 0, 1, 0, 1, 0, 2, 0, 1};
+const s32 gEmitterOffsetXBySignBit[2] = {0xe000, -0xe000};
+const s32 gSwoopKind1TargetVelocityX[2] = {0x2800, -0x2800};
+const TileBoundsRecord gThunderJugemTopBounds = {1, -0xe000, 0xe000, {-0x8000}};
+inline ThunderJugemFn ThunderJugem::HandlerFor(s32 use) {
+    return use == HANDLER_ADVANCE_SQUASH                ? &ThunderJugem::AdvanceSquash
+           : use == HANDLER_ADVANCE_INTRO_LIGHTNING     ? &ThunderJugem::AdvanceIntroLightning
+           : use == HANDLER_ADVANCE_INTRO_GROW          ? &ThunderJugem::AdvanceIntroGrow
+           : use == HANDLER_ADVANCE_CIRCLE_AND_SWOOP    ? &ThunderJugem::AdvanceCircleAndSwoop
+           : use == HANDLER_ADVANCE_SPIN_TO_HOME_HEIGHT ? &ThunderJugem::AdvanceSpinToHomeHeight
+                                                        : &ThunderJugem::AdvanceIntroEnd;
+}
+const s32 gOutsideViewVelocityXBySide[2] = {0x4800, -0x4800};
+const TileBoundsRecord gThunderJugemSideBounds = {1, 0x8000, 0, {0x10000}};
+const u8 gDefeatBounceVolumeByCount[4] = {0x7f, 0x46, 0x28, 0};
+ThunderJugemFn gSpinToHomeHeightFuncEntry = ThunderJugem::HandlerFor(HANDLER_ADVANCE_SPIN_TO_HOME_HEIGHT);
+const s32 gSwoopKind2TargetVelocityX[2] = {0x3c00, -0x3c00};
+ThunderJugemFn gDefeatFuncEntry = &ThunderJugem::AdvanceDefeat;
 Process *CreateThunderJugem(void) {
     return new ThunderJugem();
 }
@@ -1605,81 +1638,3 @@ void ThunderJugem::RefreshNodePositionsAfterDraw() {
     mThrowNodePos.y -= 0x4000;
     mModel.TryGetNodePosition(6, &mCarryNodePos);
 }
-
-inline ThunderJugemFn ThunderJugem::HandlerForGroup1(s32 use) {
-    return use == HANDLER_ADVANCE_CIRCLE_AND_SWOOP ? &ThunderJugem::AdvanceCircleAndSwoop
-           : &ThunderJugem::AdvanceIntroLightning;
-}
-
-ThunderJugemFn gThunderJugemDefaultFuncEntry = ThunderJugem::AdvanceUntilFlagFunc();
-inline ThunderJugemFn ThunderJugem::AdvanceCreateAndThrowFunc() {
-    return &ThunderJugem::AdvanceCreateAndThrow;
-}
-
-ThunderJugemFn gIntroGrowFuncEntry = ThunderJugem::HandlerForGroup2(HANDLER_ADVANCE_INTRO_GROW);
-ThunderJugemFn gIntroLightningFuncEntry = ThunderJugem::HandlerForGroup1(HANDLER_ADVANCE_INTRO_LIGHTNING);
-const s32 gOutsideViewBoxHalfWidthByIndex[3] = {8, 0x20, 0x10};
-const s32 gTargetVelocityXByFacing[2] = {0x400, -0x400};
-inline ThunderJugemFn ThunderJugem::HandlerForGroup2(s32 use) {
-    return use == HANDLER_ADVANCE_INTRO_GROW ? &ThunderJugem::AdvanceIntroGrow
-           : &ThunderJugem::AdvanceFlipFacing;
-}
-
-const s32 gKnockBackVelocityXBySignBit[2] = {0x2000, -0x2000};
-ThunderJugemFn gIntroEndFuncEntry = ThunderJugem::HandlerForGroup4(HANDLER_ADVANCE_INTRO_END);
-inline ThunderJugemFn ThunderJugem::AdvanceFlyThenThrowFunc() {
-    return &ThunderJugem::AdvanceFlyThenThrow;
-}
-
-ProcessKindRecord gThunderJugemRecord = {{CreateThunderJugem, 0x81, 0x93}, LoadThunderJugemFiles};
-const s32 gOwnVelocityXByFlippedSignBit[2] = {0x5000, -0x5000};
-inline ThunderJugemFn ThunderJugem::HandlerForGroup3(s32 use) {
-    return use == HANDLER_ADVANCE_KNOCK_BACK_SPIN ? &ThunderJugem::AdvanceKnockBackSpin
-           : use == HANDLER_ADVANCE_FLY_AND_CREATE_LIGHTNING ? &ThunderJugem::AdvanceFlyAndCreateLightning
-           : &ThunderJugem::AdvanceHurtAfterStomp;
-}
-
-ThunderJugemFn gCircleAndSwoopFuncEntry = ThunderJugem::HandlerForGroup1(HANDLER_ADVANCE_CIRCLE_AND_SWOOP);
-const s32 gSwoopKind0TargetVelocityX[2] = {0x3000, -0x3000};
-ThunderJugemFn gFlipFacingFuncEntry = ThunderJugem::HandlerForGroup2(HANDLER_ADVANCE_FLIP_FACING);
-ThunderJugemFn gFlyThenThrowFuncEntry = ThunderJugem::AdvanceFlyThenThrowFunc();
-ThunderJugemFn gCreateAndThrowFuncEntry = ThunderJugem::AdvanceCreateAndThrowFunc();
-ThunderJugemFn gFlyAndCreateLightningFuncEntry = ThunderJugem::HandlerForGroup3(HANDLER_ADVANCE_FLY_AND_CREATE_LIGHTNING);
-ThunderJugemFn gHurtAfterStompFuncEntry = ThunderJugem::HandlerForGroup3(HANDLER_ADVANCE_HURT_AFTER_STOMP);
-inline ThunderJugemFn ThunderJugem::AdvanceDefeatFunc() {
-    return &ThunderJugem::AdvanceDefeat;
-}
-
-const ColliderParams gThunderJugemColliderParams = {0, 0x6000, 0xe000, 0xa000, 4,
-                                                    0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
-const TileBoundsRecord gThunderJugemTopBounds = {1, -0xe000, 0xe000, {-0x8000}};
-const s32 gScoreIndexByDamageLevel[3] = {4, 5, 6};
-const s32 gCircleCenterOffsetXBySide[2] = {0x10000, -0x10000};
-const s32 gOutsideViewVelocityXBySide[2] = {0x4800, -0x4800};
-const u8 gDefeatBounceVolumeByCount[4] = {0x7f, 0x46, 0x28, 0};
-const TileBoundsRecord gThunderJugemSideBounds = {1, 0x8000, 0, {0x10000}};
-const u8 gAttackKindByTableIndex[12] = {0, 0, 2, 0, 0, 1, 0, 1, 0, 2, 0, 1};
-const s32 gSwoopKind2TargetVelocityX[2] = {0x3c00, -0x3c00};
-inline ThunderJugemFn ThunderJugem::HandlerForGroup4(s32 use) {
-    return use == HANDLER_ADVANCE_SQUASH ? &ThunderJugem::AdvanceSquash : &ThunderJugem::AdvanceIntroEnd;
-}
-
-ThunderJugemFn gKnockBackSpinFuncEntry = ThunderJugem::HandlerForGroup3(HANDLER_ADVANCE_KNOCK_BACK_SPIN);
-const s32 gSpinTargetVelocityXByFacing[2] = {0x1800, -0x1800};
-ThunderJugemFn gSquashFuncEntry = ThunderJugem::HandlerForGroup4(HANDLER_ADVANCE_SQUASH);
-const s32 gThrowEndTargetVelocityX[2] = {0x3000, -0x3000};
-const s32 gEmitterOffsetXBySignBit[2] = {0xe000, -0xe000};
-const s16 gAngleYBySide[2] = {0x4000, -0x4000};
-const s32 gTargetVelocityXByRightOfCenter[2] = {0x2800, -0x2800};
-inline ThunderJugemFn ThunderJugem::AdvanceUntilFlagFunc() {
-    return &ThunderJugem::AdvanceUntilFlag;
-}
-
-ThunderJugemFn gSpinToHomeHeightFuncEntry = ThunderJugem::AdvanceSpinToHomeHeightFunc();
-ThunderJugemFn gDefeatFuncEntry = ThunderJugem::AdvanceDefeatFunc();
-inline ThunderJugemFn ThunderJugem::AdvanceSpinToHomeHeightFunc() {
-    return &ThunderJugem::AdvanceSpinToHomeHeight;
-}
-
-const s32 gDefeatVelocityXByIndex[2] = {0x2000, -0x2000};
-const s32 gSwoopKind1TargetVelocityX[2] = {0x2800, -0x2800};

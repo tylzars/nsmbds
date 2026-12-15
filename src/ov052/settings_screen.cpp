@@ -41,22 +41,27 @@
 #include "main/input_repeat.h"
 #include "ov000/course_scene.h"
 
-void *gManualSelectionOamEntries[2] = {gManualSelectionOamEntry0, gManualSelectionOamEntry1};
-u8 gFirstRowLevel;
-u8 gWinsBySlot[2];
-void *gLivesLevelOamEntries[3] = {gLivesLevelOamEntry0, gLivesLevelOamEntry1, gLivesLevelOamEntry2};
-inline SettingsScreenFn SettingsScreen::DrawEntriesForResetBgScreensFunc() {
-    return &SettingsScreen::DrawEntriesForResetBgScreens;
+enum {
+    HANDLER_DRAW_ENTRIES_FOR_ENTER_ENTRY_INPUT_STATE,
+    HANDLER_DRAW_ROWS_AND_BUTTONS,
+    HANDLER_DRAW_ROWS_AND_BUTTONS_WRAPPER,
+};
+
+inline SettingsScreenFn SettingsScreen::HandlerForGroup1(s32 use) {
+    return use == HANDLER_DRAW_ROWS_AND_BUTTONS_WRAPPER ? &SettingsScreen::DrawRowsAndButtonsWrapper
+           : use == HANDLER_DRAW_ENTRIES_FOR_ENTER_ENTRY_INPUT_STATE
+               ? &SettingsScreen::DrawEntriesForEnterEntryInputState
+               : &SettingsScreen::DrawRowsAndButtons;
 }
-u8 gManualSelection;
+const u32 gLivesByLevel[3] = {0x3, 0x5, 0x63};
 const u8 gEntryArchiveIndexByEntry[8] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x0, 0x0, 0x0};
-const u16 gEntryOffsetY[6] = {0x28, 0x28, 0x28, 0x70, 0x70, 0x0};
+ProcessKind gKindRecord5 = {CreateSettingsScreen, 5, 0xd};
 s32 gSecondRowLevelOamIndex[3] = {0x7, 0x8, 0x9};
-u8 gUsedEntryMask;
-inline SettingsScreenFn SettingsScreen::DrawEntriesForHoldThenConfirmOrBackFunc() {
-    return &SettingsScreen::DrawEntriesForHoldThenConfirmOrBack;
-}
+u8 gDecidedRoundCount;
+void *gManualSelectionOamEntries[2] = {gManualSelectionOamEntry0, gManualSelectionOamEntry1};
+s32 gManualSelectionOamIndex[2] = {0x10, 0x11};
 void *gSecondRowLevelOamEntries[3] = {gSecondRowLevelOamEntry0, gSecondRowLevelOamEntry1, gSecondRowLevelOamEntry2};
+void *gButtonOamEntries[2] = {gButtonOamEntry0, gButtonOamEntry1};
 Process *CreateSettingsScreen(void) {
     return new SettingsScreen();
 }
@@ -272,11 +277,9 @@ s32 SettingsScreen::AdvanceOnExecute() {
     return TRUE;
 }
 
-inline SettingsScreenFn SettingsScreen::DrawEntriesForEnterEntryInputStateFunc() {
-    return &SettingsScreen::DrawEntriesForEnterEntryInputState;
-}
-s32 gLivesLevelOamIndex[3] = {0xc, 0xd, 0xe};
-u8 gDecidedRoundCount;
+const u16 gEntryOffsetX[6] = {0x14, 0x60, 0xac, 0x38, 0x88, 0x0};
+const u16 gEntryOffsetY[6] = {0x28, 0x28, 0x28, 0x70, 0x70, 0x0};
+void *gFirstRowLevelOamEntries[3] = {gFirstRowLevelOamEntry0, gFirstRowLevelOamEntry1, gFirstRowLevelOamEntry2};
 void SettingsScreen::AdvanceSlideInUntilReady() {
     AdvanceSlideTowardZero();
     mDrawOffset.mX = mSlideOffset.mX;
@@ -752,40 +755,50 @@ void SettingsScreen::AdvanceEaseOffsetAndRestoreSubBg1() {
 
 s32 SettingsScreen::DrawObject() {
     static SettingsScreenFn drawHandlersByState[20] = {
-        &SettingsScreen::DrawRowsForSlideInUntilReady,       &SettingsScreen::DrawRowsForUntilParticipantsReady,
-        &SettingsScreen::DrawRowsForEnterRowsState,          &SettingsScreen::DrawRowsAndButtons,
-        &SettingsScreen::DrawRowsAndButtonsWrapper,          DrawEntriesForResetBgScreensFunc(),
-        &SettingsScreen::DrawEntriesAndBackButton,           DrawEntriesForHoldThenConfirmOrBackFunc(),
-        &SettingsScreen::DrawByManualForUntilTransitionDone, &SettingsScreen::DrawByManualSelection,
-        &SettingsScreen::DrawByManualForUntilTransitionDone, &SettingsScreen::DrawRowsForSlideInToRows,
-        &SettingsScreen::DrawRowsForSlideOutToEntries,       &SettingsScreen::DrawRowsForEaseOffsetThenReset,
-        &SettingsScreen::DrawEntriesForSlideInToEntries,     &SettingsScreen::DrawEntriesForSlideOutToRows,
-        &SettingsScreen::DrawEntriesAndBackButtonWrapper,    &SettingsScreen::DrawRowsForConfirmShiftAway,
-        &SettingsScreen::DrawRowsForConfirmShiftBack,        DrawEntriesForEnterEntryInputStateFunc(),
+        &SettingsScreen::DrawRowsForSlideInUntilReady,
+        &SettingsScreen::DrawRowsForUntilParticipantsReady,
+        &SettingsScreen::DrawRowsForEnterRowsState,
+        HandlerForGroup1(HANDLER_DRAW_ROWS_AND_BUTTONS),
+        HandlerForGroup1(HANDLER_DRAW_ROWS_AND_BUTTONS_WRAPPER),
+        &SettingsScreen::DrawEntriesForResetBgScreens,
+        &SettingsScreen::DrawEntriesAndBackButton,
+        &SettingsScreen::DrawEntriesForHoldThenConfirmOrBack,
+        &SettingsScreen::DrawByManualForUntilTransitionDone,
+        &SettingsScreen::DrawByManualSelection,
+        &SettingsScreen::DrawByManualForUntilTransitionDone,
+        &SettingsScreen::DrawRowsForSlideInToRows,
+        &SettingsScreen::DrawRowsForSlideOutToEntries,
+        &SettingsScreen::DrawRowsForEaseOffsetThenReset,
+        &SettingsScreen::DrawEntriesForSlideInToEntries,
+        &SettingsScreen::DrawEntriesForSlideOutToRows,
+        &SettingsScreen::DrawEntriesAndBackButtonWrapper,
+        &SettingsScreen::DrawRowsForConfirmShiftAway,
+        &SettingsScreen::DrawRowsForConfirmShiftBack,
+        HandlerForGroup1(HANDLER_DRAW_ENTRIES_FOR_ENTER_ENTRY_INPUT_STATE),
     };
     (this->*drawHandlersByState[mState])();
     return TRUE;
 }
 
-ProcessKind gKindRecord5 = {CreateSettingsScreen, 5, 0xd};
-void *gFirstRowLevelOamEntries[3] = {gFirstRowLevelOamEntry0, gFirstRowLevelOamEntry1, gFirstRowLevelOamEntry2};
-void *gEntryOamEntries[5] = {gEntryOamEntry0, gEntryOamEntry1, gEntryOamEntry2, gEntryOamEntry3, gEntryOamEntry4};
-void *gButtonOamEntries[2] = {gButtonOamEntry0, gButtonOamEntry1};
-s32 gOwnTableAnchorIndices[2] = {10, 11};
-s32 gButtonAnchorIndices[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};
-u8 gSecondRowLevel;
-ReservedByte data_ov052_0215c8ac;
 void *gDecidedRoundCountOamEntries[5] = {gDecidedRoundCountOamEntry0, gDecidedRoundCountOamEntry1,
                                          gDecidedRoundCountOamEntry2, gDecidedRoundCountOamEntry3,
                                          gDecidedRoundCountOamEntry4};
 const u8 gGoalWinCountByLevel[4] = {0x1, 0x2, 0x3, 0x0};
-const u32 gLivesByLevel[3] = {0x3, 0x5, 0x63};
-u8 gSelectedEntry;
-u8 gLivesLevel;
-s32 gManualSelectionOamIndex[2] = {0x10, 0x11};
-const u8 gGoalCountByLevel[4] = {0x3, 0x5, 0xa, 0x0};
+u8 gManualSelection;
+s32 gButtonAnchorIndices[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};
+s32 gOwnTableAnchorIndices[2] = {10, 11};
 void *gOwnTableOamEntries[2] = {gOwnTableOamEntry0, gOwnTableOamEntry1};
-const u16 gEntryOffsetX[6] = {0x14, 0x60, 0xac, 0x38, 0x88, 0x0};
+u8 gSelectedEntry;
+ReservedByte data_ov052_0215c8ac;
+s32 gLivesLevelOamIndex[3] = {0xc, 0xd, 0xe};
+void *gEntryOamEntries[5] = {gEntryOamEntry0, gEntryOamEntry1, gEntryOamEntry2, gEntryOamEntry3, gEntryOamEntry4};
+u8 gWinsBySlot[2];
+u8 gSecondRowLevel;
+u8 gLivesLevel;
+u8 gUsedEntryMask;
+u8 gFirstRowLevel;
+const u8 gGoalCountByLevel[4] = {0x3, 0x5, 0xa, 0x0};
+void *gLivesLevelOamEntries[3] = {gLivesLevelOamEntry0, gLivesLevelOamEntry1, gLivesLevelOamEntry2};
 void SettingsScreen::DrawRowsForSlideInUntilReady() {
     DrawRowsAndButtons();
 }

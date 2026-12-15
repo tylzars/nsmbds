@@ -281,10 +281,7 @@ public:
     void SuspendOrResumeMinVerticalTarget(u32 slot);
     u32 GetAttributePageIndex(u16 xPosition, u16 yPosition);
     void StopOrResetDmaChannels();
-    static Bg3ScreenFn SetAllDisplayLayersForScreen47Func();
     static Bg3ScreenFn HandlerForGroup1(s32 use);
-    static Bg3ScreenFn HandlerForGroup2(s32 use);
-    static Bg3ScreenFn HandlerForGroup3(s32 use);
     static RandomTileValueFn ReplaceSixTileValuesAtRandomForTableIndex13Func();
     static RandomTileValueFn HandlerForGroup7(s32 use);
     static TileMapViewVoidNoArgFn CycleIndexEveryEightCallsForTableIndex53Func();
@@ -351,11 +348,6 @@ public:
     static RandomTileValueFn HandlerForGroup23(s32 use);
     static RandomTileValueFn ReplaceTileValueFromSixAndFourTableAtRandomForTableIndex20Func();
     static TileMapViewVoidNoArgFn CycleBg1FourTileImageSetFunc();
-    static Bg3ScreenFn HandlerForGroup4(s32 use);
-    static Bg3ScreenFn HandlerForGroup5(s32 use);
-    static Bg3ScreenFn HandlerForGroup6(s32 use);
-    static Bg3ScreenFn SetAllDisplayLayersForScreen64Func();
-    static Bg3ScreenFn SetAllDisplayLayersForScreen32Func();
     void StepPointWhileProbeZeroThenOne(TilePointRecord *pointRecord, s32 stepXWhileZero, s32 stepXWhileOne,
                                         s32 stepYWhileZero, s32 stepYWhileOne);
     u32 ProbeTilePointShape(TilePointRecord *pointRecord);

@@ -165,11 +165,9 @@ public:
     s32 GetSlopeShapeIndex();
     u32 GetSideTileType(u32 sideIndex);
     u32 GetUndersideTileType();
-    static TileContactVoidNoArgFn NopHandlerFunc();
+    static TileContactVoidNoArgFn HandlerForGroup1(s32 use);
     static TileContactVoidNoArgFn NopHandlerFunc2();
-    static TileContactVoidNoArgFn NopHandlerFunc3();
-    static TileContactU32NoArgFn AdvanceCrawlRightFunc();
-    static TileContactU32NoArgFn AdvanceCrawlTopFunc();
+    static TileContactU32NoArgFn HandlerForGroup2(s32 use);
 
     /* 04 */ ReactiveObject *mOwner;
     /* 08 */ const TileBoundsRecord *mTopBounds;

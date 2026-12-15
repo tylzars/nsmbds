@@ -114,15 +114,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     void SetCurrentFuncOnly(ThunderJugemFn *newFuncEntry);
     BOOL SetCurrentFunc(ThunderJugemFn *newFuncEntry);
-    static ThunderJugemFn HandlerForGroup1(s32 use);
-    static ThunderJugemFn AdvanceCreateAndThrowFunc();
-    static ThunderJugemFn HandlerForGroup2(s32 use);
-    static ThunderJugemFn AdvanceFlyThenThrowFunc();
-    static ThunderJugemFn HandlerForGroup3(s32 use);
-    static ThunderJugemFn AdvanceDefeatFunc();
-    static ThunderJugemFn HandlerForGroup4(s32 use);
-    static ThunderJugemFn AdvanceUntilFlagFunc();
-    static ThunderJugemFn AdvanceSpinToHomeHeightFunc();
+    static ThunderJugemFn HandlerFor(s32 use);
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();

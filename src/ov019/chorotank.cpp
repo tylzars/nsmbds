@@ -45,112 +45,29 @@
 #include "ov000/course_scene.h"
 
 enum {
-    HANDLER_BODY_FLIP_SIDE_FOR_BODY_STATE_TABLE,
-    HANDLER_BODY_FIRE_FOR_BODY_STATE_TABLE,
-    HANDLER_BODY_SWEEP_FIRE_FOR_BODY_STATE_TABLE,
-    HANDLER_BODY_REQUEST_NEXT_FOR_BODY_STATE_TABLE,
+    HANDLER_ADVANCE_STOP_SWEEP,
+    HANDLER_ADVANCE_UNTIL_FLAG,
+    HANDLER_ADVANCE_DEFEAT_FINISH,
+    HANDLER_ADVANCE_CHOROPU_DUCK_AFTER_CONTACT,
 };
 
 enum {
-    HANDLER_BODY_FALL_AWAY_FOR_BODY_STATE_TABLE,
-    HANDLER_BODY_UNTIL_ACTIVATED_FOR_BODY_STATE_TABLE,
+    HANDLER_ADVANCE_CHOROPU_HURT_SAME_LEVEL,
+    HANDLER_ADVANCE_CHOROPU_DUCK_AFTER_HURT,
+    HANDLER_ADVANCE_CHOROPU_AIM,
+    HANDLER_ADVANCE_CHOROPU_DEFEAT_FALL,
+    HANDLER_ADVANCE_INTRO_DRIVE,
+    HANDLER_ADVANCE_CHOROPU_READY,
+    HANDLER_ADVANCE_CHOROPU_BLOWN_OFF,
+    HANDLER_ADVANCE_CHOROPU_JUMP_LAND,
+    HANDLER_ADVANCE_CHOROPU_JUMP_RISE,
+    HANDLER_ADVANCE_CHOROPU_HIDE_AFTER_HURT,
+    HANDLER_ADVANCE_ATTACK,
+    HANDLER_ADVANCE_STOP_FOR_SWEEP,
+    HANDLER_ADVANCE_CHOROPU_AIM_FUNC2,
+    HANDLER_ADVANCE_SWEEP_ACROSS_FUNC2,
+    HANDLER_ADVANCE_CHOROPU_HIDE_AFTER_CONTACT,
 };
-
-enum {
-    HANDLER_UNTIL_FLAG_FROM_TRY_INIT_ON_CREATE,
-    HANDLER_CHOROPU_DUCK_AFTER_CONTACT_FROM_CHOROPU_AIM,
-    HANDLER_UNTIL_FLAG_FROM_UPDATE_CHOROPU,
-    HANDLER_CHOROPU_THROW_BOMB_FROM_CHOROPU_AIM,
-    HANDLER_ATTACK_FROM_INTRO_DRIVE,
-    HANDLER_CHOROPU_JUMP_LAND_FROM_CHOROPU_JUMP_RISE,
-};
-
-enum {
-    HANDLER_CHOROPU_DUCK_AFTER_HURT_FROM_CHOROPU_HURT_NEW_LEVEL,
-    HANDLER_SWEEP_ACROSS_FROM_STOP_FOR_SWEEP,
-    HANDLER_CHOROPU_READY_FROM_TRY_INIT_ON_CREATE,
-    HANDLER_CHOROPU_JUMP_RISE_FROM_CHOROPU_JUMP_START,
-    HANDLER_CHOROPU_DUCK_AFTER_HURT_FROM_CHOROPU_HURT_SAME_LEVEL,
-    HANDLER_ATTACK_FROM_STOP_SWEEP,
-};
-
-enum {
-    HANDLER_STOP_FOR_SWEEP_FROM_STOP_SWEEP,
-    HANDLER_DEFEAT_FOG_FROM_ADD_DAMAGE_AND_START_HURT_OR_DEFEAT,
-    HANDLER_DEFEAT_FINISH_FROM_START_DEFEAT_BY_GIANT,
-    HANDLER_CHOROPU_HIDE_AFTER_HURT_FROM_CHOROPU_DUCK_AFTER_HURT,
-    HANDLER_CHOROPU_READY_FROM_CHOROPU_HIDE_AFTER_HURT,
-    HANDLER_CHOROPU_DEFEAT_FALL_FROM_ADD_DAMAGE_AND_START_HURT_OR_DEFEAT,
-    HANDLER_UNTIL_FLAG_FROM_CHOROPU_READY,
-    HANDLER_STOP_SWEEP_FROM_SWEEP_ACROSS,
-    HANDLER_INTRO_DRIVE_FROM_UNTIL_FLAG,
-};
-
-enum {
-    HANDLER_CHOROPU_HIDE_AFTER_CONTACT_FROM_CHOROPU_DUCK_AFTER_CONTACT,
-    HANDLER_CHOROPU_AIM_FROM_CHOROPU_JUMP_LAND,
-    HANDLER_CHOROPU_AIM_FROM_CHOROPU_THROW_BOMB,
-    HANDLER_SWEEP_ACROSS_FROM_BODY_READY,
-    HANDLER_STOP_FOR_SWEEP_FROM_ATTACK,
-    HANDLER_CHOROPU_BLOWN_OFF_FROM_START_DEFEAT_BY_GIANT,
-    HANDLER_CHOROPU_DUCK_AFTER_CONTACT_FROM_CHOROPU_JUMP_LAND,
-};
-
-enum {
-    HANDLER_CHOROPU_HURT_NEW_LEVEL_FROM_ADD_DAMAGE_AND_START_HURT_OR_DEFEAT,
-    HANDLER_CHOROPU_DUCK_AFTER_CONTACT_FROM_CHOROPU_THROW_BOMB,
-    HANDLER_CHOROPU_READY_FROM_CHOROPU_HIDE_AFTER_CONTACT,
-    HANDLER_SWEEP_ACROSS_FROM_UPDATE_TIRES,
-    HANDLER_CHOROPU_JUMP_START_FROM_CHOROPU_READY,
-    HANDLER_INTRO_DRIVE_FROM_CHOROPU_READY,
-    HANDLER_DEFEAT_FINISH_FROM_DEFEAT_FOG,
-    HANDLER_CHOROPU_HURT_SAME_LEVEL_FROM_ADD_DAMAGE_AND_START_HURT_OR_DEFEAT,
-};
-
-const s32 gChorotankChoropuVelocitiesY[3] = {0x3200, 0x4600, 0x5600};
-const s32 gChorotankFallVelocitiesX[3] = {0x2000, 0xc00, -0x1800};
-
-const s32 gChorotankFallVelocitiesY[3] = {0x4000, 0x8000, 0x5000};
-
-const s16 gChorotankFacingAngleY[2] = {0x4000, -0x4000};
-const s16 gChorotankAngleSpeedLimits[2] = {0x200, -0x200};
-const u8 gChorotankAllReadyBits[4] = {0x1, 0x3, 0x7, 0x0};
-const s16 gChorotankChoropuAngleY[2] = {0x800, -0x800};
-const s32 gChorotankMoveSpeedBySide[2] = {0x2000, -0x2000};
-const s32 gChorotankVelocityXBySide[2] = {0x1800, -0x1800};
-const s32 gChorotankChoropuVelocityX[2] = {0x3000, -0x3000};
-const s32 gChorotankScrollOffsetsX[2] = {-0x60000, -0xa0000};
-const s32 gChorotankChoropuFacingOffsetX[2] = {0x0, 0x400};
-const u16 gChorotankFuseTimers[4] = {0xb0, 0xd0, 0xf0, 0x110};
-const s32 gChorotankSmallShotVelocityX[2] = {0xe00, -0xe00};
-const s32 gChorotankGiantFallVelocitiesX[3] = {0x1400, 0x2000, 0x2800};
-const s32 gChorotankGiantFallVelocitiesY[3] = {0x5000, 0x5000, 0x5000};
-const s32 gChorotankFallSpinStepsX[3] = {0x1c0, -0x180, 0x200};
-const s32 gChorotankFallSpinStepsZ[3] = {0x380, -0x300, -0x400};
-const s32 gChorotankShotNodeOffsetsX[3] = {0x18000, 0x14000, 0x12000};
-const s32 gChorotankBodyOffsetsY[3] = {0xd000, 0x25000, 0x3d000};
-const Vec3 gChorotankNodeOffset = {0, 0, -0x3000};
-const s32 gChorotankFireAnimationIndices[3] = {0x5, 0x6, 0x7};
-const s32 gChorotankBodyAnimationIndices[3] = {0x2, 0x3, 0x4};
-const s32 gChorotankActivateAnimationIndices[3] = {0x2, 0x0, 0x1};
-const s32 gChorotankBodyEmitterOffsetsX[3] = {0x28, 0x22, 0x1f};
-ChorotankSideContactFn gChorotankBodySideContactFuncs[3] = {ResolveFirstBodyContact, ResolveSecondBodyContact,
-                                                            ResolveThirdBodyContact};
-ChorotankSideContactFn gChorotankShotSideContactFuncs[3] = {
-    ResolveFirstShotColliderContact, ResolveSecondShotColliderContact, ResolveThirdShotColliderContact};
-ProcessKindRecord gChorotankRecord = {{CreateChorotank, 0x2b, 0x39}, LoadChorotankFiles};
-const s32 gChorotankChoropuOffsetsY[3] = {0xe800, 0x26000, 0x3d800};
-const s16 gChorotankAngleSpeedSteps[3][2] = {{-0x6, 0x6}, {-0x5, 0x5}, {-0x4, 0x4}};
-const s16 gChorotankAngleSpeedsBySide[3][2] = {{0x280, -0x280}, {0x200, -0x200}, {0x180, -0x180}};
-const s32 gChorotankBodyColliderHalfSizes[4] = {0x10000, 0xd800, 0xc000, 0xd800};
-const s32 gChorotankShotColliderHalfSizes[4] = {0xc000, 0xa000, 0xb000, 0xa000};
-const TileBoundsRecord gChorotankTileBounds = {1, -0x18000, 0x17000, {0}};
-const s32 gChorotankScoreIndices[4] = {0x4, 0x5, 0x6, 0x6};
-const s16 gChorotankBodyYawStepsBySide[5][2] = {
-    {0x380, -0x380}, {0x300, -0x300}, {0x280, -0x280}, {0x200, -0x200}, {0x180, -0x180}};
-const ColliderParams gChorotankColliderParams = {0, 0x9000, 0x8000, 0x8000, 4,
-                                                 0, 0x93,   0xffde, 0,      ResolveEnemyOrPlayerContact};
-const ChorotankTireOffset gChorotankTireOffsets[3] = {{0, -0x9000, 0xe000}, {0, -0x9000, 0}, {0, -0x9000, -0xe000}};
 
 static inline BOOL func_ov019_0212f99c_inline(s32 firstValue, s32 secondValue) {
     if (firstValue == secondValue) {
@@ -186,6 +103,7 @@ static inline s32 func_ov019_02135bf4_inline(s32 value) {
     return value;
 }
 
+const s32 gChorotankChoropuFacingOffsetX[2] = {0x0, 0x400};
 Process *CreateChorotank() {
     return new Chorotank();
 }
@@ -357,11 +275,72 @@ void Chorotank::AdvanceUntilFlag() {
             }
             mIntroStartTimer--;
         } else {
-            SetCurrentFunc(HandlerForGroup3(HANDLER_INTRO_DRIVE_FROM_UNTIL_FLAG));
+            SetCurrentFunc(&Chorotank::AdvanceIntroDrive);
         }
     }
 }
 
+const s32 gChorotankFallSpinStepsX[3] = {0x1c0, -0x180, 0x200};
+const s32 gChorotankMoveSpeedBySide[2] = {0x2000, -0x2000};
+inline ChorotankVoidNoArgFn Chorotank::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_CHOROPU_DUCK_AFTER_CONTACT ? &Chorotank::AdvanceChoropuDuckAfterContact
+           : use == HANDLER_ADVANCE_DEFEAT_FINISH            ? &Chorotank::AdvanceDefeatFinish
+           : use == HANDLER_ADVANCE_STOP_SWEEP               ? &Chorotank::AdvanceStopSweep
+                                                             : &Chorotank::AdvanceUntilFlag;
+}
+inline ChorotankIndexFn Chorotank::AdvanceBodyFireFunc() {
+    return &Chorotank::AdvanceBodyFire;
+}
+inline ChorotankVoidNoArgFn Chorotank::AdvanceSweepAcrossFunc() {
+    return &Chorotank::AdvanceSweepAcross;
+}
+inline ChorotankIndexFn Chorotank::AdvanceBodyUntilActivatedFunc() {
+    return &Chorotank::AdvanceBodyUntilActivated;
+}
+inline ChorotankVoidNoArgFn Chorotank::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_CHOROPU_HIDE_AFTER_CONTACT ? &Chorotank::AdvanceChoropuHideAfterContact
+           : use == HANDLER_ADVANCE_SWEEP_ACROSS_FUNC2       ? &Chorotank::AdvanceSweepAcross
+           : use == HANDLER_ADVANCE_CHOROPU_AIM_FUNC2        ? &Chorotank::AdvanceChoropuAim
+           : use == HANDLER_ADVANCE_STOP_FOR_SWEEP           ? &Chorotank::AdvanceStopForSweep
+           : use == HANDLER_ADVANCE_ATTACK                   ? &Chorotank::AdvanceAttack
+           : use == HANDLER_ADVANCE_CHOROPU_HIDE_AFTER_HURT  ? &Chorotank::AdvanceChoropuHideAfterHurt
+           : use == HANDLER_ADVANCE_CHOROPU_JUMP_RISE        ? &Chorotank::AdvanceChoropuJumpRise
+           : use == HANDLER_ADVANCE_CHOROPU_JUMP_LAND        ? &Chorotank::AdvanceChoropuJumpLand
+           : use == HANDLER_ADVANCE_CHOROPU_BLOWN_OFF        ? &Chorotank::AdvanceChoropuBlownOff
+           : use == HANDLER_ADVANCE_CHOROPU_READY            ? &Chorotank::AdvanceChoropuReady
+           : use == HANDLER_ADVANCE_INTRO_DRIVE              ? &Chorotank::AdvanceIntroDrive
+           : use == HANDLER_ADVANCE_CHOROPU_DEFEAT_FALL      ? &Chorotank::AdvanceChoropuDefeatFall
+           : use == HANDLER_ADVANCE_CHOROPU_AIM              ? &Chorotank::AdvanceChoropuAim
+           : use == HANDLER_ADVANCE_CHOROPU_HURT_SAME_LEVEL  ? &Chorotank::AdvanceChoropuHurtSameLevel
+                                                             : &Chorotank::AdvanceChoropuDuckAfterHurt;
+}
+const s32 gChorotankBodyColliderHalfSizes[4] = {0x10000, 0xd800, 0xc000, 0xd800};
+const s16 gChorotankAngleSpeedLimits[2] = {0x200, -0x200};
+const s32 gChorotankBodyEmitterOffsetsX[3] = {0x28, 0x22, 0x1f};
+const s32 gChorotankChoropuOffsetsY[3] = {0xe800, 0x26000, 0x3d800};
+const u8 gChorotankAllReadyBits[4] = {0x1, 0x3, 0x7, 0x0};
+const ColliderParams gChorotankColliderParams = {0, 0x9000, 0x8000, 0x8000, 4,
+                                                 0, 0x93,   0xffde, 0,      ResolveEnemyOrPlayerContact};
+const s16 gChorotankAngleSpeedSteps[3][2] = {{-0x6, 0x6}, {-0x5, 0x5}, {-0x4, 0x4}};
+const s16 gChorotankAngleSpeedsBySide[3][2] = {{0x280, -0x280}, {0x200, -0x200}, {0x180, -0x180}};
+const s32 gChorotankChoropuVelocitiesY[3] = {0x3200, 0x4600, 0x5600};
+const u16 gChorotankFuseTimers[4] = {0xb0, 0xd0, 0xf0, 0x110};
+const s32 gChorotankChoropuVelocityX[2] = {0x3000, -0x3000};
+const ChorotankTireOffset gChorotankTireOffsets[3] = {{0, -0x9000, 0xe000}, {0, -0x9000, 0}, {0, -0x9000, -0xe000}};
+const s32 gChorotankGiantFallVelocitiesX[3] = {0x1400, 0x2000, 0x2800};
+const s32 gChorotankVelocityXBySide[2] = {0x1800, -0x1800};
+const s32 gChorotankGiantFallVelocitiesY[3] = {0x5000, 0x5000, 0x5000};
+ChorotankSideContactFn gChorotankBodySideContactFuncs[3] = {ResolveFirstBodyContact, ResolveSecondBodyContact,
+                                                            ResolveThirdBodyContact};
+const s32 gChorotankScoreIndices[4] = {0x4, 0x5, 0x6, 0x6};
+const s32 gChorotankSmallShotVelocityX[2] = {0xe00, -0xe00};
+const s32 gChorotankFallSpinStepsZ[3] = {0x380, -0x300, -0x400};
+const s32 gChorotankShotNodeOffsetsX[3] = {0x18000, 0x14000, 0x12000};
+ChorotankSideContactFn gChorotankShotSideContactFuncs[3] = {
+    ResolveFirstShotColliderContact, ResolveSecondShotColliderContact, ResolveThirdShotColliderContact};
+const s32 gChorotankBodyOffsetsY[3] = {0xd000, 0x25000, 0x3d000};
+const s16 gChorotankFacingAngleY[2] = {0x4000, -0x4000};
+const s32 gChorotankScrollOffsetsX[2] = {-0x60000, -0xa0000};
 void Chorotank::AdvanceIntroDrive() {
     SlotPlayer *slotPlayer = GetObjectBySlot(0);
     if (mCurrentFuncStep == 0) {
@@ -401,7 +380,7 @@ void Chorotank::AdvanceIntroDrive() {
         DecayVelocityOnGround(0x300, 0x1000, 0x800);
         if (mScrollLimitTracker.mReachedTarget != 0) {
             if (mIntroStep != 0) {
-                SetCurrentFunc(HandlerForGroup1(HANDLER_ATTACK_FROM_INTRO_DRIVE));
+                SetCurrentFunc(&Chorotank::AdvanceAttack);
             } else {
                 Vector effectPosition;
                 PlaneVector knockBack;
@@ -446,6 +425,11 @@ void Chorotank::AdvanceIntroDrive() {
     }
 }
 
+const s16 gChorotankBodyYawStepsBySide[5][2] = {
+    {0x380, -0x380}, {0x300, -0x300}, {0x280, -0x280}, {0x200, -0x200}, {0x180, -0x180}};
+const Vec3 gChorotankNodeOffset = {0, 0, -0x3000};
+const s32 gChorotankBodyAnimationIndices[3] = {0x2, 0x3, 0x4};
+const s32 gChorotankActivateAnimationIndices[3] = {0x2, 0x0, 0x1};
 void Chorotank::AdvanceAttack() {
     if (mCurrentFuncStep == 0) {
         mPlayerOnTopTooLong = 0;
@@ -535,7 +519,7 @@ void Chorotank::AdvanceAttack() {
             mSecondTimer = 0;
         }
         if (mPendingActivations != 0 || mPlayerOnTopTooLong != 0) {
-            SetCurrentFunc(HandlerForGroup4(HANDLER_STOP_FOR_SWEEP_FROM_ATTACK));
+            SetCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_STOP_FOR_SWEEP));
         }
     }
 }
@@ -568,7 +552,7 @@ void Chorotank::AdvanceStopForSweep() {
             mStopTimer--;
             return;
         }
-        SetCurrentFunc(HandlerForGroup2(HANDLER_SWEEP_ACROSS_FROM_STOP_FOR_SWEEP));
+        SetCurrentFunc(AdvanceSweepAcrossFunc());
     }
 }
 
@@ -594,7 +578,7 @@ void Chorotank::AdvanceSweepAcross() {
         } else {
             s32 distanceFromViewCenterX = offsetFromViewCenterX < 0 ? -offsetFromViewCenterX : offsetFromViewCenterX;
             if (distanceFromViewCenterX < 0x20000) {
-                SetCurrentFunc(HandlerForGroup3(HANDLER_STOP_SWEEP_FROM_SWEEP_ACROSS));
+                SetCurrentFunc(HandlerForGroup1(HANDLER_ADVANCE_STOP_SWEEP));
                 return;
             }
         }
@@ -635,13 +619,14 @@ void Chorotank::AdvanceStopSweep() {
             return;
         }
         if (mPendingActivations != 0) {
-            SetCurrentFunc(HandlerForGroup3(HANDLER_STOP_FOR_SWEEP_FROM_STOP_SWEEP));
+            SetCurrentFunc(&Chorotank::AdvanceStopForSweep);
         } else {
-            SetCurrentFunc(HandlerForGroup2(HANDLER_ATTACK_FROM_STOP_SWEEP));
+            SetCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_ATTACK));
         }
     }
 }
 
+const s32 gChorotankFireAnimationIndices[3] = {0x5, 0x6, 0x7};
 void Chorotank::AdvanceDefeatFog() {
     if (mCurrentFuncStep == 0) {
         mDefeatActive = 1;
@@ -726,7 +711,7 @@ void Chorotank::AdvanceDefeatFog() {
             if (mDefeatEndTimer != 0) {
                 mDefeatEndTimer--;
             } else {
-                SetCurrentFunc(HandlerForGroup5(HANDLER_DEFEAT_FINISH_FROM_DEFEAT_FOG));
+                SetCurrentFunc(&Chorotank::AdvanceDefeatFinish);
             }
         }
         if (mFogPulseStarted != 0) {
@@ -740,6 +725,9 @@ void Chorotank::AdvanceDefeatFog() {
     }
 }
 
+const s16 gChorotankChoropuAngleY[2] = {0x800, -0x800};
+const s32 gChorotankFallVelocitiesX[3] = {0x2000, 0xc00, -0x1800};
+const s32 gChorotankFallVelocitiesY[3] = {0x4000, 0x8000, 0x5000};
 void Chorotank::AdvanceDefeatFinish() {
     if (mCurrentFuncStep == 0) {
         SlotPlayer *slotPlayer = GetObjectBySlot(0);
@@ -863,7 +851,7 @@ s32 Chorotank::TryInitOnCreate() {
     mChoropuRotation.mAngleY = gChorotankChoropuAngleY[0];
     mChoropuRotation.mAngleZ = 0;
     mChoropuCurrentFunc = 0;
-    SetChoropuCurrentFunc(HandlerForGroup2(HANDLER_CHOROPU_READY_FROM_TRY_INIT_ON_CREATE));
+    SetChoropuCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_CHOROPU_READY));
     mMainTileContact.SetBoundsFromObject(this, &gChorotankTileBounds, NULL, NULL, NULL);
     mTireHalfSize.mX = 0x12000;
     mTireHalfSize.mY = 0x6000;
@@ -918,11 +906,18 @@ s32 Chorotank::TryInitOnCreate() {
     mDefeatedByGiant = 0;
     mFogState = 0;
     mScoreKind = REACTIVE_OBJECT_SCORE_KIND_NO_SCORE;
-    SetCurrentFunc(HandlerForGroup1(HANDLER_UNTIL_FLAG_FROM_TRY_INIT_ON_CREATE));
+    SetCurrentFunc(&Chorotank::AdvanceUntilFlag);
     mPendingReactions = 1;
     return 1;
 }
 
+const TileBoundsRecord gChorotankTileBounds = {1, -0x18000, 0x17000, {0}};
+ChorotankIndexFn gChorotankBodyStateFuncs[8] = {
+    &Chorotank::AdvanceBodyReady,     Chorotank::AdvanceBodyUntilActivatedFunc(),
+    &Chorotank::AdvanceBodyFlipSide,  Chorotank::AdvanceBodyFireFunc(),
+    &Chorotank::AdvanceBodySweepFire, &Chorotank::AdvanceBodyRequestNext,
+    &Chorotank::AdvanceBodyActivate,  &Chorotank::AdvanceBodyFallAway,
+};
 void Chorotank::UpdateTires() {
     if (mDefeatActive != 0) {
         if ((mDefeated & 0x10) != 0) {
@@ -959,7 +954,7 @@ void Chorotank::UpdateTires() {
     mTireRotations[2].mAngleX += mVelocity.x >> 1;
     if (mDriveSoundOn == 0) {
         mDriveSoundOn = 1;
-        ChorotankVoidNoArgFn sweepAcrossFunc = HandlerForGroup5(HANDLER_SWEEP_ACROSS_FROM_UPDATE_TIRES);
+        ChorotankVoidNoArgFn sweepAcrossFunc = &Chorotank::AdvanceSweepAcross;
         if (IsCurrentFuncEqualForTires(&mCurrentFunc, &sweepAcrossFunc)) {
             StartSoundId(SE_EMY_CHORO_BOUSOU, &mPos);
         }
@@ -989,6 +984,7 @@ void Chorotank::UpdateTires() {
     }
 }
 
+const s32 gChorotankShotColliderHalfSizes[4] = {0xc000, 0xa000, 0xb000, 0xa000};
 void Chorotank::AdvanceBodyReady(s32 bodyIndex) {
     if (mBodyStateSteps[bodyIndex] == 0) {
         mBodyModels[bodyIndex].StartAnimation(gChorotankBodyAnimationIndices[bodyIndex], 0x40000000, 0x800, 0);
@@ -998,7 +994,7 @@ void Chorotank::AdvanceBodyReady(s32 bodyIndex) {
     } else if (mBodyStateSteps[bodyIndex] == -1) {
         mReadyBodyBits &= (u8) ~(1 << bodyIndex);
     } else if (mPendingActivations != 0 || mPlayerOnTopTooLong != 0) {
-        ChorotankVoidNoArgFn sweepAcrossFunc = HandlerForGroup4(HANDLER_SWEEP_ACROSS_FROM_BODY_READY);
+        ChorotankVoidNoArgFn sweepAcrossFunc = HandlerForGroup2(HANDLER_ADVANCE_SWEEP_ACROSS_FUNC2);
         if (IsCurrentFuncEqualForTires(&mCurrentFunc, &sweepAcrossFunc)) {
             SetBodyState(bodyIndex, CHOROTANK_BODY_STATE_SWEEP_FIRE);
         }
@@ -1370,12 +1366,12 @@ void Chorotank::AdvanceChoropuReady() {
         ApproachTargetAngle(&mChoropuRotation.mAngleY, gChorotankChoropuAngleY[mChoropuFacing], 0x100);
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
         if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
-            ChorotankVoidNoArgFn untilFlagFunc = HandlerForGroup3(HANDLER_UNTIL_FLAG_FROM_CHOROPU_READY);
+            ChorotankVoidNoArgFn untilFlagFunc = HandlerForGroup1(HANDLER_ADVANCE_UNTIL_FLAG);
             if (!IsCurrentFuncEqualForChoropuReady(&mCurrentFunc, &untilFlagFunc)) {
-                ChorotankVoidNoArgFn introDriveFunc = HandlerForGroup5(HANDLER_INTRO_DRIVE_FROM_CHOROPU_READY);
+                ChorotankVoidNoArgFn introDriveFunc = HandlerForGroup2(HANDLER_ADVANCE_INTRO_DRIVE);
                 if (!IsCurrentFuncEqualForChoropuReady(&mCurrentFunc, &introDriveFunc) && mSecondTimer == 0 &&
                     mPendingActivations == 0 && mPlayerOnTopTooLong == 0) {
-                    SetChoropuCurrentFunc(HandlerForGroup5(HANDLER_CHOROPU_JUMP_START_FROM_CHOROPU_READY));
+                    SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuJumpStart);
                     return;
                 }
             }
@@ -1399,7 +1395,7 @@ void Chorotank::AdvanceChoropuJumpStart() {
         mChoropuPos.z += mBodyPos[0].z;
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
         if (mChoropuModel.mFrameIndexCounter.mFramePosition > 0xa000) {
-            SetChoropuCurrentFunc(HandlerForGroup2(HANDLER_CHOROPU_JUMP_RISE_FROM_CHOROPU_JUMP_START));
+            SetChoropuCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_CHOROPU_JUMP_RISE));
         }
     }
 }
@@ -1422,7 +1418,7 @@ void Chorotank::AdvanceChoropuJumpRise() {
                 mChoropuPos.y = lowestY;
                 mChoropuVelocity.y = 0;
                 if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
-                    SetChoropuCurrentFunc(HandlerForGroup1(HANDLER_CHOROPU_JUMP_LAND_FROM_CHOROPU_JUMP_RISE));
+                    SetChoropuCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_CHOROPU_JUMP_LAND));
                 }
             }
         }
@@ -1446,10 +1442,10 @@ void Chorotank::AdvanceChoropuJumpLand() {
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
         if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
             if (mSecondTimer != 0) {
-                SetChoropuCurrentFunc(HandlerForGroup4(HANDLER_CHOROPU_DUCK_AFTER_CONTACT_FROM_CHOROPU_JUMP_LAND));
+                SetChoropuCurrentFunc(HandlerForGroup1(HANDLER_ADVANCE_CHOROPU_DUCK_AFTER_CONTACT));
             } else {
                 mBombThrowTimer = 0;
-                SetChoropuCurrentFunc(HandlerForGroup4(HANDLER_CHOROPU_AIM_FROM_CHOROPU_JUMP_LAND));
+                SetChoropuCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_CHOROPU_AIM));
             }
         }
     }
@@ -1477,14 +1473,14 @@ void Chorotank::AdvanceChoropuAim() {
         mChoropuPos.y += mBodyPos[0].y + gChorotankChoropuOffsetsY[mLastBodyIndex];
         mChoropuPos.z += mBodyPos[0].z;
         if (mSecondTimer != 0) {
-            SetChoropuCurrentFunc(HandlerForGroup1(HANDLER_CHOROPU_DUCK_AFTER_CONTACT_FROM_CHOROPU_AIM));
+            SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuDuckAfterContact);
             return;
         }
         if (mBombThrowTimer != 0) {
             mBombThrowTimer--;
         } else if (mChoropuRotation.mAngleY == gFacingAngleY[mChoropuFacing] &&
                    CountByRegisteredId(this, PROCESS_KIND_BOMBHEI) < 4) {
-            SetChoropuCurrentFunc(HandlerForGroup1(HANDLER_CHOROPU_THROW_BOMB_FROM_CHOROPU_AIM));
+            SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuThrowBomb);
             return;
         }
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
@@ -1533,10 +1529,10 @@ void Chorotank::AdvanceChoropuThrowBomb() {
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
         if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
             if (mSecondTimer != 0) {
-                SetChoropuCurrentFunc(HandlerForGroup5(HANDLER_CHOROPU_DUCK_AFTER_CONTACT_FROM_CHOROPU_THROW_BOMB));
+                SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuDuckAfterContact);
             } else {
                 mBombThrowTimer = 0x1a0;
-                SetChoropuCurrentFunc(HandlerForGroup4(HANDLER_CHOROPU_AIM_FROM_CHOROPU_THROW_BOMB));
+                SetChoropuCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_CHOROPU_AIM_FUNC2));
             }
         } else if (mChoropuModel.mFrameIndexCounter.mFramePosition == 0x18000 && mCarriedBombheiId != 0) {
             Bombhei *carriedBombhei = (Bombhei *) FindObjectById(mCarriedBombheiId);
@@ -1567,7 +1563,7 @@ void Chorotank::AdvanceChoropuDuckAfterContact() {
             mChoropuPos.y = lowestY;
             mChoropuVelocity.y = 0;
             if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
-                SetChoropuCurrentFunc(HandlerForGroup4(HANDLER_CHOROPU_HIDE_AFTER_CONTACT_FROM_CHOROPU_DUCK_AFTER_CONTACT));
+                SetChoropuCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_CHOROPU_HIDE_AFTER_CONTACT));
                 return;
             }
         }
@@ -1591,7 +1587,7 @@ void Chorotank::AdvanceChoropuHideAfterContact() {
         mChoropuPos.z += mBodyPos[0].z;
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
         if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
-            SetChoropuCurrentFunc(HandlerForGroup5(HANDLER_CHOROPU_READY_FROM_CHOROPU_HIDE_AFTER_CONTACT));
+            SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuReady);
         }
     }
 }
@@ -1609,7 +1605,7 @@ void Chorotank::AdvanceChoropuHurtNewLevel() {
         mChoropuPos.z = mPos.z + mBodyPos[0].z;
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
         if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
-            SetChoropuCurrentFunc(HandlerForGroup2(HANDLER_CHOROPU_DUCK_AFTER_HURT_FROM_CHOROPU_HURT_NEW_LEVEL));
+            SetChoropuCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_CHOROPU_DUCK_AFTER_HURT));
         }
     }
 }
@@ -1636,7 +1632,7 @@ void Chorotank::AdvanceChoropuHurtSameLevel() {
             mChoropuVelocity.y = 0;
             if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
                 if (mSecondTimer != 0) {
-                    SetChoropuCurrentFunc(HandlerForGroup2(HANDLER_CHOROPU_DUCK_AFTER_HURT_FROM_CHOROPU_HURT_SAME_LEVEL));
+                    SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuDuckAfterHurt);
                 } else {
                     SetChoropuCurrentFunc(mChoropuPrevFunc);
                 }
@@ -1680,7 +1676,7 @@ void Chorotank::AdvanceChoropuDuckAfterHurt() {
             mChoropuPos.y = lowestY;
             mChoropuVelocity.y = 0;
             if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
-                SetChoropuCurrentFunc(HandlerForGroup3(HANDLER_CHOROPU_HIDE_AFTER_HURT_FROM_CHOROPU_DUCK_AFTER_HURT));
+                SetChoropuCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_CHOROPU_HIDE_AFTER_HURT));
             }
         }
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
@@ -1701,7 +1697,7 @@ void Chorotank::AdvanceChoropuHideAfterHurt() {
         mChoropuPos.z += mBodyPos[0].z;
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
         if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
-            SetChoropuCurrentFunc(HandlerForGroup3(HANDLER_CHOROPU_READY_FROM_CHOROPU_HIDE_AFTER_HURT));
+            SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuReady);
         }
     }
 }
@@ -1758,7 +1754,7 @@ void Chorotank::UpdateChoropu() {
         mHurtTimer--;
     }
     (this->*mChoropuCurrentFunc)();
-    ChorotankVoidNoArgFn untilFlagFunc = HandlerForGroup1(HANDLER_UNTIL_FLAG_FROM_UPDATE_CHOROPU);
+    ChorotankVoidNoArgFn untilFlagFunc = &Chorotank::AdvanceUntilFlag;
     if (!IsCurrentFuncEqualForChoropu(&mCurrentFunc, &untilFlagFunc)) {
         aimPosition.x = mChoropuPos.x;
         aimPosition.y = mChoropuPos.y;
@@ -1778,6 +1774,7 @@ void Chorotank::UpdateChoropu() {
     mCollider.mParams.mOffsetY = offsetY;
 }
 
+ProcessKindRecord gChorotankRecord = {{CreateChorotank, 0x2b, 0x39}, LoadChorotankFiles};
 BOOL Chorotank::AdvanceNormalState() {
     mScrollLimitTracker.Update();
     if (mIntroTimer != 0) {
@@ -2022,15 +2019,15 @@ void Chorotank::AddDamageAndStartHurtOrDefeat(s32 damageAdded) {
     mDamage = damage + damageAdded;
     s32 damageLevel = mDamage >> 12;
     if (damageLevel == (damage >> 12)) {
-        SetChoropuCurrentFunc(HandlerForGroup5(HANDLER_CHOROPU_HURT_SAME_LEVEL_FROM_ADD_DAMAGE_AND_START_HURT_OR_DEFEAT));
+        SetChoropuCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_CHOROPU_HURT_SAME_LEVEL));
         return;
     }
     if (mDamage >= 0x3000) {
-        SetCurrentFunc(HandlerForGroup3(HANDLER_DEFEAT_FOG_FROM_ADD_DAMAGE_AND_START_HURT_OR_DEFEAT));
-        SetChoropuCurrentFunc(HandlerForGroup3(HANDLER_CHOROPU_DEFEAT_FALL_FROM_ADD_DAMAGE_AND_START_HURT_OR_DEFEAT));
+        SetCurrentFunc(&Chorotank::AdvanceDefeatFog);
+        SetChoropuCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_CHOROPU_DEFEAT_FALL));
         return;
     }
-    SetChoropuCurrentFunc(HandlerForGroup5(HANDLER_CHOROPU_HURT_NEW_LEVEL_FROM_ADD_DAMAGE_AND_START_HURT_OR_DEFEAT));
+    SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuHurtNewLevel);
 }
 
 void Chorotank::StartPlayerStompJump(SlotPlayer *slotPlayer, s32 extraJumpSpeed) {
@@ -2157,8 +2154,8 @@ void Chorotank::StartDefeatByGiant() {
     mTireVelocity.x = gSignByDirection[mContactSide] * 0xe00;
     mTireVelocity.y = 0x5000;
     mTireVelocity.z = 0;
-    SetCurrentFunc(HandlerForGroup3(HANDLER_DEFEAT_FINISH_FROM_START_DEFEAT_BY_GIANT));
-    SetChoropuCurrentFunc(HandlerForGroup4(HANDLER_CHOROPU_BLOWN_OFF_FROM_START_DEFEAT_BY_GIANT));
+    SetCurrentFunc(HandlerForGroup1(HANDLER_ADVANCE_DEFEAT_FINISH));
+    SetChoropuCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_CHOROPU_BLOWN_OFF));
     StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
     if (slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
         StartSoundId(SE_EMY_BOSS_HIP, &mPos);
@@ -2585,85 +2582,3 @@ void Chorotank::NudgeUpLight() {
 void Chorotank::NudgeUpHeavy() {
     mVelocity.y = 0x4000;
 }
-
-inline ChorotankVoidNoArgFn Chorotank::HandlerForGroup1(s32 use) {
-    return use == HANDLER_CHOROPU_JUMP_LAND_FROM_CHOROPU_JUMP_RISE ? &Chorotank::AdvanceChoropuJumpLand
-           : use == HANDLER_ATTACK_FROM_INTRO_DRIVE ? &Chorotank::AdvanceAttack
-           : use == HANDLER_CHOROPU_THROW_BOMB_FROM_CHOROPU_AIM ? &Chorotank::AdvanceChoropuThrowBomb
-           : use == HANDLER_UNTIL_FLAG_FROM_UPDATE_CHOROPU ? &Chorotank::AdvanceUntilFlag
-           : use == HANDLER_UNTIL_FLAG_FROM_TRY_INIT_ON_CREATE ? &Chorotank::AdvanceUntilFlag
-           : &Chorotank::AdvanceChoropuDuckAfterContact;
-}
-
-inline ChorotankIndexFn Chorotank::HandlerForGroup6(s32 use) {
-    return use == HANDLER_BODY_REQUEST_NEXT_FOR_BODY_STATE_TABLE ? &Chorotank::AdvanceBodyRequestNext
-           : use == HANDLER_BODY_SWEEP_FIRE_FOR_BODY_STATE_TABLE ? &Chorotank::AdvanceBodySweepFire
-           : use == HANDLER_BODY_FLIP_SIDE_FOR_BODY_STATE_TABLE  ? &Chorotank::AdvanceBodyFlipSide
-                                                                 : &Chorotank::AdvanceBodyFire;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::HandlerForGroup2(s32 use) {
-    return use == HANDLER_ATTACK_FROM_STOP_SWEEP ? &Chorotank::AdvanceAttack
-           : use == HANDLER_CHOROPU_DUCK_AFTER_HURT_FROM_CHOROPU_HURT_SAME_LEVEL ? &Chorotank::AdvanceChoropuDuckAfterHurt
-           : use == HANDLER_CHOROPU_JUMP_RISE_FROM_CHOROPU_JUMP_START ? &Chorotank::AdvanceChoropuJumpRise
-           : use == HANDLER_CHOROPU_READY_FROM_TRY_INIT_ON_CREATE ? &Chorotank::AdvanceChoropuReady
-           : use == HANDLER_CHOROPU_DUCK_AFTER_HURT_FROM_CHOROPU_HURT_NEW_LEVEL ? &Chorotank::AdvanceChoropuDuckAfterHurt
-           : &Chorotank::AdvanceSweepAcross;
-}
-
-inline ChorotankIndexFn Chorotank::GetBodyActivateForBodyStateTable() {
-    return &Chorotank::AdvanceBodyActivate;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::HandlerForGroup3(s32 use) {
-    return use == HANDLER_INTRO_DRIVE_FROM_UNTIL_FLAG ? &Chorotank::AdvanceIntroDrive
-           : use == HANDLER_STOP_SWEEP_FROM_SWEEP_ACROSS ? &Chorotank::AdvanceStopSweep
-           : use == HANDLER_UNTIL_FLAG_FROM_CHOROPU_READY ? &Chorotank::AdvanceUntilFlag
-           : use == HANDLER_CHOROPU_DEFEAT_FALL_FROM_ADD_DAMAGE_AND_START_HURT_OR_DEFEAT ? &Chorotank::AdvanceChoropuDefeatFall
-           : use == HANDLER_CHOROPU_READY_FROM_CHOROPU_HIDE_AFTER_HURT ? &Chorotank::AdvanceChoropuReady
-           : use == HANDLER_CHOROPU_HIDE_AFTER_HURT_FROM_CHOROPU_DUCK_AFTER_HURT ? &Chorotank::AdvanceChoropuHideAfterHurt
-           : use == HANDLER_DEFEAT_FINISH_FROM_START_DEFEAT_BY_GIANT ? &Chorotank::AdvanceDefeatFinish
-           : use == HANDLER_STOP_FOR_SWEEP_FROM_STOP_SWEEP ? &Chorotank::AdvanceStopForSweep
-           : &Chorotank::AdvanceDefeatFog;
-}
-
-inline ChorotankIndexFn Chorotank::HandlerForGroup7(s32 use) {
-    return use == HANDLER_BODY_FALL_AWAY_FOR_BODY_STATE_TABLE ? &Chorotank::AdvanceBodyFallAway
-                                                              : &Chorotank::AdvanceBodyUntilActivated;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::HandlerForGroup4(s32 use) {
-    return use == HANDLER_CHOROPU_DUCK_AFTER_CONTACT_FROM_CHOROPU_JUMP_LAND ? &Chorotank::AdvanceChoropuDuckAfterContact
-           : use == HANDLER_CHOROPU_BLOWN_OFF_FROM_START_DEFEAT_BY_GIANT ? &Chorotank::AdvanceChoropuBlownOff
-           : use == HANDLER_STOP_FOR_SWEEP_FROM_ATTACK ? &Chorotank::AdvanceStopForSweep
-           : use == HANDLER_SWEEP_ACROSS_FROM_BODY_READY ? &Chorotank::AdvanceSweepAcross
-           : use == HANDLER_CHOROPU_AIM_FROM_CHOROPU_THROW_BOMB ? &Chorotank::AdvanceChoropuAim
-           : use == HANDLER_CHOROPU_HIDE_AFTER_CONTACT_FROM_CHOROPU_DUCK_AFTER_CONTACT ? &Chorotank::AdvanceChoropuHideAfterContact
-           : &Chorotank::AdvanceChoropuAim;
-}
-
-inline ChorotankIndexFn Chorotank::GetBodyReadyForBodyStateTable() {
-    return &Chorotank::AdvanceBodyReady;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::HandlerForGroup5(s32 use) {
-    return use == HANDLER_CHOROPU_HURT_SAME_LEVEL_FROM_ADD_DAMAGE_AND_START_HURT_OR_DEFEAT ? &Chorotank::AdvanceChoropuHurtSameLevel
-           : use == HANDLER_DEFEAT_FINISH_FROM_DEFEAT_FOG ? &Chorotank::AdvanceDefeatFinish
-           : use == HANDLER_INTRO_DRIVE_FROM_CHOROPU_READY ? &Chorotank::AdvanceIntroDrive
-           : use == HANDLER_CHOROPU_JUMP_START_FROM_CHOROPU_READY ? &Chorotank::AdvanceChoropuJumpStart
-           : use == HANDLER_SWEEP_ACROSS_FROM_UPDATE_TIRES ? &Chorotank::AdvanceSweepAcross
-           : use == HANDLER_CHOROPU_READY_FROM_CHOROPU_HIDE_AFTER_CONTACT ? &Chorotank::AdvanceChoropuReady
-           : use == HANDLER_CHOROPU_HURT_NEW_LEVEL_FROM_ADD_DAMAGE_AND_START_HURT_OR_DEFEAT ? &Chorotank::AdvanceChoropuHurtNewLevel
-           : &Chorotank::AdvanceChoropuDuckAfterContact;
-}
-
-ChorotankIndexFn gChorotankBodyStateFuncs[8] = {
-    Chorotank::GetBodyReadyForBodyStateTable(),
-    Chorotank::HandlerForGroup7(HANDLER_BODY_UNTIL_ACTIVATED_FOR_BODY_STATE_TABLE),
-    Chorotank::HandlerForGroup6(HANDLER_BODY_FLIP_SIDE_FOR_BODY_STATE_TABLE),
-    Chorotank::HandlerForGroup6(HANDLER_BODY_FIRE_FOR_BODY_STATE_TABLE),
-    Chorotank::HandlerForGroup6(HANDLER_BODY_SWEEP_FIRE_FOR_BODY_STATE_TABLE),
-    Chorotank::HandlerForGroup6(HANDLER_BODY_REQUEST_NEXT_FOR_BODY_STATE_TABLE),
-    Chorotank::GetBodyActivateForBodyStateTable(),
-    Chorotank::HandlerForGroup7(HANDLER_BODY_FALL_AWAY_FOR_BODY_STATE_TABLE),
-};

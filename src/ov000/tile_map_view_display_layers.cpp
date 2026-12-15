@@ -43,6 +43,304 @@
 #include "ov000/tile_map_view_ov000.h"
 #include "autoload_2/process_create_delete.h"
 
+enum {
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC52,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC51,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC50,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC49,
+    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FUNC4,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC48,
+    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FUNC3,
+    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FUNC2,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC47,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC46,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC45,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC44,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC27,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC42,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC15,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC16,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC7,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC39,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC4,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC36,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC35,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC5,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC33,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC32,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC31,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC30,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC12,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC28,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC6,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC29,
+    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FUNC5,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC24,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC23,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC22,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC21,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC20,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC19,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC18,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC43,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC54,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC41,
+    HANDLER_SET_ALL_DISPLAY_LAYERS,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC13,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC14,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC34,
+    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FUNC6,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC53,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC10,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC9,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC8,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC38,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC2,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC17,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC3,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC25,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC40,
+    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC26,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC11,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC37,
+};
+
+u32 gBg2CharFileIds[76] = {
+    0xbc,  0xc30b00c5, 0xbe,       0xb2,  0xb9,  0x110, 0xbe, 0x111,      0xbc,       0x108,      0x108,
+    0x105, 0xbc,       0xb4,       0xb4,  0x109, 0x10b, 0xc0, 0xc40b00bf, 0x105,      0x107,      0xbb,
+    0x10b, 0xcd,       0x10a,      0x10a, 0xc0,  0xbc,  0xc0, 0xc60c0104, 0x103,      0x112,      0xc5,
+    0xb4,  0xbc,       0xc10800b0, 0xaf,  0xb6,  0xb7,  0xc2, 0xcc,       0xc30b00c5, 0x10c,      0x10d,
+    0x10e, 0xc5,       0x10f,      0xc1,  0x108, 0xc3,  0xb4, 0x105,      0xbe,       0xbe,       0x105,
+    0xb5,  0x109,      0x110,      0xc6,  0xb8,  0x106, 0xc4, 0xc3,       0xbd,       0x107,      0xbe,
+    0x107, 0xbb,       0xbb,       0xbb,  0xbb,  0xbb,  0xbb, 0xb1,       0xba,       0xc20b00bc,
+};
+ProcessKindRecord gTileMapViewProcessRecord = {{CreateTileMapViewProcess, 0x12f, 0x123}, 0};
+u32 gBg3CharFileIds[76] = {
+    0x9e, 0xc30900ad, 0x92,  0x8f,       0x9c,  0x100,      0xa6,  0x101, 0xa0,  0xf7,  0xf7,       0xf5, 0x9d,
+    0x96, 0x96,       0xf8,  0xfa,       0xa8,  0xc40900a7, 0x93,  0xa4,  0x7a5, 0xfa,  0xcb,       0xf9, 0xf9,
+    0x94, 0x9e,       0xa8,  0xc60a00f3, 0xf2,  0x102,      0x7a5, 0x95,  0x91,  0xa6,  0x8e,       0x98, 0x99,
+    0xaa, 0xca,       0x9a,  0xfb,       0xfc,  0xfd,       0x9a,  0xfe,  0xa9,  0xf7,  0xab,       0x95, 0xf4,
+    0xa1, 0xa2,       0xf4,  0x97,       0xf8,  0xff,       0xae,  0x9b,  0xf6,  0xac,  0xf1,       0xa5, 0xa6,
+    0xa6, 0xa3,       0x7a5, 0x7a5,      0x7a5, 0x7a5,      0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xc209009f,
+};
+u32 gFirstPaletteTableFileIds[3] = {0x118, 0x119, 0x7a5};
+u32 gBg3ScreenFileIds[76] = {
+    0x1f0, 0xc3080200, 0x1e4, 0x1e1,      0x1ee, 0x228,      0x1f8, 0x229, 0x1f2, 0x21e, 0x21e,      0x21b, 0x1ef,
+    0x1e8, 0x1e8,      0x21f, 0x222,      0x1fa, 0xc40801f9, 0x1e5, 0x1f6, 0x7a5, 0x221, 0x205,      0x220, 0x220,
+    0x1e6, 0x1f0,      0x1fa, 0xc6090219, 0x218, 0x22a,      0x7a5, 0x1e7, 0x1e3, 0x7a5, 0x1e0,      0x1ea, 0x1eb,
+    0x1fc, 0x204,      0x1ec, 0x223,      0x224, 0x225,      0x1ec, 0x226, 0x1fb, 0x21d, 0x1fd,      0x1e7, 0x21a,
+    0x1f3, 0x1f4,      0x21a, 0x1e9,      0x21f, 0x227,      0x1ff, 0x1ed, 0x21c, 0x1fe, 0x217,      0x1f7, 0x1f8,
+    0x1f8, 0x1f5,      0x7a5, 0x7a5,      0x7a5, 0x7a5,      0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xc20801f1,
+};
+u32 gBg1ScreenFileIds[76] = {
+    0x1cf, 0xc30501df, 0x1c1, 0x1be,      0x1cb, 0x214,      0x1d7, 0x215, 0x1d1, 0x20b,      0x20d,      0x208, 0x1ce,
+    0x1c5, 0x1c5,      0x20c, 0x20f,      0x1d9, 0xc40501d8, 0x1c2, 0x1d5, 0x1cd, 0x20f,      0x203,      0x20d, 0x20d,
+    0x1c3, 0x1cf,      0x1d8, 0xc6060206, 0x7a5, 0x216,      0x1db, 0x1c4, 0x1c0, 0xc10501bc, 0x1bb,      0x1c7, 0x1c8,
+    0x1db, 0x202,      0x1c9, 0x210,      0x211, 0x212,      0x1c9, 0x213, 0x1da, 0x20a,      0x1dc,      0x20b, 0x20b,
+    0x1d2, 0x1d3,      0x20e, 0x1c6,      0x20c, 0x214,      0x1de, 0x1ca, 0x209, 0x1dd,      0x20d,      0x1d6, 0x1d7,
+    0x1d7, 0x1d4,      0x1b5, 0x1b6,      0x1b7, 0x1b8,      0x1b9, 0x1ba, 0x1bd, 0x1cc,      0xc20501d0,
+};
+u16 gPaletteCycleSizes[2] = {0x200, 0x200};
+u16 gSecondPaletteIndices[4] = {0x7, 0x1f, 0x4c, 0x0};
+u16 gPaletteCycleIndices[4] = {0x11, 0x3, 0x4c, 0x0};
+u16 gFirstPaletteSizes[2] = {0xe0, 0xe0};
+u32 gFirstPaletteFileIds[76] = {
+    0x131, 0xc3070140, 0x123, 0x120,      0x12d, 0x190,      0x139, 0x191, 0x133, 0x187,      0x189,      0x185, 0x130,
+    0x127, 0x127,      0x188, 0x18b,      0x13b, 0xc407013a, 0x124, 0x137, 0x12f, 0x18b,      0x17d,      0x189, 0x189,
+    0x125, 0x131,      0x13a, 0xc6080183, 0x182, 0x192,      0x13d, 0x126, 0x122, 0xc107011e, 0x11d,      0x129, 0x12a,
+    0x13d, 0x17c,      0x12b, 0x18c,      0x18d, 0x18e,      0x12b, 0x18f, 0x13c, 0x187,      0x13e,      0x187, 0x187,
+    0x134, 0x135,      0x18a, 0x128,      0x188, 0x190,      0x141, 0x12c, 0x186, 0x13f,      0x189,      0x138, 0x139,
+    0x139, 0x136,      0x12f, 0x12f,      0x12f, 0x12f,      0x12f, 0x12f, 0x11f, 0x12e,      0xc2070132,
+};
+u32 gPaletteCycleTableFileIds[3] = {0x11a, 0x11a, 0x7a5};
+u32 gCyclePaletteFileIds[76] = {
+    0x170, 0xc30c0179, 0x172,      0x166, 0x16d, 0x1b2, 0x172, 0x1b3,      0x170,      0x1aa,      0x1aa,
+    0x1a7, 0x170,      0x168,      0x168, 0x1ab, 0x1ad, 0x174, 0xc40c0173, 0x1a7,      0x1a9,      0x16f,
+    0x1ad, 0x181,      0x1ac,      0x1ac, 0x174, 0x170, 0x174, 0xc60d01a6, 0x1a5,      0x1b4,      0x179,
+    0x168, 0x170,      0xc1090164, 0x163, 0x16a, 0x16b, 0x176, 0x180,      0xc30c0179, 0x1ae,      0x1af,
+    0x1b0, 0x179,      0x1b1,      0x175, 0x1aa, 0x177, 0x168, 0x1a7,      0x172,      0x172,      0x1a7,
+    0x169, 0x1ab,      0x1b2,      0x17a, 0x16c, 0x1a8, 0x178, 0x177,      0x171,      0x1a9,      0x172,
+    0x1a9, 0x16f,      0x16f,      0x16f, 0x16f, 0x16f, 0x16f, 0x165,      0x16e,      0xc20c0170,
+};
+u16 gSecondPaletteSizes[2] = {0xe0, 0xe0};
+u16 gFirstPaletteIndices[4] = {0x7, 0x1f, 0x4c, 0x0};
+u8 gBg1ScreenPaletteIndices[76] = {0x0, 0x1, 0x0, 0x1, 0x0, 0x0, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
+                                   0x0, 0x3, 0x3, 0x0, 0x0, 0x0, 0x0, 0x3, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x0, 0x2,
+                                   0x0, 0x0, 0x0, 0x1, 0x1, 0x2, 0x2, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x0, 0x1,
+                                   0x0, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0, 0x1, 0x0, 0x0,
+                                   0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0};
+u32 gSecondPaletteFileIds[76] = {
+    0x152, 0xc30a0161, 0x146, 0x143,      0x150, 0x1a2,      0x15a, 0x1a3, 0x154, 0x199, 0x199,      0x197, 0x151,
+    0x14a, 0x14a,      0x19a, 0x19c,      0x15c, 0xc40a015b, 0x147, 0x158, 0x7a5, 0x19c, 0x17f,      0x19b, 0x19b,
+    0x148, 0x152,      0x15c, 0xc60b0195, 0x194, 0x1a4,      0x7a5, 0x149, 0x145, 0x7a5, 0x142,      0x14c, 0x14d,
+    0x15e, 0x17e,      0x14e, 0x19d,      0x19e, 0x19f,      0x14e, 0x1a0, 0x15d, 0x199, 0x15f,      0x149, 0x196,
+    0x155, 0x156,      0x196, 0x14b,      0x19a, 0x1a1,      0x162, 0x14f, 0x198, 0x160, 0x193,      0x159, 0x15a,
+    0x15a, 0x157,      0x7a5, 0x7a5,      0x7a5, 0x7a5,      0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xc20a0153,
+};
+u32 gSecondPaletteTableFileIds[3] = {0x11b, 0x11c, 0x7a5};
+u32 gBg2ScreenFileIds[76] = {
+    0x238, 0xc30d0240, 0x23a,      0x22c, 0x234, 0x254, 0x23a, 0x255,      0x238,      0x24a,      0x24a,
+    0x249, 0x239,      0x230,      0x230, 0x24d, 0x24e, 0x23c, 0xc40d023d, 0x249,      0x24c,      0x236,
+    0x24e, 0x246,      0x24f,      0x24f, 0x23c, 0x238, 0x23c, 0xc6050248, 0x247,      0x256,      0x240,
+    0x230, 0x238,      0xc10a022e, 0x22d, 0x232, 0x233, 0x23e, 0x245,      0xc30d0240, 0x250,      0x251,
+    0x252, 0x240,      0x253,      0x23f, 0x24a, 0x241, 0x230, 0x249,      0x23a,      0x23a,      0x249,
+    0x231, 0x24d,      0x254,      0x243, 0x235, 0x24b, 0x242, 0x241,      0x23b,      0x24c,      0x23a,
+    0x24c, 0x236,      0x236,      0x236, 0x236, 0x236, 0x236, 0x22f,      0x237,      0xc20d0238,
+};
+Bg3ScreenFn gBg3ScreenResetHandlers[76] = {
+    &TileMapView::SetAllDisplayLayers,
+    &TileMapView::SetAllDisplayLayers,
+    &TileMapView::SetAllDisplayLayers,
+    &TileMapView::SetAllDisplayLayers,
+    &TileMapView::SetAllDisplayLayers,
+    &TileMapView::SetAllDisplayLayers,
+    &TileMapView::SetAllDisplayLayers,
+    &TileMapView::SetAllDisplayLayers,
+    &TileMapView::SetAllDisplayLayers,
+    &TileMapView::SetAllDisplayLayers,
+    &TileMapView::SetAllDisplayLayers,
+    &TileMapView::SetAllDisplayLayers,
+    &TileMapView::SetAllDisplayLayers,
+    &TileMapView::SetAllDisplayLayers,
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC54),
+    TileMapView::HandlerForGroup1(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FUNC6),
+    TileMapView::HandlerForGroup1(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FUNC5),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC53),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC52),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC51),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC50),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC49),
+    TileMapView::HandlerForGroup1(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FUNC4),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC48),
+    TileMapView::HandlerForGroup1(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FUNC3),
+    TileMapView::HandlerForGroup1(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FUNC2),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC47),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC46),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC45),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC44),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC43),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC42),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC41),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC40),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC39),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC38),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC37),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC36),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC35),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC34),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC33),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC32),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC31),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC30),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC29),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC28),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC27),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC26),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC25),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC24),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC23),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC22),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC21),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC20),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC19),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC18),
+    TileMapView::HandlerForGroup1(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC17),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC16),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC15),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC14),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC13),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC12),
+    &TileMapView::SetAllDisplayLayers,
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC11),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC10),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC9),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC8),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC7),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC6),
+    &TileMapView::SetAllDisplayLayers,
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC5),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC4),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC3),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC2),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS),
+};
+u32 gBg1CharFileIds[76] = {
+    0x7d, 0xc306008c, 0x6f, 0x6c,       0x79, 0xee,       0x85, 0xef, 0x7f, 0xe5,       0xe7,       0xe3, 0x7c,
+    0x73, 0x73,       0xe6, 0xe9,       0x87, 0xc4060086, 0x70, 0x83, 0x7b, 0xe9,       0xc9,       0xe7, 0xe7,
+    0x71, 0x7d,       0x86, 0xc60700e1, 0xe0, 0xf0,       0x89, 0x72, 0x6e, 0xc106006a, 0xc106006a, 0x75, 0x76,
+    0x89, 0xc8,       0x77, 0xea,       0xeb, 0xec,       0x77, 0xed, 0x88, 0xe5,       0x8a,       0xe5, 0xe5,
+    0x80, 0x81,       0xe8, 0x74,       0xe6, 0xee,       0x8d, 0x78, 0xe4, 0x8b,       0xe7,       0x84, 0x85,
+    0x85, 0x82,       0x7b, 0x7b,       0x7b, 0x7b,       0x7b, 0x7b, 0x6b, 0x7a,       0xc206007e,
+};
+inline Bg3ScreenFn TileMapView::HandlerForGroup1(s32 use) {
+    return use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC37             ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC11           ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC26           ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE ? &TileMapView::LoadThemeFilesAndResetBg3Sequence
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC40           ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC25           ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC3            ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC17           ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC2            ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC38           ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC8            ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC9            ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC10           ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC53           ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FUNC6
+               ? &TileMapView::LoadThemeFilesAndResetBg3Sequence
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC34 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC14 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC13 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS        ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC41 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC54 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC43 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC18 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC19 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC20 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC21 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC22 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC23 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC24 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FUNC5
+               ? &TileMapView::LoadThemeFilesAndResetBg3Sequence
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC29 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC6  ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC28 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC12 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC30 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC31 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC32 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC33 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC5  ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC35 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC36 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC4  ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC39 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC7  ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC16 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC15 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC42 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC27 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC44 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC45 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC46 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC47 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FUNC2
+               ? &TileMapView::LoadThemeFilesAndResetBg3Sequence
+           : use == HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FUNC3
+               ? &TileMapView::LoadThemeFilesAndResetBg3Sequence
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC48 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FUNC4
+               ? &TileMapView::LoadThemeFilesAndResetBg3Sequence
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC49 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC50 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FUNC52 ? &TileMapView::SetAllDisplayLayers
+                                                          : &TileMapView::SetAllDisplayLayers;
+}
 void SubScreen::DrawByButtonStateWrapper(s32 slot) {
     mPanel.DrawByButtonState(slot);
 }
@@ -1187,357 +1485,3 @@ s32 GetRectPaletteIndex(u32 rectId) {
     }
     return gBg1ScreenPaletteIndices[screenIndex];
 }
-
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen47Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-u16 gSecondPaletteSizes[2] = {0xe0, 0xe0};
-u16 gFirstPaletteSizes[2] = {0xe0, 0xe0};
-enum {
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN34,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN72,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN57,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN33,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN51,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN66,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN63,
-};
-
-inline Bg3ScreenFn TileMapView::HandlerForGroup1(s32 use) {
-    return use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN63 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN66 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN51 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN33 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN57 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN34 ? &TileMapView::SetAllDisplayLayers
-           : &TileMapView::SetAllDisplayLayers;
-}
-u16 gPaletteCycleIndices[4] = {0x11, 0x3, 0x4c, 0x0};
-enum {
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN7,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN65,
-};
-
-inline Bg3ScreenFn TileMapView::HandlerForGroup2(s32 use) {
-    return use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN7 ? &TileMapView::SetAllDisplayLayers
-           : &TileMapView::SetAllDisplayLayers;
-}
-u16 gSecondPaletteIndices[4] = {0x7, 0x1f, 0x4c, 0x0};
-u16 gFirstPaletteIndices[4] = {0x7, 0x1f, 0x4c, 0x0};
-enum {
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN74,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN38,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN75,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN71,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN0,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN1,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN2,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN3,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN4,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN5,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN6,
-};
-
-inline Bg3ScreenFn TileMapView::HandlerForGroup3(s32 use) {
-    return use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN6 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN5 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN4 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN3 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN2 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN1 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN0 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN71 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN75 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN74 ? &TileMapView::SetAllDisplayLayers
-           : &TileMapView::SetAllDisplayLayers;
-}
-u32 gSecondPaletteTableFileIds[3] = {0x11b, 0x11c, 0x7a5};
-enum {
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN8,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN9,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN10,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN11,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN12,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN13,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN70,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN44,
-    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN16,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN17,
-};
-
-inline Bg3ScreenFn TileMapView::HandlerForGroup4(s32 use) {
-    return use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN17 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN16 ? &TileMapView::LoadThemeFilesAndResetBg3Sequence
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN44 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN70 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN13 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN12 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN11 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN10 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN8 ? &TileMapView::SetAllDisplayLayers
-           : &TileMapView::SetAllDisplayLayers;
-}
-u16 gPaletteCycleSizes[2] = {0x200, 0x200};
-enum {
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN19,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN20,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN21,
-};
-
-inline Bg3ScreenFn TileMapView::HandlerForGroup5(s32 use) {
-    return use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN21 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN19 ? &TileMapView::SetAllDisplayLayers
-           : &TileMapView::SetAllDisplayLayers;
-}
-ProcessKindRecord gTileMapViewProcessRecord = {{CreateTileMapViewProcess, 0x12f, 0x123}, 0};
-enum {
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN23,
-    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN24,
-    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN25,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN26,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN27,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN28,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN29,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN73,
-    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN15,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN31,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN30,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN68,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN14,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN36,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN37,
-    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN56,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN46,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN40,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN41,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN42,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN43,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN62,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN45,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN69,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN18,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN48,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN49,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN50,
-    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN22,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN52,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN53,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN54,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN67,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN55,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN35,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN58,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN59,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN61,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN60,
-    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN39,
-};
-
-inline Bg3ScreenFn TileMapView::HandlerForGroup6(s32 use) {
-    return use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN39 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN60 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN61 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN59 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN58 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN35 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN55 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN67 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN54 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN53 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN52 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN22 ? &TileMapView::LoadThemeFilesAndResetBg3Sequence
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN50 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN49 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN48 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN18 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN69 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN45 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN62 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN43 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN42 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN41 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN40 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN46 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN56 ? &TileMapView::LoadThemeFilesAndResetBg3Sequence
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN37 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN36 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN14 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN68 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN30 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN31 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN15 ? &TileMapView::LoadThemeFilesAndResetBg3Sequence
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN73 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN29 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN28 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN27 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN26 ? &TileMapView::SetAllDisplayLayers
-           : use == HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN25 ? &TileMapView::LoadThemeFilesAndResetBg3Sequence
-           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN23 ? &TileMapView::SetAllDisplayLayers
-           : &TileMapView::LoadThemeFilesAndResetBg3Sequence;
-}
-Bg3ScreenFn gBg3ScreenResetHandlers[76] = {
-    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN0),
-    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN1),
-    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN2),
-    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN3),
-    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN4),
-    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN5),
-    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN6),
-    TileMapView::HandlerForGroup2(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN7),
-    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN8),
-    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN9),
-    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN10),
-    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN11),
-    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN12),
-    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN13),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN14),
-    TileMapView::HandlerForGroup6(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN15),
-    TileMapView::HandlerForGroup4(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN16),
-    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN17),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN18),
-    TileMapView::HandlerForGroup5(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN19),
-    TileMapView::HandlerForGroup5(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN20),
-    TileMapView::HandlerForGroup5(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN21),
-    TileMapView::HandlerForGroup6(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN22),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN23),
-    TileMapView::HandlerForGroup6(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN24),
-    TileMapView::HandlerForGroup6(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN25),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN26),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN27),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN28),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN29),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN30),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN31),
-    TileMapView::SetAllDisplayLayersForScreen32Func(),
-    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN33),
-    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN34),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN35),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN36),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN37),
-    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN38),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN39),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN40),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN41),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN42),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN43),
-    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN44),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN45),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN46),
-    TileMapView::SetAllDisplayLayersForScreen47Func(),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN48),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN49),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN50),
-    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN51),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN52),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN53),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN54),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN55),
-    TileMapView::HandlerForGroup6(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN56),
-    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN57),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN58),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN59),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN60),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN61),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN62),
-    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN63),
-    TileMapView::SetAllDisplayLayersForScreen64Func(),
-    TileMapView::HandlerForGroup2(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN65),
-    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN66),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN67),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN68),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN69),
-    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN70),
-    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN71),
-    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN72),
-    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN73),
-    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN74),
-    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN75),
-};
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen64Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-u32 gFirstPaletteTableFileIds[3] = {0x118, 0x119, 0x7a5};
-u32 gPaletteCycleTableFileIds[3] = {0x11a, 0x11a, 0x7a5};
-u8 gBg1ScreenPaletteIndices[76] = {0x0, 0x1, 0x0, 0x1, 0x0, 0x0, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
-                                   0x0, 0x3, 0x3, 0x0, 0x0, 0x0, 0x0, 0x3, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x0, 0x2,
-                                   0x0, 0x0, 0x0, 0x1, 0x1, 0x2, 0x2, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x0, 0x1,
-                                   0x0, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0, 0x1, 0x0, 0x0,
-                                   0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0};
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen32Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-u32 gBg3ScreenFileIds[76] = {
-    0x1f0, 0xc3080200, 0x1e4, 0x1e1,      0x1ee, 0x228,      0x1f8, 0x229, 0x1f2, 0x21e, 0x21e,      0x21b, 0x1ef,
-    0x1e8, 0x1e8,      0x21f, 0x222,      0x1fa, 0xc40801f9, 0x1e5, 0x1f6, 0x7a5, 0x221, 0x205,      0x220, 0x220,
-    0x1e6, 0x1f0,      0x1fa, 0xc6090219, 0x218, 0x22a,      0x7a5, 0x1e7, 0x1e3, 0x7a5, 0x1e0,      0x1ea, 0x1eb,
-    0x1fc, 0x204,      0x1ec, 0x223,      0x224, 0x225,      0x1ec, 0x226, 0x1fb, 0x21d, 0x1fd,      0x1e7, 0x21a,
-    0x1f3, 0x1f4,      0x21a, 0x1e9,      0x21f, 0x227,      0x1ff, 0x1ed, 0x21c, 0x1fe, 0x217,      0x1f7, 0x1f8,
-    0x1f8, 0x1f5,      0x7a5, 0x7a5,      0x7a5, 0x7a5,      0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xc20801f1,
-};
-u32 gFirstPaletteFileIds[76] = {
-    0x131, 0xc3070140, 0x123, 0x120,      0x12d, 0x190,      0x139, 0x191, 0x133, 0x187,      0x189,      0x185, 0x130,
-    0x127, 0x127,      0x188, 0x18b,      0x13b, 0xc407013a, 0x124, 0x137, 0x12f, 0x18b,      0x17d,      0x189, 0x189,
-    0x125, 0x131,      0x13a, 0xc6080183, 0x182, 0x192,      0x13d, 0x126, 0x122, 0xc107011e, 0x11d,      0x129, 0x12a,
-    0x13d, 0x17c,      0x12b, 0x18c,      0x18d, 0x18e,      0x12b, 0x18f, 0x13c, 0x187,      0x13e,      0x187, 0x187,
-    0x134, 0x135,      0x18a, 0x128,      0x188, 0x190,      0x141, 0x12c, 0x186, 0x13f,      0x189,      0x138, 0x139,
-    0x139, 0x136,      0x12f, 0x12f,      0x12f, 0x12f,      0x12f, 0x12f, 0x11f, 0x12e,      0xc2070132,
-};
-u32 gCyclePaletteFileIds[76] = {
-    0x170, 0xc30c0179, 0x172,      0x166, 0x16d, 0x1b2, 0x172, 0x1b3,      0x170,      0x1aa,      0x1aa,
-    0x1a7, 0x170,      0x168,      0x168, 0x1ab, 0x1ad, 0x174, 0xc40c0173, 0x1a7,      0x1a9,      0x16f,
-    0x1ad, 0x181,      0x1ac,      0x1ac, 0x174, 0x170, 0x174, 0xc60d01a6, 0x1a5,      0x1b4,      0x179,
-    0x168, 0x170,      0xc1090164, 0x163, 0x16a, 0x16b, 0x176, 0x180,      0xc30c0179, 0x1ae,      0x1af,
-    0x1b0, 0x179,      0x1b1,      0x175, 0x1aa, 0x177, 0x168, 0x1a7,      0x172,      0x172,      0x1a7,
-    0x169, 0x1ab,      0x1b2,      0x17a, 0x16c, 0x1a8, 0x178, 0x177,      0x171,      0x1a9,      0x172,
-    0x1a9, 0x16f,      0x16f,      0x16f, 0x16f, 0x16f, 0x16f, 0x165,      0x16e,      0xc20c0170,
-};
-u32 gBg1CharFileIds[76] = {
-    0x7d, 0xc306008c, 0x6f, 0x6c,       0x79, 0xee,       0x85, 0xef, 0x7f, 0xe5,       0xe7,       0xe3, 0x7c,
-    0x73, 0x73,       0xe6, 0xe9,       0x87, 0xc4060086, 0x70, 0x83, 0x7b, 0xe9,       0xc9,       0xe7, 0xe7,
-    0x71, 0x7d,       0x86, 0xc60700e1, 0xe0, 0xf0,       0x89, 0x72, 0x6e, 0xc106006a, 0xc106006a, 0x75, 0x76,
-    0x89, 0xc8,       0x77, 0xea,       0xeb, 0xec,       0x77, 0xed, 0x88, 0xe5,       0x8a,       0xe5, 0xe5,
-    0x80, 0x81,       0xe8, 0x74,       0xe6, 0xee,       0x8d, 0x78, 0xe4, 0x8b,       0xe7,       0x84, 0x85,
-    0x85, 0x82,       0x7b, 0x7b,       0x7b, 0x7b,       0x7b, 0x7b, 0x6b, 0x7a,       0xc206007e,
-};
-u32 gBg2CharFileIds[76] = {
-    0xbc,  0xc30b00c5, 0xbe,       0xb2,  0xb9,  0x110, 0xbe, 0x111,      0xbc,       0x108,      0x108,
-    0x105, 0xbc,       0xb4,       0xb4,  0x109, 0x10b, 0xc0, 0xc40b00bf, 0x105,      0x107,      0xbb,
-    0x10b, 0xcd,       0x10a,      0x10a, 0xc0,  0xbc,  0xc0, 0xc60c0104, 0x103,      0x112,      0xc5,
-    0xb4,  0xbc,       0xc10800b0, 0xaf,  0xb6,  0xb7,  0xc2, 0xcc,       0xc30b00c5, 0x10c,      0x10d,
-    0x10e, 0xc5,       0x10f,      0xc1,  0x108, 0xc3,  0xb4, 0x105,      0xbe,       0xbe,       0x105,
-    0xb5,  0x109,      0x110,      0xc6,  0xb8,  0x106, 0xc4, 0xc3,       0xbd,       0x107,      0xbe,
-    0x107, 0xbb,       0xbb,       0xbb,  0xbb,  0xbb,  0xbb, 0xb1,       0xba,       0xc20b00bc,
-};
-u32 gBg1ScreenFileIds[76] = {
-    0x1cf, 0xc30501df, 0x1c1, 0x1be,      0x1cb, 0x214,      0x1d7, 0x215, 0x1d1, 0x20b,      0x20d,      0x208, 0x1ce,
-    0x1c5, 0x1c5,      0x20c, 0x20f,      0x1d9, 0xc40501d8, 0x1c2, 0x1d5, 0x1cd, 0x20f,      0x203,      0x20d, 0x20d,
-    0x1c3, 0x1cf,      0x1d8, 0xc6060206, 0x7a5, 0x216,      0x1db, 0x1c4, 0x1c0, 0xc10501bc, 0x1bb,      0x1c7, 0x1c8,
-    0x1db, 0x202,      0x1c9, 0x210,      0x211, 0x212,      0x1c9, 0x213, 0x1da, 0x20a,      0x1dc,      0x20b, 0x20b,
-    0x1d2, 0x1d3,      0x20e, 0x1c6,      0x20c, 0x214,      0x1de, 0x1ca, 0x209, 0x1dd,      0x20d,      0x1d6, 0x1d7,
-    0x1d7, 0x1d4,      0x1b5, 0x1b6,      0x1b7, 0x1b8,      0x1b9, 0x1ba, 0x1bd, 0x1cc,      0xc20501d0,
-};
-u32 gSecondPaletteFileIds[76] = {
-    0x152, 0xc30a0161, 0x146, 0x143,      0x150, 0x1a2,      0x15a, 0x1a3, 0x154, 0x199, 0x199,      0x197, 0x151,
-    0x14a, 0x14a,      0x19a, 0x19c,      0x15c, 0xc40a015b, 0x147, 0x158, 0x7a5, 0x19c, 0x17f,      0x19b, 0x19b,
-    0x148, 0x152,      0x15c, 0xc60b0195, 0x194, 0x1a4,      0x7a5, 0x149, 0x145, 0x7a5, 0x142,      0x14c, 0x14d,
-    0x15e, 0x17e,      0x14e, 0x19d,      0x19e, 0x19f,      0x14e, 0x1a0, 0x15d, 0x199, 0x15f,      0x149, 0x196,
-    0x155, 0x156,      0x196, 0x14b,      0x19a, 0x1a1,      0x162, 0x14f, 0x198, 0x160, 0x193,      0x159, 0x15a,
-    0x15a, 0x157,      0x7a5, 0x7a5,      0x7a5, 0x7a5,      0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xc20a0153,
-};
-u32 gBg3CharFileIds[76] = {
-    0x9e, 0xc30900ad, 0x92,  0x8f,       0x9c,  0x100,      0xa6,  0x101, 0xa0,  0xf7,  0xf7,       0xf5, 0x9d,
-    0x96, 0x96,       0xf8,  0xfa,       0xa8,  0xc40900a7, 0x93,  0xa4,  0x7a5, 0xfa,  0xcb,       0xf9, 0xf9,
-    0x94, 0x9e,       0xa8,  0xc60a00f3, 0xf2,  0x102,      0x7a5, 0x95,  0x91,  0xa6,  0x8e,       0x98, 0x99,
-    0xaa, 0xca,       0x9a,  0xfb,       0xfc,  0xfd,       0x9a,  0xfe,  0xa9,  0xf7,  0xab,       0x95, 0xf4,
-    0xa1, 0xa2,       0xf4,  0x97,       0xf8,  0xff,       0xae,  0x9b,  0xf6,  0xac,  0xf1,       0xa5, 0xa6,
-    0xa6, 0xa3,       0x7a5, 0x7a5,      0x7a5, 0x7a5,      0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xc209009f,
-};
-u32 gBg2ScreenFileIds[76] = {
-    0x238, 0xc30d0240, 0x23a,      0x22c, 0x234, 0x254, 0x23a, 0x255,      0x238,      0x24a,      0x24a,
-    0x249, 0x239,      0x230,      0x230, 0x24d, 0x24e, 0x23c, 0xc40d023d, 0x249,      0x24c,      0x236,
-    0x24e, 0x246,      0x24f,      0x24f, 0x23c, 0x238, 0x23c, 0xc6050248, 0x247,      0x256,      0x240,
-    0x230, 0x238,      0xc10a022e, 0x22d, 0x232, 0x233, 0x23e, 0x245,      0xc30d0240, 0x250,      0x251,
-    0x252, 0x240,      0x253,      0x23f, 0x24a, 0x241, 0x230, 0x249,      0x23a,      0x23a,      0x249,
-    0x231, 0x24d,      0x254,      0x243, 0x235, 0x24b, 0x242, 0x241,      0x23b,      0x24c,      0x23a,
-    0x24c, 0x236,      0x236,      0x236, 0x236, 0x236, 0x236, 0x22f,      0x237,      0xc20d0238,
-};

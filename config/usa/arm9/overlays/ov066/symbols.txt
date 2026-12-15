@@ -52,25 +52,25 @@ gJugemDefeatedColliderParams kind:data(any) addr:0x021788cc
 gJugemPartBounds kind:data(any) addr:0x021788e8
 __sinit_jugem_creator.cpp kind:function(arm,size=0x24) addr:0x02178908 local
 .p__sinit_jugem_creator.cpp kind:data(word) addr:0x0217892c local
-@3514 kind:data(any) addr:0x02178940 local
+@3516 kind:data(any) addr:0x02178940 local
 gJugemCreatorRecord kind:data(any) addr:0x02178948 ambiguous
-@4266 kind:data(any) addr:0x02178a68 local
-@4273 kind:data(any) addr:0x02178a70 local
-@4073 kind:data(any) addr:0x02178a78 local
-@4173 kind:data(any) addr:0x02178a80 local
-@4154 kind:data(any) addr:0x02178a88 local
-@3914 kind:data(any) addr:0x02178a90 local
-@4139 kind:data(any) addr:0x02178a98 local
-@4109 kind:data(any) addr:0x02178aa0 local
-@4157 kind:data(any) addr:0x02178aa8 local
-@4105 kind:data(any) addr:0x02178ab0 local
-@4061 kind:data(any) addr:0x02178ab8 local
-@3925 kind:data(any) addr:0x02178ac0 local
-@4289 kind:data(any) addr:0x02178ac8 local
-@3857 kind:data(any) addr:0x02178ad0 local
-@3849 kind:data(any) addr:0x02178ad8 local
-@3796 kind:data(any) addr:0x02178ae0 local
-@4296 kind:data(any) addr:0x02178ae8 local
+@4268 kind:data(any) addr:0x02178a68 local
+@4275 kind:data(any) addr:0x02178a70 local
+@4075 kind:data(any) addr:0x02178a78 local
+@4175 kind:data(any) addr:0x02178a80 local
+@4156 kind:data(any) addr:0x02178a88 local
+@3916 kind:data(any) addr:0x02178a90 local
+@4141 kind:data(any) addr:0x02178a98 local
+@4111 kind:data(any) addr:0x02178aa0 local
+@4159 kind:data(any) addr:0x02178aa8 local
+@4107 kind:data(any) addr:0x02178ab0 local
+@4063 kind:data(any) addr:0x02178ab8 local
+@3927 kind:data(any) addr:0x02178ac0 local
+@4291 kind:data(any) addr:0x02178ac8 local
+@3859 kind:data(any) addr:0x02178ad0 local
+@3851 kind:data(any) addr:0x02178ad8 local
+@3798 kind:data(any) addr:0x02178ae0 local
+@4298 kind:data(any) addr:0x02178ae8 local
 gJugemRecord kind:data(any) addr:0x02178af0 ambiguous
 gJugemCreatorInRectFuncEntry kind:bss(size=0x8) addr:0x02178c20
 _ZTV12JugemCreator kind:data(word[69]) addr:0x02178954

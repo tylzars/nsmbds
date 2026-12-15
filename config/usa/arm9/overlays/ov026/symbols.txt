@@ -32,28 +32,28 @@ gHanabiMoveVelocityXByFacing kind:data(any) addr:0x0213d784
 gHanabiTopBounds kind:data(any) addr:0x0213d788
 gHanabiSideBounds kind:data(any) addr:0x0213d794
 gHanabiColliderParams kind:data(any) addr:0x0213d7a0
-@3706 kind:data(any) addr:0x0213d7c0 local
-@3852 kind:data(any) addr:0x0213d7c8 local
-@3890 kind:data(any) addr:0x0213d7d0 local
-@3690 kind:data(any) addr:0x0213d7d8 local
-@3753 kind:data(any) addr:0x0213d7e0 local
-@3661 kind:data(any) addr:0x0213d7e8 local
-@3737 kind:data(any) addr:0x0213d7f0 local
-@3728 kind:data(any) addr:0x0213d7f8 local
-@3711 kind:data(any) addr:0x0213d800 local
-@3847 kind:data(any) addr:0x0213d808 local
-@3686 kind:data(any) addr:0x0213d810 local
-@3802 kind:data(any) addr:0x0213d818 local
-@3667 kind:data(any) addr:0x0213d820 local
-@3767 kind:data(any) addr:0x0213d828 local
-@3658 kind:data(any) addr:0x0213d830 local
-@3649 kind:data(any) addr:0x0213d838 local
-@3645 kind:data(any) addr:0x0213d840 local
-@3638 kind:data(any) addr:0x0213d848 local
-@3622 kind:data(any) addr:0x0213d850 local
-@3613 kind:data(any) addr:0x0213d858 local
-@3608 kind:data(any) addr:0x0213d860 local
-@3875 kind:data(any) addr:0x0213d868 local
-@3921 kind:data(any) addr:0x0213d870 local
+@3708 kind:data(any) addr:0x0213d7c0 local
+@3854 kind:data(any) addr:0x0213d7c8 local
+@3892 kind:data(any) addr:0x0213d7d0 local
+@3692 kind:data(any) addr:0x0213d7d8 local
+@3755 kind:data(any) addr:0x0213d7e0 local
+@3663 kind:data(any) addr:0x0213d7e8 local
+@3739 kind:data(any) addr:0x0213d7f0 local
+@3730 kind:data(any) addr:0x0213d7f8 local
+@3713 kind:data(any) addr:0x0213d800 local
+@3849 kind:data(any) addr:0x0213d808 local
+@3688 kind:data(any) addr:0x0213d810 local
+@3804 kind:data(any) addr:0x0213d818 local
+@3669 kind:data(any) addr:0x0213d820 local
+@3769 kind:data(any) addr:0x0213d828 local
+@3660 kind:data(any) addr:0x0213d830 local
+@3651 kind:data(any) addr:0x0213d838 local
+@3647 kind:data(any) addr:0x0213d840 local
+@3640 kind:data(any) addr:0x0213d848 local
+@3624 kind:data(any) addr:0x0213d850 local
+@3615 kind:data(any) addr:0x0213d858 local
+@3610 kind:data(any) addr:0x0213d860 local
+@3877 kind:data(any) addr:0x0213d868 local
+@3923 kind:data(any) addr:0x0213d870 local
 gHanabiRecord kind:data(any) addr:0x0213d878
 _ZTV6Hanabi kind:data(word[69]) addr:0x0213d884
