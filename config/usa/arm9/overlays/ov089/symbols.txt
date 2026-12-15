@@ -64,12 +64,12 @@ gFallingQuadPlatformRecord kind:data(any) addr:0x0217fa50 ambiguous
 @2985 kind:data(any) addr:0x0217fb90 local
 @2977 kind:data(any) addr:0x0217fb98 local
 gSeesawRecord kind:data(any) addr:0x0217fba0 ambiguous
-@4033 kind:data(any) addr:0x0217fcc0 local
-@4041 kind:data(any) addr:0x0217fcc8 local
-@4039 kind:data(any) addr:0x0217fcd0 local
-@4037 kind:data(any) addr:0x0217fcd8 local
-@4035 kind:data(any) addr:0x0217fce0 local
-@4031 kind:data(any) addr:0x0217fce8 local
+@4029 kind:data(any) addr:0x0217fcc0 local
+@4037 kind:data(any) addr:0x0217fcc8 local
+@4035 kind:data(any) addr:0x0217fcd0 local
+@4033 kind:data(any) addr:0x0217fcd8 local
+@4031 kind:data(any) addr:0x0217fce0 local
+@4027 kind:data(any) addr:0x0217fce8 local
 gWCannonRecord kind:data(any) addr:0x0217fcf0 ambiguous
 gWCannonBoundsRecord kind:data(any) addr:0x0217fcfc
 gWCannonNodeAngleToLimitFuncEntry kind:bss addr:0x0217fe40

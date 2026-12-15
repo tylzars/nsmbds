@@ -42,6 +42,12 @@
 #include "ov128/oam_source_entries.h"
 #include "fixed12.h"
 
+enum {
+    HANDLER_ENTER_MOVEMENT_BY_PATTERN,
+    HANDLER_ADVANCE_MOVE_VERTICAL,
+    HANDLER_GROW_CIRCLE_WINDOW,
+};
+
 // FindRound.mState: start the curtains and refresh the target kind.
 #define FIND_STATE_START_CURTAINS 0
 // FindRound.mState: place the pieces while the curtains move.
@@ -66,48 +72,51 @@ FindSceneVoidNoArgFn gFindStateAdvanceFuncs[4] = {
     &FindScene::StartCurtainsAndRefreshTarget, &FindScene::PlacePiecesAndAdvanceCurtains,
     &FindScene::AdvanceSecondsPiecesTouchAndPopups, &FindScene::AdvanceResultState};
 const s32 gKindAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
-inline FindSceneIndexFn FindScene::EnterMovementByPatternFunc() {
-    return &FindScene::EnterMovementByPattern;
-}
+// Rows of 10: the row starts at 0, 10 or 20 by mSecondsRemaining; the entry is a random 0 to 9.
+u8 gTargetKindTable[32] = {0, 3, 1, 2, 0, 3, 1, 2, 3, 0, 2, 0, 3, 1, 2, 0,
+                           1, 3, 2, 1, 3, 1, 2, 1, 0, 1, 2, 1, 1, 0, 0, 0};
 const s32 gVerticalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
-u16 gTargetKindTileIndices[4] = {0x308, 0x300, 0x318, 0x310};
-// Sound id base per round tier (mRoundIndex under 5, 5 to 9, 10 and up); the id is the base plus mTargetKind * 8.
-const u16 gCorrectSoundIdsByTier[4] = {0x4b, 0x4c, 0x4d, 0x0};
-inline FindSceneIndexFn FindScene::AdvanceMoveVerticalFunc() {
-    return &FindScene::AdvanceMoveVertical;
-}
-// Per pattern index: the piece count PlaceNextPiece reads for the patterns it places on random cells.
-u16 gPatternPieceCounts[20] = {4, 16, 48, 80, 100, 48, 80, 100, 100, 8, 80, 80, 100, 80, 100, 90, 100, 110, 90, 110};
-KindTableRecord gFindSceneRecord = {{CreateFindScene, 341, 341}, 1, 10, gFindSceneArchiveSlotList};
-const s32 gFixedAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
-const s32 gSideStartVelocitiesY[4] = {-0xe00, 0xa00, 0x800, 0xc00};
-FindSceneIndexFn gFindPieceStateAdvanceFuncs[10] = {
-    FindScene::EnterMovementByPatternFunc(), &FindScene::ClearPieceVelocity,
-    &FindScene::AdvanceMoveAtFixedAngle,     &FindScene::AdvanceMoveAtKindAngle,
-    FindScene::AdvanceMoveVerticalFunc(),    &FindScene::AdvanceMoveHorizontal,
-    &FindScene::AdvanceMoveAtRandomAngle,    &FindScene::AdvanceMoveSideToSide,
-    &FindScene::AdvanceMoveAndReflect,       &FindScene::AdvancePieceBlink};
-const s32 gCurtainStartXs[2] = {-0x40, 0x140};
-const s32 gReflectSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
-// Per pattern index: the piece state value EnterMovementByPattern adds 1 to.
-u8 gPatternPieceStates[20] = {0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 6, 0, 7, 0, 2, 0, 0, 6, 0};
-const s32 gHorizontalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
-const s32 gRandomAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
 // Per pattern index: 0 places the pieces on random cells; 1 to 4 pick one fixed layout of PlacePiecesInFixedLayout.
 u8 gLayoutStyles[20] = {1, 2, 3, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+// Sound id base per round tier (mRoundIndex under 5, 5 to 9, 10 and up); the id is the base plus mTargetKind * 8.
+const u16 gCorrectSoundIdsByTier[4] = {0x4b, 0x4c, 0x4d, 0x0};
+const s32 gRandomAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
+// Per pattern index: the piece count PlaceNextPiece reads for the patterns it places on random cells.
+u16 gPatternPieceCounts[20] = {4, 16, 48, 80, 100, 48, 80, 100, 100, 8, 80, 80, 100, 80, 100, 90, 100, 110, 90, 110};
+u16 gTargetKindTileIndices[4] = {0x308, 0x300, 0x318, 0x310};
+const s32 gFixedAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
+const s32 gSideStartVelocitiesY[4] = {-0xe00, 0xa00, 0x800, 0xc00};
+FindSceneIndexFn gFindPieceStateAdvanceFuncs[10] = {FindScene::HandlerFor(HANDLER_ENTER_MOVEMENT_BY_PATTERN),
+                                                    &FindScene::ClearPieceVelocity,
+                                                    &FindScene::AdvanceMoveAtFixedAngle,
+                                                    &FindScene::AdvanceMoveAtKindAngle,
+                                                    FindScene::HandlerFor(HANDLER_ADVANCE_MOVE_VERTICAL),
+                                                    &FindScene::AdvanceMoveHorizontal,
+                                                    &FindScene::AdvanceMoveAtRandomAngle,
+                                                    &FindScene::AdvanceMoveSideToSide,
+                                                    &FindScene::AdvanceMoveAndReflect,
+                                                    &FindScene::AdvancePieceBlink};
+const s32 gReflectSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
+const s32 gCurtainStartXs[2] = {-0x40, 0x140};
 const s32 gSideVelocityLimits[4] = {0x1000, 0xc00, 0x800, 0xe00};
+inline FindSceneIndexFn FindScene::HandlerFor(s32 use) {
+    return use == HANDLER_GROW_CIRCLE_WINDOW          ? &FindScene::GrowCircleWindow
+           : use == HANDLER_ENTER_MOVEMENT_BY_PATTERN ? &FindScene::EnterMovementByPattern
+                                                      : &FindScene::AdvanceMoveVertical;
+}
+KindTableRecord gFindSceneRecord = {{CreateFindScene, 341, 341}, 1, 10, gFindSceneArchiveSlotList};
 const s32 gSideVelocityChanges[4] = {0xc0, 0x80, 0x40, 0xa0};
 // Per pattern index, random-cell patterns only: 1 puts the target piece at piece 0, 0 at the last piece of the pattern.
 u8 gTargetFirstFlags[20] = {0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 FindSceneIndexFn gFindCurtainStateAdvanceFuncs[3] = {&FindScene::StartCurtainSlide, &FindScene::AdvanceCurtainMoveStep,
                                                      &FindScene::AdvanceCurtainToCenterTimed};
-// Rows of 10: the row starts at 0, 10 or 20 by mSecondsRemaining; the entry is a random 0 to 9.
-u8 gTargetKindTable[32] = {0, 3, 1, 2, 0, 3, 1, 2, 3, 0, 2, 0, 3, 1, 2, 0,
-                           1, 3, 2, 1, 3, 1, 2, 1, 0, 1, 2, 1, 1, 0, 0, 0};
+const s32 gHorizontalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
 FindSceneIndexFn gFindCurtainMoveStepAdvanceFuncs[3] = {
     &FindScene::AdvanceCurtainToEdge, &FindScene::AdvanceCurtainBackToCenter, &FindScene::AdvanceCurtainToCenter};
-FindSceneIndexFn gFindWindowStateAdvanceFuncs[3] = {&FindScene::EnableCircleWindow, &FindScene::GrowCircleWindow,
-                                                    &FindScene::DisableCircleWindow};
+// Per pattern index: the piece state value EnterMovementByPattern adds 1 to.
+u8 gPatternPieceStates[20] = {0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 6, 0, 7, 0, 2, 0, 0, 6, 0};
+FindSceneIndexFn gFindWindowStateAdvanceFuncs[3] = {
+    &FindScene::EnableCircleWindow, FindScene::HandlerFor(HANDLER_GROW_CIRCLE_WINDOW), &FindScene::DisableCircleWindow};
 Process *CreateFindScene(void) {
     return new FindScene();
 }

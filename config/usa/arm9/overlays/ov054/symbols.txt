@@ -695,7 +695,7 @@ _ZTV8JumpStep kind:data(word[71]) addr:0x0216d160
 gEntranceColliderRecord kind:data(any) addr:0x0216d284 ambiguous
 _ZTV16EntranceCollider kind:data(word[69]) addr:0x0216d290
 @3795 kind:data(any) addr:0x0216d3a4 local
-@4072 kind:data(any) addr:0x0216d3ac local
+@4068 kind:data(any) addr:0x0216d3ac local
 gFlagTileRectRecord kind:data(any) addr:0x0216d3b4 ambiguous
 _ZTV12FlagTileRect kind:data(word[69]) addr:0x0216d3c0
 @3686 kind:data(any) addr:0x0216d4d4 local
@@ -705,16 +705,16 @@ _ZTV11CoinCreator kind:data(word[69]) addr:0x0216d4e8
 @3941 kind:data(any) addr:0x0216d604 local
 gViewTopObjectCreatorRecord kind:data(any) addr:0x0216d60c ambiguous
 _ZTV20ViewTopObjectCreator kind:data(word[69]) addr:0x0216d618
-@4082 kind:data(any) addr:0x0216d72c local
-@4084 kind:data(any) addr:0x0216d734 local
-@4086 kind:data(any) addr:0x0216d73c local
+@4078 kind:data(any) addr:0x0216d72c local
+@4080 kind:data(any) addr:0x0216d734 local
+@4082 kind:data(any) addr:0x0216d73c local
 gRouletteBlockRecord kind:data(any) addr:0x0216d744 ambiguous
 gRouletteBlockBoundsRecord kind:data(any) addr:0x0216d750
 _ZTV13RouletteBlock kind:data(any) addr:0x0216d76c
 _ZTV13BumpableBlock kind:data(word[69]) addr:0x0216d880 weak
-@4218 kind:data(any) addr:0x0216d994 local
-@4222 kind:data(any) addr:0x0216d99c local
-@4220 kind:data(any) addr:0x0216d9a4 local
+@4214 kind:data(any) addr:0x0216d994 local
+@4218 kind:data(any) addr:0x0216d99c local
+@4216 kind:data(any) addr:0x0216d9a4 local
 gRotatingBlockRecord kind:data(any) addr:0x0216d9ac ambiguous
 gRotatingBlockSequence0Record kind:data(any) addr:0x0216d9b8 ambiguous
 gRotatingBlockKind253Record kind:data(any) addr:0x0216d9c4 ambiguous
@@ -728,29 +728,29 @@ _ZTV20RotatingBlockKind252 kind:data(word[69]) addr:0x0216dc14 weak
 gFlagToggleBlockRecord kind:data(any) addr:0x0216dd40 ambiguous
 gFlagToggleBlockBoundsRecord kind:data(any) addr:0x0216dd4c
 _ZTV15FlagToggleBlock kind:data(word[69]) addr:0x0216dd68
-@4592 kind:data(any) addr:0x0216de7c local
-@4513 kind:data(any) addr:0x0216de84 local
-@4584 kind:data(any) addr:0x0216de8c local
-@4894 kind:data(any) addr:0x0216de94 local
-@4867 kind:data(any) addr:0x0216de9c local
-@4812 kind:data(any) addr:0x0216dea4 local
-@4670 kind:data(any) addr:0x0216deac local
-@4600 kind:data(any) addr:0x0216deb4 local
-@4577 kind:data(any) addr:0x0216debc local
+@4588 kind:data(any) addr:0x0216de7c local
+@4509 kind:data(any) addr:0x0216de84 local
+@4580 kind:data(any) addr:0x0216de8c local
+@4890 kind:data(any) addr:0x0216de94 local
+@4863 kind:data(any) addr:0x0216de9c local
+@4808 kind:data(any) addr:0x0216dea4 local
+@4666 kind:data(any) addr:0x0216deac local
+@4596 kind:data(any) addr:0x0216deb4 local
+@4573 kind:data(any) addr:0x0216debc local
 gFlyingBlockRecord kind:data(any) addr:0x0216dec4 ambiguous
 _ZTV11FlyingBlock kind:data(word[69]) addr:0x0216ded0
-@4658 kind:data(any) addr:0x0216dfe4 local
-@4732 kind:data(any) addr:0x0216dfec local
-@4650 kind:data(any) addr:0x0216dff4 local
-@4743 kind:data(any) addr:0x0216dffc local
-@4506 kind:data(any) addr:0x0216e004 local
-@4734 kind:data(any) addr:0x0216e00c local
-@5029 kind:data(any) addr:0x0216e014 local
-@4613 kind:data(any) addr:0x0216e01c local
-@4607 kind:data(any) addr:0x0216e024 local
-@4646 kind:data(any) addr:0x0216e02c local
-@5013 kind:data(any) addr:0x0216e034 local
-@4892 kind:data(any) addr:0x0216e03c local
+@4654 kind:data(any) addr:0x0216dfe4 local
+@4728 kind:data(any) addr:0x0216dfec local
+@4646 kind:data(any) addr:0x0216dff4 local
+@4739 kind:data(any) addr:0x0216dffc local
+@4502 kind:data(any) addr:0x0216e004 local
+@4730 kind:data(any) addr:0x0216e00c local
+@5025 kind:data(any) addr:0x0216e014 local
+@4609 kind:data(any) addr:0x0216e01c local
+@4603 kind:data(any) addr:0x0216e024 local
+@4642 kind:data(any) addr:0x0216e02c local
+@5009 kind:data(any) addr:0x0216e034 local
+@4888 kind:data(any) addr:0x0216e03c local
 gFlyingRandomBlockRecord kind:data(any) addr:0x0216e044 ambiguous
 _ZTV17FlyingRandomBlock kind:data(word[69]) addr:0x0216e050
 @4198 kind:data(any) addr:0x0216e164 local
@@ -1136,14 +1136,14 @@ gEfWaterRecord kind:data(any) addr:0x02170084 ambiguous
 @4608 kind:data(any) addr:0x02170120 local
 @4422 kind:data(any) addr:0x02170128 local
 gWYouganRecord kind:data(any) addr:0x02170130 ambiguous
-@4019 kind:data(any) addr:0x02170250 local
-@3865 kind:data(any) addr:0x02170258 local
-@4057 kind:data(any) addr:0x02170260 local
-@4032 kind:data(any) addr:0x02170268 local
-@3863 kind:data(any) addr:0x02170270 local
-@4047 kind:data(any) addr:0x02170278 local
-@3869 kind:data(any) addr:0x02170280 local
-@3867 kind:data(any) addr:0x02170288 local
+@4015 kind:data(any) addr:0x02170250 local
+@3861 kind:data(any) addr:0x02170258 local
+@4053 kind:data(any) addr:0x02170260 local
+@4028 kind:data(any) addr:0x02170268 local
+@3859 kind:data(any) addr:0x02170270 local
+@4043 kind:data(any) addr:0x02170278 local
+@3865 kind:data(any) addr:0x02170280 local
+@3863 kind:data(any) addr:0x02170288 local
 gQuadSurfaceRecord kind:data(any) addr:0x02170290 ambiguous
 gPoisonSurfaceRecord kind:data(any) addr:0x0217029c ambiguous
 gWaterSurfaceRecord kind:data(any) addr:0x021702a8 ambiguous
@@ -1158,7 +1158,7 @@ gRegionPartEntryMarkerRecord kind:data(any) addr:0x021703f4 ambiguous
 gRegionPartMarkerRecord kind:data(any) addr:0x02170400 ambiguous
 _ZTV16RegionPartMarker kind:data(word[69]) addr:0x0217040c
 _ZTV6Tobira kind:data(word[4]) addr:0x02170520
-@3443 kind:data(any) addr:0x02170530 local
+@3439 kind:data(any) addr:0x02170530 local
 gFallingBlockRecord kind:data(any) addr:0x02170538 ambiguous
 gFallingBlockBoundsRecord kind:data(any) addr:0x02170544
 _ZTV12FallingBlock kind:data(word[69]) addr:0x02170560
@@ -1187,16 +1187,16 @@ _ZTV13TimedFlagGate kind:data(any) addr:0x02170b80 weak
 _ZTV14RandomFlagGate kind:data(any) addr:0x02170c94 weak
 _ZTV11AnyFlagGate kind:data(any) addr:0x02170da8 weak
 _ZTV12AllFlagsGate kind:data(word[69]) addr:0x02170ebc weak
-@4335 kind:data(any) addr:0x02170fd0 local
-@4329 kind:data(any) addr:0x02170fd8 local
-@4331 kind:data(any) addr:0x02170fe0 local
-@4327 kind:data(any) addr:0x02170fe8 local
-@4321 kind:data(any) addr:0x02170ff0 local
-@4333 kind:data(any) addr:0x02170ff8 local
-@4343 kind:data(any) addr:0x02171000 local
-@4341 kind:data(any) addr:0x02171008 local
-@4339 kind:data(any) addr:0x02171010 local
-@4337 kind:data(any) addr:0x02171018 local
+@4331 kind:data(any) addr:0x02170fd0 local
+@4325 kind:data(any) addr:0x02170fd8 local
+@4327 kind:data(any) addr:0x02170fe0 local
+@4323 kind:data(any) addr:0x02170fe8 local
+@4317 kind:data(any) addr:0x02170ff0 local
+@4329 kind:data(any) addr:0x02170ff8 local
+@4339 kind:data(any) addr:0x02171000 local
+@4337 kind:data(any) addr:0x02171008 local
+@4335 kind:data(any) addr:0x02171010 local
+@4333 kind:data(any) addr:0x02171018 local
 gBlockRecord kind:data(any) addr:0x02171020 ambiguous
 gTileBlockRecord kind:data(any) addr:0x0217102c ambiguous
 gBlueSwitchRecord kind:data(any) addr:0x02171038 ambiguous
@@ -1238,9 +1238,9 @@ gRotatingBlockBumpDownFuncEntry kind:bss(size=0x8) addr:0x021717b0
 gFlagToggleBlockBumpDownFuncEntry kind:bss addr:0x021717b8
 gFlagToggleBlockBumpUpFuncEntry kind:bss addr:0x021717c0
 gFlagToggleBlockTrackFlagFuncEntry kind:bss(size=0x8) addr:0x021717c8
-_ZGVtileContact$4700 kind:bss addr:0x021717d0 local
-@4703 kind:bss addr:0x021717d4 local
-tileContact$4700 kind:bss(size=0xb8) addr:0x021717e0 local
+_ZGVtileContact$4696 kind:bss addr:0x021717d0 local
+@4699 kind:bss addr:0x021717d4 local
+tileContact$4696 kind:bss(size=0xb8) addr:0x021717e0 local
 gHammerBrosTexPlttBase kind:bss(size=0x2) addr:0x02171898
 gHammerBrosFuncEntry kind:bss(size=0x8) addr:0x0217189c
 gValueGauge kind:bss addr:0x021718a4

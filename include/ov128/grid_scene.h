@@ -145,18 +145,8 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 isReset);
-    static GridSceneVoidNoArgFn HandlerForGroup4(s32 use);
-    static GridSceneIndexFn AdvanceCellNoneStateFunc();
-    static GridSceneVoidNoArgFn HandlerForGroup5(s32 use);
+    static GridSceneIndexFn HandlerForGroup2(s32 use);
     static GridSceneVoidNoArgFn HandlerForGroup1(s32 use);
-    static GridSceneVoidNoArgFn HandlerForGroup6(s32 use);
-    static GridSceneVoidNoArgFn HandlerForGroup2(s32 use);
-    static GridSceneIndexFn NopOffsetStepHandlerFunc();
-    static GridSceneVoidNoArgFn HandlerForGroup3(s32 use);
-    static GridSceneIndexFn AdvanceSmallOffsetStepThenFinishFunc();
-    static GridSceneVoidNoArgFn AdvanceTouchStateFunc();
-    static GridSceneIndexFn HandlerForGroup7(s32 use);
-    static GridSceneVoidNoArgFn AdvanceTouchCounterSlideOutFunc();
 
     /* 2520 */ s32 mTouchCounterPosX;
     /* 2524 */ s32 mTouchCounterPosY;

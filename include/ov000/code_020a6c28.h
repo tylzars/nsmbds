@@ -166,7 +166,6 @@ public:
     u32 GetSideTileType(u32 sideIndex);
     u32 GetUndersideTileType();
     static TileContactVoidNoArgFn HandlerForGroup1(s32 use);
-    static TileContactVoidNoArgFn NopHandlerFunc2();
     static TileContactU32NoArgFn HandlerForGroup2(s32 use);
 
     /* 04 */ ReactiveObject *mOwner;

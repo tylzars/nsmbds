@@ -81,15 +81,15 @@ __sinit_bulge_curve_block.cpp kind:function(arm,size=0x68) addr:0x02189374 local
 __sinit_hanging_strip_block.cpp kind:function(arm,size=0x68) addr:0x021893dc local
 .p__sinit_bulge_curve_block.cpp kind:data(word) addr:0x02189444 local
 .p__sinit_hanging_strip_block.cpp kind:data(word) addr:0x02189448 local
-@4586 kind:data(any) addr:0x02189460 local
-@4601 kind:data(any) addr:0x02189468 local
-@4588 kind:data(any) addr:0x02189470 local
+@4582 kind:data(any) addr:0x02189460 local
+@4597 kind:data(any) addr:0x02189468 local
+@4584 kind:data(any) addr:0x02189470 local
 gCurveRecord kind:data(any) addr:0x02189478 ambiguous
 gCurveBoundsRecord kind:data(any) addr:0x02189484
 _ZTV15BulgeCurveBlock kind:data(word[71]) addr:0x021894a0
-@4625 kind:data(any) addr:0x021895bc local
-@4640 kind:data(any) addr:0x021895c4 local
-@4627 kind:data(any) addr:0x021895cc local
+@4621 kind:data(any) addr:0x021895bc local
+@4636 kind:data(any) addr:0x021895c4 local
+@4623 kind:data(any) addr:0x021895cc local
 gStripRecord kind:data(any) addr:0x021895d4 ambiguous
 gStripBoundsRecord kind:data(any) addr:0x021895e0
 _ZTV17HangingStripBlock kind:data(word[71]) addr:0x021895fc

@@ -76,8 +76,7 @@ public:
     void AdvanceSecondsPiecesTouchAndPopups();
     void PlacePiecesAndAdvanceCurtains();
     void StartCurtainsAndRefreshTarget();
-    static FindSceneIndexFn AdvanceMoveVerticalFunc();
-    static FindSceneIndexFn EnterMovementByPatternFunc();
+    static FindSceneIndexFn HandlerFor(s32 use);
 
     /* 2520 */ FindPenaltyPopup mPenaltyPopups[16];
     /* 2660 */ FindCurtain mCurtains[2];
