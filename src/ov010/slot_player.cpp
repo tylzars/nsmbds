@@ -1242,40 +1242,40 @@ void SlotPlayer::StartExitPipeDown() {
 }
 
 inline SlotPlayerFn SlotPlayer::HandlerForGroup1(s32 use) {
-    return use == HANDLER_ADVANCE_GROUND_MOVE9 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_EXIT_PIPE_UP ? &SlotPlayer::AdvanceExitPipeUp
-           : use == HANDLER_ADVANCE_ADD_PROJECTILE ? &SlotPlayer::AdvanceAddProjectile
-           : use == HANDLER_ADVANCE_GROUND_MOVE8 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_MONKEY ? &SlotPlayer::AdvanceMonkey
-           : use == HANDLER_ADVANCE_FALL6 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_SQUAT ? &SlotPlayer::AdvanceSquat
-           : use == HANDLER_ADVANCE_SWIM ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_GROUND_MOVE7 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_SLOPE_ROTATION ? &SlotPlayer::AdvanceSlopeRotation
-           : use == HANDLER_ADVANCE_EXIT_PIPE_DOWN ? &SlotPlayer::AdvanceExitPipeDown
-           : use == HANDLER_ADVANCE_GROUND_MOVE6 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GOAL_JUMP_FACING_AIM ? &SlotPlayer::AdvanceGoalJumpFacingAim
-           : use == HANDLER_ADVANCE_GUIDED_THEN_SPIN_JUMP ? &SlotPlayer::AdvanceGuidedThenSpinJump
-           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE ? &SlotPlayer::AdvanceBlueShellSlide
-           : use == HANDLER_ADVANCE_FALL5 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_FALL4 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_FALL3 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_ENTRANCE_RISE ? &SlotPlayer::AdvanceEntranceRise
+    return use == HANDLER_ADVANCE_GROUND_MOVE9                      ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_EXIT_PIPE_UP                    ? &SlotPlayer::AdvanceExitPipeUp
+           : use == HANDLER_ADVANCE_ADD_PROJECTILE                  ? &SlotPlayer::AdvanceAddProjectile
+           : use == HANDLER_ADVANCE_GROUND_MOVE8                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_MONKEY                          ? &SlotPlayer::AdvanceMonkey
+           : use == HANDLER_ADVANCE_FALL6                           ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_SQUAT                           ? &SlotPlayer::AdvanceSquat
+           : use == HANDLER_ADVANCE_SWIM                            ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_GROUND_MOVE7                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_SLOPE_ROTATION                  ? &SlotPlayer::AdvanceSlopeRotation
+           : use == HANDLER_ADVANCE_EXIT_PIPE_DOWN                  ? &SlotPlayer::AdvanceExitPipeDown
+           : use == HANDLER_ADVANCE_GROUND_MOVE6                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GOAL_JUMP_FACING_AIM            ? &SlotPlayer::AdvanceGoalJumpFacingAim
+           : use == HANDLER_ADVANCE_GUIDED_THEN_SPIN_JUMP           ? &SlotPlayer::AdvanceGuidedThenSpinJump
+           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE                ? &SlotPlayer::AdvanceBlueShellSlide
+           : use == HANDLER_ADVANCE_FALL5                           ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_FALL4                           ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_FALL3                           ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_ENTRANCE_RISE                   ? &SlotPlayer::AdvanceEntranceRise
            : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION ? &SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation
-           : use == HANDLER_ADVANCE_GOAL_JUMP_THEN_SURPRISE ? &SlotPlayer::AdvanceGoalJumpThenSurprise
-           : use == HANDLER_ADVANCE_GROUND_MOVE5 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE4 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_FALL2 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_KNOCK_BACK ? &SlotPlayer::AdvanceKnockBack
-           : use == HANDLER_ADVANCE_SQUAT_STOOP_THEN_RISE ? &SlotPlayer::AdvanceSquatStoopThenRise
-           : use == HANDLER_ADVANCE_PLACE_AT_ENTRANCE ? &SlotPlayer::AdvancePlaceAtEntrance
-           : use == HANDLER_ADVANCE_KNOCK_BACK_LIGHT ? &SlotPlayer::AdvanceKnockBackLight
-           : use == HANDLER_ADVANCE_FALL ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_DEATH_AT_FIXED_DEPTH ? &SlotPlayer::AdvanceDeathAtFixedDepth
-           : use == HANDLER_ADVANCE_CARRY_START ? &SlotPlayer::AdvanceCarryStart
-           : use == HANDLER_ADVANCE_GROUND_MOVE3 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE ? &SlotPlayer::AdvanceGroundMove
-           : &SlotPlayer::AdvanceGroundMove;
+           : use == HANDLER_ADVANCE_GOAL_JUMP_THEN_SURPRISE         ? &SlotPlayer::AdvanceGoalJumpThenSurprise
+           : use == HANDLER_ADVANCE_GROUND_MOVE5                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE4                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_FALL2                           ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_KNOCK_BACK                      ? &SlotPlayer::AdvanceKnockBack
+           : use == HANDLER_ADVANCE_SQUAT_STOOP_THEN_RISE           ? &SlotPlayer::AdvanceSquatStoopThenRise
+           : use == HANDLER_ADVANCE_PLACE_AT_ENTRANCE               ? &SlotPlayer::AdvancePlaceAtEntrance
+           : use == HANDLER_ADVANCE_KNOCK_BACK_LIGHT                ? &SlotPlayer::AdvanceKnockBackLight
+           : use == HANDLER_ADVANCE_FALL                            ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_DEATH_AT_FIXED_DEPTH            ? &SlotPlayer::AdvanceDeathAtFixedDepth
+           : use == HANDLER_ADVANCE_CARRY_START                     ? &SlotPlayer::AdvanceCarryStart
+           : use == HANDLER_ADVANCE_GROUND_MOVE3                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE                     ? &SlotPlayer::AdvanceGroundMove
+                                                                    : &SlotPlayer::AdvanceGroundMove;
 }
 void SlotPlayer::StartExitPipeLeft() {
     s32 funcArgument = 0;
@@ -3370,8 +3370,7 @@ BOOL SlotPlayer::AdvanceBlockedThenStoreShapeIndex(s32 funcArgument) {
             s8 slot = mOwnerSlot;
             if (mActionFuncStep == SLOT_PLAYER_SHAPE_STEP_FADE_OUT_STARTED) {
                 if ((u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] &
-                          (SCREEN_TRANSITION_FLAG_FADE_OUT_BUSY | SCREEN_TRANSITION_FLAG_FADE_OUT_ENDED)) !=
-                    0) {
+                          (SCREEN_TRANSITION_FLAG_FADE_OUT_BUSY | SCREEN_TRANSITION_FLAG_FADE_OUT_ENDED)) != 0) {
                     mActionFuncStep++;
                 }
             } else if (mActionFuncStep == SLOT_PLAYER_SHAPE_STEP_FADE_OUT_NOT_BUSY) {
@@ -3381,8 +3380,7 @@ BOOL SlotPlayer::AdvanceBlockedThenStoreShapeIndex(s32 funcArgument) {
                     mActionFuncStep++;
                     gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] =
                         GetShapeIndexForCharacter(GetSlotCharacter(slot));
-                    *flagsPtr |=
-                        SCREEN_TRANSITION_FLAG_FADE_IN_BUSY | SCREEN_TRANSITION_FLAG_FADE_IN_REQUEST;
+                    *flagsPtr |= SCREEN_TRANSITION_FLAG_FADE_IN_BUSY | SCREEN_TRANSITION_FLAG_FADE_IN_REQUEST;
                 }
             }
             break;
@@ -3970,12 +3968,12 @@ BOOL SlotPlayer::AdvanceShootFlightAction(s32 funcArgument) {
                 object->mMoveRotation.mAngleY = record->mAngleY;
                 object->mVelocity.y =
                     MUL_FIXED12_ROUNDED(record->mSpeed, FX_SinIdx((u16) object->mMoveRotation.mAngleX));
-                object->mMoveSpeed = MUL_FIXED12_ROUNDED(
-                    record->mSpeed, FX_CosIdx((u16) object->mMoveRotation.mAngleX));
-                object->mVelocity.x = MUL_FIXED12_ROUNDED(
-                    object->mMoveSpeed, FX_SinIdx((u16) object->mMoveRotation.mAngleY));
-                object->mVelocity.z = MUL_FIXED12_ROUNDED(
-                    object->mMoveSpeed, FX_CosIdx((u16) object->mMoveRotation.mAngleY));
+                object->mMoveSpeed =
+                    MUL_FIXED12_ROUNDED(record->mSpeed, FX_CosIdx((u16) object->mMoveRotation.mAngleX));
+                object->mVelocity.x =
+                    MUL_FIXED12_ROUNDED(object->mMoveSpeed, FX_SinIdx((u16) object->mMoveRotation.mAngleY));
+                object->mVelocity.z =
+                    MUL_FIXED12_ROUNDED(object->mMoveSpeed, FX_CosIdx((u16) object->mMoveRotation.mAngleY));
             }
             object->mRotation.mAngleX = object->mMoveRotation.mAngleX;
             object->mRotation.mAngleY = object->mMoveRotation.mAngleY;
@@ -4364,17 +4362,17 @@ const s32 gStarRollSideBoundsTable[12] = {
 };
 s32 gContactHalfOverlapRowLimit;
 inline SlotPlayerVoidNoArgFn SlotPlayer::HandlerForGroup2(s32 use) {
-    return use == HANDLER_START_DEFAULT_ACTION_AT_DEPTH_ZERO5 ? &SlotPlayer::StartDefaultActionAtDepthZero
+    return use == HANDLER_START_DEFAULT_ACTION_AT_DEPTH_ZERO5   ? &SlotPlayer::StartDefaultActionAtDepthZero
            : use == HANDLER_START_DEFAULT_ACTION_AT_DEPTH_ZERO4 ? &SlotPlayer::StartDefaultActionAtDepthZero
            : use == HANDLER_START_DEFAULT_ACTION_AT_DEPTH_ZERO3 ? &SlotPlayer::StartDefaultActionAtDepthZero
-           : use == HANDLER_START_DEFAULT_ACTION_AND_JUMP ? &SlotPlayer::StartDefaultActionAndJump
-           : use == HANDLER_START_EXIT_PIPE_RIGHT ? &SlotPlayer::StartExitPipeRight
-           : use == HANDLER_START_EXIT_PIPE_LEFT ? &SlotPlayer::StartExitPipeLeft
-           : use == HANDLER_START_EXIT_PIPE_DOWN ? &SlotPlayer::StartExitPipeDown
-           : use == HANDLER_START_EXIT_PIPE_UP ? &SlotPlayer::StartExitPipeUp
-           : use == HANDLER_START_EXIT_FIRST_DOOR ? &SlotPlayer::StartExitFirstDoor
-           : use == HANDLER_START_DEFAULT_ACTION_AT_DEPTH_ZERO ? &SlotPlayer::StartDefaultActionAtDepthZero
-           : &SlotPlayer::StartDefaultActionAtDepthZero;
+           : use == HANDLER_START_DEFAULT_ACTION_AND_JUMP       ? &SlotPlayer::StartDefaultActionAndJump
+           : use == HANDLER_START_EXIT_PIPE_RIGHT               ? &SlotPlayer::StartExitPipeRight
+           : use == HANDLER_START_EXIT_PIPE_LEFT                ? &SlotPlayer::StartExitPipeLeft
+           : use == HANDLER_START_EXIT_PIPE_DOWN                ? &SlotPlayer::StartExitPipeDown
+           : use == HANDLER_START_EXIT_PIPE_UP                  ? &SlotPlayer::StartExitPipeUp
+           : use == HANDLER_START_EXIT_FIRST_DOOR               ? &SlotPlayer::StartExitFirstDoor
+           : use == HANDLER_START_DEFAULT_ACTION_AT_DEPTH_ZERO  ? &SlotPlayer::StartDefaultActionAtDepthZero
+                                                                : &SlotPlayer::StartDefaultActionAtDepthZero;
 }
 s32 gJumpKindFallAnimationTable[7] = {6, 6, 6, 6, 6, 0x59, 0x77};
 const s32 gVerticalTargetTables[2][5] = {{-0x4000, -0x2000, -0x2800, -0x6000, -0x8000},
@@ -4389,56 +4387,56 @@ const s32 gPowerChangeOffsetRows[7][7] = {{0x7000, 0x9000, 0x5000, 0x7000, 0x200
                                           {0, 0, 0, 0, 0, 0, 0}};
 s32 gContactHalfOverlapRow;
 inline SlotPlayerVoidNoArgFn SlotPlayer::HandlerForGroup3(s32 use) {
-    return use == HANDLER_START_PEA_PLANT_ENTRANCE ? &SlotPlayer::StartPeaPlantEntrance
-           : use == HANDLER_START_ENTRANCE_RISE ? &SlotPlayer::StartEntranceRise
+    return use == HANDLER_START_PEA_PLANT_ENTRANCE      ? &SlotPlayer::StartPeaPlantEntrance
+           : use == HANDLER_START_ENTRANCE_RISE         ? &SlotPlayer::StartEntranceRise
            : use == HANDLER_START_EXIT_PIPE_RIGHT_SHORT ? &SlotPlayer::StartExitPipeRightShort
-           : use == HANDLER_START_EXIT_PIPE_LEFT_SHORT ? &SlotPlayer::StartExitPipeLeftShort
-           : use == HANDLER_START_EXIT_PIPE_UP_SHORT ? &SlotPlayer::StartExitPipeUpShort
-           : &SlotPlayer::StartExitPipeDownShort;
+           : use == HANDLER_START_EXIT_PIPE_LEFT_SHORT  ? &SlotPlayer::StartExitPipeLeftShort
+           : use == HANDLER_START_EXIT_PIPE_UP_SHORT    ? &SlotPlayer::StartExitPipeUpShort
+                                                        : &SlotPlayer::StartExitPipeDownShort;
 }
 ProcessKindRecord gSlotPlayerRecord = {{CreateSlotPlayer, 0x15, 0x1c}, LoadSlotPlayerFiles};
 const s16 gEntranceInvulnerableTimers[22] = {
     -1, -1, -1, 0x23, 0x23, 0x23, 0x23, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0x23, 0x23, 0x23, 0x23, -1, -1,
 };
 inline SlotPlayerVoidNoArgFn SlotPlayer::HandlerForGroup4(s32 use) {
-    return use == HANDLER_SETUP_PEA_PLANT_ENTRANCE ? &SlotPlayer::SetupPeaPlantEntrance
-           : use == HANDLER_SETUP_ENTRANCE_RISE ? &SlotPlayer::SetupEntranceRise
-           : use == HANDLER_SETUP_EXIT_PIPE_RIGHT2 ? &SlotPlayer::SetupExitPipeRight
-           : use == HANDLER_SETUP_EXIT_PIPE_LEFT2 ? &SlotPlayer::SetupExitPipeLeft
-           : use == HANDLER_SETUP_EXIT_PIPE_DOWN2 ? &SlotPlayer::SetupExitPipeDown
-           : use == HANDLER_SETUP_EXIT_PIPE_UP2 ? &SlotPlayer::SetupExitPipeUp
-           : use == HANDLER_SETUP_EXIT_SECOND_DOOR ? &SlotPlayer::SetupExitSecondDoor
-           : use == HANDLER_SETUP_EXIT_WITHOUT_DOOR ? &SlotPlayer::SetupExitWithoutDoor
+    return use == HANDLER_SETUP_PEA_PLANT_ENTRANCE      ? &SlotPlayer::SetupPeaPlantEntrance
+           : use == HANDLER_SETUP_ENTRANCE_RISE         ? &SlotPlayer::SetupEntranceRise
+           : use == HANDLER_SETUP_EXIT_PIPE_RIGHT2      ? &SlotPlayer::SetupExitPipeRight
+           : use == HANDLER_SETUP_EXIT_PIPE_LEFT2       ? &SlotPlayer::SetupExitPipeLeft
+           : use == HANDLER_SETUP_EXIT_PIPE_DOWN2       ? &SlotPlayer::SetupExitPipeDown
+           : use == HANDLER_SETUP_EXIT_PIPE_UP2         ? &SlotPlayer::SetupExitPipeUp
+           : use == HANDLER_SETUP_EXIT_SECOND_DOOR      ? &SlotPlayer::SetupExitSecondDoor
+           : use == HANDLER_SETUP_EXIT_WITHOUT_DOOR     ? &SlotPlayer::SetupExitWithoutDoor
            : use == HANDLER_STOP_AND_PLACE_BEHIND_LAYER ? &SlotPlayer::StopAndPlaceBehindLayer
-           : use == HANDLER_SETUP_EXIT_PIPE_RIGHT ? &SlotPlayer::SetupExitPipeRight
-           : use == HANDLER_SETUP_EXIT_PIPE_LEFT ? &SlotPlayer::SetupExitPipeLeft
-           : use == HANDLER_SETUP_EXIT_PIPE_DOWN ? &SlotPlayer::SetupExitPipeDown
-           : use == HANDLER_SETUP_EXIT_FIRST_DOOR ? &SlotPlayer::SetupExitFirstDoor
-           : &SlotPlayer::SetupExitPipeUp;
+           : use == HANDLER_SETUP_EXIT_PIPE_RIGHT       ? &SlotPlayer::SetupExitPipeRight
+           : use == HANDLER_SETUP_EXIT_PIPE_LEFT        ? &SlotPlayer::SetupExitPipeLeft
+           : use == HANDLER_SETUP_EXIT_PIPE_DOWN        ? &SlotPlayer::SetupExitPipeDown
+           : use == HANDLER_SETUP_EXIT_FIRST_DOOR       ? &SlotPlayer::SetupExitFirstDoor
+                                                        : &SlotPlayer::SetupExitPipeUp;
 }
 inline SlotPlayerFn SlotPlayer::HandlerForGroup5(s32 use) {
-    return use == HANDLER_ADVANCE_SQUAT3 ? &SlotPlayer::AdvanceSquat
-           : use == HANDLER_ADVANCE_GROUND_MOVE11 ? &SlotPlayer::AdvanceGroundMove
+    return use == HANDLER_ADVANCE_SQUAT3              ? &SlotPlayer::AdvanceSquat
+           : use == HANDLER_ADVANCE_GROUND_MOVE11     ? &SlotPlayer::AdvanceGroundMove
            : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE3 ? &SlotPlayer::AdvanceBlueShellSlide
-           : use == HANDLER_ADVANCE_GROUND_MOVE10 ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE10     ? &SlotPlayer::AdvanceGroundMove
            : use == HANDLER_ADVANCE_KNOCK_BACK_LIGHT2 ? &SlotPlayer::AdvanceKnockBackLight
-           : use == HANDLER_ADVANCE_SQUAT2 ? &SlotPlayer::AdvanceSquat
-           : &SlotPlayer::AdvanceBlueShellSlide;
+           : use == HANDLER_ADVANCE_SQUAT2            ? &SlotPlayer::AdvanceSquat
+                                                      : &SlotPlayer::AdvanceBlueShellSlide;
 }
 inline SlotPlayerVoidNoArgFn SlotPlayer::AdvanceTargetSpeedScaledByInputFunc() {
     return &SlotPlayer::AdvanceTargetSpeedScaledByInput;
 }
 inline SlotPlayerFn SlotPlayer::HandlerForGroup6(s32 use) {
-    return use == HANDLER_ADVANCE_GROUND_MOVE13 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE12 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_SWIM3 ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_WALL_WALK ? &SlotPlayer::AdvanceWallWalk
-           : use == HANDLER_ADVANCE_FALL8 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_SQUAT4 ? &SlotPlayer::AdvanceSquat
-           : use == HANDLER_ADVANCE_SWIM2 ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_FALL7 ? &SlotPlayer::AdvanceFall
+    return use == HANDLER_ADVANCE_GROUND_MOVE13       ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE12     ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_SWIM3             ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_WALL_WALK         ? &SlotPlayer::AdvanceWallWalk
+           : use == HANDLER_ADVANCE_FALL8             ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_SQUAT4            ? &SlotPlayer::AdvanceSquat
+           : use == HANDLER_ADVANCE_SWIM2             ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_FALL7             ? &SlotPlayer::AdvanceFall
            : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE4 ? &SlotPlayer::AdvanceBlueShellSlide
-           : &SlotPlayer::AdvanceHang;
+                                                      : &SlotPlayer::AdvanceHang;
 }
 inline SlotPlayerVoidNoArgFn SlotPlayer::AdvanceTargetSpeedFromInputFunc() {
     return &SlotPlayer::AdvanceTargetSpeedFromInput;
@@ -4446,24 +4444,24 @@ inline SlotPlayerVoidNoArgFn SlotPlayer::AdvanceTargetSpeedFromInputFunc() {
 s32 gContactSide;
 inline SlotPlayerFn SlotPlayer::HandlerForGroup7(s32 use) {
     return use == HANDLER_ADVANCE_MONKEY_START_AND_WAIT_RIGHT ? &SlotPlayer::AdvanceMonkeyStartAndWaitRight
-           : use == HANDLER_ADVANCE_WALL_JUMP ? &SlotPlayer::AdvanceWallJump
-           : use == HANDLER_ADVANCE_WALL_WALK2 ? &SlotPlayer::AdvanceWallWalk
-           : use == HANDLER_ADVANCE_FALL10 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_PUSH2 ? &SlotPlayer::AdvancePush
-           : use == HANDLER_ADVANCE_FACING_REVERSAL3 ? &SlotPlayer::AdvanceFacingReversal
-           : use == HANDLER_ADVANCE_MONKEY2 ? &SlotPlayer::AdvanceMonkey
-           : use == HANDLER_ADVANCE_GROUND_MOVE17 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE16 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_FACING_REVERSAL2 ? &SlotPlayer::AdvanceFacingReversal
-           : use == HANDLER_ADVANCE_FACING_REVERSAL ? &SlotPlayer::AdvanceFacingReversal
-           : use == HANDLER_ADVANCE_GROUND_MOVE15 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_POUND ? &SlotPlayer::AdvanceGroundPound
-           : use == HANDLER_ADVANCE_E_SHOCK_UNTIL_FLAG_CLEAR ? &SlotPlayer::AdvanceEShockUntilFlagClear
-           : use == HANDLER_ADVANCE_SWIM4 ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_GROUND_MOVE14 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_FALL9 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_PUSH ? &SlotPlayer::AdvancePush
-           : &SlotPlayer::AdvanceEShockThenTiny;
+           : use == HANDLER_ADVANCE_WALL_JUMP                 ? &SlotPlayer::AdvanceWallJump
+           : use == HANDLER_ADVANCE_WALL_WALK2                ? &SlotPlayer::AdvanceWallWalk
+           : use == HANDLER_ADVANCE_FALL10                    ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_PUSH2                     ? &SlotPlayer::AdvancePush
+           : use == HANDLER_ADVANCE_FACING_REVERSAL3          ? &SlotPlayer::AdvanceFacingReversal
+           : use == HANDLER_ADVANCE_MONKEY2                   ? &SlotPlayer::AdvanceMonkey
+           : use == HANDLER_ADVANCE_GROUND_MOVE17             ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE16             ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_FACING_REVERSAL2          ? &SlotPlayer::AdvanceFacingReversal
+           : use == HANDLER_ADVANCE_FACING_REVERSAL           ? &SlotPlayer::AdvanceFacingReversal
+           : use == HANDLER_ADVANCE_GROUND_MOVE15             ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_POUND              ? &SlotPlayer::AdvanceGroundPound
+           : use == HANDLER_ADVANCE_E_SHOCK_UNTIL_FLAG_CLEAR  ? &SlotPlayer::AdvanceEShockUntilFlagClear
+           : use == HANDLER_ADVANCE_SWIM4                     ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_GROUND_MOVE14             ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_FALL9                     ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_PUSH                      ? &SlotPlayer::AdvancePush
+                                                              : &SlotPlayer::AdvanceEShockThenTiny;
 }
 const PowerBoundsSet gPowerBoundsSetRow4 = {{
     {0x344001, -0x2000, 0x1000, 0},
@@ -4485,7 +4483,7 @@ const PowerBoundsSet gPowerBoundsSetRow4 = {{
 }};
 inline SlotPlayerVoidNoArgFn SlotPlayer::HandlerForGroup8(s32 use) {
     return use == HANDLER_CREATE_TRACKED_EMITTERS_BY_POWER ? &SlotPlayer::CreateTrackedEmittersByPower
-           : &SlotPlayer::CreateTrackedEmittersByPower;
+                                                           : &SlotPlayer::CreateTrackedEmittersByPower;
 }
 const s32 gWallAnimationSpeeds[32] = {
     0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1200, 0x1400, 0x1600, 0x1800,
@@ -4497,224 +4495,224 @@ const u32 gSoundIdByPower[8] = {
     0x147, 0x148, 0x148, 0x14a, 0x149, 0x148, 0x148, 0x148,
 };
 inline SlotPlayerFn SlotPlayer::HandlerForGroup9(s32 use) {
-    return use == HANDLER_ADVANCE_PUSH3 ? &SlotPlayer::AdvancePush
-           : use == HANDLER_ADVANCE_GROUND_MOVE23 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE22 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_EXIT_PIPE_DOWN2 ? &SlotPlayer::AdvanceExitPipeDown
-           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE9 ? &SlotPlayer::AdvanceBlueShellSlide
-           : use == HANDLER_ADVANCE_GROUND_MOVE21 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_SLIP3 ? &SlotPlayer::AdvanceSlip
-           : use == HANDLER_ADVANCE_SQUAT5 ? &SlotPlayer::AdvanceSquat
-           : use == HANDLER_ADVANCE_FALL14 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_FALL13 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_ADD_PROJECTILE2 ? &SlotPlayer::AdvanceAddProjectile
-           : use == HANDLER_ADVANCE_WALL_WALK3 ? &SlotPlayer::AdvanceWallWalk
-           : use == HANDLER_ADVANCE_EXIT_DOOR ? &SlotPlayer::AdvanceExitDoor
-           : use == HANDLER_ADVANCE_FALL12 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_GROUND_MOVE20 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE19 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE8 ? &SlotPlayer::AdvanceBlueShellSlide
+    return use == HANDLER_ADVANCE_PUSH3                ? &SlotPlayer::AdvancePush
+           : use == HANDLER_ADVANCE_GROUND_MOVE23      ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE22      ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_EXIT_PIPE_DOWN2    ? &SlotPlayer::AdvanceExitPipeDown
+           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE9  ? &SlotPlayer::AdvanceBlueShellSlide
+           : use == HANDLER_ADVANCE_GROUND_MOVE21      ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_SLIP3              ? &SlotPlayer::AdvanceSlip
+           : use == HANDLER_ADVANCE_SQUAT5             ? &SlotPlayer::AdvanceSquat
+           : use == HANDLER_ADVANCE_FALL14             ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_FALL13             ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_ADD_PROJECTILE2    ? &SlotPlayer::AdvanceAddProjectile
+           : use == HANDLER_ADVANCE_WALL_WALK3         ? &SlotPlayer::AdvanceWallWalk
+           : use == HANDLER_ADVANCE_EXIT_DOOR          ? &SlotPlayer::AdvanceExitDoor
+           : use == HANDLER_ADVANCE_FALL12             ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_GROUND_MOVE20      ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE19      ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE8  ? &SlotPlayer::AdvanceBlueShellSlide
            : use == HANDLER_ADVANCE_TREE_OR_ROPE_CLIMB ? &SlotPlayer::AdvanceTreeOrRopeClimb
-           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE7 ? &SlotPlayer::AdvanceBlueShellSlide
-           : use == HANDLER_ADVANCE_SLIP2 ? &SlotPlayer::AdvanceSlip
-           : use == HANDLER_ADVANCE_GROUND_MOVE18 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE6 ? &SlotPlayer::AdvanceBlueShellSlide
-           : use == HANDLER_ADVANCE_FALL11 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE5 ? &SlotPlayer::AdvanceBlueShellSlide
-           : &SlotPlayer::AdvanceSlip;
+           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE7  ? &SlotPlayer::AdvanceBlueShellSlide
+           : use == HANDLER_ADVANCE_SLIP2              ? &SlotPlayer::AdvanceSlip
+           : use == HANDLER_ADVANCE_GROUND_MOVE18      ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE6  ? &SlotPlayer::AdvanceBlueShellSlide
+           : use == HANDLER_ADVANCE_FALL11             ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE5  ? &SlotPlayer::AdvanceBlueShellSlide
+                                                       : &SlotPlayer::AdvanceSlip;
 }
 inline SlotPlayerVoidNoArgFn SlotPlayer::UpdateTargetSpeedInAirFunc() {
     return &SlotPlayer::UpdateTargetSpeedInAir;
 }
 Vector gDrawPosition;
 inline SlotPlayerFn SlotPlayer::HandlerForGroup10(s32 use) {
-    return use == HANDLER_ADVANCE_FALL24 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_SQUAT7 ? &SlotPlayer::AdvanceSquat
-           : use == HANDLER_ADVANCE_GROUND_MOVE40 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_FALL23 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_FALL22 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_GROUND_MOVE39 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_NET_ATTACK2 ? &SlotPlayer::AdvanceNetAttack
-           : use == HANDLER_ADVANCE_GROUND_MOVE38 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_FACING_REVERSAL6 ? &SlotPlayer::AdvanceFacingReversal
-           : use == HANDLER_ADVANCE_NET_ATTACK ? &SlotPlayer::AdvanceNetAttack
-           : use == HANDLER_ADVANCE_GROUND_MOVE37 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_MOVE2 ? &SlotPlayer::AdvanceNetOrPeaPlantMove
+    return use == HANDLER_ADVANCE_FALL24                             ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_SQUAT7                           ? &SlotPlayer::AdvanceSquat
+           : use == HANDLER_ADVANCE_GROUND_MOVE40                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_FALL23                           ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_FALL22                           ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_GROUND_MOVE39                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_NET_ATTACK2                      ? &SlotPlayer::AdvanceNetAttack
+           : use == HANDLER_ADVANCE_GROUND_MOVE38                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_FACING_REVERSAL6                 ? &SlotPlayer::AdvanceFacingReversal
+           : use == HANDLER_ADVANCE_NET_ATTACK                       ? &SlotPlayer::AdvanceNetAttack
+           : use == HANDLER_ADVANCE_GROUND_MOVE37                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_MOVE2           ? &SlotPlayer::AdvanceNetOrPeaPlantMove
            : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION4 ? &SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation
-           : use == HANDLER_ADVANCE_FALL21 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_SLIP4 ? &SlotPlayer::AdvanceSlip
-           : use == HANDLER_ADVANCE_SWIM8 ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_DEFAULT_ACTION ? &SlotPlayer::AdvanceDefaultAction
-           : use == HANDLER_ADVANCE_SPIN_JUMP3 ? &SlotPlayer::AdvanceSpinJump
-           : use == HANDLER_ADVANCE_FALL20 ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_FALL21                           ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_SLIP4                            ? &SlotPlayer::AdvanceSlip
+           : use == HANDLER_ADVANCE_SWIM8                            ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_DEFAULT_ACTION                   ? &SlotPlayer::AdvanceDefaultAction
+           : use == HANDLER_ADVANCE_SPIN_JUMP3                       ? &SlotPlayer::AdvanceSpinJump
+           : use == HANDLER_ADVANCE_FALL20                           ? &SlotPlayer::AdvanceFall
            : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION3 ? &SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation
            : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION2 ? &SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation
-           : use == HANDLER_ADVANCE_GROUND_MOVE36 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE35 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_FALL19 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_FALL18 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_FALL17 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_KNOCK_BACK_LIGHT3 ? &SlotPlayer::AdvanceKnockBackLight
-           : use == HANDLER_ADVANCE_SWIM7 ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_CARRY_THROW ? &SlotPlayer::AdvanceCarryThrow
-           : use == HANDLER_ADVANCE_GROUND_MOVE34 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_MOVE ? &SlotPlayer::AdvanceNetOrPeaPlantMove
-           : use == HANDLER_ADVANCE_TIME_UP ? &SlotPlayer::AdvanceTimeUp
-           : use == HANDLER_ADVANCE_GROUND_MOVE33 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_SPIN_JUMP2 ? &SlotPlayer::AdvanceSpinJump
-           : use == HANDLER_ADVANCE_SWIM6 ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_FALL16 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_SWIM5 ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_SQUAT6 ? &SlotPlayer::AdvanceSquat
+           : use == HANDLER_ADVANCE_GROUND_MOVE36                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE35                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_FALL19                           ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_FALL18                           ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_FALL17                           ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_KNOCK_BACK_LIGHT3                ? &SlotPlayer::AdvanceKnockBackLight
+           : use == HANDLER_ADVANCE_SWIM7                            ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_CARRY_THROW                      ? &SlotPlayer::AdvanceCarryThrow
+           : use == HANDLER_ADVANCE_GROUND_MOVE34                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_MOVE            ? &SlotPlayer::AdvanceNetOrPeaPlantMove
+           : use == HANDLER_ADVANCE_TIME_UP                          ? &SlotPlayer::AdvanceTimeUp
+           : use == HANDLER_ADVANCE_GROUND_MOVE33                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_SPIN_JUMP2                       ? &SlotPlayer::AdvanceSpinJump
+           : use == HANDLER_ADVANCE_SWIM6                            ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_FALL16                           ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_SWIM5                            ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_SQUAT6                           ? &SlotPlayer::AdvanceSquat
            : use == HANDLER_ADVANCE_ANIMATION_ZERO_AND_SKIP_MOVEMENT ? &SlotPlayer::AdvanceAnimationZeroAndSkipMovement
-           : use == HANDLER_ADVANCE_GROUND_MOVE32 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_FACING_REVERSAL5 ? &SlotPlayer::AdvanceFacingReversal
-           : use == HANDLER_ADVANCE_FACING_REVERSAL4 ? &SlotPlayer::AdvanceFacingReversal
-           : use == HANDLER_ADVANCE_GROUND_MOVE31 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE30 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE29 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE28 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE27 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE26 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE25 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_DEATH ? &SlotPlayer::AdvanceDeath
-           : use == HANDLER_ADVANCE_E_SHOCK_THEN_DAMAGE ? &SlotPlayer::AdvanceEShockThenDamage
-           : use == HANDLER_ADVANCE_SPIN_JUMP ? &SlotPlayer::AdvanceSpinJump
-           : use == HANDLER_ADVANCE_GROUND_MOVE24 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE10 ? &SlotPlayer::AdvanceBlueShellSlide
-           : use == HANDLER_ADVANCE_DEATH_RISE_WITH_SOUND ? &SlotPlayer::AdvanceDeathRiseWithSound
-           : use == HANDLER_ADVANCE_WALL_JUMP2 ? &SlotPlayer::AdvanceWallJump
-           : use == HANDLER_ADVANCE_HANG2 ? &SlotPlayer::AdvanceHang
-           : &SlotPlayer::AdvanceFall;
+           : use == HANDLER_ADVANCE_GROUND_MOVE32                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_FACING_REVERSAL5                 ? &SlotPlayer::AdvanceFacingReversal
+           : use == HANDLER_ADVANCE_FACING_REVERSAL4                 ? &SlotPlayer::AdvanceFacingReversal
+           : use == HANDLER_ADVANCE_GROUND_MOVE31                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE30                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE29                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE28                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE27                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE26                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE25                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_DEATH                            ? &SlotPlayer::AdvanceDeath
+           : use == HANDLER_ADVANCE_E_SHOCK_THEN_DAMAGE              ? &SlotPlayer::AdvanceEShockThenDamage
+           : use == HANDLER_ADVANCE_SPIN_JUMP                        ? &SlotPlayer::AdvanceSpinJump
+           : use == HANDLER_ADVANCE_GROUND_MOVE24                    ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE10               ? &SlotPlayer::AdvanceBlueShellSlide
+           : use == HANDLER_ADVANCE_DEATH_RISE_WITH_SOUND            ? &SlotPlayer::AdvanceDeathRiseWithSound
+           : use == HANDLER_ADVANCE_WALL_JUMP2                       ? &SlotPlayer::AdvanceWallJump
+           : use == HANDLER_ADVANCE_HANG2                            ? &SlotPlayer::AdvanceHang
+                                                                     : &SlotPlayer::AdvanceFall;
 }
 Vector gDrawModelScale;
 inline SlotPlayerVoidNoArgFn SlotPlayer::HandlerForGroup11(s32 use) {
-    return use == HANDLER_START_EXIT_SECOND_DOOR ? &SlotPlayer::StartExitSecondDoor
-           : use == HANDLER_START_ENTRANCE_BEHIND_LAYER ? &SlotPlayer::StartEntranceBehindLayer
+    return use == HANDLER_START_EXIT_SECOND_DOOR                ? &SlotPlayer::StartExitSecondDoor
+           : use == HANDLER_START_ENTRANCE_BEHIND_LAYER         ? &SlotPlayer::StartEntranceBehindLayer
            : use == HANDLER_START_DEFAULT_ACTION_AT_DEPTH_ZERO6 ? &SlotPlayer::StartDefaultActionAtDepthZero
-           : use == HANDLER_START_EXIT_FIRST_DOOR2 ? &SlotPlayer::StartExitFirstDoor
-           : &SlotPlayer::StartExitWithoutDoor;
+           : use == HANDLER_START_EXIT_FIRST_DOOR2              ? &SlotPlayer::StartExitFirstDoor
+                                                                : &SlotPlayer::StartExitWithoutDoor;
 }
 inline SlotPlayerFn SlotPlayer::HandlerForGroup12(s32 use) {
-    return use == HANDLER_ADVANCE_TREE_OR_ROPE_CLIMB2 ? &SlotPlayer::AdvanceTreeOrRopeClimb
-           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_MOVE4 ? &SlotPlayer::AdvanceNetOrPeaPlantMove
-           : use == HANDLER_ADVANCE_FALL29 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_SLIP8 ? &SlotPlayer::AdvanceSlip
-           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION8 ? &SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation
-           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION7 ? &SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation
-           : use == HANDLER_ADVANCE_ADD_PROJECTILE3 ? &SlotPlayer::AdvanceAddProjectile
-           : use == HANDLER_ADVANCE_GROUND_MOVE49 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION6 ? &SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation
-           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_MOVE3 ? &SlotPlayer::AdvanceNetOrPeaPlantMove
-           : use == HANDLER_ADVANCE_KNOCK_BACK_LIGHT5 ? &SlotPlayer::AdvanceKnockBackLight
-           : use == HANDLER_ADVANCE_SWIM11 ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_KNOCK_BACK_LIGHT4 ? &SlotPlayer::AdvanceKnockBackLight
-           : use == HANDLER_ADVANCE_KNOCK_BACK_HEAVY2 ? &SlotPlayer::AdvanceKnockBackHeavy
-           : use == HANDLER_ADVANCE_KNOCK_BACK_HEAVY ? &SlotPlayer::AdvanceKnockBackHeavy
-           : use == HANDLER_ADVANCE_PADDLE_CARRY ? &SlotPlayer::AdvancePaddleCarry
-           : use == HANDLER_ADVANCE_GROUND_MOVE48 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_TREE_CLIMB ? &SlotPlayer::AdvanceTreeClimb
-           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION5 ? &SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation
-           : use == HANDLER_ADVANCE_BURIED_DAMAGE ? &SlotPlayer::AdvanceBuriedDamage
-           : use == HANDLER_ADVANCE_BURIED ? &SlotPlayer::AdvanceBuried
-           : use == HANDLER_ADVANCE_DEATH3 ? &SlotPlayer::AdvanceDeath
-           : use == HANDLER_ADVANCE_DEATH_AT_FIXED_DEPTH2 ? &SlotPlayer::AdvanceDeathAtFixedDepth
-           : use == HANDLER_ADVANCE_DEATH2 ? &SlotPlayer::AdvanceDeath
-           : use == HANDLER_ADVANCE_DEATH_AFTER_POWER_CHANGE ? &SlotPlayer::AdvanceDeathAfterPowerChange
-           : use == HANDLER_ADVANCE_EXIT_PIPE_LEFT ? &SlotPlayer::AdvanceExitPipeLeft
-           : use == HANDLER_ADVANCE_EXIT_DOOR3 ? &SlotPlayer::AdvanceExitDoor
-           : use == HANDLER_ADVANCE_GROUND_MOVE47 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_EXIT_PIPE_UP2 ? &SlotPlayer::AdvanceExitPipeUp
-           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE13 ? &SlotPlayer::AdvanceBlueShellSlide
-           : use == HANDLER_ADVANCE_EXIT_PIPE_RIGHT ? &SlotPlayer::AdvanceExitPipeRight
-           : use == HANDLER_ADVANCE_EXIT_DOOR2 ? &SlotPlayer::AdvanceExitDoor
-           : use == HANDLER_ADVANCE_FALL28 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_SPIN_JUMP6 ? &SlotPlayer::AdvanceSpinJump
-           : use == HANDLER_ADVANCE_GROUND_MOVE46 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_PEA_PLANT_ENTRANCE ? &SlotPlayer::AdvancePeaPlantEntrance
-           : use == HANDLER_ADVANCE_SQUAT12 ? &SlotPlayer::AdvanceSquat
-           : use == HANDLER_ADVANCE_SHOOT_POSE2 ? &SlotPlayer::AdvanceShootPose
-           : use == HANDLER_ADVANCE_SHOOT_POSE ? &SlotPlayer::AdvanceShootPose
-           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE12 ? &SlotPlayer::AdvanceBlueShellSlide
-           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE11 ? &SlotPlayer::AdvanceBlueShellSlide
-           : use == HANDLER_ADVANCE_SHOOT_FLIGHT ? &SlotPlayer::AdvanceShootFlight
-           : use == HANDLER_ADVANCE_FALL27 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_HANG4 ? &SlotPlayer::AdvanceHang
-           : use == HANDLER_ADVANCE_FALL26 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_FALL25 ? &SlotPlayer::AdvanceFall
+    return use == HANDLER_ADVANCE_TREE_OR_ROPE_CLIMB2                 ? &SlotPlayer::AdvanceTreeOrRopeClimb
+           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_MOVE4            ? &SlotPlayer::AdvanceNetOrPeaPlantMove
+           : use == HANDLER_ADVANCE_FALL29                            ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_SLIP8                             ? &SlotPlayer::AdvanceSlip
+           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION8  ? &SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation
+           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION7  ? &SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation
+           : use == HANDLER_ADVANCE_ADD_PROJECTILE3                   ? &SlotPlayer::AdvanceAddProjectile
+           : use == HANDLER_ADVANCE_GROUND_MOVE49                     ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION6  ? &SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation
+           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_MOVE3            ? &SlotPlayer::AdvanceNetOrPeaPlantMove
+           : use == HANDLER_ADVANCE_KNOCK_BACK_LIGHT5                 ? &SlotPlayer::AdvanceKnockBackLight
+           : use == HANDLER_ADVANCE_SWIM11                            ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_KNOCK_BACK_LIGHT4                 ? &SlotPlayer::AdvanceKnockBackLight
+           : use == HANDLER_ADVANCE_KNOCK_BACK_HEAVY2                 ? &SlotPlayer::AdvanceKnockBackHeavy
+           : use == HANDLER_ADVANCE_KNOCK_BACK_HEAVY                  ? &SlotPlayer::AdvanceKnockBackHeavy
+           : use == HANDLER_ADVANCE_PADDLE_CARRY                      ? &SlotPlayer::AdvancePaddleCarry
+           : use == HANDLER_ADVANCE_GROUND_MOVE48                     ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_TREE_CLIMB                        ? &SlotPlayer::AdvanceTreeClimb
+           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION5  ? &SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation
+           : use == HANDLER_ADVANCE_BURIED_DAMAGE                     ? &SlotPlayer::AdvanceBuriedDamage
+           : use == HANDLER_ADVANCE_BURIED                            ? &SlotPlayer::AdvanceBuried
+           : use == HANDLER_ADVANCE_DEATH3                            ? &SlotPlayer::AdvanceDeath
+           : use == HANDLER_ADVANCE_DEATH_AT_FIXED_DEPTH2             ? &SlotPlayer::AdvanceDeathAtFixedDepth
+           : use == HANDLER_ADVANCE_DEATH2                            ? &SlotPlayer::AdvanceDeath
+           : use == HANDLER_ADVANCE_DEATH_AFTER_POWER_CHANGE          ? &SlotPlayer::AdvanceDeathAfterPowerChange
+           : use == HANDLER_ADVANCE_EXIT_PIPE_LEFT                    ? &SlotPlayer::AdvanceExitPipeLeft
+           : use == HANDLER_ADVANCE_EXIT_DOOR3                        ? &SlotPlayer::AdvanceExitDoor
+           : use == HANDLER_ADVANCE_GROUND_MOVE47                     ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_EXIT_PIPE_UP2                     ? &SlotPlayer::AdvanceExitPipeUp
+           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE13                ? &SlotPlayer::AdvanceBlueShellSlide
+           : use == HANDLER_ADVANCE_EXIT_PIPE_RIGHT                   ? &SlotPlayer::AdvanceExitPipeRight
+           : use == HANDLER_ADVANCE_EXIT_DOOR2                        ? &SlotPlayer::AdvanceExitDoor
+           : use == HANDLER_ADVANCE_FALL28                            ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_SPIN_JUMP6                        ? &SlotPlayer::AdvanceSpinJump
+           : use == HANDLER_ADVANCE_GROUND_MOVE46                     ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_PEA_PLANT_ENTRANCE                ? &SlotPlayer::AdvancePeaPlantEntrance
+           : use == HANDLER_ADVANCE_SQUAT12                           ? &SlotPlayer::AdvanceSquat
+           : use == HANDLER_ADVANCE_SHOOT_POSE2                       ? &SlotPlayer::AdvanceShootPose
+           : use == HANDLER_ADVANCE_SHOOT_POSE                        ? &SlotPlayer::AdvanceShootPose
+           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE12                ? &SlotPlayer::AdvanceBlueShellSlide
+           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE11                ? &SlotPlayer::AdvanceBlueShellSlide
+           : use == HANDLER_ADVANCE_SHOOT_FLIGHT                      ? &SlotPlayer::AdvanceShootFlight
+           : use == HANDLER_ADVANCE_FALL27                            ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_HANG4                             ? &SlotPlayer::AdvanceHang
+           : use == HANDLER_ADVANCE_FALL26                            ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_FALL25                            ? &SlotPlayer::AdvanceFall
            : use == HANDLER_ADVANCE_ANIMATION_ZERO_AND_SKIP_MOVEMENT2 ? &SlotPlayer::AdvanceAnimationZeroAndSkipMovement
-           : use == HANDLER_ADVANCE_HANG3 ? &SlotPlayer::AdvanceHang
-           : use == HANDLER_ADVANCE_SLIP7 ? &SlotPlayer::AdvanceSlip
-           : use == HANDLER_ADVANCE_APPROACH_TARGET_VERTICAL_ONLY ? &SlotPlayer::AdvanceApproachTargetVerticalOnly
-           : use == HANDLER_ADVANCE_ENTER_PIPE_DOWN ? &SlotPlayer::AdvanceEnterPipeDown
-           : use == HANDLER_ADVANCE_SQUAT11 ? &SlotPlayer::AdvanceSquat
-           : use == HANDLER_ADVANCE_GROUND_MOVE45 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_SPIN_JUMP5 ? &SlotPlayer::AdvanceSpinJump
-           : use == HANDLER_ADVANCE_SWIM10 ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_SWIM9 ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_APPROACH_TARGET_POS_AND_FLAG ? &SlotPlayer::AdvanceApproachTargetPosAndFlag
-           : use == HANDLER_ADVANCE_SPIN_JUMP4 ? &SlotPlayer::AdvanceSpinJump
-           : use == HANDLER_ADVANCE_GROUND_MOVE44 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_POUND3 ? &SlotPlayer::AdvanceGroundPound
-           : use == HANDLER_ADVANCE_SQUAT10 ? &SlotPlayer::AdvanceSquat
-           : use == HANDLER_ADVANCE_SLIP6 ? &SlotPlayer::AdvanceSlip
-           : use == HANDLER_ADVANCE_GROUND_MOVE43 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_SQUAT9 ? &SlotPlayer::AdvanceSquat
-           : use == HANDLER_ADVANCE_FACING_REVERSAL9 ? &SlotPlayer::AdvanceFacingReversal
-           : use == HANDLER_ADVANCE_FACING_REVERSAL8 ? &SlotPlayer::AdvanceFacingReversal
-           : use == HANDLER_ADVANCE_FACING_REVERSAL7 ? &SlotPlayer::AdvanceFacingReversal
-           : use == HANDLER_ADVANCE_GROUND_MOVE42 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_SQUAT8 ? &SlotPlayer::AdvanceSquat
-           : use == HANDLER_ADVANCE_SLIP5 ? &SlotPlayer::AdvanceSlip
-           : use == HANDLER_ADVANCE_GROUND_MOVE41 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_POUND2 ? &SlotPlayer::AdvanceGroundPound
-           : use == HANDLER_ADVANCE_PLACE_AT_ENTRANCE2 ? &SlotPlayer::AdvancePlaceAtEntrance
-           : &SlotPlayer::AdvanceWallWalk;
+           : use == HANDLER_ADVANCE_HANG3                             ? &SlotPlayer::AdvanceHang
+           : use == HANDLER_ADVANCE_SLIP7                             ? &SlotPlayer::AdvanceSlip
+           : use == HANDLER_ADVANCE_APPROACH_TARGET_VERTICAL_ONLY     ? &SlotPlayer::AdvanceApproachTargetVerticalOnly
+           : use == HANDLER_ADVANCE_ENTER_PIPE_DOWN                   ? &SlotPlayer::AdvanceEnterPipeDown
+           : use == HANDLER_ADVANCE_SQUAT11                           ? &SlotPlayer::AdvanceSquat
+           : use == HANDLER_ADVANCE_GROUND_MOVE45                     ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_SPIN_JUMP5                        ? &SlotPlayer::AdvanceSpinJump
+           : use == HANDLER_ADVANCE_SWIM10                            ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_SWIM9                             ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_APPROACH_TARGET_POS_AND_FLAG      ? &SlotPlayer::AdvanceApproachTargetPosAndFlag
+           : use == HANDLER_ADVANCE_SPIN_JUMP4                        ? &SlotPlayer::AdvanceSpinJump
+           : use == HANDLER_ADVANCE_GROUND_MOVE44                     ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_POUND3                     ? &SlotPlayer::AdvanceGroundPound
+           : use == HANDLER_ADVANCE_SQUAT10                           ? &SlotPlayer::AdvanceSquat
+           : use == HANDLER_ADVANCE_SLIP6                             ? &SlotPlayer::AdvanceSlip
+           : use == HANDLER_ADVANCE_GROUND_MOVE43                     ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_SQUAT9                            ? &SlotPlayer::AdvanceSquat
+           : use == HANDLER_ADVANCE_FACING_REVERSAL9                  ? &SlotPlayer::AdvanceFacingReversal
+           : use == HANDLER_ADVANCE_FACING_REVERSAL8                  ? &SlotPlayer::AdvanceFacingReversal
+           : use == HANDLER_ADVANCE_FACING_REVERSAL7                  ? &SlotPlayer::AdvanceFacingReversal
+           : use == HANDLER_ADVANCE_GROUND_MOVE42                     ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_SQUAT8                            ? &SlotPlayer::AdvanceSquat
+           : use == HANDLER_ADVANCE_SLIP5                             ? &SlotPlayer::AdvanceSlip
+           : use == HANDLER_ADVANCE_GROUND_MOVE41                     ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_POUND2                     ? &SlotPlayer::AdvanceGroundPound
+           : use == HANDLER_ADVANCE_PLACE_AT_ENTRANCE2                ? &SlotPlayer::AdvancePlaceAtEntrance
+                                                                      : &SlotPlayer::AdvanceWallWalk;
 }
 PlaneVector gSlopeFollowHalfExtents(0x6000, 0x6000);
 inline SlotPlayerFn SlotPlayer::HandlerForGroup13(s32 use) {
-    return use == HANDLER_ADVANCE_SLIP10 ? &SlotPlayer::AdvanceSlip
-           : use == HANDLER_ADVANCE_SLIP9 ? &SlotPlayer::AdvanceSlip
-           : use == HANDLER_ADVANCE_GROUND_POUND4 ? &SlotPlayer::AdvanceGroundPound
-           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE14 ? &SlotPlayer::AdvanceBlueShellSlide
-           : use == HANDLER_ADVANCE_ENTER_DOOR ? &SlotPlayer::AdvanceEnterDoor
+    return use == HANDLER_ADVANCE_SLIP10                            ? &SlotPlayer::AdvanceSlip
+           : use == HANDLER_ADVANCE_SLIP9                           ? &SlotPlayer::AdvanceSlip
+           : use == HANDLER_ADVANCE_GROUND_POUND4                   ? &SlotPlayer::AdvanceGroundPound
+           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE14              ? &SlotPlayer::AdvanceBlueShellSlide
+           : use == HANDLER_ADVANCE_ENTER_DOOR                      ? &SlotPlayer::AdvanceEnterDoor
            : use == HANDLER_ADVANCE_STOP_THEN_ENTRANCE_OR_END_LEVEL ? &SlotPlayer::AdvanceStopThenEntranceOrEndLevel
-           : use == HANDLER_ADVANCE_DEATH4 ? &SlotPlayer::AdvanceDeath
-           : use == HANDLER_ADVANCE_GROUND_MOVE51 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_FALL30 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_SWIM12 ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_GROUND_MOVE50 ? &SlotPlayer::AdvanceGroundMove
-           : &SlotPlayer::AdvancePlaceAtEntrance;
+           : use == HANDLER_ADVANCE_DEATH4                          ? &SlotPlayer::AdvanceDeath
+           : use == HANDLER_ADVANCE_GROUND_MOVE51                   ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_FALL30                          ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_SWIM12                          ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_GROUND_MOVE50                   ? &SlotPlayer::AdvanceGroundMove
+                                                                    : &SlotPlayer::AdvancePlaceAtEntrance;
 }
 inline const SlotPlayerFn &SlotPlayer::AdvanceFall31Func() {
     return &SlotPlayer::AdvanceFall;
 }
 inline SlotPlayerFn SlotPlayer::HandlerForGroup14(s32 use) {
-    return use == HANDLER_ADVANCE_PLACE_AT_ENTRANCE4 ? &SlotPlayer::AdvancePlaceAtEntrance
-           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_MOVE6 ? &SlotPlayer::AdvanceNetOrPeaPlantMove
-           : use == HANDLER_ADVANCE_SLIP11 ? &SlotPlayer::AdvanceSlip
-           : use == HANDLER_ADVANCE_SWIM13 ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_TREE_CLIMB2 ? &SlotPlayer::AdvanceTreeClimb
-           : use == HANDLER_ADVANCE_FACING_REVERSAL10 ? &SlotPlayer::AdvanceFacingReversal
-           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_MOVE5 ? &SlotPlayer::AdvanceNetOrPeaPlantMove
-           : use == HANDLER_ADVANCE_WALL_WALK5 ? &SlotPlayer::AdvanceWallWalk
-           : use == HANDLER_ADVANCE_WALL_JUMP4 ? &SlotPlayer::AdvanceWallJump
-           : use == HANDLER_ADVANCE_WALL_JUMP3 ? &SlotPlayer::AdvanceWallJump
-           : use == HANDLER_ADVANCE_GROUND_MOVE55 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_EXIT_PIPE_LEFT2 ? &SlotPlayer::AdvanceExitPipeLeft
-           : use == HANDLER_ADVANCE_GROUND_MOVE54 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE53 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_WALL_SLIDE ? &SlotPlayer::AdvanceWallSlide
-           : use == HANDLER_ADVANCE_GOAL_JUMP_FACING_ZERO ? &SlotPlayer::AdvanceGoalJumpFacingZero
-           : use == HANDLER_ADVANCE_GROUND_MOVE52 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_BURIED2 ? &SlotPlayer::AdvanceBuried
-           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE17 ? &SlotPlayer::AdvanceBlueShellSlide
-           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE16 ? &SlotPlayer::AdvanceBlueShellSlide
-           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE15 ? &SlotPlayer::AdvanceBlueShellSlide
-           : use == HANDLER_ADVANCE_MONKEY_START_AND_WAIT_RIGHT2 ? &SlotPlayer::AdvanceMonkeyStartAndWaitRight
-           : use == HANDLER_ADVANCE_FALL32 ? &SlotPlayer::AdvanceFall
+    return use == HANDLER_ADVANCE_PLACE_AT_ENTRANCE4                  ? &SlotPlayer::AdvancePlaceAtEntrance
+           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_MOVE6            ? &SlotPlayer::AdvanceNetOrPeaPlantMove
+           : use == HANDLER_ADVANCE_SLIP11                            ? &SlotPlayer::AdvanceSlip
+           : use == HANDLER_ADVANCE_SWIM13                            ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_TREE_CLIMB2                       ? &SlotPlayer::AdvanceTreeClimb
+           : use == HANDLER_ADVANCE_FACING_REVERSAL10                 ? &SlotPlayer::AdvanceFacingReversal
+           : use == HANDLER_ADVANCE_NET_OR_PEA_PLANT_MOVE5            ? &SlotPlayer::AdvanceNetOrPeaPlantMove
+           : use == HANDLER_ADVANCE_WALL_WALK5                        ? &SlotPlayer::AdvanceWallWalk
+           : use == HANDLER_ADVANCE_WALL_JUMP4                        ? &SlotPlayer::AdvanceWallJump
+           : use == HANDLER_ADVANCE_WALL_JUMP3                        ? &SlotPlayer::AdvanceWallJump
+           : use == HANDLER_ADVANCE_GROUND_MOVE55                     ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_EXIT_PIPE_LEFT2                   ? &SlotPlayer::AdvanceExitPipeLeft
+           : use == HANDLER_ADVANCE_GROUND_MOVE54                     ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE53                     ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_WALL_SLIDE                        ? &SlotPlayer::AdvanceWallSlide
+           : use == HANDLER_ADVANCE_GOAL_JUMP_FACING_ZERO             ? &SlotPlayer::AdvanceGoalJumpFacingZero
+           : use == HANDLER_ADVANCE_GROUND_MOVE52                     ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_BURIED2                           ? &SlotPlayer::AdvanceBuried
+           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE17                ? &SlotPlayer::AdvanceBlueShellSlide
+           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE16                ? &SlotPlayer::AdvanceBlueShellSlide
+           : use == HANDLER_ADVANCE_BLUE_SHELL_SLIDE15                ? &SlotPlayer::AdvanceBlueShellSlide
+           : use == HANDLER_ADVANCE_MONKEY_START_AND_WAIT_RIGHT2      ? &SlotPlayer::AdvanceMonkeyStartAndWaitRight
+           : use == HANDLER_ADVANCE_FALL32                            ? &SlotPlayer::AdvanceFall
            : use == HANDLER_ADVANCE_ANIMATION_ZERO_AND_SKIP_MOVEMENT3 ? &SlotPlayer::AdvanceAnimationZeroAndSkipMovement
-           : &SlotPlayer::AdvanceGroundPound;
+                                                                      : &SlotPlayer::AdvanceGroundPound;
 }
 PlaneVector gUnreadPlaneVector(0x6000, 0x4000);
 Vector gContactPosition(0, 0, 0);
@@ -4727,23 +4725,23 @@ const BurstCircle gTimerDigitBurstCircles6[6] = {
     {0x5c000, -0x3d000, 0x10}, {0x7b000, -0x28000, 0x10}, {0xb9000, -0x28000, 0xa},
 };
 inline SlotPlayerFn SlotPlayer::HandlerForGroup15(s32 use) {
-    return use == HANDLER_ADVANCE_GROUND_MOVE62 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE61 ? &SlotPlayer::AdvanceGroundMove
+    return use == HANDLER_ADVANCE_GROUND_MOVE62           ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE61         ? &SlotPlayer::AdvanceGroundMove
            : use == HANDLER_ADVANCE_GUIDED_THEN_PREV_FUNC ? &SlotPlayer::AdvanceGuidedThenPrevFunc
-           : use == HANDLER_ADVANCE_GROUND_MOVE60 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_SWIM18 ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_GROUND_MOVE59 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_SWIM17 ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_GROUND_MOVE58 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_SWIM16 ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_GROUND_MOVE57 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_SQUAT13 ? &SlotPlayer::AdvanceSquat
-           : use == HANDLER_ADVANCE_FALL34 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_SWIM15 ? &SlotPlayer::AdvanceSwim
-           : use == HANDLER_ADVANCE_FALL33 ? &SlotPlayer::AdvanceFall
-           : use == HANDLER_ADVANCE_GROUND_MOVE56 ? &SlotPlayer::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_SLIP12 ? &SlotPlayer::AdvanceSlip
-           : &SlotPlayer::AdvanceSwim;
+           : use == HANDLER_ADVANCE_GROUND_MOVE60         ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_SWIM18                ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_GROUND_MOVE59         ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_SWIM17                ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_GROUND_MOVE58         ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_SWIM16                ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_GROUND_MOVE57         ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_SQUAT13               ? &SlotPlayer::AdvanceSquat
+           : use == HANDLER_ADVANCE_FALL34                ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_SWIM15                ? &SlotPlayer::AdvanceSwim
+           : use == HANDLER_ADVANCE_FALL33                ? &SlotPlayer::AdvanceFall
+           : use == HANDLER_ADVANCE_GROUND_MOVE56         ? &SlotPlayer::AdvanceGroundMove
+           : use == HANDLER_ADVANCE_SLIP12                ? &SlotPlayer::AdvanceSlip
+                                                          : &SlotPlayer::AdvanceSwim;
 }
 const BurstCircle gTimerDigitBurstCircles4[4] = {
     {0x3d000, -0x28000, 0x14},
@@ -6201,8 +6199,7 @@ void SlotPlayer::RefreshMoveAnimation(s32 blendFlag, s32 chooseByKeysWhenStopped
                 StartSoundStacked(0x15c, &mPos);
             } else if ((mSurfaceFlags & 0x20) != 0) {
                 StartSoundStackedWithVolume(0x157, &mPos, soundVolume);
-            } else if ((mSurfaceFlags & 0x40) != 0 ||
-                       (mPrevContactFlags & SLOT_PLAYER_CONTACT_BEST_SINK_DRIFT) != 0) {
+            } else if ((mSurfaceFlags & 0x40) != 0 || (mPrevContactFlags & SLOT_PLAYER_CONTACT_BEST_SINK_DRIFT) != 0) {
                 StartSoundStackedWithVolume(0x156, &mPos, soundVolume);
             } else {
                 StartSoundStackedWithVolume(0x155, &mPos, soundVolume);
@@ -6671,8 +6668,7 @@ BOOL SlotPlayer::AdvanceHang(s32 funcArgument) {
             mUnk_780 &= ~8;
             break;
         default:
-            if ((mContactFlags & SLOT_PLAYER_CONTACT_NEGATIVE_Y_BLOCKED) == 0 &&
-                mPrevTopTileValue - 0x9406 <= 1) {
+            if ((mContactFlags & SLOT_PLAYER_CONTACT_NEGATIVE_Y_BLOCKED) == 0 && mPrevTopTileValue - 0x9406 <= 1) {
                 mRotation.mAngleY = ComputeFacingAngle(mFacing);
                 SetCurrentFunc(HandlerForGroup6(HANDLER_ADVANCE_FALL8), 0);
                 return TRUE;
@@ -7704,10 +7700,9 @@ BOOL SlotPlayer::AdvanceSpinJump(s32 spinJumpParams) {
                     }
                     break;
                 case SLOT_PLAYER_SPIN_JUMP_STEP_SPIN_TWO: {
-                    u32 isWaterContact =
-                        IsSameValue(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)
-                            ? (slotPlayer->mContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE)
-                            : (slotPlayer->mSurfaceFlags & SLOT_PLAYER_SURFACE_HEIGHT_UNDER);
+                    u32 isWaterContact = IsSameValue(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)
+                                             ? (slotPlayer->mContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE)
+                                             : (slotPlayer->mSurfaceFlags & SLOT_PLAYER_SURFACE_HEIGHT_UNDER);
                     if (isWaterContact != 0) {
                         slotPlayer->mUnk_780 &= ~PLAYER_FLAG_NO_SWIM_START;
                     } else {
@@ -8047,8 +8042,7 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 startsAtHalt) {
                                 mMoveSpeed = ComputeInputDirectionSpeed((u8) mMainTileContact.GetSlopeSide()) >> 1;
                                 if (IsPowerEqualForGroundPound(this, SLOT_PLAYER_STATE_POWER_BLUE_SHELL)) {
                                     mMoveSpeed = mMoveSpeed < 0 ? -0x2c00 : 0x2c00;
-                                    SetCurrentFunc(HandlerForGroup9(HANDLER_ADVANCE_BLUE_SHELL_SLIDE8),
-                                                   0);
+                                    SetCurrentFunc(HandlerForGroup9(HANDLER_ADVANCE_BLUE_SHELL_SLIDE8), 0);
                                 } else {
                                     SetCurrentFunc(HandlerForGroup9(HANDLER_ADVANCE_SLIP2), 0);
                                 }
@@ -8132,8 +8126,7 @@ BOOL SlotPlayer::StartSquatJumpOrSwim() {
 
 BOOL SlotPlayer::TryStartSlipOnSlideSlope() {
     if (mMoveSpeed > 0 || (mSurfaceFlags & SLOT_PLAYER_SURFACE_LEFT_BOUND) == 0) {
-        if (IsDownKeyDownWrapper() != 0 &&
-            (mContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0 &&
+        if (IsDownKeyDownWrapper() != 0 && (mContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0 &&
             mMainTileContact.IsOnSlideSlope() != 0) {
             SetCurrentFunc(HandlerForGroup15(HANDLER_ADVANCE_SLIP12), 0);
             return TRUE;
@@ -8226,8 +8219,7 @@ BOOL SlotPlayer::AdvanceSquat(s32 startVariant) {
                     if (TryStartSlipOnSlideSlope() != 0) {
                         return TRUE;
                     }
-                    if (mMoveSpeed != 0 &&
-                        (mContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0) {
+                    if (mMoveSpeed != 0 && (mContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0) {
                         if ((mContactFlags & SLOT_PLAYER_CONTACT_ICE) == 0) {
                             CreatePairEmittersBySpeedSign();
                         }
@@ -8655,7 +8647,8 @@ BOOL SlotPlayer::AdvanceKnockBack(s32 recordArgument) {
                 default:
                     if (slotPlayer->IsAnimationAtEnd() != 0) {
                         s32 funcArgument = 1;
-                        slotPlayer->SetCurrentFunc(HandlerForGroup15(HANDLER_ADVANCE_GROUND_MOVE61), (s32) &funcArgument);
+                        slotPlayer->SetCurrentFunc(HandlerForGroup15(HANDLER_ADVANCE_GROUND_MOVE61),
+                                                   (s32) &funcArgument);
                         return TRUE;
                     }
                     slotPlayer->AdvanceAnimation();
@@ -9291,16 +9284,13 @@ void StartReversalByKeyOrGroundMove(SlotPlayer *slotPlayer, s32 funcArgument) {
     if (slotPlayer->IsLeftKeyDown() != 0 && slotPlayer->mFacing != FACING_LEFT && slotPlayer->mMoveSpeed > 0) {
         slotPlayer->mFacing = FACING_LEFT;
         slotPlayer->mRotation.mAngleY = slotPlayer->ComputeFacingAngle(0);
-        slotPlayer->SetCurrentFunc(SlotPlayer::HandlerForGroup10(HANDLER_ADVANCE_FACING_REVERSAL4),
-                                   0);
+        slotPlayer->SetCurrentFunc(SlotPlayer::HandlerForGroup10(HANDLER_ADVANCE_FACING_REVERSAL4), 0);
     } else if (slotPlayer->IsRightKeyDown() != 0 && slotPlayer->mFacing != FACING_RIGHT && slotPlayer->mMoveSpeed < 0) {
         slotPlayer->mFacing = FACING_RIGHT;
         slotPlayer->mRotation.mAngleY = slotPlayer->ComputeFacingAngle(1);
-        slotPlayer->SetCurrentFunc(SlotPlayer::HandlerForGroup10(HANDLER_ADVANCE_FACING_REVERSAL5),
-                                   0);
+        slotPlayer->SetCurrentFunc(SlotPlayer::HandlerForGroup10(HANDLER_ADVANCE_FACING_REVERSAL5), 0);
     } else {
-        slotPlayer->SetCurrentFunc(SlotPlayer::HandlerForGroup10(HANDLER_ADVANCE_GROUND_MOVE32),
-                                   (s32) &funcArgument);
+        slotPlayer->SetCurrentFunc(SlotPlayer::HandlerForGroup10(HANDLER_ADVANCE_GROUND_MOVE32), (s32) &funcArgument);
     }
 }
 
@@ -9900,8 +9890,8 @@ BOOL SlotPlayer::AdvanceSwim(s32 funcArgument) {
                 } else {
                     mUnk_b52 = 0;
                 }
-                if ((mContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0 &&
-                    mVelocity.y >= 0 && mUnk_b52 != 0) {
+                if ((mContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0 && mVelocity.y >= 0 &&
+                    mUnk_b52 != 0) {
                     v1 = 1;
                 } else {
                     v1 = 0;
@@ -9909,8 +9899,7 @@ BOOL SlotPlayer::AdvanceSwim(s32 funcArgument) {
                 StartPaddleCarryAnimationOnce();
             } else {
                 mUnk_b52 = 0;
-                if ((mContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0 &&
-                    mVelocity.y >= 0) {
+                if ((mContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0 && mVelocity.y >= 0) {
                     v1 = 1;
                 } else {
                     v1 = 0;
@@ -14166,8 +14155,7 @@ BOOL SlotPlayer::TryForceJumpWithSpeed(s32 jumpSpeed) {
 
 BOOL TryEnterSpinJumpWithParams(SlotPlayer *object, SpinJumpStartParams *record) {
     object->UnlinkObjectIfLinked();
-    if (IsCurrentFuncEqualForDamageChecks(object,
-                                          SlotPlayer::HandlerForGroup12(HANDLER_ADVANCE_SPIN_JUMP6)) != 0) {
+    if (IsCurrentFuncEqualForDamageChecks(object, SlotPlayer::HandlerForGroup12(HANDLER_ADVANCE_SPIN_JUMP6)) != 0) {
         StartSpinJumpWithParams(object, record);
     } else {
         object->SetCurrentFunc(SlotPlayer::HandlerForGroup10(HANDLER_ADVANCE_SPIN_JUMP2), (s32) record);
@@ -14293,8 +14281,7 @@ BOOL SlotPlayer::TryStartDamageReaction(ColliderObject *other, s32 knockBackSpee
                         StartKnockBack(other, knockBackSpeedX, knockBackSpeedY);
                     } else {
                         mInvulnerableTimer = SLOT_PLAYER_POWER_LOSS_INVULNERABLE;
-                        if (IsCurrentFuncEqualForDamageChecks(this, HandlerForGroup12(HANDLER_ADVANCE_BURIED)) !=
-                            0) {
+                        if (IsCurrentFuncEqualForDamageChecks(this, HandlerForGroup12(HANDLER_ADVANCE_BURIED)) != 0) {
                             SetCurrentFunc(HandlerForGroup12(HANDLER_ADVANCE_BURIED_DAMAGE), 0);
                         }
                     }
@@ -14314,8 +14301,10 @@ BOOL SlotPlayer::TryTakeDamage(ColliderObject *other, s32 knockBackSpeedX, u32 k
     if (mPower != mRequestedPower || mPowerChangeState != 0) {
         return FALSE;
     }
-    if (IsCurrentFuncEqualForDamageChecks(this, HandlerForGroup12(HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION5)) != 0 ||
-        IsCurrentFuncEqualForDamageChecks(this, HandlerForGroup10(HANDLER_ADVANCE_ANIMATION_ZERO_AND_SKIP_MOVEMENT)) != 0) {
+    if (IsCurrentFuncEqualForDamageChecks(this, HandlerForGroup12(HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION5)) !=
+            0 ||
+        IsCurrentFuncEqualForDamageChecks(this, HandlerForGroup10(HANDLER_ADVANCE_ANIMATION_ZERO_AND_SKIP_MOVEMENT)) !=
+            0) {
         return FALSE;
     }
     if (IsAnyInvulnerableTimerRunning() == 0 && (mUnk_780 & 0x80000000) == 0 &&
@@ -14393,7 +14382,8 @@ s32 StartKnockBackLightGrounded(SlotPlayer *object, s32 argument) {
 
 BOOL SlotPlayer::IsFreeOfPinnedStates() {
     if (IsCurrentFuncEqualForDamageChecks(this, HandlerForGroup12(HANDLER_ADVANCE_NET_OR_PEA_PLANT_MOVE3)) == 0 &&
-        IsCurrentFuncEqualForDamageChecks(this, HandlerForGroup12(HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION6)) == 0 &&
+        IsCurrentFuncEqualForDamageChecks(this, HandlerForGroup12(HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION6)) ==
+            0 &&
         IsCurrentFuncEqualForDamageChecks(this, HandlerForGroup10(HANDLER_ADVANCE_NET_ATTACK)) == 0) {
         if (IsSameValueForDamageChecks(mIsContactRefreshEnabled, 1) != 0) {
             return TRUE;
@@ -14508,8 +14498,7 @@ void SlotPlayer::RefreshSurfaceFlags() {
     s32 undersideThirdPosY = posY + mUndersideBoundsThird;
     if (centerPosY <= mSurfacePosY) {
         mContactFlags |= SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE;
-        if ((mPrevContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0 &&
-            mVelocity.y < -0x3000) {
+        if ((mPrevContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0 && mVelocity.y < -0x3000) {
             AcceptVelocityYUnlessGuided(-0x1000);
         }
     }
@@ -14819,8 +14808,7 @@ void SlotPlayer::RefreshContactFlags(BOOL checkCrushAndDepth) {
         if (secondSideTileType == 0x7000) {
             slotPlayer->mContactFlags |= 0x20000000;
         }
-        if ((slotPlayer->mContactFlags & SLOT_PLAYER_CONTACT_POSITIVE_Y_BLOCKED) != 0 &&
-            slotPlayer->mVelocity.y > 0) {
+        if ((slotPlayer->mContactFlags & SLOT_PLAYER_CONTACT_POSITIVE_Y_BLOCKED) != 0 && slotPlayer->mVelocity.y > 0) {
             slotPlayer->AcceptVelocityYUnlessGuided(0);
             slotPlayer->mNoGravityTimer = 0;
         }
@@ -14924,16 +14912,14 @@ void SlotPlayer::RefreshContactFlags(BOOL checkCrushAndDepth) {
     }
     if ((slotPlayer->mContactFlags & SLOT_PLAYER_CONTACT_NEGATIVE_Y_BLOCKED) != 0) {
         gNegativeYBlockedLatch[ownerSlot] = 1;
-        if (slotPlayer->mSlopeClass != 0 ||
-            (slotPlayer->mContactFlags & SLOT_PLAYER_CONTACT_X_BLOCKED_MASK) != 0 ||
+        if (slotPlayer->mSlopeClass != 0 || (slotPlayer->mContactFlags & SLOT_PLAYER_CONTACT_X_BLOCKED_MASK) != 0 ||
             IsCurrentFuncEqualForContactFlags(slotPlayer, HandlerForGroup10(HANDLER_ADVANCE_SQUAT7))) {
             slotPlayer->mGroundContactTimer = 0;
         } else {
             slotPlayer->mGroundContactTimer = SLOT_PLAYER_GROUND_CONTACT_FRAMES;
         }
     } else {
-        if ((slotPlayer->mContactFlags & SLOT_PLAYER_CONTACT_X_BLOCKED_MASK) != 0 ||
-            slotPlayer->mVelocity.y > 0) {
+        if ((slotPlayer->mContactFlags & SLOT_PLAYER_CONTACT_X_BLOCKED_MASK) != 0 || slotPlayer->mVelocity.y > 0) {
             slotPlayer->mGroundContactTimer = 0;
         }
         if (DecrementWordUnlessZero(&slotPlayer->mGroundContactTimer) != 0) {
@@ -15572,8 +15558,7 @@ BOOL SlotPlayer::TryApplyBlueShellSlideSpeed(s32 moveSpeed, s32 enableKindTwoBra
     switch (GetBlueShellSlideKind(this)) {
         case 1:
             mMoveSpeed = moveSpeed;
-            if (IsCurrentFuncEqualForTryStart(this, HandlerForGroup14(HANDLER_ADVANCE_BLUE_SHELL_SLIDE17)) !=
-                0) {
+            if (IsCurrentFuncEqualForTryStart(this, HandlerForGroup14(HANDLER_ADVANCE_BLUE_SHELL_SLIDE17)) != 0) {
                 mTargetSpeed = mMoveSpeed < 0 ? -0x2c00 : 0x2c00;
             } else {
                 SetCurrentFunc(HandlerForGroup14(HANDLER_ADVANCE_BLUE_SHELL_SLIDE16), 0);
@@ -15584,8 +15569,7 @@ BOOL SlotPlayer::TryApplyBlueShellSlideSpeed(s32 moveSpeed, s32 enableKindTwoBra
                 RemoveCoinsCreateSecondPickupCoin(0, 0);
                 mTargetSpeed = 0;
                 mMoveSpeed = mMoveSpeed >> 1;
-                if (IsCurrentFuncEqualForTryStart(
-                        this, HandlerForGroup10(HANDLER_ADVANCE_BLUE_SHELL_SLIDE10)) == 0) {
+                if (IsCurrentFuncEqualForTryStart(this, HandlerForGroup10(HANDLER_ADVANCE_BLUE_SHELL_SLIDE10)) == 0) {
                     SetCurrentFunc(HandlerForGroup12(HANDLER_ADVANCE_BLUE_SHELL_SLIDE12), 0);
                 }
                 return TRUE;
@@ -15693,9 +15677,8 @@ BOOL SlotPlayer::IsDirectionIntoWallContact() {
 BOOL SlotPlayer::TryStartHandlerAfterWallContact() {
     if (IsSameValueForTryStart(mPower, SLOT_PLAYER_STATE_POWER_GIANT) == 0 && IsSameValueForTryStart(mKind, 3) == 0 &&
         (mContactFlags & SLOT_PLAYER_CONTACT_NEGATIVE_Y_BLOCKED) != 0 &&
-        (mContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0 &&
-        HasLinkedObjectForTryStart(this) == 0 && (mUnk_780 & 8) == 0 &&
-        IsCurrentFuncEqualForTryStart(this, HandlerForGroup15(HANDLER_ADVANCE_SQUAT13)) == 0 &&
+        (mContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0 && HasLinkedObjectForTryStart(this) == 0 &&
+        (mUnk_780 & 8) == 0 && IsCurrentFuncEqualForTryStart(this, HandlerForGroup15(HANDLER_ADVANCE_SQUAT13)) == 0 &&
         IsDirectionIntoWallContact() != 0) {
         mWallContactFrames = mWallContactFrames + 1;
         if (mWallContactFrames < SLOT_PLAYER_WALL_CONTACT_PUSH_FRAMES) {
@@ -15725,8 +15708,7 @@ BOOL SlotPlayer::TryStartWallSlideOrJump() {
                     SetCurrentFunc(HandlerForGroup14(HANDLER_ADVANCE_WALL_SLIDE), 0);
                     return TRUE;
                 }
-                if ((mPrevContactFlags & SLOT_PLAYER_CONTACT_NEGATIVE_Y_BLOCKED) == 0 &&
-                    IsJumpKeyPressed() != 0) {
+                if ((mPrevContactFlags & SLOT_PLAYER_CONTACT_NEGATIVE_Y_BLOCKED) == 0 && IsJumpKeyPressed() != 0) {
                     SetCurrentFunc(HandlerForGroup10(HANDLER_ADVANCE_WALL_JUMP2), 0);
                     return TRUE;
                 }
@@ -15753,8 +15735,8 @@ BOOL SlotPlayer::TryStartNetPeaPlantTreeClimbOrJump() {
         return FALSE;
     }
     if ((mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
-        if (IsCurrentFuncEqualForTryStart(
-                this, HandlerForGroup1(HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION)) == 0) {
+        if (IsCurrentFuncEqualForTryStart(this, HandlerForGroup1(HANDLER_ADVANCE_NET_OR_PEA_PLANT_WAIT_ANIMATION)) ==
+            0) {
             if (TryStartJump() != 0) {
                 mRotation.mAngleY = ComputeFacingAngle(mFacing);
             }
@@ -15763,8 +15745,7 @@ BOOL SlotPlayer::TryStartNetPeaPlantTreeClimbOrJump() {
     }
     if (HasLinkedObjectForTryStart(this) == 0 && (mUnk_780 & 2) != 0 && mVelocity.y <= 0 && IsUpKeyDown() != 0 &&
         (mContactFlags & 0xc0) != 0 &&
-        (mMainTileContact.mBodyOnNet == 0 ? (mSurfaceFlags & SLOT_PLAYER_SURFACE_BODY_TILE_MASK) : 1) !=
-            0) {
+        (mMainTileContact.mBodyOnNet == 0 ? (mSurfaceFlags & SLOT_PLAYER_SURFACE_BODY_TILE_MASK) : 1) != 0) {
         SetCurrentFunc(HandlerForGroup14(HANDLER_ADVANCE_NET_OR_PEA_PLANT_MOVE5), 0);
         return TRUE;
     }
@@ -15831,8 +15812,7 @@ BOOL SlotPlayer::TryStartJumpOrSwimStroke() {
 
 BOOL SlotPlayer::TryStartSquatSlipOrBlueShellSlide(s32 funcArgument) {
     if (IsCurrentFuncEqualForTryStart(this, HandlerForGroup1(HANDLER_ADVANCE_SQUAT)) == 0) {
-        if ((mContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0 &&
-            mMainTileContact.IsOnSlideSlope() != 0) {
+        if ((mContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0 && mMainTileContact.IsOnSlideSlope() != 0) {
             if (IsCurrentFuncEqualForTryStart(this, HandlerForGroup15(HANDLER_ADVANCE_GROUND_MOVE62)) != 0) {
                 if (IsDownKeyDownWrapper() != 0) {
                     switch (mPower) {
@@ -15848,8 +15828,7 @@ BOOL SlotPlayer::TryStartSquatSlipOrBlueShellSlide(s32 funcArgument) {
                             break;
                         default:
                             if (mMoveSpeed <= 0 && (mSurfaceFlags & SLOT_PLAYER_SURFACE_LEFT_BOUND) != 0) {
-                                SetCurrentFunc(HandlerForGroup12(HANDLER_ADVANCE_SQUAT8),
-                                               funcArgument);
+                                SetCurrentFunc(HandlerForGroup12(HANDLER_ADVANCE_SQUAT8), funcArgument);
                             } else {
                                 SetCurrentFunc(HandlerForGroup12(HANDLER_ADVANCE_SLIP6), 0);
                             }
@@ -15862,8 +15841,7 @@ BOOL SlotPlayer::TryStartSquatSlipOrBlueShellSlide(s32 funcArgument) {
                         switch (mPower) {
                             case SLOT_PLAYER_STATE_POWER_BLUE_SHELL:
                                 UnlinkObjectIfLinked();
-                                SetCurrentFunc(HandlerForGroup13(HANDLER_ADVANCE_BLUE_SHELL_SLIDE14),
-                                               0);
+                                SetCurrentFunc(HandlerForGroup13(HANDLER_ADVANCE_BLUE_SHELL_SLIDE14), 0);
                                 mEndCheckDelayTimer = SLOT_PLAYER_END_CHECK_DELAY_FRAMES;
                                 return TRUE;
                             case SLOT_PLAYER_STATE_POWER_GIANT:
@@ -15874,10 +15852,8 @@ BOOL SlotPlayer::TryStartSquatSlipOrBlueShellSlide(s32 funcArgument) {
                                 }
                                 break;
                             default:
-                                if (moveSpeed <= 0 &&
-                                    (mSurfaceFlags & SLOT_PLAYER_SURFACE_LEFT_BOUND) != 0) {
-                                    SetCurrentFunc(HandlerForGroup12(HANDLER_ADVANCE_SQUAT11),
-                                                   funcArgument);
+                                if (moveSpeed <= 0 && (mSurfaceFlags & SLOT_PLAYER_SURFACE_LEFT_BOUND) != 0) {
+                                    SetCurrentFunc(HandlerForGroup12(HANDLER_ADVANCE_SQUAT11), funcArgument);
                                 } else {
                                     SetCurrentFunc(HandlerForGroup12(HANDLER_ADVANCE_SLIP7), 0);
                                     mEndCheckDelayTimer = SLOT_PLAYER_END_CHECK_DELAY_FRAMES;
@@ -15968,8 +15944,7 @@ BOOL SlotPlayer::TryStartTransitionFromGround() {
 BOOL SlotPlayer::TryStartSlip() {
     if (mMoveSpeed > 0 || (mSurfaceFlags & SLOT_PLAYER_SURFACE_LEFT_BOUND) == 0) {
         u32 contactFlags = mContactFlags;
-        if ((contactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0 &&
-            (contactFlags & 0x100000) != 0) {
+        if ((contactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0 && (contactFlags & 0x100000) != 0) {
             SetCurrentFunc(HandlerForGroup14(HANDLER_ADVANCE_SLIP11), 0);
             return TRUE;
         }
@@ -17652,4 +17627,3 @@ SpinJumpStartParams::SpinJumpStartParams(s32 jumpSpeed, s16 spinAnglePerCall, u8
 }
 
 SpinJumpStartParams::~SpinJumpStartParams() {}
-

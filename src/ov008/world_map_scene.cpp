@@ -123,11 +123,11 @@ WorldMapNodePosition gWorld1KinokoPositions[8] = {{0, -0x160000, 0, -0x21000},  
                                                   {0x12, -0xa0000, 0, 0x23000}, {-1}};
 u8 gMenuSubState __attribute__((aligned(4)));
 WorldMapNodeExit gWorld5Node17Exits[4] = {{0x10, 0x11, 0x43}, {0x12, 0x12, 0x2}, {0x15, 0x16, 0x1}, {0xff}};
-inline const WorldMapSceneFn & WorldMapScene::HandlerForGroup1(s32 use) {
-    return use == HANDLER_DRAW_ENTRIES ? &WorldMapScene::DrawEntries
+inline const WorldMapSceneFn &WorldMapScene::HandlerForGroup1(s32 use) {
+    return use == HANDLER_DRAW_ENTRIES                        ? &WorldMapScene::DrawEntries
            : use == HANDLER_ADVANCE_BY_SELECTION_SCREEN_STATE ? &WorldMapScene::AdvanceBySelectionScreenState
-           : use == HANDLER_ADVANCE_MENU_STATE ? &WorldMapScene::AdvanceMenuState
-           : &WorldMapScene::DrawSelectionRowsWrapper;
+           : use == HANDLER_ADVANCE_MENU_STATE                ? &WorldMapScene::AdvanceMenuState
+                                                              : &WorldMapScene::DrawSelectionRowsWrapper;
 }
 WorldMapNodeExit gWorld4Node18Exits[2] = {{0xa, 0x13, 0x40}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit gWorld5Node19Exits[3] = {{0x10, 0x14, 0x40}, {0x17, 0x1a, 0x10}, {0xff}};
@@ -390,11 +390,11 @@ WorldMapNode gWorld1Nodes[19] = {
     {gWorld1Node16Exits, 0xb9, 0x0, 0x14, 0x100}, {gWorld1Node17Exits, 0xb3, 0x0, 0x17, 0x8},
     {gWorld1Node18Exits, 0xb1, 0x0, 0x11, 0x8}};
 WorldMapNodeExit gWorld2Node18Exits[2] = {{0x8, 0x12, 0x40}, {0xff, 0x0, 0x0}};
-inline const WorldMapSceneFn & WorldMapScene::HandlerForGroup2(s32 use) {
-    return use == HANDLER_DRAW_ENTRIES2 ? &WorldMapScene::DrawEntries
-           : use == HANDLER_ADVANCE_MAP_STATE ? &WorldMapScene::AdvanceMapState
+inline const WorldMapSceneFn &WorldMapScene::HandlerForGroup2(s32 use) {
+    return use == HANDLER_DRAW_ENTRIES2                  ? &WorldMapScene::DrawEntries
+           : use == HANDLER_ADVANCE_MAP_STATE            ? &WorldMapScene::AdvanceMapState
            : use == HANDLER_DRAW_SELECTION_ROWS_WRAPPER2 ? &WorldMapScene::DrawSelectionRowsWrapper
-           : &WorldMapScene::AdvanceBySelectionScreenState;
+                                                         : &WorldMapScene::AdvanceBySelectionScreenState;
 }
 WorldMapNodeExit gWorld7Node4Exits[4] = {{0x3, 0x3, 0x43}, {0x5, 0x4, 0x1}, {0xd, 0xc, 0x2}, {0xff}};
 WorldMapNodePosition gWorld2BuildingPositions[3] = {{5, 0xa0000, 0, -0x22000}, {10, 0x220000, 0, -0x2d000}, {-1}};
@@ -464,9 +464,9 @@ u8 gWorld5ScriptPair0[16] = {0, 0, 1, 0x20, 2, 0, 3, 0, 4, 0, 0x1c, 4, 0xff};
 u8 gWorld1ScriptPair0[16] = {0, 0, 1, 0x20, 2, 0, 3, 0, 4, 0, 0x13, 4, 0xff};
 u8 *gWorld3ScriptPairs[3] = {gWorld3ScriptPair0, gWorld3ScriptPair1, gWorld3ScriptPair2};
 WorldMapNodeExit gWorld4Node3Exits[3] = {{0x2, 0x2, 0x43}, {0x4, 0x3, 0x1}, {0xff}};
-inline const WorldMapSceneFn & WorldMapScene::HandlerForGroup3(s32 use) {
+inline const WorldMapSceneFn &WorldMapScene::HandlerForGroup3(s32 use) {
     return use == HANDLER_DRAW_SELECTION_ROWS_WRAPPER3 ? &WorldMapScene::DrawSelectionRowsWrapper
-           : &WorldMapScene::NopStateHandler;
+                                                       : &WorldMapScene::NopStateHandler;
 }
 WorldMapNodeExit gWorld6Node15Exits[2] = {{0x4, 0xf, 0x40}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit gWorld3Node6Exits[1] = {{0xff, 0x0, 0x0}};
@@ -560,9 +560,9 @@ WorldMapNodeExit gWorld8Node2Exits[4] = {{0x1, 0x1, 0x43}, {0x3, 0x2, 0x1}, {0x1
 WorldMapNodeExit gWorld8Node4Exits[4] = {{0x3, 0x3, 0x43}, {0x5, 0x4, 0x1}, {0x11, 0x10, 0x2}, {0xff}};
 WorldMapNodeExit gWorld8Node5Exits[4] = {{0x4, 0x4, 0x43}, {0x6, 0x5, 0x1}, {0xd, 0xc}, {0xff}};
 WorldMapNodeExit gWorld8Node9Exits[3] = {{0x8, 0x8, 0x43}, {0xa, 0x9, 0x1}, {0xff}};
-inline const WorldMapSceneFn & WorldMapScene::HandlerForGroup4(s32 use) {
+inline const WorldMapSceneFn &WorldMapScene::HandlerForGroup4(s32 use) {
     return use == HANDLER_DRAW_SELECTION_ROWS_WRAPPER4 ? &WorldMapScene::DrawSelectionRowsWrapper
-           : &WorldMapScene::DrawSelectionRowsWrapper;
+                                                       : &WorldMapScene::DrawSelectionRowsWrapper;
 }
 WorldMapNodeExit gWorld5Node3Exits[4] = {{0x2, 0x2, 0x43}, {0x4, 0x3, 0x1}, {0xc, 0xb}, {0xff}};
 WorldMapNodeExit gWorld3Node12Exits[2] = {{0xb, 0xb, 0x40}, {0xff, 0x0, 0x0}};
@@ -739,11 +739,11 @@ WorldMapNodeExit gWorld3Node10Exits[2] = {{0x9, 0x9, 0x43}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit gWorld4Node16Exits[2] = {{0x8, 0x11, 0x43}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit gWorld1Node0Exits[2] = {{0x1, 0x0, 0x1}, {0xff, 0x0, 0x0}};
 u8 **gCurrentScriptPairs;
-inline const WorldMapSceneFn & WorldMapScene::HandlerForGroup5(s32 use) {
-    return use == HANDLER_DRAW_ENTRIES3 ? &WorldMapScene::DrawEntries
+inline const WorldMapSceneFn &WorldMapScene::HandlerForGroup5(s32 use) {
+    return use == HANDLER_DRAW_ENTRIES3                          ? &WorldMapScene::DrawEntries
            : use == HANDLER_UPLOAD_SHOW_BGS_START_SHRINK_WRAPPER ? &WorldMapScene::UploadShowBgsStartShrinkWrapper
-           : use == HANDLER_INIT_SELECTION_ROWS_WRAPPER ? &WorldMapScene::InitSelectionRowsWrapper
-           : &WorldMapScene::AdvanceRowOffsetsOrScrollShrink;
+           : use == HANDLER_INIT_SELECTION_ROWS_WRAPPER          ? &WorldMapScene::InitSelectionRowsWrapper
+                                                                 : &WorldMapScene::AdvanceRowOffsetsOrScrollShrink;
 }
 const u32 gProgressFlagMasks[9] = {0x800000,   0x1000000,  0x2000000,  0x4000000, 0x8000000,
                                    0x10000000, 0x20000000, 0x40000000, 0x80000000};
@@ -928,11 +928,11 @@ u8 gWorld7RoamingEntries[2][2] = {{0x3, 0x1}, {0x7, 0x0}};
 WorldMapNodeExit gWorld7Node10Exits[2] = {{0x9, 0x9, 0x43}, {0xff, 0x0, 0x0}};
 const s16 gEntryOffsetYByFrame[22] = {0,  -1, -2, -2, -3, -3, -4, -4, -5, -5, -6,
                                       -6, -5, -5, -4, -4, -3, -3, -2, -2, -1, -1};
-inline const WorldMapSceneFn & WorldMapScene::HandlerForGroup6(s32 use) {
-    return use == HANDLER_ADVANCE_INITIAL_STATE ? &WorldMapScene::AdvanceInitialState
+inline const WorldMapSceneFn &WorldMapScene::HandlerForGroup6(s32 use) {
+    return use == HANDLER_ADVANCE_INITIAL_STATE                ? &WorldMapScene::AdvanceInitialState
            : use == HANDLER_ADVANCE_BY_SELECTION_SCREEN_STATE4 ? &WorldMapScene::AdvanceBySelectionScreenState
            : use == HANDLER_ADVANCE_BY_SELECTION_SCREEN_STATE3 ? &WorldMapScene::AdvanceBySelectionScreenState
-           : &WorldMapScene::AdvanceSelectionInputWrapper;
+                                                               : &WorldMapScene::AdvanceSelectionInputWrapper;
 }
 WorldMapNodeExit gWorld3Node5Exits[3] = {{0x4, 0x4, 0x43}, {0x7, 0x5, 0x1}, {0xff}};
 WorldMapNodeExit gWorld7Node14Exits[3] = {{0x2, 0xd, 0x43}, {0x5, 0xe, 0x1}, {0xff}};
@@ -945,17 +945,18 @@ const u32 gFogTable[8] = {0xc080400,  0x1c181410, 0x2c282420, 0x3c383430,
 WorldMapNode *gCurrentNodes;
 WorldMapNodeExit gWorld4Node17Exits[2] = {{0x9, 0x12, 0x40}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit gWorld4Node9Exits[4] = {{0x8, 0x8, 0x43}, {0xa, 0x9, 0x1}, {0x11, 0x12, 0x2}, {0xff}};
-inline const WorldMapSceneFn & WorldMapScene::HandlerForGroup7(s32 use) {
-    return use == HANDLER_DRAW_SELECTION_ROWS_WRAPPER6 ? &WorldMapScene::DrawSelectionRowsWrapper
-           : use == HANDLER_ADVANCE_BY_SELECTION_SCREEN_STATE5 ? &WorldMapScene::AdvanceBySelectionScreenState
-           : use == HANDLER_DRAW_ENTRIES4 ? &WorldMapScene::DrawEntries
+inline const WorldMapSceneFn &WorldMapScene::HandlerForGroup7(s32 use) {
+    return use == HANDLER_DRAW_SELECTION_ROWS_WRAPPER6            ? &WorldMapScene::DrawSelectionRowsWrapper
+           : use == HANDLER_ADVANCE_BY_SELECTION_SCREEN_STATE5    ? &WorldMapScene::AdvanceBySelectionScreenState
+           : use == HANDLER_DRAW_ENTRIES4                         ? &WorldMapScene::DrawEntries
            : use == HANDLER_ADVANCE_ROW_OFFSETS_OR_SCROLL_SHRINK2 ? &WorldMapScene::AdvanceRowOffsetsOrScrollShrink
-           : &WorldMapScene::RecordTouchedEntry;
+                                                                  : &WorldMapScene::RecordTouchedEntry;
 }
-void (WorldMapScene::*gStateHandlerTable[])() = {
-    WorldMapScene::HandlerForGroup6(HANDLER_ADVANCE_INITIAL_STATE), WorldMapScene::HandlerForGroup2(HANDLER_ADVANCE_MAP_STATE),
-    WorldMapScene::HandlerForGroup1(HANDLER_ADVANCE_MENU_STATE), &WorldMapScene::AdvanceSaveChoiceState,
-    WorldMapScene::HandlerForGroup3(HANDLER_NOP_STATE_HANDLER)};
+void (WorldMapScene::*gStateHandlerTable[])() = {WorldMapScene::HandlerForGroup6(HANDLER_ADVANCE_INITIAL_STATE),
+                                                 WorldMapScene::HandlerForGroup2(HANDLER_ADVANCE_MAP_STATE),
+                                                 WorldMapScene::HandlerForGroup1(HANDLER_ADVANCE_MENU_STATE),
+                                                 &WorldMapScene::AdvanceSaveChoiceState,
+                                                 WorldMapScene::HandlerForGroup3(HANDLER_NOP_STATE_HANDLER)};
 WorldMapNodeExit gWorld8Node10Exits[3] = {{0x9, 0x9, 0x43}, {0xb, 0xa, 0x1}, {0xff}};
 WorldMapNodePosition gWorld4KinokoPositions[7] = {{0, -0x120000, 0, -0x1f000},
                                                   {12, -0xa0000, 0, -0x5f000},
@@ -2536,4 +2537,3 @@ u16 GetEntryBits(s32 worldIndex, s32 entryIndex, u32 mask) {
 u8 GetPathBits(s32 worldIndex, s32 pathIndex, u32 mask) {
     return mask & gWorldMapTables[worldIndex].mPaths[pathIndex].mBits;
 }
-

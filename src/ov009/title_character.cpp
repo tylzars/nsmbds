@@ -555,7 +555,8 @@ void TitleCharacter::MoveRightOnCreatorState() {
 }
 
 void TitleCharacter::StartBrakingAtRightPosition() {
-    mObjectId = KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, TitleCharacterEmitterHalfwords<int>::sValues, NULL);
+    mObjectId =
+        KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, TitleCharacterEmitterHalfwords<int>::sValues, NULL);
     if (mPos.x <= 0xa0000) {
         return;
     }
@@ -567,7 +568,8 @@ void TitleCharacter::StartBrakingAtRightPosition() {
 }
 
 void TitleCharacter::EmitAndStartAnimationWhenSlowRight() {
-    mObjectId = KeepOrAddEmitterEntry(mObjectId, 6, mPos, NULL, NULL, TitleCharacterEmitterHalfwords<int>::sValues, NULL);
+    mObjectId =
+        KeepOrAddEmitterEntry(mObjectId, 6, mPos, NULL, NULL, TitleCharacterEmitterHalfwords<int>::sValues, NULL);
     if (mVelocity.x <= -0x1000) {
         return;
     }
@@ -576,7 +578,8 @@ void TitleCharacter::EmitAndStartAnimationWhenSlowRight() {
 }
 
 void TitleCharacter::FaceLeftAfterAnimationEnd() {
-    mObjectId = KeepOrAddEmitterEntry(mObjectId, 6, mPos, NULL, NULL, TitleCharacterEmitterHalfwords<int>::sValues, NULL);
+    mObjectId =
+        KeepOrAddEmitterEntry(mObjectId, 6, mPos, NULL, NULL, TitleCharacterEmitterHalfwords<int>::sValues, NULL);
     if (mModel.mCharacterModel.IsAnimationAtEnd() == 0) {
         return;
     }
@@ -677,7 +680,8 @@ void TitleCharacter::StartMovingAfterFrames() {
 }
 
 void TitleCharacter::EmitUntilRightLimit() {
-    mObjectId = KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, TitleCharacterEmitterHalfwords<int>::sValues, NULL);
+    mObjectId =
+        KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, TitleCharacterEmitterHalfwords<int>::sValues, NULL);
     if (mPos.x <= 0x120000) {
         return;
     }
@@ -798,7 +802,8 @@ void TitleCharacter::MoveRightLuigiRunOnCreatorState() {
 }
 
 void TitleCharacter::StopAtRightLimitAndNotifyCreator() {
-    mObjectId = KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, TitleCharacterEmitterHalfwords<int>::sValues, NULL);
+    mObjectId =
+        KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, TitleCharacterEmitterHalfwords<int>::sValues, NULL);
     if (mPos.x <= 0x120000) {
         return;
     }

@@ -5,7 +5,6 @@
 
 class PlaneVector;
 
-
 struct OamSourceEntry {
     void DrawOnLowerWithMatrix(s32 column, s32 row, s32 *matrix);
     union {
@@ -103,4 +102,5 @@ BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 a
 BOOL AddSubOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 flags, u8 addend,
                               u8 listRecordIndex, u8 stopBits);
 BOOL AddSubOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, u32 flags, u8 addend,
-                               u8 listRecordIndex, PlaneVector *scaleRecord, u16 angle, RotationCenter *center, u8 stopBits);
+                               u8 listRecordIndex, PlaneVector *scaleRecord, u16 angle, RotationCenter *center,
+                               u8 stopBits);

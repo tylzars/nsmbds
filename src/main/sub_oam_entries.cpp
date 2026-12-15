@@ -11,7 +11,8 @@
 #include "main/plane_vector.h"
 
 BOOL AddSubOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, u32 flags, u8 addend,
-                               u8 listRecordIndex, PlaneVector *scaleRecord, u16 angle, RotationCenter *center, u8 stopBits) {
+                               u8 listRecordIndex, PlaneVector *scaleRecord, u16 angle, RotationCenter *center,
+                               u8 stopBits) {
     MtxFx22 scaleMatrix;
     s32 absElement0;
     u16 flipBitsShifted;

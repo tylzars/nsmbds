@@ -125,9 +125,10 @@ s32 RoundBanner::TryInitOnCreate() {
             gIsSeqResumeAllowed = 0;
         }
     }
-    static RoundBannerFn handlers[7] = {
-        &RoundBanner::InitStart,      InitSlideInOnCreate(),         &RoundBanner::InitDropIn,        InitScaleInOnCreate(),
-        &RoundBanner::InitRecordAndY, &RoundBanner::InitSlideInWithHold, &RoundBanner::InitDropInWithHold};
+    static RoundBannerFn handlers[7] = {&RoundBanner::InitStart,         InitSlideInOnCreate(),
+                                        &RoundBanner::InitDropIn,        InitScaleInOnCreate(),
+                                        &RoundBanner::InitRecordAndY,    &RoundBanner::InitSlideInWithHold,
+                                        &RoundBanner::InitDropInWithHold};
     (this->*handlers[mState])();
     return 1;
 }
@@ -142,9 +143,10 @@ s32 RoundBanner::Release() {
 void RoundBanner::NotifyEndRequested() {}
 
 s32 RoundBanner::DrawObject() {
-    static RoundBannerFn handlers[7] = {
-        &RoundBanner::NopDraw,       &RoundBanner::DrawAtPosition, &RoundBanner::DrawWithStretch, &RoundBanner::DrawAtScreenCenter,
-        &RoundBanner::DrawAtCenterX, &RoundBanner::DrawAtPosition, &RoundBanner::DrawWithStretch};
+    static RoundBannerFn handlers[7] = {&RoundBanner::NopDraw,         &RoundBanner::DrawAtPosition,
+                                        &RoundBanner::DrawWithStretch, &RoundBanner::DrawAtScreenCenter,
+                                        &RoundBanner::DrawAtCenterX,   &RoundBanner::DrawAtPosition,
+                                        &RoundBanner::DrawWithStretch};
     (this->*handlers[mState])();
     return 1;
 }

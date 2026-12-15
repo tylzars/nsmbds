@@ -98,11 +98,12 @@ MultiBallSceneFn gMultiDrifterStateAdvanceFuncs[3] = {&MultiBallScene::AdvanceTo
                                                       &MultiBallScene::AdvanceSlowAndVerticalSteps};
 const u8 gMultiDrifterSlowNextStep[4] = {1, 2, 0, 0};
 MultiBallSceneFn gMultiDrifterFastStepAdvanceFuncs[4] = {
-    MultiBallScene::HandlerFor(HANDLER_ADVANCE_FAST_PAUSE_THEN_RANDOM_STEP), MultiBallScene::HandlerFor(HANDLER_ADVANCE_FAST_RIGHT_THEN_BRAKE),
-    &MultiBallScene::AdvanceFastLeftThenBrake, &MultiBallScene::AdvanceFastBrake};
-inline const MultiBallSceneFn & MultiBallScene::HandlerFor(s32 use) {
+    MultiBallScene::HandlerFor(HANDLER_ADVANCE_FAST_PAUSE_THEN_RANDOM_STEP),
+    MultiBallScene::HandlerFor(HANDLER_ADVANCE_FAST_RIGHT_THEN_BRAKE), &MultiBallScene::AdvanceFastLeftThenBrake,
+    &MultiBallScene::AdvanceFastBrake};
+inline const MultiBallSceneFn &MultiBallScene::HandlerFor(s32 use) {
     return use == HANDLER_ADVANCE_FAST_PAUSE_THEN_RANDOM_STEP ? &MultiBallScene::AdvanceFastPauseThenRandomStep
-           : &MultiBallScene::AdvanceFastRightThenBrake;
+                                                              : &MultiBallScene::AdvanceFastRightThenBrake;
 }
 MultiBallSceneFn gMultiDrifterSlowStepAdvanceFuncs[4] = {
     &MultiBallScene::AdvanceSlowPauseThenRandomStep, &MultiBallScene::AdvanceSlowRightThenBrake,
@@ -112,7 +113,7 @@ MultiBallSceneFn gMultiDrifterVerticalAdvanceFuncs[3] = {&MultiBallScene::Advanc
                                                          &MultiBallScene::AdvanceVerticalToTarget,
                                                          &MultiBallScene::AdvanceVerticalRemainingThenLower};
 ModelFile gBallModelFile(FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD);
-inline const MultiBallSceneFn & MultiBallScene::AdvanceSlowLeftThenBrakeFunc() {
+inline const MultiBallSceneFn &MultiBallScene::AdvanceSlowLeftThenBrakeFunc() {
     return &MultiBallScene::AdvanceSlowLeftThenBrake;
 }
 const u8 gMultiDrifterFastNextStep[4] = {1, 2, 0, 0};

@@ -57,7 +57,8 @@ s16 gDossyAngleYByFacing[2] = {0x4000, -0x4000};
 AngleLineRecord gDossyAngleLineByFacing[2] = {{0, 0, 0x24800, 0x2c000, -0x10000, 0, 0},
                                               {0, 0, 0x24800, 0x10000, -0x2c000, 0, 0}};
 
-DossyFn gDossyStateAdvanceFuncs[4] = {&Dossy::AdvanceUntilFlagMaskSet, &Dossy::AdvanceRotateThenAddLines, &Dossy::AdvanceUntilRiderOn, &Dossy::AdvanceFollowPath};
+DossyFn gDossyStateAdvanceFuncs[4] = {&Dossy::AdvanceUntilFlagMaskSet, &Dossy::AdvanceRotateThenAddLines,
+                                      &Dossy::AdvanceUntilRiderOn, &Dossy::AdvanceFollowPath};
 
 ProcessKindRecord gDossyRecord = {{CreateDossy, 0x4f, 0x5e}, LoadDossyFiles};
 
@@ -196,8 +197,7 @@ BOOL Dossy::AdvanceNormalState() {
     mBobAngle = mBobAngle + 0x200;
     if ((mSwayAngle & 0x7fff) != 0 ||
         (mState == DOSSY_STATE_FOLLOW_PATH && (u16) (mPathFollower.mFlags & PATH_FOLLOWER_FLAG_DELAYING) == 0)) {
-        mRotation.mAngleY =
-            gDossyAngleYByFacing[mFacing] + MUL_FIXED12_ROUNDED(FX_SinIdx(mSwayAngle), 0x800);
+        mRotation.mAngleY = gDossyAngleYByFacing[mFacing] + MUL_FIXED12_ROUNDED(FX_SinIdx(mSwayAngle), 0x800);
         mSwayAngle = mSwayAngle + 0x200;
     }
     (this->*gDossyStateAdvanceFuncs[mState])();

@@ -9,8 +9,8 @@ struct ConvertedText {
     /* 15 */ u8 mPixelWidth;
 };
 
-// Code units of the text read by GetTextWidth and AppendLineGlyphs: a command (length in the low byte of the next unit),
-// a line end that AppendLineGlyphs steps past, and the text end.
+// Code units of the text read by GetTextWidth and AppendLineGlyphs: a command (length in the low byte of the next
+// unit), a line end that AppendLineGlyphs steps past, and the text end.
 #define TEXT_UNIT_COMMAND 0xfe
 
 #define TEXT_UNIT_LINE_END 0xfd

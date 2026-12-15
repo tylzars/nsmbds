@@ -57,16 +57,16 @@ enum {
 s32 gTextureCount = 0x69;
 inline EndKpjrBoolFn EndKpjr::HandlerForGroup1(s32 use) {
     return use == HANDLER_START_FIRST_ANIMATION_ONCE_AND_SET_FLAG ? &EndKpjr::StartFirstAnimationOnceAndSetFlag
-           : &EndKpjr::TryStartSecondAnimationAndSetFlag;
+                                                                  : &EndKpjr::TryStartSecondAnimationAndSetFlag;
 }
 inline EndKpjrVoidFn EndKpjr::HandlerForGroup2(s32 use) {
     return use == HANDLER_ADVANCE_MOVE_SOUND_AND_NEXT_STATE_WRAPPER ? &EndKpjr::AdvanceMoveSoundAndNextStateWrapper
-           : &EndKpjr::AdvanceAnimationAndSoundUntilEnd;
+                                                                    : &EndKpjr::AdvanceAnimationAndSoundUntilEnd;
 }
 Vector gInitialPos(0x3c000, -0xb0000, -0x64000);
 inline EndKpBoolFn EndKp::HandlerForGroup1(s32 use) {
     return use == HANDLER_START_SECOND_ANIMATION_BLEND ? &EndKp::StartSecondAnimationBlend
-           : &EndKp::StartSecondAnimation;
+                                                       : &EndKp::StartSecondAnimation;
 }
 const StaffrollTextureEntry gStaffrollTextureEntries[105] = {
     {0x436, "W1_01", 0, 0, 1},  {0x437, "W1_02", 0, 0, 2},  {0x438, "W1_03", 0, 0, 3},  {0x439, "W1_TW", 0, 0, 4},
@@ -263,7 +263,7 @@ void Staffroll::CopyNewEnpgIntoFileBuffer() {
 
 BOOL Staffroll::TryEnterState(s32 state) {
     static StaffrollBoolFn enterHandlers[3] = {HandlerFor(HANDLER_INIT_MODEL_TEXTURE), EnterTextureStateFunc(),
-                                    HandlerFor(HANDLER_NOP_TRY_ENTER_STATE2)};
+                                               HandlerFor(HANDLER_NOP_TRY_ENTER_STATE2)};
     if (state < 3) {
         if ((this->*enterHandlers[state])() != 0) {
             mState = state;
@@ -277,7 +277,7 @@ const u32 gPaletteOffsets[2] = {0, 0x200};
 s32 gTextureFrameCount = 1;
 void Staffroll::AdvanceState() {
     static StaffrollVoidFn stateHandlers[3] = {&Staffroll::AdvanceInitialState, &Staffroll::AdvanceTextureState,
-                                    &Staffroll::NopStateHandler};
+                                               &Staffroll::NopStateHandler};
     if (mState < 3) {
         (this->*stateHandlers[mState])();
     }
@@ -428,9 +428,9 @@ BOOL EndKp::NopRelease() {
 }
 
 BOOL EndKp::TryEnterState(s32 state) {
-    static EndKpBoolFn enterHandlers[4] = {
-        NopTryEnterStateFunc(), HandlerForGroup1(HANDLER_START_SECOND_ANIMATION),
-        StartFirstAnimationOnceFunc(), HandlerForGroup1(HANDLER_START_SECOND_ANIMATION_BLEND)};
+    static EndKpBoolFn enterHandlers[4] = {NopTryEnterStateFunc(), HandlerForGroup1(HANDLER_START_SECOND_ANIMATION),
+                                           StartFirstAnimationOnceFunc(),
+                                           HandlerForGroup1(HANDLER_START_SECOND_ANIMATION_BLEND)};
     if (state < 4) {
         if ((this->*enterHandlers[state])() != 0) {
             mState = state;
@@ -442,8 +442,7 @@ BOOL EndKp::TryEnterState(s32 state) {
 
 const u32 gTextureOffsets[2] = {0, 0x10000};
 inline EndKpVoidFn EndKp::HandlerForGroup2(s32 use) {
-    return use == HANDLER_ADVANCE_INITIAL_STATE ? &EndKp::AdvanceInitialState
-           : &EndKp::AdvanceAnimationUntilFlagSet;
+    return use == HANDLER_ADVANCE_INITIAL_STATE ? &EndKp::AdvanceInitialState : &EndKp::AdvanceAnimationUntilFlagSet;
 }
 inline EndKpjrVoidFn EndKpjr::AdvanceInitialState2Func() {
     return &EndKpjr::AdvanceInitialState;
@@ -452,8 +451,9 @@ inline EndKpBoolFn EndKp::NopTryEnterStateFunc() {
     return &EndKp::NopTryEnterState;
 }
 void EndKp::AdvanceState() {
-    static EndKpVoidFn stateHandlers[4] = {HandlerForGroup2(HANDLER_ADVANCE_INITIAL_STATE), AdvanceFollowPosUntilFlagClearFunc(),
-                                HandlerForGroup2(HANDLER_ADVANCE_ANIMATION_UNTIL_FLAG_SET), AdvanceFollowPosAndTransitionFunc()};
+    static EndKpVoidFn stateHandlers[4] = {
+        HandlerForGroup2(HANDLER_ADVANCE_INITIAL_STATE), AdvanceFollowPosUntilFlagClearFunc(),
+        HandlerForGroup2(HANDLER_ADVANCE_ANIMATION_UNTIL_FLAG_SET), AdvanceFollowPosAndTransitionFunc()};
     if (mState < 4) {
         (this->*stateHandlers[mState])();
     }
@@ -602,8 +602,8 @@ BOOL EndKpjr::NopRelease() {
 
 BOOL EndKpjr::TryEnterState(s32 state) {
     static EndKpjrBoolFn enterHandlers[4] = {&EndKpjr::NopTryEnterState, &EndKpjr::StartSecondAnimation,
-                                  HandlerForGroup1(HANDLER_START_FIRST_ANIMATION_ONCE_AND_SET_FLAG),
-                                  HandlerForGroup1(HANDLER_TRY_START_SECOND_ANIMATION_AND_SET_FLAG)};
+                                             HandlerForGroup1(HANDLER_START_FIRST_ANIMATION_ONCE_AND_SET_FLAG),
+                                             HandlerForGroup1(HANDLER_TRY_START_SECOND_ANIMATION_AND_SET_FLAG)};
     if (state < 4) {
         if ((this->*enterHandlers[state])() != 0) {
             mState = state;
@@ -615,8 +615,7 @@ BOOL EndKpjr::TryEnterState(s32 state) {
 
 Vector gEndKpjrPos;
 inline StaffrollBoolFn Staffroll::HandlerFor(s32 use) {
-    return use == HANDLER_NOP_TRY_ENTER_STATE2 ? &Staffroll::NopTryEnterState
-           : &Staffroll::InitModelTexture;
+    return use == HANDLER_NOP_TRY_ENTER_STATE2 ? &Staffroll::NopTryEnterState : &Staffroll::InitModelTexture;
 }
 u8 gUnreadFirstAnimationStarted __attribute__((aligned(4)));
 inline EndKpVoidFn EndKp::AdvanceFollowPosUntilFlagClearFunc() {
@@ -624,8 +623,8 @@ inline EndKpVoidFn EndKp::AdvanceFollowPosUntilFlagClearFunc() {
 }
 void EndKpjr::AdvanceState() {
     static EndKpjrVoidFn stateHandlers[4] = {AdvanceInitialState2Func(), AdvanceMoveSoundAndNextStateFunc(),
-                                  HandlerForGroup2(HANDLER_ADVANCE_ANIMATION_AND_SOUND_UNTIL_END),
-                                  HandlerForGroup2(HANDLER_ADVANCE_MOVE_SOUND_AND_NEXT_STATE_WRAPPER)};
+                                             HandlerForGroup2(HANDLER_ADVANCE_ANIMATION_AND_SOUND_UNTIL_END),
+                                             HandlerForGroup2(HANDLER_ADVANCE_MOVE_SOUND_AND_NEXT_STATE_WRAPPER)};
     if (mState < 4) {
         (this->*stateHandlers[mState])();
     }
@@ -701,4 +700,3 @@ void SetEndKpjrPos(Vector &position) {
 Vector *GetEndKpjrPos(void) {
     return &gEndKpjrPos;
 }
-

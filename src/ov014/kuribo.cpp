@@ -89,38 +89,44 @@ enum {
 
 inline KuriboFn Kuribo::HandlerFor(s32 use) {
     return use == HANDLER_MOVE_IN_FACING_FROM_FLIP_FACING_AND_ROTATE_BY_CHANCE ? &Kuribo::AdvanceMoveInFacing
-           : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_MOVE_IN_FACING_ON_TILE_CONTACT ? &Kuribo::AdvanceFlipFacingAndRotate
-           : use == HANDLER_HURT_CARRY_PLAYER_FROM_START_HURT_OR_DEFEAT ? &Kuribo::AdvanceHurtCarryPlayer
-           : use == HANDLER_HURT_THROW_PLAYER_AWAY_FROM_HURT_CARRY_PLAYER ? &Kuribo::AdvanceHurtThrowPlayerAway
-           : use == HANDLER_DEFEAT_RELEASE_PLAYER_FROM_DEFEAT_CARRY_PLAYER ? &Kuribo::AdvanceDefeatReleasePlayer
-           : use == HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT ? &Kuribo::AdvanceRecoil
-           : use == HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT_CHECK ? &Kuribo::AdvanceRecoil
-           : use == HANDLER_SPIN_THEN_DEFEAT_FROM_REACT_TO_PLAYER_ATTACK ? &Kuribo::AdvanceSpinThenDefeat
-           : use == HANDLER_MOVE_IN_FACING_FROM_FLIP_FACING_AND_ROTATE_BY_WALL ? &Kuribo::AdvanceMoveInFacing
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_MOVE_IN_FACING_ON_TILE_CONTACT
+               ? &Kuribo::AdvanceFlipFacingAndRotate
+           : use == HANDLER_HURT_CARRY_PLAYER_FROM_START_HURT_OR_DEFEAT         ? &Kuribo::AdvanceHurtCarryPlayer
+           : use == HANDLER_HURT_THROW_PLAYER_AWAY_FROM_HURT_CARRY_PLAYER       ? &Kuribo::AdvanceHurtThrowPlayerAway
+           : use == HANDLER_DEFEAT_RELEASE_PLAYER_FROM_DEFEAT_CARRY_PLAYER      ? &Kuribo::AdvanceDefeatReleasePlayer
+           : use == HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT            ? &Kuribo::AdvanceRecoil
+           : use == HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT_CHECK      ? &Kuribo::AdvanceRecoil
+           : use == HANDLER_SPIN_THEN_DEFEAT_FROM_REACT_TO_PLAYER_ATTACK        ? &Kuribo::AdvanceSpinThenDefeat
+           : use == HANDLER_MOVE_IN_FACING_FROM_FLIP_FACING_AND_ROTATE_BY_WALL  ? &Kuribo::AdvanceMoveInFacing
            : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_RESOLVE_BOUNDS_CONTACTS ? &Kuribo::AdvanceFlipFacingAndRotate
            : use == HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS ? &Kuribo::AdvanceHurtThrowPlayerAway
-           : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_MOVE_IN_FACING_CHECK ? &Kuribo::AdvanceFlipFacingAndRotate
-           : use == HANDLER_HURT_CARRY_PLAYER_FROM_RESOLVE_BOUNDS_CONTACTS_GROUND_POUND_DIVE ? &Kuribo::AdvanceHurtCarryPlayer
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_MOVE_IN_FACING_CHECK    ? &Kuribo::AdvanceFlipFacingAndRotate
+           : use == HANDLER_HURT_CARRY_PLAYER_FROM_RESOLVE_BOUNDS_CONTACTS_GROUND_POUND_DIVE
+               ? &Kuribo::AdvanceHurtCarryPlayer
            : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_MOVE_IN_FACING ? &Kuribo::AdvanceFlipFacingAndRotate
            : use == HANDLER_HURT_CARRY_PLAYER_FROM_RESOLVE_BOUNDS_CONTACTS_POWER_TINY ? &Kuribo::AdvanceHurtCarryPlayer
-           : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_HURT_THROW_PLAYER_AWAY_RESUME ? &Kuribo::AdvanceFlipFacingAndRotate
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_HURT_THROW_PLAYER_AWAY_RESUME
+               ? &Kuribo::AdvanceFlipFacingAndRotate
            : use == HANDLER_DEFEAT_CARRY_PLAYER_FROM_RESOLVE_BOUNDS_CONTACTS ? &Kuribo::AdvanceDefeatCarryPlayer
-           : use == HANDLER_DEFEAT_WITHOUT_PLAYER_FROM_START_HURT_OR_DEFEAT ? &Kuribo::AdvanceDefeatWithoutPlayer
-           : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_HURT_THROW_PLAYER_AWAY_ANIMATION_END ? &Kuribo::AdvanceFlipFacingAndRotate
+           : use == HANDLER_DEFEAT_WITHOUT_PLAYER_FROM_START_HURT_OR_DEFEAT  ? &Kuribo::AdvanceDefeatWithoutPlayer
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_HURT_THROW_PLAYER_AWAY_ANIMATION_END
+               ? &Kuribo::AdvanceFlipFacingAndRotate
            : use == HANDLER_DEFEAT_CARRY_PLAYER_FROM_START_HURT_OR_DEFEAT ? &Kuribo::AdvanceDefeatCarryPlayer
-           : use == HANDLER_RECOIL_FROM_START_SQUASH_AND_REPEL_PLAYER_UP ? &Kuribo::AdvanceRecoil
-           : use == HANDLER_MOVE_IN_FACING_FROM_GROW ? &Kuribo::AdvanceMoveInFacing
-           : use == HANDLER_MOVE_IN_FACING_FROM_CURRENT_FUNC_OR_DEFAULT ? &Kuribo::AdvanceMoveInFacing
-           : use == HANDLER_GROW_FROM_MOVE_TO_HOME ? &Kuribo::AdvanceGrow
-           : use == HANDLER_MOVE_TO_HOME_FROM_UNTIL_FLAG ? &Kuribo::AdvanceMoveToHome
-           : use == HANDLER_UNTIL_FLAG_FROM_TRY_INIT_ON_CREATE ? &Kuribo::AdvanceUntilFlag
-           : use == HANDLER_DEFEAT_FOG_FROM_DEFEAT_RELEASE_PLAYER ? &Kuribo::AdvanceDefeatFog
-           : use == HANDLER_DEFEAT_FOG_FROM_DEFEAT_WITHOUT_PLAYER ? &Kuribo::AdvanceDefeatFog
-           : use == HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS_POWER_TINY ? &Kuribo::AdvanceHurtThrowPlayerAway
+           : use == HANDLER_RECOIL_FROM_START_SQUASH_AND_REPEL_PLAYER_UP  ? &Kuribo::AdvanceRecoil
+           : use == HANDLER_MOVE_IN_FACING_FROM_GROW                      ? &Kuribo::AdvanceMoveInFacing
+           : use == HANDLER_MOVE_IN_FACING_FROM_CURRENT_FUNC_OR_DEFAULT   ? &Kuribo::AdvanceMoveInFacing
+           : use == HANDLER_GROW_FROM_MOVE_TO_HOME                        ? &Kuribo::AdvanceGrow
+           : use == HANDLER_MOVE_TO_HOME_FROM_UNTIL_FLAG                  ? &Kuribo::AdvanceMoveToHome
+           : use == HANDLER_UNTIL_FLAG_FROM_TRY_INIT_ON_CREATE            ? &Kuribo::AdvanceUntilFlag
+           : use == HANDLER_DEFEAT_FOG_FROM_DEFEAT_RELEASE_PLAYER         ? &Kuribo::AdvanceDefeatFog
+           : use == HANDLER_DEFEAT_FOG_FROM_DEFEAT_WITHOUT_PLAYER         ? &Kuribo::AdvanceDefeatFog
+           : use == HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS_POWER_TINY
+               ? &Kuribo::AdvanceHurtThrowPlayerAway
            : use == HANDLER_DEFEAT_FINISH_FROM_DEFEAT_FOG ? &Kuribo::AdvanceDefeatFinish
-           : use == HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS_GROUND_POUND_DIVE ? &Kuribo::AdvanceHurtThrowPlayerAway
+           : use == HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS_GROUND_POUND_DIVE
+               ? &Kuribo::AdvanceHurtThrowPlayerAway
            : use == HANDLER_DEFEAT_WITHOUT_PLAYER_FROM_SPIN_THEN_DEFEAT ? &Kuribo::AdvanceDefeatWithoutPlayer
-           : &Kuribo::AdvanceRecoil;
+                                                                        : &Kuribo::AdvanceRecoil;
 }
 
 static inline BOOL IsCurrentFuncEqualForBoundsContacts(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
@@ -376,9 +382,11 @@ void Kuribo::ResolveBoundsContacts() {
                 }
             }
         } else if ((groupOneRider->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-            KuriboFn groundPoundThrowFunc = HandlerFor(HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS_GROUND_POUND_DIVE);
+            KuriboFn groundPoundThrowFunc =
+                HandlerFor(HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS_GROUND_POUND_DIVE);
             if (!IsCurrentFuncEqualForBoundsContacts(&mCurrentFunc, &groundPoundThrowFunc)) {
-                KuriboFn groundPoundCarryFunc = HandlerFor(HANDLER_HURT_CARRY_PLAYER_FROM_RESOLVE_BOUNDS_CONTACTS_GROUND_POUND_DIVE);
+                KuriboFn groundPoundCarryFunc =
+                    HandlerFor(HANDLER_HURT_CARRY_PLAYER_FROM_RESOLVE_BOUNDS_CONTACTS_GROUND_POUND_DIVE);
                 if (!IsCurrentFuncEqualForBoundsContacts(&mCurrentFunc, &groundPoundCarryFunc)) {
                     Vector *pos = &groupOneRider->mPos;
                     riderPosition.x = pos->x;

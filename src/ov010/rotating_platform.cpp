@@ -192,7 +192,8 @@ BOOL RotatingPlatform::PlaceEachSlotObject() {
             }
             secondSlotObject->SetDrivenPosXAndAnglePerCall(
                 secondPlatformHorizontal +
-                    MUL_FIXED12_ROUNDED(secondHorizontalOffset, FX_SinCosTable_[(((u16) secondSineAngle >> 4) << 1) + 1]),
+                    MUL_FIXED12_ROUNDED(secondHorizontalOffset,
+                                        FX_SinCosTable_[(((u16) secondSineAngle >> 4) << 1) + 1]),
                 secondAnglePerCall + 0x600);
         }
     }

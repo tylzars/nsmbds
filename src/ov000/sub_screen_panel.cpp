@@ -74,8 +74,8 @@
 // Frames between two mosaic steps.
 #define SUB_SCREEN_PANEL_MOSAIC_STEP_FRAMES 1
 
-// Frames each tile frame of the ghost house course map shows, and the frames the palette cycle holds a step, the step at
-// index 14 and the wrap at index 28.
+// Frames each tile frame of the ghost house course map shows, and the frames the palette cycle holds a step, the step
+// at index 14 and the wrap at index 28.
 #define SUB_SCREEN_PANEL_TILE_FRAME_STEP_FRAMES 6
 #define SUB_SCREEN_PANEL_PALETTE_STEP_FRAMES 4
 #define SUB_SCREEN_PANEL_PALETTE_HALF_FRAMES 50
@@ -415,8 +415,8 @@ void SubScreenPanel::RefreshSlotPanel(s32 slot) {
 void SubScreenPanel::MoveButtonAfterTimer(s32 slot) {
     s16 *timerPtr;
 
-    if ((u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] &
-              SCREEN_TRANSITION_FLAGS_BUSY_OR_ENDED) == 0 &&
+    if ((u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] & SCREEN_TRANSITION_FLAGS_BUSY_OR_ENDED) ==
+            0 &&
         (u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot ^ 1] &
               SCREEN_TRANSITION_FLAGS_BUSY_OR_ENDED) == 0) {
         timerPtr = &mButtonTimer[slot];
@@ -1108,8 +1108,8 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
     }
     if (mIsContentShown[slot] != 0 && (s32) gBoxYOffsets[slot] > -192) {
         AddSubOamEntriesAtEntryPos(gBoxContentEntryIndices[contentIndex], gBoxContentEntries[contentIndex], 0,
-                                   entryAddend, 0, &gBoxScales[slot], gBoxAngles[slot], NULL,
-                                   0, screenX, screenY + gBoxYOffsets[slot]);
+                                   entryAddend, 0, &gBoxScales[slot], gBoxAngles[slot], NULL, 0, screenX,
+                                   screenY + gBoxYOffsets[slot]);
     }
     isLinkSession = IsLinkSessionActive();
     AddSubOamEntriesAtEntryPos(gBoxFrameEntryIndices[isLinkSession != 0], gBoxFrameEntries[isLinkSession != 0], 0, 0, 0,

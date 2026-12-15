@@ -860,8 +860,7 @@ void MultiCatcherScene::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddC
             }
             mShots[i].mPosX = startColumn << 12;
             mShots[i].mPosY = (startRow - 18) << 12;
-            mShots[i].mVelocityX =
-                (s32) (((s64) FX_CosIdx(mShots[i].mAimAngle) * 0x2000 + 0x800) >> 12);
+            mShots[i].mVelocityX = (s32) (((s64) FX_CosIdx(mShots[i].mAimAngle) * 0x2000 + 0x800) >> 12);
             mShots[i].mVelocityY = (s32) (((s64) FX_SinIdx(mShots[i].mAimAngle) * 0x2000 + 0x800) >> 12);
             mShots[i].mAcceleration = 0;
             StartSound2(NCS_SE_MGM_BALL_COUNT);
@@ -1412,7 +1411,8 @@ void MultiCatcherScene::AdvanceTwoAngleOrbit(s32 catcherIndex) {
         0x80000;
     s32 verticalTableIndex = (mCatchers[catcherIndex].mVerticalOrbitAngle >> 4) * 2;
     mCatchers[catcherIndex].mPosY =
-        MUL_FIXED12_ROUNDED(FX_SinCosTable_[verticalTableIndex], mCatchers[catcherIndex].mVerticalOrbitRadius) - 0x80000;
+        MUL_FIXED12_ROUNDED(FX_SinCosTable_[verticalTableIndex], mCatchers[catcherIndex].mVerticalOrbitRadius) -
+        0x80000;
     mCatchers[catcherIndex].mHorizontalOrbitAngle += mCatchers[catcherIndex].mVelocityX;
     mCatchers[catcherIndex].mHorizontalOrbitAngle &= 0xffff;
     mCatchers[catcherIndex].mVerticalOrbitAngle += mCatchers[catcherIndex].mVelocityY;
@@ -2075,4 +2075,3 @@ void MultiCatcherScene::DrawIntroNumber() {
     }
     DrawFourDigitNumberWithMatrix(128, 96, mIntroNumber, 1, 0, 2048, 0, 0);
 }
-

@@ -24,8 +24,13 @@ FlagToggleBlockFn gFlagToggleBlockBumpDownFuncEntry = &FlagToggleBlock::AdvanceB
 
 ProcessKindRecord gFlagToggleBlockRecord = {{CreateFlagToggleBlock, 0x56, 0x6d}, 0};
 
-BoundsRecord gFlagToggleBlockBoundsRecord = {
-    -0x9000, 0x10000, 0x8000, 0, BumpingBlock::RecordContactSlotAndStrikeObject, (BoundsContactFn) BumpingBlock::RecordStrikerSlotAndStartBump, 0};
+BoundsRecord gFlagToggleBlockBoundsRecord = {-0x9000,
+                                             0x10000,
+                                             0x8000,
+                                             0,
+                                             BumpingBlock::RecordContactSlotAndStrikeObject,
+                                             (BoundsContactFn) BumpingBlock::RecordStrikerSlotAndStartBump,
+                                             0};
 
 const u8 gFlagToggleBlockImageIndices[4] = {7, 6, 0, 0};
 

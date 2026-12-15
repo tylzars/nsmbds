@@ -33,9 +33,14 @@ OamSourceEntry gBoardFixedPosEntryListFirstInRow3[1] = {{0x81ed00e0, 0xffff508c}
 OamSourceEntry gBoardFixedPosEntryListFirstInRow0[2] = {{0x81e500e0, 0x5090}, {0x400580e0, 0xffff5094}};
 OamSourceEntry gBoardFixedPosEntryListFirstInRow1[2] = {{0x81e500e0, 0x5095}, {0x400580e0, 0xffff5099}};
 FrameSequenceRow gBoardFixedPosSequenceRows[21] = {
-    gBoardFixedPosEntryListFirstInRow0, 5, 0, gBoardFixedPosEntryListFirstInRow1, 4, 0, gBoardFixedPosEntryListFirstInRow0, 2, 0, gBoardFixedPosEntryListFirstInRow3, 4, 0,
-    gBoardFixedPosEntryListFirstInRow1, 4, 0, gBoardFixedPosEntryListFirstInRow0, 3, 0, gBoardFixedPosEntryListFirstInRow1, 4, 0, gBoardFixedPosEntryListFirstInRow0, 2, 0,
-    gBoardFixedPosEntryListFirstInRow8, 3, 0, gBoardFixedPosEntryListFirstInRow1, 4, 0, gBoardFixedPosEntryListFirstInRow0, 5, 0, gBoardFixedPosEntryListFirstInRow3, 3, 0,
-    gBoardFixedPosEntryListFirstInRow1, 2, 0, gBoardFixedPosEntryListFirstInRow3, 4, 0, gBoardFixedPosEntryListFirstInRow8, 4, 0, gBoardFixedPosEntryListFirstInRow15, 4, 0,
-    gBoardFixedPosEntryListFirstInRow8, 4, 0, gBoardFixedPosEntryListFirstInRow15, 4, 0, gBoardFixedPosEntryListFirstInRow3, 4, 0, gBoardFixedPosEntryListFirstInRow8, 4, 0,
+    gBoardFixedPosEntryListFirstInRow0,  5, 0, gBoardFixedPosEntryListFirstInRow1,  4, 0,
+    gBoardFixedPosEntryListFirstInRow0,  2, 0, gBoardFixedPosEntryListFirstInRow3,  4, 0,
+    gBoardFixedPosEntryListFirstInRow1,  4, 0, gBoardFixedPosEntryListFirstInRow0,  3, 0,
+    gBoardFixedPosEntryListFirstInRow1,  4, 0, gBoardFixedPosEntryListFirstInRow0,  2, 0,
+    gBoardFixedPosEntryListFirstInRow8,  3, 0, gBoardFixedPosEntryListFirstInRow1,  4, 0,
+    gBoardFixedPosEntryListFirstInRow0,  5, 0, gBoardFixedPosEntryListFirstInRow3,  3, 0,
+    gBoardFixedPosEntryListFirstInRow1,  2, 0, gBoardFixedPosEntryListFirstInRow3,  4, 0,
+    gBoardFixedPosEntryListFirstInRow8,  4, 0, gBoardFixedPosEntryListFirstInRow15, 4, 0,
+    gBoardFixedPosEntryListFirstInRow8,  4, 0, gBoardFixedPosEntryListFirstInRow15, 4, 0,
+    gBoardFixedPosEntryListFirstInRow3,  4, 0, gBoardFixedPosEntryListFirstInRow8,  4, 0,
     gBoardFixedPosEntryListFirstInRow15, 4, 0};

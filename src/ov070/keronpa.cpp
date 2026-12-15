@@ -191,7 +191,8 @@ BOOL Keronpa::AdvanceShootSegment(s32 funcArgument) {
             s32 tableIndex = mAimAngle >> 4;
             Vector shotPos(mPos.x + (FX_SinCosTable_[tableIndex * 2 + 1] << 2),
                            mPos.y + (FX_SinCosTable_[tableIndex * 2] << 2), mPos.z + 0x20000);
-            KeronpaBody *shotObject = (KeronpaBody *) CreateWithStartValues(PROCESS_KIND_KERONPA_BODY, 0, &shotPos, NULL, NULL, NULL);
+            KeronpaBody *shotObject =
+                (KeronpaBody *) CreateWithStartValues(PROCESS_KIND_KERONPA_BODY, 0, &shotPos, NULL, NULL, NULL);
             if (shotObject != NULL) {
                 StartSoundId(SE_EMY_BUBBLE, &mPos);
                 shotObject->SetVelocityFactorsFromAngle(mAimAngle);
@@ -349,8 +350,8 @@ s32 Keronpa::DrawObject() {
         s32 framesUntilShot = mTimer - 1;
         s32 growScale = 0x1000;
         growScale -= (framesUntilShot << 7);
-        Vector shotPos(mPos.x + (FX_SinCosTable_[tableIndex * 2 + 1] << 2), mPos.y + (FX_SinCosTable_[tableIndex * 2] << 2),
-                       mPos.z + 0x1f000);
+        Vector shotPos(mPos.x + (FX_SinCosTable_[tableIndex * 2 + 1] << 2),
+                       mPos.y + (FX_SinCosTable_[tableIndex * 2] << 2), mPos.z + 0x1f000);
         Vector growScaleVector(growScale, growScale, growScale);
         WriteTranslationMatrix(&gScratchMatrix, shotPos.x, shotPos.y, shotPos.z);
         mKeronpaBodyNsbmd.mDrawMatrix = gScratchMatrix;

@@ -110,8 +110,8 @@ BOOL IYukidama::AdvanceRollAndGrow(s32 funcArgument) {
                     mSideBounds.mSecond = MUL_FIXED12_ROUNDED(mSizeFactor, 0x7000);
                     mSideBounds.mThird = MUL_FIXED12_ROUNDED(mSizeFactor, 0x7000);
                     mMainTileContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mTopBounds,
-                                                         (TileBoundsRecord *) &mUndersideBounds, (TileBoundsRecord *) &mSideBounds,
-                                                         NULL);
+                                                         (TileBoundsRecord *) &mUndersideBounds,
+                                                         (TileBoundsRecord *) &mSideBounds, NULL);
                     s32 scaledColliderValue = MUL_FIXED12_ROUNDED(mSizeFactor, 0x7000);
                     mCollider.mParams.mHalfWidth = scaledColliderValue;
                     mCollider.mParams.mHalfHeight = scaledColliderValue;

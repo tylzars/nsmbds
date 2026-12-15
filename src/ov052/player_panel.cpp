@@ -72,7 +72,7 @@ inline CoinIconsVoidPlayerPanelS32ArgFn CoinIcons::AdvanceFollowCoinCountFunc() 
 }
 inline LifeIconsEnterFn LifeIcons::HandlerForGroup1(s32 use) {
     return use == HANDLER_ENTER_LAST_LIFE_SHOWN_STATE ? &LifeIcons::EnterLastLifeShownState
-           : &LifeIcons::EnterRemoveLifeState;
+                                                      : &LifeIcons::EnterRemoveLifeState;
 }
 WinMarksLayout gWinMarksLayoutByCharacter[2] = {{0x21,
                                                  gFileTableSlot8Tables0Entry21,
@@ -97,18 +97,22 @@ CoinIconsStateEntry gCoinIconsStateFuncs[5] = {
 };
 LifeIconsStateEntry gLifeIconsStateFuncs[6] = {
     {0, LifeIcons::HandlerForGroup3(HANDLER_ADVANCE_UNTIL_PLAYER_DYING)},
-    {LifeIcons::HandlerForGroup2(HANDLER_ENTER_LAST_LIFE_HIDDEN_STATE2), LifeIcons::HandlerForGroup3(HANDLER_ADVANCE_BLINK_HIDDEN)},
+    {LifeIcons::HandlerForGroup2(HANDLER_ENTER_LAST_LIFE_HIDDEN_STATE2),
+     LifeIcons::HandlerForGroup3(HANDLER_ADVANCE_BLINK_HIDDEN)},
     {&LifeIcons::EnterBlinkShownState, LifeIcons::AdvanceBlinkShownFunc()},
     {LifeIcons::HandlerForGroup1(HANDLER_ENTER_REMOVE_LIFE_STATE), LifeIcons::AdvanceWhilePlayerDyingFunc()},
-    {LifeIcons::HandlerForGroup2(HANDLER_ENTER_LAST_LIFE_HIDDEN_STATE), LifeIcons::HandlerForGroup3(HANDLER_ADVANCE_LAST_LIFE_HIDDEN)},
-    {LifeIcons::HandlerForGroup1(HANDLER_ENTER_LAST_LIFE_SHOWN_STATE), LifeIcons::HandlerForGroup3(HANDLER_ADVANCE_LAST_LIFE_SHOWN)},
+    {LifeIcons::HandlerForGroup2(HANDLER_ENTER_LAST_LIFE_HIDDEN_STATE),
+     LifeIcons::HandlerForGroup3(HANDLER_ADVANCE_LAST_LIFE_HIDDEN)},
+    {LifeIcons::HandlerForGroup1(HANDLER_ENTER_LAST_LIFE_SHOWN_STATE),
+     LifeIcons::HandlerForGroup3(HANDLER_ADVANCE_LAST_LIFE_SHOWN)},
 };
 WinMarksStateEntry gWinMarksStateFuncs[6] = {
     {0, 0},
     {WinMarks::HandlerForGroup2(HANDLER_ENTER_SHOW_WINS_STATE), WinMarks::HandlerForGroup1(HANDLER_ADVANCE_SHOW_WINS)},
     {WinMarks::EnterShrinkNewMarkStateFunc(), &WinMarks::AdvanceShrinkNewMark},
     {WinMarks::HandlerForGroup2(HANDLER_ENTER_NEW_MARK_SHOWN_STATE), WinMarks::AdvanceNewMarkShownFunc()},
-    {WinMarks::HandlerForGroup2(HANDLER_ENTER_NEW_MARK_HIDDEN_STATE), WinMarks::HandlerForGroup1(HANDLER_ADVANCE_NEW_MARK_HIDDEN)},
+    {WinMarks::HandlerForGroup2(HANDLER_ENTER_NEW_MARK_HIDDEN_STATE),
+     WinMarks::HandlerForGroup1(HANDLER_ADVANCE_NEW_MARK_HIDDEN)},
     {WinMarks::HandlerForGroup2(HANDLER_ENTER_HIDDEN_STATE), 0},
 };
 inline WinMarksVoidPlayerPanelArgFn WinMarks::AdvanceNewMarkShownFunc() {
@@ -116,11 +120,10 @@ inline WinMarksVoidPlayerPanelArgFn WinMarks::AdvanceNewMarkShownFunc() {
 }
 inline LifeIconsEnterFn LifeIcons::HandlerForGroup2(s32 use) {
     return use == HANDLER_ENTER_LAST_LIFE_HIDDEN_STATE ? &LifeIcons::EnterLastLifeHiddenState
-           : &LifeIcons::EnterLastLifeHiddenState2;
+                                                       : &LifeIcons::EnterLastLifeHiddenState2;
 }
 inline WinMarksVoidPlayerPanelArgFn WinMarks::HandlerForGroup1(s32 use) {
-    return use == HANDLER_ADVANCE_NEW_MARK_HIDDEN ? &WinMarks::AdvanceNewMarkHidden
-           : &WinMarks::AdvanceShowWins;
+    return use == HANDLER_ADVANCE_NEW_MARK_HIDDEN ? &WinMarks::AdvanceNewMarkHidden : &WinMarks::AdvanceShowWins;
 }
 inline CoinIconsBoolNoArgFn CoinIcons::EnterFollowCoinCountStateFunc() {
     return &CoinIcons::EnterFollowCoinCountState;
@@ -136,15 +139,15 @@ LifeIconsLayout gLifeIconLayoutByCharacter[2] = {{gFileTableSlot8Tables0Entry15,
 ProcessKind gKindRecord304 = {CreateRoundScoreboard, 0x130, 5};
 inline LifeIconsStateFn LifeIcons::HandlerForGroup3(s32 use) {
     return use == HANDLER_ADVANCE_UNTIL_PLAYER_DYING ? &LifeIcons::AdvanceUntilPlayerDying
-           : use == HANDLER_ADVANCE_BLINK_HIDDEN ? &LifeIcons::AdvanceBlinkHidden
+           : use == HANDLER_ADVANCE_BLINK_HIDDEN     ? &LifeIcons::AdvanceBlinkHidden
            : use == HANDLER_ADVANCE_LAST_LIFE_HIDDEN ? &LifeIcons::AdvanceLastLifeHidden
-           : &LifeIcons::AdvanceLastLifeShown;
+                                                     : &LifeIcons::AdvanceLastLifeShown;
 }
 inline WinMarksBoolPlayerPanelArgFn WinMarks::HandlerForGroup2(s32 use) {
-    return use == HANDLER_ENTER_HIDDEN_STATE ? &WinMarks::EnterHiddenState
-           : use == HANDLER_ENTER_NEW_MARK_SHOWN_STATE ? &WinMarks::EnterNewMarkShownState
+    return use == HANDLER_ENTER_HIDDEN_STATE            ? &WinMarks::EnterHiddenState
+           : use == HANDLER_ENTER_NEW_MARK_SHOWN_STATE  ? &WinMarks::EnterNewMarkShownState
            : use == HANDLER_ENTER_NEW_MARK_HIDDEN_STATE ? &WinMarks::EnterNewMarkHiddenState
-           : &WinMarks::EnterShowWinsState;
+                                                        : &WinMarks::EnterShowWinsState;
 }
 extern "C" const CoinIconsLayout gCoinIconsLayoutByCharacter[2] = {
     {0x10, {0xb, 0xc, 0xd, 0xe, 0xf, 0x11, 0x12, 0x13, 0x14, 0x15}},
@@ -899,8 +902,8 @@ void WinMarks::DrawMarks(PlayerPanel *panel) {
                 markScale.mX = mMarkScale.mX;
                 markScale.mY = mMarkScale.mY;
             }
-            AddMainOamEntriesAtEntryPos(*markImageIndexPtr, layout->mMarkRecord, 0, 0, 0, (PlaneVector *) &markScale, 0, NULL,
-                                        0, 0, 0);
+            AddMainOamEntriesAtEntryPos(*markImageIndexPtr, layout->mMarkRecord, 0, 0, 0, (PlaneVector *) &markScale, 0,
+                                        NULL, 0, 0, 0);
         }
     }
 

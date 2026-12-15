@@ -88,46 +88,62 @@ enum {
 };
 
 inline TogezoFn Togezo::HandlerFor(s32 use) {
-    return use == HANDLER_ROLL_AND_REFLECT ? &Togezo::AdvanceRollAndReflect
+    return use == HANDLER_ROLL_AND_REFLECT                                     ? &Togezo::AdvanceRollAndReflect
            : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_RESOLVE_ENEMY_CONTACT ? &Togezo::AdvanceMoveUntilWallOrTile
-           : use == HANDLER_ROTATE_PITCH_DOWN_FROM_FLIP_FACING_AND_ROTATE_YAW_NOT_MODEL_KIND4 ? &Togezo::AdvanceRotatePitchDown
+           : use == HANDLER_ROTATE_PITCH_DOWN_FROM_FLIP_FACING_AND_ROTATE_YAW_NOT_MODEL_KIND4
+               ? &Togezo::AdvanceRotatePitchDown
            : use == HANDLER_MOVE_ALONG_CEILING_FROM_FLIP_FACING_AND_ROTATE_YAW ? &Togezo::AdvanceMoveAlongCeiling
-           : use == HANDLER_ROTATE_PITCH_UP ? &Togezo::AdvanceRotatePitchUp
-           : use == HANDLER_ROTATE_PITCH_DOWN_FROM_FLIP_FACING_AND_ROTATE_YAW_MODEL_KIND4 ? &Togezo::AdvanceRotatePitchDown
+           : use == HANDLER_ROTATE_PITCH_UP                                    ? &Togezo::AdvanceRotatePitchUp
+           : use == HANDLER_ROTATE_PITCH_DOWN_FROM_FLIP_FACING_AND_ROTATE_YAW_MODEL_KIND4
+               ? &Togezo::AdvanceRotatePitchDown
            : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_BEING_CARRIED_STATE ? &Togezo::AdvanceMoveUntilWallOrTile
-           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_STOP_SLIDE ? &Togezo::AdvanceUpsideDownUntilRecovered
-           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW ? &Togezo::AdvanceFlipFacingAndRotateYaw
-           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_START_SLIDE_FROM_STRIKER ? &Togezo::AdvanceUpsideDownUntilRecovered
+           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_STOP_SLIDE      ? &Togezo::AdvanceUpsideDownUntilRecovered
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW                       ? &Togezo::AdvanceFlipFacingAndRotateYaw
+           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_START_SLIDE_FROM_STRIKER
+               ? &Togezo::AdvanceUpsideDownUntilRecovered
            : use == HANDLER_MOVE_ALONG_CEILING_FROM_TRY_INIT_ON_CREATE ? &Togezo::AdvanceMoveAlongCeiling
-           : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_UPSIDE_DOWN_UNTIL_RECOVERED ? &Togezo::AdvanceMoveUntilWallOrTile
-           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_ALONG_CEILING_NO_CONTACT ? &Togezo::AdvanceFlipFacingAndRotateYaw
-           : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_RESOLVE_CONTACT_WITH_PLAYER ? &Togezo::AdvanceMoveUntilWallOrTile
-           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_GROUND_POUND_DIVE_CHECK ? &Togezo::AdvanceUpsideDownUntilRecovered
-           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_TRY_INIT_ON_CREATE ? &Togezo::AdvanceUpsideDownUntilRecovered
-           : use == HANDLER_ROTATE_PITCH_DOWN_FROM_MOVE_ALONG_CEILING ? &Togezo::AdvanceRotatePitchDown
+           : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_UPSIDE_DOWN_UNTIL_RECOVERED
+               ? &Togezo::AdvanceMoveUntilWallOrTile
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_ALONG_CEILING_NO_CONTACT
+               ? &Togezo::AdvanceFlipFacingAndRotateYaw
+           : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_RESOLVE_CONTACT_WITH_PLAYER
+               ? &Togezo::AdvanceMoveUntilWallOrTile
+           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_GROUND_POUND_DIVE_CHECK
+               ? &Togezo::AdvanceUpsideDownUntilRecovered
+           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_TRY_INIT_ON_CREATE
+               ? &Togezo::AdvanceUpsideDownUntilRecovered
+           : use == HANDLER_ROTATE_PITCH_DOWN_FROM_MOVE_ALONG_CEILING              ? &Togezo::AdvanceRotatePitchDown
            : use == HANDLER_ROTATE_PITCH_DOWN_FROM_THROWN_REVERSE_KEEP_SPEED_STATE ? &Togezo::AdvanceRotatePitchDown
-           : use == HANDLER_ROTATE_PITCH_DOWN_FROM_UPSIDE_DOWN_UNTIL_RECOVERED ? &Togezo::AdvanceRotatePitchDown
-           : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_FLIP_FACING_AND_ROTATE_YAW ? &Togezo::AdvanceMoveUntilWallOrTile
-           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_SIDE_CONTACT ? &Togezo::AdvanceFlipFacingAndRotateYaw
+           : use == HANDLER_ROTATE_PITCH_DOWN_FROM_UPSIDE_DOWN_UNTIL_RECOVERED     ? &Togezo::AdvanceRotatePitchDown
+           : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_FLIP_FACING_AND_ROTATE_YAW
+               ? &Togezo::AdvanceMoveUntilWallOrTile
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_SIDE_CONTACT
+               ? &Togezo::AdvanceFlipFacingAndRotateYaw
            : use == HANDLER_ROTATE_PITCH_DOWN_FROM_MOVE_UNTIL_WALL_OR_TILE ? &Togezo::AdvanceRotatePitchDown
-           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_SAVED_FACING_DIFFERS ? &Togezo::AdvanceFlipFacingAndRotateYaw
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_SAVED_FACING_DIFFERS
+               ? &Togezo::AdvanceFlipFacingAndRotateYaw
            : use == HANDLER_ROTATE_PITCH_UP_FROM_MOVE_UNTIL_WALL_OR_TILE ? &Togezo::AdvanceRotatePitchUp
-           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_TOP_CONTACT ? &Togezo::AdvanceFlipFacingAndRotateYaw
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_TOP_CONTACT
+               ? &Togezo::AdvanceFlipFacingAndRotateYaw
            : use == HANDLER_ROTATE_PITCH_UP_FROM_ROLL_AND_REFLECT ? &Togezo::AdvanceRotatePitchUp
-           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_RESOLVE_ENEMY_CONTACT ? &Togezo::AdvanceFlipFacingAndRotateYaw
-           : use == HANDLER_ROLL_AND_REFLECT_FROM_UNTIL_NOT_CARRIED ? &Togezo::AdvanceRollAndReflect
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_RESOLVE_ENEMY_CONTACT
+               ? &Togezo::AdvanceFlipFacingAndRotateYaw
+           : use == HANDLER_ROLL_AND_REFLECT_FROM_UNTIL_NOT_CARRIED          ? &Togezo::AdvanceRollAndReflect
            : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_HAZARD ? &Togezo::AdvanceUpsideDownUntilRecovered
-           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_GROUND_POUND_DIVE ? &Togezo::AdvanceUpsideDownUntilRecovered
-           : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE ? &Togezo::AdvanceMoveUntilWallOrTile
-           : use == HANDLER_ROTATE_PITCH_DOWN ? &Togezo::AdvanceRotatePitchDown
-           : use == HANDLER_MOVE_ALONG_CEILING ? &Togezo::AdvanceMoveAlongCeiling
+           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_GROUND_POUND_DIVE
+               ? &Togezo::AdvanceUpsideDownUntilRecovered
+           : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE                      ? &Togezo::AdvanceMoveUntilWallOrTile
+           : use == HANDLER_ROTATE_PITCH_DOWN                            ? &Togezo::AdvanceRotatePitchDown
+           : use == HANDLER_MOVE_ALONG_CEILING                           ? &Togezo::AdvanceMoveAlongCeiling
            : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_ROTATE_PITCH_UP ? &Togezo::AdvanceMoveUntilWallOrTile
-           : use == HANDLER_UNTIL_NOT_CARRIED_FROM_TRY_INIT_ON_CREATE ? &Togezo::AdvanceUntilNotCarried
-           : use == HANDLER_UNTIL_NOT_CARRIED ? &Togezo::AdvanceUntilNotCarried
-           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_ALONG_CEILING_SIDE_CONTACTS ? &Togezo::AdvanceFlipFacingAndRotateYaw
-           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_RESOLVE_CONTACT_WITH_PLAYER ? &Togezo::AdvanceUpsideDownUntilRecovered
+           : use == HANDLER_UNTIL_NOT_CARRIED_FROM_TRY_INIT_ON_CREATE    ? &Togezo::AdvanceUntilNotCarried
+           : use == HANDLER_UNTIL_NOT_CARRIED                            ? &Togezo::AdvanceUntilNotCarried
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_ALONG_CEILING_SIDE_CONTACTS
+               ? &Togezo::AdvanceFlipFacingAndRotateYaw
+           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_RESOLVE_CONTACT_WITH_PLAYER
+               ? &Togezo::AdvanceUpsideDownUntilRecovered
            : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED ? &Togezo::AdvanceUpsideDownUntilRecovered
-           : &Togezo::AdvanceRotatePitchDown;
+                                                        : &Togezo::AdvanceRotatePitchDown;
 }
 
 const s16 gSlideVelocityXByFacing[2] = {0x1800, -0x1800};
@@ -395,7 +411,8 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
                 if (mFacing == mSavedFacing) {
                     mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
                 } else {
-                    SetCurrentFunc(HandlerFor(HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_SAVED_FACING_DIFFERS));
+                    SetCurrentFunc(HandlerFor(
+                        HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_SAVED_FACING_DIFFERS));
                     return TRUE;
                 }
             }
@@ -1341,4 +1358,3 @@ BOOL Togezo::IsOutsideView() {
 Togezo *CreateWithMaskedParam(Vector *pos, u32 param) {
     return CreateWithStartValuesAs<Togezo>(PROCESS_KIND_TOGEZO, (param & 0x1113) | 0x8000, pos, NULL, NULL, NULL);
 }
-

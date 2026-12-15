@@ -441,7 +441,8 @@ void MultiPairScene::AdvanceCardToSlot(s32 cardIndex) {
     s64 horizontalMove = (s64) FX_SinCosTable_[(horizontalIndex << 1) + 1] * mCards[cardIndex].mSpeedPerCall;
     mCards[cardIndex].mPosX += (s32) (horizontalMove + 0x800 >> 12);
     s32 verticalIndex = mCards[cardIndex].mAngle >> 4;
-    s32 verticalMove = (s32) ((s64) FX_SinCosTable_[verticalIndex << 1] * mCards[cardIndex].mSpeedPerCall + 0x800 >> 12);
+    s32 verticalMove =
+        (s32) ((s64) FX_SinCosTable_[verticalIndex << 1] * mCards[cardIndex].mSpeedPerCall + 0x800 >> 12);
     mCards[cardIndex].mPosY += verticalMove;
     if (horizontalDelta < -6) {
         return;
@@ -649,4 +650,3 @@ void MultiPairScene::EnterResultWhenAllPairsMatched() {
     mEntriesAndCounters.StartOffsetMove(786432);
     SetLowMusicTargetBigStepFlagOn();
 }
-

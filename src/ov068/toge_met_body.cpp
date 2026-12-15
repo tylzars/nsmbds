@@ -60,7 +60,8 @@ s32 TogeMetBody::TryInitOnCreate() {
     mMainTileContact.SetBoundsFromObject(this, &gTogeMetBodyZeroBoundsRecord, &gTogeMetBodyZeroBoundsRecord,
                                          &gTogeMetBodyZeroBoundsRecord, NULL);
     u8 positionTableIndex = mCrawlSideIndex;
-    mCrawlPos.SetComponents(mPos.x + gTogeMetBodyCrawlPosOffsetsX[positionTableIndex], mPos.y + gTogeMetBodyCrawlPosOffsetsY[positionTableIndex], mPos.z);
+    mCrawlPos.SetComponents(mPos.x + gTogeMetBodyCrawlPosOffsetsX[positionTableIndex],
+                            mPos.y + gTogeMetBodyCrawlPosOffsetsY[positionTableIndex], mPos.z);
     mMainTileContact.mPosition = &mCrawlPos;
     mMainTileContact.SetCrawlSideAndDirection(gTogeMetBodyCrawlSideBySideIndex[mCrawlSideIndex], mCrawlDirection);
     mRotation.mAngleX = mMainTileContact.mSlopeAngle;

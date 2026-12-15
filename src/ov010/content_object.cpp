@@ -162,35 +162,42 @@ enum {
 };
 
 inline ContentObjectFn ContentObject::HandlerFor(s32 use) {
-    return use == HANDLER_LAUNCH_FROM_TRY_INIT_ON_CREATE_IN_MODE5 ? &ContentObject::AdvanceLaunch
+    return use == HANDLER_LAUNCH_FROM_TRY_INIT_ON_CREATE_IN_MODE5         ? &ContentObject::AdvanceLaunch
            : use == HANDLER_FLY_UNTIL_PLAYER_CONTACT_FROM_INIT_PRIZE_KIND ? &ContentObject::AdvanceFlyUntilPlayerContact
-           : use == HANDLER_RUN_AND_JUMP_FROM_DROP_UNTIL_CONTACT ? &ContentObject::AdvanceRunAndJump
-           : use == HANDLER_RUN_AFTER_ANIMATION_FROM_DROP_UNTIL_CONTACT ? &ContentObject::AdvanceRunAfterAnimation
-           : use == HANDLER_RISE_FROM_TRY_INIT_ON_CREATE ? &ContentObject::AdvanceRise
-           : use == HANDLER_UNTIL_FLAG_SET_FROM_TRY_INIT_ON_CREATE ? &ContentObject::AdvanceUntilFlagSet
-           : use == HANDLER_RISE_INTO_PLACE_FROM_INIT_CHILD_KIND ? &ContentObject::AdvanceRiseIntoPlace
+           : use == HANDLER_RUN_AND_JUMP_FROM_DROP_UNTIL_CONTACT          ? &ContentObject::AdvanceRunAndJump
+           : use == HANDLER_RUN_AFTER_ANIMATION_FROM_DROP_UNTIL_CONTACT   ? &ContentObject::AdvanceRunAfterAnimation
+           : use == HANDLER_RISE_FROM_TRY_INIT_ON_CREATE                  ? &ContentObject::AdvanceRise
+           : use == HANDLER_UNTIL_FLAG_SET_FROM_TRY_INIT_ON_CREATE        ? &ContentObject::AdvanceUntilFlagSet
+           : use == HANDLER_RISE_INTO_PLACE_FROM_INIT_CHILD_KIND          ? &ContentObject::AdvanceRiseIntoPlace
            : use == HANDLER_FLIP_FACING_AND_CREATE_FROM_UNTIL_PARENT_FLAG ? &ContentObject::AdvanceFlipFacingAndCreate
-           : use == HANDLER_FALL_FROM_CREATION_FROM_TRY_INIT_ON_CREATE ? &ContentObject::AdvanceFallFromCreation
-           : use == HANDLER_FALL_AND_STAY_FROM_DROP_UNTIL_CONTACT ? &ContentObject::AdvanceFallAndStay
-           : use == HANDLER_MOVE_TO_CHILD_HOME_FROM_INIT_CHILD_KIND ? &ContentObject::AdvanceMoveToChildHome
+           : use == HANDLER_FALL_FROM_CREATION_FROM_TRY_INIT_ON_CREATE    ? &ContentObject::AdvanceFallFromCreation
+           : use == HANDLER_FALL_AND_STAY_FROM_DROP_UNTIL_CONTACT         ? &ContentObject::AdvanceFallAndStay
+           : use == HANDLER_MOVE_TO_CHILD_HOME_FROM_INIT_CHILD_KIND       ? &ContentObject::AdvanceMoveToChildHome
            : use == HANDLER_GROW_TILE_TRAIL_FROM_TRY_INIT_ON_CREATE_IN_MODE18 ? &ContentObject::AdvanceGrowTileTrail
-           : use == HANDLER_UNTIL_PARENT_FLAG_FROM_RISE_INTO_PLACE ? &ContentObject::AdvanceUntilParentFlag
-           : use == HANDLER_FALL_AND_STAY_FROM_HANDLER_FUNC_OR_DEFAULT ? &ContentObject::AdvanceFallAndStay
-           : use == HANDLER_RISE_AND_ADD_COIN_FROM_TRY_INIT_ON_CREATE ? &ContentObject::AdvanceRiseAndAddCoin
-           : use == HANDLER_LOWER_FROM_TRY_INIT_ON_CREATE ? &ContentObject::AdvanceLower
-           : use == HANDLER_RUN_AFTER_ANIMATION_FROM_TRY_INIT_ON_CREATE ? &ContentObject::AdvanceRunAfterAnimation
-           : use == HANDLER_DROP_IN_FROM_ABOVE_FROM_TRY_INIT_ON_CREATE_INIT_BIT80 ? &ContentObject::AdvanceDropInFromAbove
-           : use == HANDLER_DROP_IN_FROM_ABOVE_FROM_TRY_INIT_ON_CREATE_VIEW_RELATIVE ? &ContentObject::AdvanceDropInFromAbove
-           : use == HANDLER_LAUNCH_FROM_TRY_INIT_ON_CREATE_AFTER_MODE_BLOCKS ? &ContentObject::AdvanceLaunch
+           : use == HANDLER_UNTIL_PARENT_FLAG_FROM_RISE_INTO_PLACE            ? &ContentObject::AdvanceUntilParentFlag
+           : use == HANDLER_FALL_AND_STAY_FROM_HANDLER_FUNC_OR_DEFAULT        ? &ContentObject::AdvanceFallAndStay
+           : use == HANDLER_RISE_AND_ADD_COIN_FROM_TRY_INIT_ON_CREATE         ? &ContentObject::AdvanceRiseAndAddCoin
+           : use == HANDLER_LOWER_FROM_TRY_INIT_ON_CREATE                     ? &ContentObject::AdvanceLower
+           : use == HANDLER_RUN_AFTER_ANIMATION_FROM_TRY_INIT_ON_CREATE       ? &ContentObject::AdvanceRunAfterAnimation
+           : use == HANDLER_DROP_IN_FROM_ABOVE_FROM_TRY_INIT_ON_CREATE_INIT_BIT80
+               ? &ContentObject::AdvanceDropInFromAbove
+           : use == HANDLER_DROP_IN_FROM_ABOVE_FROM_TRY_INIT_ON_CREATE_VIEW_RELATIVE
+               ? &ContentObject::AdvanceDropInFromAbove
+           : use == HANDLER_LAUNCH_FROM_TRY_INIT_ON_CREATE_AFTER_MODE_BLOCKS    ? &ContentObject::AdvanceLaunch
            : use == HANDLER_DROP_IN_FROM_ABOVE_FROM_TRY_INIT_ON_CREATE_IN_MODE5 ? &ContentObject::AdvanceDropInFromAbove
-           : use == HANDLER_FALL_PULSE_THEN_RESET_BY_KIND_FROM_TRY_INIT_ON_CREATE_IN_MODE5 ? &ContentObject::AdvanceFallPulseThenResetByKind
-           : use == HANDLER_FALL_PULSE_THEN_RESET_BY_KIND_FROM_TRY_INIT_ON_CREATE_AFTER_MODE_BLOCKS ? &ContentObject::AdvanceFallPulseThenResetByKind
+           : use == HANDLER_FALL_PULSE_THEN_RESET_BY_KIND_FROM_TRY_INIT_ON_CREATE_IN_MODE5
+               ? &ContentObject::AdvanceFallPulseThenResetByKind
+           : use == HANDLER_FALL_PULSE_THEN_RESET_BY_KIND_FROM_TRY_INIT_ON_CREATE_AFTER_MODE_BLOCKS
+               ? &ContentObject::AdvanceFallPulseThenResetByKind
            : use == HANDLER_RUN_FROM_DROP_UNTIL_CONTACT ? &ContentObject::AdvanceRun
-           : use == HANDLER_FALL_AND_STAY_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND ? &ContentObject::AdvanceFallAndStay
-           : use == HANDLER_RUN_AFTER_ANIMATION_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND ? &ContentObject::AdvanceRunAfterAnimation
-           : use == HANDLER_RUN_AND_JUMP_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND ? &ContentObject::AdvanceRunAndJump
+           : use == HANDLER_FALL_AND_STAY_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND
+               ? &ContentObject::AdvanceFallAndStay
+           : use == HANDLER_RUN_AFTER_ANIMATION_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND
+               ? &ContentObject::AdvanceRunAfterAnimation
+           : use == HANDLER_RUN_AND_JUMP_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND
+               ? &ContentObject::AdvanceRunAndJump
            : use == HANDLER_GROW_TILE_TRAIL_FROM_TRY_INIT_ON_CREATE_IN_MODE10 ? &ContentObject::AdvanceGrowTileTrail
-           : &ContentObject::AdvanceRun;
+                                                                              : &ContentObject::AdvanceRun;
 }
 
 Process *CreateContentObject(void) {

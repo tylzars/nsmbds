@@ -112,7 +112,8 @@ const s32 gScatterMaskByLevel[3] = {0x1fff, 0x3fff, 0x7fff};
 const s32 gSideVelocityXByFacing[2] = {0x1000, -4096};
 CoinFn gStraightMoveFuncEntry;
 const s16 gMoveAngleByIndex[4] = {0, 0x1000, 0x2000, 0};
-BoundsRecord gCoinBoundsRecord = {-0x8000, 0x10000, 0x8000, 0, NULL, (BoundsContactFn) Coin::TakeOnUndersideContact, NULL};
+BoundsRecord gCoinBoundsRecord = {-0x8000, 0x10000, 0x8000, 0, NULL, (BoundsContactFn) Coin::TakeOnUndersideContact,
+                                  NULL};
 const s32 gSlideSpeedBySlope[5] = {0x800, 0x600, 0x400, 0x200, 0};
 CoinFn gMoveThenFallFuncEntry;
 const TileBoundsRecord gCoinTopBounds = {0, 0, 0};
@@ -125,7 +126,6 @@ const s32 gStraightVelocityXByFacing[2] = {0x1800, -6144};
 ProcessKindRecord gCoinRecord = {{CreateCoin, 0x42, 0x9e}, 0};
 CoinFn gDropFallFuncEntry;
 const TileBoundsRecord gCoinUndersideBounds = {0, 0, 0x10000};
-
 
 static Init sInit;
 

@@ -845,7 +845,8 @@ void MultiFindScene::AdvanceMoveAtKindAngle(s32 pieceIndex) {
     }
     s32 horizontalIndex = mAngleOrStep[pieceIndex] >> 4;
     s32 horizontalMove =
-        (s32) (((s64) FX_SinCosTable_[horizontalIndex * 2 + 1] * gMultiKindAngleSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
+        (s32) (((s64) FX_SinCosTable_[horizontalIndex * 2 + 1] * gMultiKindAngleSpeeds[mKind[pieceIndex]] + 0x800) >>
+               12);
     mPosX[pieceIndex] += horizontalMove;
     s32 verticalIndex = mAngleOrStep[pieceIndex] >> 4;
     s32 verticalMove =
@@ -866,7 +867,8 @@ void MultiFindScene::AdvanceMoveVertical(s32 pieceIndex) {
     }
     s32 horizontalIndex = mAngleOrStep[pieceIndex] >> 4;
     s32 horizontalMove =
-        (s32) (((s64) FX_SinCosTable_[horizontalIndex * 2 + 1] * gMultiVerticalSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
+        (s32) (((s64) FX_SinCosTable_[horizontalIndex * 2 + 1] * gMultiVerticalSpeeds[mKind[pieceIndex]] + 0x800) >>
+               12);
     mPosX[pieceIndex] += horizontalMove;
     s32 verticalIndex = mAngleOrStep[pieceIndex] >> 4;
     s32 verticalMove =
@@ -1634,4 +1636,3 @@ void MultiFindCounterRemoveToken::DrawLiveItem() {
 MultiFindCounterRemoveToken::~MultiFindCounterRemoveToken() {}
 
 MultiFindCounterAddToken::~MultiFindCounterAddToken() {}
-

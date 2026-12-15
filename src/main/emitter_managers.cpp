@@ -880,8 +880,9 @@ EmitterEntry *FindEmitterEntry(EmitterEntryTable *table, u32 handle) {
     return NULL;
 }
 
-s32 AddEmitterEntry(EmitterEntryTable *emitterEntryTable, u32 emitterIndex, Vec3 *position, const s16 *optionalHalfwords,
-                    const s32 *optionalWord, const s16 *optionalHalfword, EmitterKeeper *emitterKeeper) {
+s32 AddEmitterEntry(EmitterEntryTable *emitterEntryTable, u32 emitterIndex, Vec3 *position,
+                    const s16 *optionalHalfwords, const s32 *optionalWord, const s16 *optionalHalfword,
+                    EmitterKeeper *emitterKeeper) {
     s32 i;
     for (i = 0; i < gEmitterEntryCount; i++) {
         if (emitterEntryTable->mEntries[emitterEntryTable->mSearchStartIndex].mHandle == 0) {

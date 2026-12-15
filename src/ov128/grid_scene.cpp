@@ -132,17 +132,17 @@ OamSourceEntry gGridParticleEntry3[2] = {{0x1f000ee, 0x20b9}, {0x1fc00fc, 0xffff
 u8 gPattern6Cells[28] = {0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0};
 u8 gCellFlipEntryIndices[12] = {3, 4, 5, 1, 0, 0, 1, 2, 4, 3, 0, 0};
 inline GridSceneVoidNoArgFn GridScene::HandlerFor(s32 use) {
-    return use == HANDLER_ADVANCE_TOUCH_COUNTER_HOLD ? &GridScene::AdvanceTouchCounterHold
-           : use == HANDLER_ADVANCE_TOUCH_COUNTER_SLIDE_OUT ? &GridScene::AdvanceTouchCounterSlideOut
-           : use == HANDLER_NOP_MARKER_STEP_HANDLER ? &GridScene::NopMarkerStepHandler
-           : use == HANDLER_ADVANCE_REBUILD_SCRAMBLED_CELLS ? &GridScene::AdvanceRebuildScrambledCells
+    return use == HANDLER_ADVANCE_TOUCH_COUNTER_HOLD                 ? &GridScene::AdvanceTouchCounterHold
+           : use == HANDLER_ADVANCE_TOUCH_COUNTER_SLIDE_OUT          ? &GridScene::AdvanceTouchCounterSlideOut
+           : use == HANDLER_NOP_MARKER_STEP_HANDLER                  ? &GridScene::NopMarkerStepHandler
+           : use == HANDLER_ADVANCE_REBUILD_SCRAMBLED_CELLS          ? &GridScene::AdvanceRebuildScrambledCells
            : use == HANDLER_START_TOUCH_COUNTER_AND_ENTER_NEXT_STATE ? &GridScene::StartTouchCounterAndEnterNextState
-           : use == HANDLER_ADVANCE_TOUCH_COUNTER_STATE ? &GridScene::AdvanceTouchCounterState
-           : use == HANDLER_START_SOLUTION_ON_BUTTON_TOUCH ? &GridScene::StartSolutionOnButtonTouch
-           : use == HANDLER_ADVANCE_NEXT_SCRAMBLE_TOUCH ? &GridScene::AdvanceNextScrambleTouch
-           : use == HANDLER_ADVANCE_SLIDE_OUT_STATE ? &GridScene::AdvanceSlideOutState
-           : use == HANDLER_ADVANCE_UNDO_STATE ? &GridScene::AdvanceUndoState
-           : &GridScene::AdvanceTouchState;
+           : use == HANDLER_ADVANCE_TOUCH_COUNTER_STATE              ? &GridScene::AdvanceTouchCounterState
+           : use == HANDLER_START_SOLUTION_ON_BUTTON_TOUCH           ? &GridScene::StartSolutionOnButtonTouch
+           : use == HANDLER_ADVANCE_NEXT_SCRAMBLE_TOUCH              ? &GridScene::AdvanceNextScrambleTouch
+           : use == HANDLER_ADVANCE_SLIDE_OUT_STATE                  ? &GridScene::AdvanceSlideOutState
+           : use == HANDLER_ADVANCE_UNDO_STATE                       ? &GridScene::AdvanceUndoState
+                                                                     : &GridScene::AdvanceTouchState;
 }
 u8 gPattern8Cells[28] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0};
 u8 gPattern12Cells[36] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0,
@@ -162,23 +162,23 @@ u16 gCellPosYGridFive[26] = {32, 32, 32,  32,  32,  64,  64,  64,  64,  64,  96,
                              96, 96, 128, 128, 128, 128, 128, 160, 160, 160, 160, 160, 0};
 u8 gPattern16Cells[36] = {0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1,
                           0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0};
-GridSceneIndexFn gGridCellStateAdvanceFuncs[4] = {
-    &GridScene::AdvanceCellNoneState, &GridScene::AdvanceCellFlip,
-    &GridScene::AdvanceCellBlink, &GridScene::AdvanceCellSlide};
+GridSceneIndexFn gGridCellStateAdvanceFuncs[4] = {&GridScene::AdvanceCellNoneState, &GridScene::AdvanceCellFlip,
+                                                  &GridScene::AdvanceCellBlink, &GridScene::AdvanceCellSlide};
 u8 gPattern0Cells[16] = {0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0};
 u8 gPattern10Cells[36] = {1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1,
                           1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1};
-GridSceneVoidNoArgFn gGridSolutionStepAdvanceFuncs[4] = {
-    GridScene::HandlerFor(HANDLER_START_SOLUTION_ON_BUTTON_TOUCH), &GridScene::AdvanceToggleAllCells, GridScene::HandlerFor(HANDLER_ADVANCE_REBUILD_SCRAMBLED_CELLS),
-    GridScene::HandlerFor(HANDLER_ADVANCE_NEXT_SCRAMBLE_TOUCH)};
+GridSceneVoidNoArgFn gGridSolutionStepAdvanceFuncs[4] = {GridScene::HandlerFor(HANDLER_START_SOLUTION_ON_BUTTON_TOUCH),
+                                                         &GridScene::AdvanceToggleAllCells,
+                                                         GridScene::HandlerFor(HANDLER_ADVANCE_REBUILD_SCRAMBLED_CELLS),
+                                                         GridScene::HandlerFor(HANDLER_ADVANCE_NEXT_SCRAMBLE_TOUCH)};
 u8 gPattern11Cells[36] = {0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1,
                           1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0};
 u16 *gCellPosYTables[3] = {gCellPosYGridFour, gCellPosYGridFive, gCellPosYGridSix};
 u16 *gCellPosXTables[3] = {gCellPosXGridFour, gCellPosXGridFive, gCellPosXGridSix};
 GridSceneVoidNoArgFn gGridTouchCounterStepAdvanceFuncs[5] = {
-    &GridScene::StartTouchCounterSlideIn, &GridScene::AdvanceTouchCounterSlideIn, GridScene::HandlerFor(HANDLER_ADVANCE_TOUCH_COUNTER_HOLD),
-    GridScene::HandlerFor(HANDLER_ADVANCE_TOUCH_COUNTER_SLIDE_OUT),
-    &GridScene::NopTouchCounterStepHandler};
+    &GridScene::StartTouchCounterSlideIn, &GridScene::AdvanceTouchCounterSlideIn,
+    GridScene::HandlerFor(HANDLER_ADVANCE_TOUCH_COUNTER_HOLD),
+    GridScene::HandlerFor(HANDLER_ADVANCE_TOUCH_COUNTER_SLIDE_OUT), &GridScene::NopTouchCounterStepHandler};
 u8 gPattern1Cells[16] = {1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1};
 u8 gScrambleTouchCountByLevel[32] = {1, 1, 1, 2, 2, 1, 1, 1, 2, 2, 1, 1, 1, 2, 2, 3,
                                      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0};
@@ -186,15 +186,13 @@ u8 gPattern9Cells[36] = {0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0,
                          0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0};
 const s32 gLargeStepOffsets[5] = {0x2, -0x2, 0x2, -0x2, 0x2};
 u8 gPattern3Cells[16];
-GridSceneVoidNoArgFn gGridMarkerStepAdvanceFuncs[3] = {&GridScene::AdvanceMarkerRise,
-                                                       &GridScene::AdvanceMarkerLower,
+GridSceneVoidNoArgFn gGridMarkerStepAdvanceFuncs[3] = {&GridScene::AdvanceMarkerRise, &GridScene::AdvanceMarkerLower,
                                                        GridScene::HandlerFor(HANDLER_NOP_MARKER_STEP_HANDLER)};
 u8 *gPatternCells[17] = {gPattern0Cells,  gPattern1Cells,  gPattern2Cells,  gPattern3Cells,  gPattern4Cells,
                          gPattern5Cells,  gPattern6Cells,  gPattern7Cells,  gPattern8Cells,  gPattern9Cells,
                          gPattern10Cells, gPattern11Cells, gPattern12Cells, gPattern13Cells, gPattern14Cells,
                          gPattern15Cells, gPattern16Cells};
-GridSceneIndexFn gGridOffsetStepAdvanceFuncs[3] = {&GridScene::NopOffsetStepHandler,
-                                                   &GridScene::AdvanceLargeOffsetStep,
+GridSceneIndexFn gGridOffsetStepAdvanceFuncs[3] = {&GridScene::NopOffsetStepHandler, &GridScene::AdvanceLargeOffsetStep,
                                                    &GridScene::AdvanceSmallOffsetStepThenFinish};
 OamSourceEntry *gParticleEntries[8] = {gGridParticleEntry0, gGridParticleEntry1, gGridParticleEntry2,
                                        gGridParticleEntry3, gGridParticleEntry4, gGridParticleEntry5,

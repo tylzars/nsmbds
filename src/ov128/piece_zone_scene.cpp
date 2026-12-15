@@ -647,8 +647,8 @@ void PieceZoneScene::AdvanceLifeTimerAndMove(s32 pieceIndex) {
     if (mIsPiecesFrozen != 0) {
         return;
     }
-    mPieces[pieceIndex].mPosX += MultiplyFixed12Rounded(FX_CosIdx(mPieces[pieceIndex].mAngle),
-                                                            mPieces[pieceIndex].mSpeed);
+    mPieces[pieceIndex].mPosX +=
+        MultiplyFixed12Rounded(FX_CosIdx(mPieces[pieceIndex].mAngle), mPieces[pieceIndex].mSpeed);
     mPieces[pieceIndex].mPosY +=
         MultiplyFixed12Rounded(FX_SinIdx(mPieces[pieceIndex].mAngle), mPieces[pieceIndex].mSpeed);
     ReflectAtWalls(pieceIndex);
@@ -726,8 +726,8 @@ void PieceZoneScene::AdvanceHoldStateOnRemoval(s32 pieceIndex) {
 }
 
 void PieceZoneScene::AdvanceMoveInZone(s32 pieceIndex) {
-    mPieces[pieceIndex].mPosX += MultiplyFixed12Rounded(FX_CosIdx(mPieces[pieceIndex].mAngle),
-                                                            mPieces[pieceIndex].mSpeed);
+    mPieces[pieceIndex].mPosX +=
+        MultiplyFixed12Rounded(FX_CosIdx(mPieces[pieceIndex].mAngle), mPieces[pieceIndex].mSpeed);
     mPieces[pieceIndex].mPosY +=
         MultiplyFixed12Rounded(FX_SinIdx(mPieces[pieceIndex].mAngle), mPieces[pieceIndex].mSpeed);
     s32 pixelX = mPieces[pieceIndex].mPosX >> 12;
@@ -778,8 +778,8 @@ void PieceZoneScene::AdvanceMoveToSideEdge(s32 pieceIndex) {
     deltaX = targetX;
     deltaX -= mPieces[pieceIndex].mPosX >> 12;
     mPieces[pieceIndex].mAngle = ComputeAngleFromComponents(deltaY -= mPieces[pieceIndex].mPosY >> 12, deltaX);
-    mPieces[pieceIndex].mPosX += MultiplyFixed12Rounded(FX_CosIdx(mPieces[pieceIndex].mAngle),
-                                                            mPieces[pieceIndex].mSpeed);
+    mPieces[pieceIndex].mPosX +=
+        MultiplyFixed12Rounded(FX_CosIdx(mPieces[pieceIndex].mAngle), mPieces[pieceIndex].mSpeed);
     mPieces[pieceIndex].mPosY +=
         MultiplyFixed12Rounded(FX_SinIdx(mPieces[pieceIndex].mAngle), mPieces[pieceIndex].mSpeed);
     s32 edgeX = 0;
@@ -800,8 +800,8 @@ void PieceZoneScene::AdvanceMoveToSideEdge(s32 pieceIndex) {
 }
 
 void PieceZoneScene::AdvanceMoveOffscreen(s32 pieceIndex) {
-    mPieces[pieceIndex].mPosX += MultiplyFixed12Rounded(FX_CosIdx(mPieces[pieceIndex].mAngle),
-                                                            mPieces[pieceIndex].mSpeed);
+    mPieces[pieceIndex].mPosX +=
+        MultiplyFixed12Rounded(FX_CosIdx(mPieces[pieceIndex].mAngle), mPieces[pieceIndex].mSpeed);
     mPieces[pieceIndex].mPosY +=
         MultiplyFixed12Rounded(FX_SinIdx(mPieces[pieceIndex].mAngle), mPieces[pieceIndex].mSpeed);
     s32 pixelX = mPieces[pieceIndex].mPosX >> 12;
@@ -1190,7 +1190,8 @@ void PieceZoneScene::AdvancePieceFrame(s32 pieceIndex) {
         if (frameKind != PIECE_ZONE_PIECE_FRAME_KIND_REMOVAL &&
             mPieces[pieceIndex].mState != PIECE_ZONE_PIECE_STATE_DRAGGING &&
             (frameKind != 0 || mPieces[pieceIndex].mState != PIECE_ZONE_PIECE_STATE_MOVE_IN_ZONE)) {
-            if (mPieces[pieceIndex].mSlotState == PIECE_ZONE_PIECE_SLOT_STATE_LIVE && mState != PIECE_ZONE_SCENE_STATE_STEP_AND_ACTORS) {
+            if (mPieces[pieceIndex].mSlotState == PIECE_ZONE_PIECE_SLOT_STATE_LIVE &&
+                mState != PIECE_ZONE_SCENE_STATE_STEP_AND_ACTORS) {
                 if (mPieces[pieceIndex].mSide != 0) {
                     StartSoundWithPanFromFixedX(NCS_SE_MGS_BSTEP_B, mPieces[pieceIndex].mPosX);
                 } else {
@@ -1255,7 +1256,8 @@ void PieceZoneScene::FinishIfZoneFull() {
     s32 sideOneCount = 0;
     sideZeroCount = 0;
     for (s32 pieceIndex = 0; pieceIndex < 112; pieceIndex++) {
-        if (mPieces[pieceIndex].mSlotState != PIECE_ZONE_PIECE_SLOT_STATE_FREE && mPieces[pieceIndex].mState == PIECE_ZONE_PIECE_STATE_MOVE_IN_ZONE) {
+        if (mPieces[pieceIndex].mSlotState != PIECE_ZONE_PIECE_SLOT_STATE_FREE &&
+            mPieces[pieceIndex].mState == PIECE_ZONE_PIECE_STATE_MOVE_IN_ZONE) {
             if (mPieces[pieceIndex].mSide != 0) {
                 sideOneCount++;
             } else {

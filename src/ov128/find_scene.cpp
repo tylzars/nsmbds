@@ -800,7 +800,8 @@ void FindScene::AdvanceMoveVertical(s32 pieceIndex) {
         return;
     }
     s32 angleIndexX = mRound.mAngleOrStep[pieceIndex] >> 4;
-    s32 deltaX = (((s64) FX_SinCosTable_[angleIndexX * 2 + 1] * gVerticalSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
+    s32 deltaX =
+        (((s64) FX_SinCosTable_[angleIndexX * 2 + 1] * gVerticalSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
     mRound.mPosX[pieceIndex] += deltaX;
     s32 angleIndexY = mRound.mAngleOrStep[pieceIndex] >> 4;
     s32 deltaY = (((s64) FX_SinCosTable_[angleIndexY * 2] * gVerticalSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
@@ -846,7 +847,8 @@ void FindScene::AdvanceMoveAtRandomAngle(s32 pieceIndex) {
         (((s64) FX_SinCosTable_[angleIndexX * 2 + 1] * gRandomAngleSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
     mRound.mPosX[pieceIndex] += deltaX;
     s32 angleIndexY = mRound.mAngleOrStep[pieceIndex] >> 4;
-    s32 deltaY = (((s64) FX_SinCosTable_[angleIndexY * 2] * gRandomAngleSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
+    s32 deltaY =
+        (((s64) FX_SinCosTable_[angleIndexY * 2] * gRandomAngleSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
     mRound.mPosY[pieceIndex] += deltaY;
     WrapPiecePosition(pieceIndex);
 }

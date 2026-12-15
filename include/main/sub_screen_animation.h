@@ -81,10 +81,12 @@ void SetSecondLayoutSet(Unk02055978 *layoutBncdFile, LayoutFile *layoutFile, voi
 void GetFirstLayoutEntryPos(CopyableS16Point *out, s32 idx);
 
 void AddMainOamEntriesAtEntryPos(s32 idx, OamSourceEntry *sourceEntries, s32 flags, u8 addend, u8 listRecordIndex,
-                                 PlaneVector *scale, u16 angle, RotationCenter *rotationCenter, u8 optionBits, s32 dx, s32 dy);
+                                 PlaneVector *scale, u16 angle, RotationCenter *rotationCenter, u8 optionBits, s32 dx,
+                                 s32 dy);
 
 void AddSubOamEntriesAtEntryPos(s32 idx, OamSourceEntry *sourceEntries, s32 flags, u8 addend, u8 listRecordIndex,
-                                PlaneVector *scale, u16 angle, RotationCenter *rotationCenter, u8 stopBits, s32 dx, s32 dy);
+                                PlaneVector *scale, u16 angle, RotationCenter *rotationCenter, u8 stopBits, s32 dx,
+                                s32 dy);
 
 void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternateEntry, s32 useSubScreen,
                                  PlaneVector *scale, u16 angle, s32 dx, s32 dy, u8 addend, s32 flags);

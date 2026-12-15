@@ -675,7 +675,8 @@ s32 MultiDraggedActorScene::DrawObject() {
     DrawCountdown();
     for (s32 i = 0; i < gPresentParticipantCount; i++) {
         mActors[i].Draw();
-        if (i == gOwnParticipantIndex && mActors[i].mState == MULTI_DRAGGED_ACTOR_STATE_CYCLE_IMAGES && mIsOwnEntryShown == 1) {
+        if (i == gOwnParticipantIndex && mActors[i].mState == MULTI_DRAGGED_ACTOR_STATE_CYCLE_IMAGES &&
+            mIsOwnEntryShown == 1) {
             DrawEntryByIndex(gOwnParticipantIndex, mActors[i].mPos.mX / 4096, mActors[i].mPos.mY / 4096 - 32, -1, -1);
             DrawEntriesOnBoth(gParticipantEntries[i], mActors[i].mPos.mX / 4096, mActors[i].mPos.mY / 4096 - 24, -1, 0);
         }
@@ -1119,4 +1120,3 @@ MultiFaller::~MultiFaller() {}
 MultiEdgeShot::~MultiEdgeShot() {}
 
 MultiDraggedActor::~MultiDraggedActor() {}
-

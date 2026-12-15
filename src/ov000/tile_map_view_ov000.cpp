@@ -315,7 +315,7 @@ u16 gFlagFadeCharOffsets[4] = {0x9680, 0x8680, 0x7680, 0x0};
 u16 gBg3FourTileImageOffsets[4] = {0x0, 0x6, 0x20, 0x26};
 inline RandomTileValueFn TileMapView::HandlerForGroup2(s32 use) {
     return use == HANDLER_REPLACE_FOUR_TILE_VALUES_AT_RANDOM2 ? &TileMapView::ReplaceFourTileValuesAtRandom
-           : &TileMapView::ReplaceSixTileValuesAtRandom2;
+                                                              : &TileMapView::ReplaceSixTileValuesAtRandom2;
 }
 u16 gPaletteCycleStepOffsets[6] = {
     0x0, 0x1, 0x2, 0x3, 0x2, 0x1,
@@ -412,7 +412,7 @@ LineScrollRow gBg3LineScrollRowsKind5[2] = {
 s32 gScrollEdgeY[2];
 inline TileMapViewIndexFn TileMapView::HandlerForGroup3(s32 use) {
     return use == HANDLER_TILE_MAP_VIEW_REFRESH_BG3_FROM_TOP ? &TileMapView::TileMapViewRefreshBg3FromTop
-           : &TileMapView::RefreshBg1FromTop;
+                                                             : &TileMapView::RefreshBg1FromTop;
 }
 u8 gTileMapViewVisible;
 u8 gUnreadSlotExecuteBlocked[2];
@@ -518,14 +518,14 @@ u32 gEntryOffsetsFileIds[76] = {
 };
 Unk020cad48 *gNeverAssignedBuffer;
 inline TileMapViewVoidNoArgFn TileMapView::HandlerForGroup4(s32 use) {
-    return use == HANDLER_CYCLE_BG3_FOUR_TILE_IMAGES ? &TileMapView::CycleBg3FourTileImages
+    return use == HANDLER_CYCLE_BG3_FOUR_TILE_IMAGES    ? &TileMapView::CycleBg3FourTileImages
            : use == HANDLER_ADVANCE_BG3_IMAGE_SEQUENCE2 ? &TileMapView::AdvanceBg3ImageSequence
-           : use == HANDLER_ADVANCE_BG3_IMAGE_SEQUENCE ? &TileMapView::AdvanceBg3ImageSequence
-           : &TileMapView::CycleBg3FiveTileImageSet;
+           : use == HANDLER_ADVANCE_BG3_IMAGE_SEQUENCE  ? &TileMapView::AdvanceBg3ImageSequence
+                                                        : &TileMapView::CycleBg3FiveTileImageSet;
 }
 inline TileMapViewIndexFn TileMapView::HandlerForGroup5(s32 use) {
     return use == HANDLER_REFRESH_BG1_FROM_BOTTOM ? &TileMapView::RefreshBg1FromBottom
-           : &TileMapView::RefreshBg1FromBottomAndBg1Control;
+                                                  : &TileMapView::RefreshBg1FromBottomAndBg1Control;
 }
 u16 *gTilePages[128];
 u16 gTileColumnBitMasks[16] = {
@@ -537,16 +537,16 @@ LineScrollRow gBg3LineScrollRowsKind15[3] = {
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
 inline TileMapViewVoidNoArgFn TileMapView::HandlerForGroup6(s32 use) {
-    return use == HANDLER_CYCLE_BG1_FOUR_TILE_IMAGE_SET ? &TileMapView::CycleBg1FourTileImageSet
-           : use == HANDLER_ADVANCE_BG2_IMAGE_PHASES ? &TileMapView::AdvanceBg2ImagePhases
-           : use == HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS3 ? &TileMapView::CycleIndexEveryEightCalls
-           : use == HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_LOW2 ? &TileMapView::CycleBg1ThreeTileImageSetLow
-           : use == HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS2 ? &TileMapView::CycleIndexEveryEightCalls
-           : use == HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_HIGH ? &TileMapView::CycleBg1ThreeTileImageSetHigh
+    return use == HANDLER_CYCLE_BG1_FOUR_TILE_IMAGE_SET          ? &TileMapView::CycleBg1FourTileImageSet
+           : use == HANDLER_ADVANCE_BG2_IMAGE_PHASES             ? &TileMapView::AdvanceBg2ImagePhases
+           : use == HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS3       ? &TileMapView::CycleIndexEveryEightCalls
+           : use == HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_LOW2  ? &TileMapView::CycleBg1ThreeTileImageSetLow
+           : use == HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS2       ? &TileMapView::CycleIndexEveryEightCalls
+           : use == HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_HIGH  ? &TileMapView::CycleBg1ThreeTileImageSetHigh
            : use == HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_HIGH2 ? &TileMapView::CycleBg1ThreeTileImageSetHigh
-           : use == HANDLER_CYCLE_BG1_FOUR_TILE_IMAGES ? &TileMapView::CycleBg1FourTileImages
-           : use == HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS4 ? &TileMapView::CycleIndexEveryEightCalls
-           : &TileMapView::CycleIndexEveryEightCalls;
+           : use == HANDLER_CYCLE_BG1_FOUR_TILE_IMAGES           ? &TileMapView::CycleBg1FourTileImages
+           : use == HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS4       ? &TileMapView::CycleIndexEveryEightCalls
+                                                                 : &TileMapView::CycleIndexEveryEightCalls;
 }
 Vector gSlotViewVelocity[2];
 BoundsRect gSlotZoomBoundsRect[2];
@@ -593,7 +593,7 @@ u16 gColumnBitMasks[16] = {
 };
 inline RandomTileValueFn TileMapView::HandlerForGroup7(s32 use) {
     return use == HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM4 ? &TileMapView::ReplaceThreeTileValuesAtRandom
-           : &TileMapView::ReplaceSixTileValuesAtRandom2;
+                                                               : &TileMapView::ReplaceSixTileValuesAtRandom2;
 }
 ReservedByte gTileMapViewReservedByte;
 s32 gViewTop[2];
@@ -659,21 +659,23 @@ u16 gBg1SixTileImageOffsets[8] = {
     0x0, 0x4, 0x8, 0xc, 0x60, 0x64, 0x68, 0x6c,
 };
 inline RandomTileValueFn TileMapView::HandlerForGroup8(s32 use) {
-    return use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM ? &TileMapView::ReplaceSixTileValuesAtRandom
+    return use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM     ? &TileMapView::ReplaceSixTileValuesAtRandom
            : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM23 ? &TileMapView::ReplaceSixTileValuesAtRandom2
-           : use == HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM ? &TileMapView::ReplaceSixAndHighTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM
+               ? &TileMapView::ReplaceSixAndHighTileValuesAtRandom
            : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM5 ? &TileMapView::ReplaceTileFromViewTableAtRandom
            : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM4 ? &TileMapView::ReplaceTileFromViewTableAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM24 ? &TileMapView::ReplaceSixTileValuesAtRandom2
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM26 ? &TileMapView::ReplaceSixTileValuesAtRandom2
-           : use == HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM3 ? &TileMapView::ReplaceSixAndHighTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM3 ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM ? &TileMapView::ReplaceThreeTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM10 ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM14 ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM24     ? &TileMapView::ReplaceSixTileValuesAtRandom2
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM26     ? &TileMapView::ReplaceSixTileValuesAtRandom2
+           : use == HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM3
+               ? &TileMapView::ReplaceSixAndHighTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM3      ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM     ? &TileMapView::ReplaceThreeTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM10     ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM14     ? &TileMapView::ReplaceSixTileValuesAtRandom
            : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM3 ? &TileMapView::ReplaceTileFromViewTableAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM12 ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : &TileMapView::ReplaceSixTileValuesAtRandom;
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM12     ? &TileMapView::ReplaceSixTileValuesAtRandom
+                                                                    : &TileMapView::ReplaceSixTileValuesAtRandom;
 }
 u16 gTileValueTable[140] = {
     0x0,  0x18, 0x50, 0x55, 0x94, 0x22, 0x29, 0x16, 0x17, 0x1c, 0x47, 0x54, 0x5f, 0x28, 0x1,  0xb3, 0x2d, 0x1d,
@@ -704,8 +706,8 @@ LineScrollRow gBg3LineScrollRowsKind14[3] = {
 s32 gSFlagPosX;
 inline TileMapViewIndexFn TileMapView::HandlerForGroup9(s32 use) {
     return use == HANDLER_ADVANCE_ROTATION_AND_START_SOUND ? &TileMapView::AdvanceRotationAndStartSound
-           : use == HANDLER_APPROACH_ZERO_OFFSETS ? &TileMapView::ApproachZeroOffsets
-           : &TileMapView::ToggleMirrorAndBuildScreen;
+           : use == HANDLER_APPROACH_ZERO_OFFSETS          ? &TileMapView::ApproachZeroOffsets
+                                                           : &TileMapView::ToggleMirrorAndBuildScreen;
 }
 s32 gZoomFactorMax[2];
 u16 gBg3LineScrollKinds[2];
@@ -740,12 +742,12 @@ u32 gListedTileFlagValues[6] = {
     0x10000, 0x800000a, 0x10000, 0x10000, 0x10000, 0x8000005,
 };
 inline TileMapViewIndexFn TileMapView::HandlerForGroup10(s32 use) {
-    return use == HANDLER_TILE_MAP_VIEW_REFRESH_BG1_FROM_TOP ? &TileMapView::TileMapViewRefreshBg1FromTop
-           : use == HANDLER_REFRESH_BG1_FROM_TOP_AND_BG1_CONTROL ? &TileMapView::RefreshBg1FromTopAndBg1Control
+    return use == HANDLER_TILE_MAP_VIEW_REFRESH_BG1_FROM_TOP      ? &TileMapView::TileMapViewRefreshBg1FromTop
+           : use == HANDLER_REFRESH_BG1_FROM_TOP_AND_BG1_CONTROL  ? &TileMapView::RefreshBg1FromTopAndBg1Control
            : use == HANDLER_TILE_MAP_VIEW_REFRESH_BG3_FROM_BOTTOM ? &TileMapView::TileMapViewRefreshBg3FromBottom
-           : use == HANDLER_REFRESH_BG3_FROM_BOTTOM ? &TileMapView::RefreshBg3FromBottom
-           : use == HANDLER_REFRESH_BG3_FROM_TOP_COPY_HALVES ? &TileMapView::RefreshBg3FromTopCopyHalves
-           : &TileMapView::RefreshBg3FromTop;
+           : use == HANDLER_REFRESH_BG3_FROM_BOTTOM               ? &TileMapView::RefreshBg3FromBottom
+           : use == HANDLER_REFRESH_BG3_FROM_TOP_COPY_HALVES      ? &TileMapView::RefreshBg3FromTopCopyHalves
+                                                                  : &TileMapView::RefreshBg3FromTop;
 }
 LineScrollRow gBg3LineScrollRowsKind3[2] = {
     {0x158, {}, 0x400, 0x2, {}},
@@ -937,7 +939,7 @@ s32 gUnreadRightScrollBoundCopy[2];
 u8 gGlobalTimerId;
 inline TileMapViewVoidNoArgFn TileMapView::HandlerForGroup11(s32 use) {
     return use == HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_LOW ? &TileMapView::CycleBg1ThreeTileImageSetLow
-           : &TileMapView::CycleBg2SixTileImages;
+                                                             : &TileMapView::CycleBg2SixTileImages;
 }
 u16 gTileMapViewTileValueTable[8] = {
     0x100, 0x101, 0x102, 0x103, 0x104, 0x105, 0x100, 0x101,
@@ -1155,28 +1157,30 @@ u16 gSixAndFourRandomTileValues[8] = {
     0x100, 0x101, 0x102, 0x103, 0x104, 0x105, 0x100, 0x101,
 };
 inline RandomTileValueFn TileMapView::HandlerForGroup12(s32 use) {
-    return use == HANDLER_REPLACE_FOUR_TILE_VALUES_AT_RANDOM ? &TileMapView::ReplaceFourTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM8 ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM22 ? &TileMapView::ReplaceSixTileValuesAtRandom2
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM9 ? &TileMapView::ReplaceSixTileValuesAtRandom
+    return use == HANDLER_REPLACE_FOUR_TILE_VALUES_AT_RANDOM        ? &TileMapView::ReplaceFourTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM8      ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM22     ? &TileMapView::ReplaceSixTileValuesAtRandom2
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM9      ? &TileMapView::ReplaceSixTileValuesAtRandom
            : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM6 ? &TileMapView::ReplaceTileFromViewTableAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM5 ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM7 ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM2 ? &TileMapView::ReplaceSixAndHighTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM16 ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM3 ? &TileMapView::ReplaceThreeTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM5      ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM7      ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM2
+               ? &TileMapView::ReplaceSixAndHighTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM16      ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM3     ? &TileMapView::ReplaceThreeTileValuesAtRandom
            : use == HANDLER_REPLACE_FOUR_HIGH_TILE_VALUES_AT_RANDOM2 ? &TileMapView::ReplaceFourHighTileValuesAtRandom
-           : use == HANDLER_REPLACE_FOUR_HIGH_TILE_VALUES_AT_RANDOM ? &TileMapView::ReplaceFourHighTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM15 ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM2 ? &TileMapView::ReplaceTileFromViewTableAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM18 ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM4 ? &TileMapView::ReplaceSixAndHighTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM17 ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_FOUR_HIGH_TILE_VALUES_AT_RANDOM  ? &TileMapView::ReplaceFourHighTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM15      ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM2  ? &TileMapView::ReplaceTileFromViewTableAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM18      ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM4
+               ? &TileMapView::ReplaceSixAndHighTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM17    ? &TileMapView::ReplaceSixTileValuesAtRandom
            : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM ? &TileMapView::ReplaceTileFromViewTableAtRandom
-           : use == HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM2 ? &TileMapView::ReplaceThreeTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM13 ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM6 ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : &TileMapView::ReplaceSixTileValuesAtRandom;
+           : use == HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM2   ? &TileMapView::ReplaceThreeTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM13    ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM6     ? &TileMapView::ReplaceSixTileValuesAtRandom
+                                                                   : &TileMapView::ReplaceSixTileValuesAtRandom;
 }
 u16 *gBg2ScreenEntryTable;
 LineScrollRow *gBg1LineScrollRowLists[21] = {
@@ -1203,9 +1207,9 @@ LineScrollRow *gBg1LineScrollRowLists[21] = {
     gBg1LineScrollRowsKind21,
 };
 inline TileMapViewVoidNoArgFn TileMapView::HandlerForGroup13(s32 use) {
-    return use == HANDLER_CYCLE_TWO_BG_PALETTES ? &TileMapView::CycleTwoBgPalettes
+    return use == HANDLER_CYCLE_TWO_BG_PALETTES          ? &TileMapView::CycleTwoBgPalettes
            : use == HANDLER_CYCLE_BG1_SIX_TILE_IMAGE_SET ? &TileMapView::CycleBg1SixTileImageSet
-           : &TileMapView::CycleBg3ThreeTileImageSet;
+                                                         : &TileMapView::CycleBg3ThreeTileImageSet;
 }
 TileMapViewIndexFn gMirrorTransitionStateHandlers[5] = {
     &TileMapView::StartMirrorTransitionIfChanged,
@@ -3475,8 +3479,7 @@ void TileMapView::ReplaceSixTileValuesAtRandom(TileRectWriter *writer) {
     u32 draw;
 
     draw = (AdvanceRandomAndSetCaller() << 8) >> 16;
-    if (writer->mTileValue >= RECT_WRITER_RANDOM_TILE_FIRST &&
-        writer->mTileValue <= RECT_WRITER_RANDOM_TILE_LAST) {
+    if (writer->mTileValue >= RECT_WRITER_RANDOM_TILE_FIRST && writer->mTileValue <= RECT_WRITER_RANDOM_TILE_LAST) {
         writer->mTileValue = gSixAndFourRandomTileValues[draw & 7];
     }
 }
@@ -3485,8 +3488,7 @@ void TileMapView::ReplaceSixAndHighTileValuesAtRandom(TileRectWriter *writer) {
     u32 draw;
 
     draw = (AdvanceRandomAndSetCaller() << 8) >> 16;
-    if (writer->mTileValue >= RECT_WRITER_RANDOM_TILE_FIRST &&
-        writer->mTileValue <= RECT_WRITER_RANDOM_TILE_LAST) {
+    if (writer->mTileValue >= RECT_WRITER_RANDOM_TILE_FIRST && writer->mTileValue <= RECT_WRITER_RANDOM_TILE_LAST) {
         writer->mTileValue = gSixAndHighRandomTileValues[draw & 7];
     } else if (writer->mTileValue >= RECT_WRITER_SIX_HIGH_RANDOM_TILE_FIRST &&
                writer->mTileValue <= RECT_WRITER_SIX_HIGH_RANDOM_TILE_LAST) {
@@ -3498,8 +3500,7 @@ void TileMapView::ReplaceTileFromViewTableAtRandom(TileRectWriter *writer) {
     u32 randomValue;
 
     randomValue = (AdvanceRandomAndSetCaller() << 8) >> 16;
-    if (writer->mTileValue >= RECT_WRITER_RANDOM_TILE_FIRST &&
-        writer->mTileValue <= RECT_WRITER_RANDOM_TILE_LAST) {
+    if (writer->mTileValue >= RECT_WRITER_RANDOM_TILE_FIRST && writer->mTileValue <= RECT_WRITER_RANDOM_TILE_LAST) {
         writer->mTileValue = gTileMapViewTileValueTable[randomValue & 7];
     }
 }
@@ -3508,8 +3509,7 @@ void TileMapView::ReplaceSixTileValuesAtRandom2(TileRectWriter *writer) {
     u32 randomValue;
 
     randomValue = (AdvanceRandomAndSetCaller() << 8) >> 16;
-    if (writer->mTileValue >= RECT_WRITER_RANDOM_TILE_FIRST &&
-        writer->mTileValue <= RECT_WRITER_RANDOM_TILE_LAST) {
+    if (writer->mTileValue >= RECT_WRITER_RANDOM_TILE_FIRST && writer->mTileValue <= RECT_WRITER_RANDOM_TILE_LAST) {
         writer->mTileValue = gSixAndFourRandomTileValues[randomValue & 7];
     }
 }
@@ -5354,8 +5354,7 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
                     if (bg1WaveStartLine <= y && mBg1Wave[slot].mEndLine > y) {
                         *bg1LineCursor =
                             bg1HorizontalPixels +
-                            (u16) (MUL_FIXED12_ROUNDED(mBg1Wave[slot].mAmplitude, FX_SinIdx(bg1Angle)) >>
-                                   12);
+                            (u16) (MUL_FIXED12_ROUNDED(mBg1Wave[slot].mAmplitude, FX_SinIdx(bg1Angle)) >> 12);
                     } else {
                         *bg1LineCursor = bg1HorizontalPixels;
                     }
@@ -5394,8 +5393,7 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
                     u16 y = bg3Line - (u16) (gVerticalScrolls[slot].mBg3Scroll >> 12);
                     if (bg3WaveStartLine <= y && mBg3Wave[slot].mEndLine > y) {
                         *bg3LineCursor =
-                            bg3Horizontal +
-                            (MUL_FIXED12_ROUNDED(mBg3Wave[slot].mAmplitude, FX_SinIdx(bg3Angle)) >> 4);
+                            bg3Horizontal + (MUL_FIXED12_ROUNDED(mBg3Wave[slot].mAmplitude, FX_SinIdx(bg3Angle)) >> 4);
                     } else {
                         *bg3LineCursor = bg3Horizontal;
                     }
@@ -7504,4 +7502,3 @@ BOOL TileMapView::UpdateStuckWatch() {
     }
     return FALSE;
 }
-
