@@ -44,6 +44,7 @@
 #include "code_0205a094.h"
 #include "angle.h"
 #include "ov010/frame_cycles.h"
+#include "func_step.h"
 
 static inline void SetPositionY(SlotPlayer *object, s32 newHeight) {
     Vector *positionPtr = &object->mPos;
@@ -111,11 +112,11 @@ BOOL LoadRotatingPlatformModel(void) {
 BOOL RotatingPlatform::SetCurrentFunc(RotatingPlatformFn *newEntry) {
     if (mCurrentFuncEntry != newEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -290,9 +291,9 @@ void RotatingPlatform::AdvanceNodeOffsetAndBounds() {
 
 BOOL RotatingPlatform::AdvanceMotion() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         PlaceEachSlotObject();
         AdvanceAngle();
         AdvanceNodeOffsetAndBounds();

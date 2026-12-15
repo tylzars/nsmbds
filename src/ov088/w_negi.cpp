@@ -53,6 +53,7 @@
 #include "code_02044cc8.h"
 #include "ov000/course_scene.h"
 #include "timing.h"
+#include "func_step.h"
 
 const s16 gWNegiFollowerSpeeds[2][4] = {{0x1000, 0x1800, 0x2000, 0x3000}, {-0x1000, -0x1800, -0x2000, -0x3000}};
 const s16 gWNegiAnglesPerCall[2][4] = {{-0x800, -0xc00, -0x1000, -0x1800}, {0x800, 0xc00, 0x1000, 0x1800}};
@@ -91,11 +92,11 @@ BOOL WNegi::TryCreateModelsOrLocateTexture() {
 BOOL WNegi::SetCurrentFunc(WNegiFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -229,10 +230,10 @@ static inline void ClearTwoFlagBytes(u8 *flags) {
 
 BOOL WNegi::AdvanceUntilPlayerContact(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mHasPlayerContact = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mHasPlayerContact != 0) {
             SetCurrentFunc(&WNegi::AdvanceMovingState, 0);
         }
@@ -242,9 +243,9 @@ BOOL WNegi::AdvanceUntilPlayerContact(s32 funcArgument) {
 
 BOOL WNegi::AdvanceMovingState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mTileFollower.AdvanceUnlessStopped();
         {
             PlaneVector followerPos = mTileFollower.GetPos();

@@ -31,6 +31,7 @@
 #include "ov000/unk_types.h"
 #include "autoload_3/scratch_matrix.h"
 #include "code_02044cc8.h"
+#include "func_step.h"
 
 const s16 gITekkyuAngleZPerFrameByOptionBit[2] = {0x80, -0x80};
 const s32 gITekkyuPointDistances[2] = {0x48000, 0x20000};
@@ -115,12 +116,12 @@ BOOL ITekkyu::AdvanceNormalState() {
 BOOL ITekkyu::SetCurrentFunc(ITekkyuFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -135,9 +136,9 @@ void ITekkyu::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
 
 BOOL ITekkyu::AdvanceRotationState(s32 funcArgument) {
     s8 currentStep = mCurrentFuncStep;
-    if (currentStep != -1) {
+    if (currentStep != FUNC_STEP_EXIT) {
         switch (currentStep) {
-            case 0:
+            case FUNC_STEP_ENTER:
                 mCurrentFuncStep = currentStep + 1;
                 break;
 

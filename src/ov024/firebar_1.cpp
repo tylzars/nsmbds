@@ -29,6 +29,7 @@
 #include "ov000/tile_map_view_ov000.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "func_step.h"
 
 Process *CreateFirebar1(void) {
     return new Firebar1;
@@ -43,11 +44,11 @@ BOOL LoadFirebar1Files(void) {
 BOOL Firebar1::SetCurrentFunc(Firebar1Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -71,10 +72,10 @@ void Firebar1::ReactToBlueShellSlide() {}
 
 BOOL Firebar1::AdvanceBarRotation() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mFirebar1Nsbtp.StartAnimation(0, 0, 0x1000, 0);
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         s32 angleStep;
         if (mBarAngleStepMode == 0) {
             angleStep = 0xc0;

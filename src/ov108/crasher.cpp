@@ -30,6 +30,7 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // mStep during AdvanceOscillateThenJumpOrFlip.
 #define CRASHER_OSCILLATE_STEP_ALIGN_ANGLE_Y 0
@@ -55,11 +56,11 @@ BOOL LoadCrasherFiles(void) {
 BOOL Crasher::SetCurrentFunc(PendulumChainFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -222,13 +223,13 @@ BOOL Crasher::AdvancePendingRotation() {
 
 BOOL Crasher::AdvanceMoveByFacingState() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mVelocity.x = gCrasherVelocityXByFacing[mFacing];
         mNextStateTimer = (AdvanceRandomAndSetCallerWrapper() & 0x3f) + 0x60;
         mUnk_51e = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -269,13 +270,13 @@ BOOL Crasher::AdvanceMoveByFacingState() {
 
 BOOL Crasher::AdvanceFlipFacingState() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mUnk_51e = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mFacing ^= 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -292,7 +293,7 @@ BOOL Crasher::AdvanceFlipFacingState() {
 
 BOOL Crasher::AdvanceOscillateThenJumpOrFlip() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mUnk_51e = 0;
         mVelocity.x = 0;
@@ -300,7 +301,7 @@ BOOL Crasher::AdvanceOscillateThenJumpOrFlip() {
         mModel.StartAnimation(1, 0, 0x800, 0);
         mStep = CRASHER_OSCILLATE_STEP_ALIGN_ANGLE_Y;
         mStepTimer = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -370,7 +371,7 @@ BOOL Crasher::AdvanceOscillateThenJumpOrFlip() {
 
 BOOL Crasher::AdvanceJumpState() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mUnk_51e = 1;
         mVelocity.x = 0;
@@ -378,7 +379,7 @@ BOOL Crasher::AdvanceJumpState() {
         mModel.StartAnimation(3, 0, 0x1000, 0);
         mUndersideBounds.mFlags = 0x200;
         mSideBounds.mFlags = 0x201;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         u8 previousFacing = mFacing;
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
         if (previousFacing != mFacing) {
@@ -404,7 +405,7 @@ BOOL Crasher::AdvanceJumpState() {
 
 BOOL Crasher::AdvanceApproachVelocityState() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mUnk_51e = 1;
         mAnimationSpeed = 0;
@@ -414,7 +415,7 @@ BOOL Crasher::AdvanceApproachVelocityState() {
         mUnk_522 = 0x60;
         mSpeedPerCall = 0x80;
         mModel.StartAnimation(3, 0, 0, 0);
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mSideBounds.mFlags = 1;
         mUndersideBounds.mFlags = 0;
     } else {
@@ -479,13 +480,13 @@ BOOL Crasher::AdvanceApproachVelocityState() {
 
 BOOL Crasher::AdvanceStompedState() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mModel.StartAnimation(2, 0x40000000, 0x800, 0);
         mStompedTimer = 0x40;
         mVelocity.x = 0;
         mVelocity.y = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {

@@ -49,6 +49,7 @@
 #include "ov000/course_scene.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 const ColliderParams gGoalFlagBlockerColliderParams = {
     0x8000, 0x210000, 0x6000, 0x180000, 4, 0, 3, 0, 0, GoalFlag::StopPlayerAtGoalFlag};
@@ -117,11 +118,11 @@ void GoalFlag::StopPlayerAtGoalFlag(Collider *ownerCollider, Collider *otherColl
 BOOL GoalFlag::SetCurrentFunc(GoalFlagFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -223,9 +224,9 @@ void GoalFlag::WritePoleTiles() {
 
 BOOL GoalFlag::AdvanceUntilGrabbed() {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         TryStartGrabAndAward();
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -236,7 +237,7 @@ GoalFlagFn gGoalFlagAtBottomFuncEntry = &GoalFlag::AdvanceAtBottom;
 
 BOOL GoalFlag::AdvanceKnockedAway() {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         WritePoleTiles();
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
@@ -246,7 +247,7 @@ BOOL GoalFlag::AdvanceKnockedAway() {
         mAlwaysInView = 1;
         mDefeated = 1;
         gPosXClampLimit = mPos.x + 0x48000;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         this->AdvancePositionByAngle();
         if (mFacing != FACING_RIGHT) {
             mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
@@ -259,13 +260,13 @@ BOOL GoalFlag::AdvanceKnockedAway() {
 
 BOOL GoalFlag::AdvanceLowerFlag() {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mAlwaysInView = 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         SlotPlayer *player = GetObjectBySlot(mGrabSlot);
         if ((player->mUnk_778 & PLAYER_FLAG_GOAL_POLE_TREE_POSE_STARTED) != 0) {
             mFlagPos.y -= 0x1800;
@@ -284,9 +285,9 @@ BOOL GoalFlag::AdvanceLowerFlag() {
 
 BOOL GoalFlag::AdvanceAtBottom() {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;

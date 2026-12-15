@@ -28,6 +28,7 @@
 #include "main/connection_callback_queue.h"
 #include "main/rect_records.h"
 #include "main/course_table.h"
+#include "func_step.h"
 
 // Values of mState in AdvanceWriteFlagSequence.
 #define FLAG_GATE_SEQUENCE_WAIT_START_SET 0
@@ -88,11 +89,11 @@ Process *CreateFlagSequenceGate(void) {
 BOOL FlagGate::SetCurrentFunc(FlagGateFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -107,7 +108,7 @@ void FlagGate::AdvanceCurrentFuncOrDefault() {
 
 BOOL FlagGate::NopHandler() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
     }
     return TRUE;
@@ -115,9 +116,9 @@ BOOL FlagGate::NopHandler() {
 
 BOOL FlagGate::AdvanceWriteOnAllFlags() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         u32 repeatMode = (mParameter >> 4) & 0xf;
         u64 maskedFlags = mFlagMask & gFlags;
         if (maskedFlags == mFlagMask) {
@@ -150,9 +151,9 @@ BOOL FlagGate::AdvanceWriteOnAllFlags() {
 
 BOOL FlagGate::AdvanceWriteOnAnyFlag() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         u32 repeatMode = (mParameter >> 4) & 0xf;
         u64 maskedFlags = mFlagMask & gFlags;
         if (maskedFlags != 0) {
@@ -185,9 +186,9 @@ BOOL FlagGate::AdvanceWriteOnAnyFlag() {
 
 BOOL FlagGate::AdvanceWriteRandomFlag() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         u64 maskedFlags = mFlagMask & gFlags;
         u32 repeatMode = (mParameter >> 4) & 0xf;
         if ((gFlags & ((u64) 1 << mOutputFlagIndex)) != 0) {
@@ -238,9 +239,9 @@ BOOL FlagGate::AdvanceWriteRandomFlag() {
 
 BOOL FlagGate::AdvanceWriteTimedFlag() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         u64 maskedFlags = mFlagMask & gFlags;
         u32 repeatMode = (mParameter >> 4) & 0xf;
         u8 isTimedMode = mUnk_416b ^ 1;
@@ -304,9 +305,9 @@ BOOL FlagGate::IsEveryEntryInZoneFlagged() {
 
 BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         u8 conditionBits = 0;
         if (mPositionZoneId == 0xff) {
             conditionBits |= 1;
@@ -560,10 +561,10 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
 
 BOOL FlagGate::AdvanceWriteFlagSequence() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mState = FLAG_GATE_SEQUENCE_WAIT_START_SET;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mWriteTimer != 0) {
             mWriteTimer -= 1;
         }

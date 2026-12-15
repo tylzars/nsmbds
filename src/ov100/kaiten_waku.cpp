@@ -34,6 +34,7 @@
 #include "code_02044cc8.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 static inline BOOL IsRotationAngleEqual(s32 value, s32 comparisonValue) {
     return value == comparisonValue;
@@ -111,11 +112,11 @@ BOOL LoadKaitenWakuFiles(void) {
 BOOL KaitenWaku::SetCurrentFunc(KaitenWakuFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -193,12 +194,12 @@ s32 KaitenWaku::GetPerspectiveScale(s32 offset, s16 angle) {
 }
 
 BOOL KaitenWaku::AdvanceUntilTriggered() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mIsTriggered = 0;
         mIsPlayerAttached[0] = 0;
         mIsPlayerAttached[1] = 0;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         StartFlip();
     }
     return TRUE;
@@ -313,7 +314,7 @@ void KaitenWaku::EndPlayerRotations() {
 }
 
 BOOL KaitenWaku::AdvanceFlip() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mFlipAngle = 0;
         mAngleTraveled = 0;
@@ -322,7 +323,7 @@ BOOL KaitenWaku::AdvanceFlip() {
         } else {
             StartSoundId(SE_OBJ_FENCE_TURN_S, &mPos);
         }
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mIsStripKind != 0) {
             mFlipAngle += gKaitenAmiRotationSteps[mDirection];
             mRotation.mAngleY += gKaitenAmiRotationSteps[mDirection];

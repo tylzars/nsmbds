@@ -19,6 +19,7 @@
 #include "code_02061d7c.h"
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
+#include "func_step.h"
 
 // Not read. An 8-byte object defined before every other object of this file gives its member-pointer
 // constants their order; the values are made up.
@@ -52,11 +53,11 @@ void PlainRideHeightMushroom::FlushBufferAndDrawAtPosition() {
 BOOL PlainRideHeightMushroom::SetCurrentFunc(PlainRideHeightMushroomFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -189,12 +190,12 @@ BOOL PlainRideHeightMushroom::TryEnterRemovedState() {
 
 BOOL PlainRideHeightMushroom::AdvanceRemoved(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mCollider.RemoveFromColliderList();
         RemoveLines();
         mDrawFunc = &PlainRideHeightMushroom::NopDraw;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if ((gFlags & mFlagMask) != 0) {
             if (mMovesBothWays != 0) {
                 mHeight = mStartHeight;
@@ -212,7 +213,7 @@ BOOL PlainRideHeightMushroom::AdvanceRemoved(s32 funcArgument) {
 
 BOOL PlainRideHeightMushroom::AdvanceUntilRidden(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mHeight = mStartHeight;
         mHeightSpeed = 0;
@@ -221,7 +222,7 @@ BOOL PlainRideHeightMushroom::AdvanceUntilRidden(s32 funcArgument) {
             StartParticlesAtTop();
         }
         mDrawFunc = &PlainRideHeightMushroom::FlushBufferAndDrawAtPosition;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (TryEnterRemovedState() == 0) {
             if (GetRiderContactCode() != 0) {
                 SetCurrentFunc(&PlainRideHeightMushroom::AdvanceOneWayToRiddenHeight, 0);
@@ -233,9 +234,9 @@ BOOL PlainRideHeightMushroom::AdvanceUntilRidden(s32 funcArgument) {
 
 BOOL PlainRideHeightMushroom::AdvanceOneWayToRiddenHeight(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (TryEnterRemovedState() == 0) {
             AdvanceHeightToward(mRiddenHeight);
         }
@@ -245,12 +246,12 @@ BOOL PlainRideHeightMushroom::AdvanceOneWayToRiddenHeight(s32 funcArgument) {
 
 BOOL PlainRideHeightMushroom::AdvanceTowardRiddenHeight(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mCollider.AddToColliderList();
         AddLines();
         mDrawFunc = &PlainRideHeightMushroom::FlushBufferAndDrawAtPosition;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (TryEnterRemovedState() == 0) {
             if (GetRiderContactCode() != 0) {
                 AdvanceHeightToward(mRiddenHeight);
@@ -268,12 +269,12 @@ BOOL PlainRideHeightMushroom::AdvanceTowardRiddenHeight(s32 funcArgument) {
 
 BOOL PlainRideHeightMushroom::AdvanceTowardStartHeight(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mCollider.AddToColliderList();
         AddLines();
         mDrawFunc = &PlainRideHeightMushroom::FlushBufferAndDrawAtPosition;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (TryEnterRemovedState() == 0) {
             if (GetRiderContactCode() != 0) {
                 SetCurrentFunc(&PlainRideHeightMushroom::AdvanceTowardRiddenHeight, 0);

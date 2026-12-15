@@ -12,15 +12,16 @@
 #include "ov100/lift_line_set.h"
 #include "ov100/lift.h"
 #include "angle.h"
+#include "func_step.h"
 
 BOOL Lift::SetCurrentFunc(LiftFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -164,10 +165,10 @@ s32 Lift::GetSideBalance() {
 
 BOOL Lift::AdvanceHiddenBeforeSpin(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         StartHide();
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if ((gFlags & mFlagMask) != 0) {
             ResetToHomeAndStartScaleWave();
             SetCurrentFunc(&Lift::AdvanceSpin, 0);
@@ -178,9 +179,9 @@ BOOL Lift::AdvanceHiddenBeforeSpin(s32 funcArgument) {
 
 BOOL Lift::AdvanceSpin(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         BOOL isFlagOff = FALSE;
         if (mIsFlagControlled != 0) {
             isFlagOff = !(gFlags & mFlagMask);
@@ -197,10 +198,10 @@ BOOL Lift::AdvanceSpin(s32 funcArgument) {
 
 BOOL Lift::AdvanceHiddenBeforePauseForward(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         StartHide();
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if ((gFlags & mFlagMask) != 0) {
             ResetToHomeAndStartScaleWave();
             SetCurrentFunc(&Lift::AdvancePauseForward, 0);
@@ -211,10 +212,10 @@ BOOL Lift::AdvanceHiddenBeforePauseForward(s32 funcArgument) {
 
 BOOL Lift::AdvancePauseForward(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mPauseRemaining = mPauseMax;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         BOOL isFlagOff = FALSE;
         if (mIsFlagControlled != 0) {
             isFlagOff = !(gFlags & mFlagMask);
@@ -233,7 +234,7 @@ BOOL Lift::AdvancePauseForward(s32 funcArgument) {
 
 BOOL Lift::AdvanceStepForward(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         UpdateFollowerSpeed();
         const StopTable *stopTable = mTable;
@@ -241,7 +242,7 @@ BOOL Lift::AdvanceStepForward(s32 funcArgument) {
         if (mStopIndex >= stopTable->mCount) {
             mStopIndex = 0;
         }
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mTileFollower.SetSpeedWithDirection(0);
     } else {
         BOOL isFlagOff = FALSE;
@@ -268,10 +269,10 @@ BOOL Lift::AdvanceStepForward(s32 funcArgument) {
 
 BOOL Lift::AdvanceHiddenBeforePauseBackward(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         StartHide();
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if ((gFlags & mFlagMask) != 0) {
             ResetToHomeAndStartScaleWave();
             SetCurrentFunc(&Lift::AdvancePauseBackward, 0);
@@ -282,10 +283,10 @@ BOOL Lift::AdvanceHiddenBeforePauseBackward(s32 funcArgument) {
 
 BOOL Lift::AdvancePauseBackward(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mPauseRemaining = mPauseMax;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         BOOL isFlagOff = FALSE;
         if (mIsFlagControlled != 0) {
             isFlagOff = !(gFlags & mFlagMask);
@@ -304,7 +305,7 @@ BOOL Lift::AdvancePauseBackward(s32 funcArgument) {
 
 BOOL Lift::AdvanceStepBackward(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         UpdateFollowerSpeed();
         u8 stopIndex = mStopIndex;
@@ -312,7 +313,7 @@ BOOL Lift::AdvanceStepBackward(s32 funcArgument) {
             stopIndex = mTable->mCount;
         }
         mStopIndex = stopIndex - 1;
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mTileFollower.SetSpeedWithDirection(0);
     } else {
         BOOL isFlagOff = FALSE;
@@ -339,10 +340,10 @@ BOOL Lift::AdvanceStepBackward(s32 funcArgument) {
 
 BOOL Lift::AdvanceHiddenBeforeBalance(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         StartHide();
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if ((gFlags & mFlagMask) != 0) {
             ResetToHomeAndStartScaleWave();
             SetCurrentFunc(&Lift::AdvanceBalance, 0);
@@ -353,10 +354,10 @@ BOOL Lift::AdvanceHiddenBeforeBalance(s32 funcArgument) {
 
 BOOL Lift::AdvanceBalance(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mAnglePerCall = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         BOOL isFlagOff = FALSE;
         if (mIsFlagControlled != 0) {
             isFlagOff = !(gFlags & mFlagMask);

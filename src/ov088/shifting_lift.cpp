@@ -53,6 +53,7 @@
 #include "autoload_3/data_02085a04.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 const s16 gShiftFactorByRiderCount[] = {0, 0x55, 0x88, 0};
 const s32 gLiftVerticalSpeeds[] = {0x400, -0x400};
@@ -74,11 +75,11 @@ BOOL ShiftingLift::TryCreateModelsOrLocateTexture() {
 BOOL ShiftingLift::SetCurrentFunc(ShiftingLiftFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -151,7 +152,7 @@ void ShiftingLift::AdvanceRotationToward(s16 targetAngle) {
 
 BOOL ShiftingLift::AdvanceUntilEnoughRiders(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mDrawer.mSegmentTextureIndices[0] = 4;
         switch (mMoveKind) {
@@ -166,7 +167,7 @@ BOOL ShiftingLift::AdvanceUntilEnoughRiders(s32 funcArgument) {
                 break;
         }
         mDrawer.mSegmentTextureIndices[6] = 6;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         s32 offsetSum;
         s32 diveFlag;
         s32 contactFlags;
@@ -179,7 +180,7 @@ BOOL ShiftingLift::AdvanceUntilEnoughRiders(s32 funcArgument) {
 
 BOOL ShiftingLift::AdvanceMoving(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mDrawer.mSegmentTextureIndices[0] = 3;
         switch (mMoveKind) {
@@ -194,7 +195,7 @@ BOOL ShiftingLift::AdvanceMoving(s32 funcArgument) {
                 break;
         }
         mDrawer.mSegmentTextureIndices[6] = 5;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         s32 offsetSum;
         s32 diveFlag;
         s32 contactFlags;
@@ -277,7 +278,7 @@ BOOL ShiftingLift::AdvanceMoving(s32 funcArgument) {
 
 BOOL ShiftingLift::AdvanceStopped(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mDrawer.mSegmentTextureIndices[0] = 4;
         switch (mMoveKind) {
@@ -292,7 +293,7 @@ BOOL ShiftingLift::AdvanceStopped(s32 funcArgument) {
                 break;
         }
         mDrawer.mSegmentTextureIndices[6] = 6;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         AdvanceRotationToward(0);
     }
     return TRUE;

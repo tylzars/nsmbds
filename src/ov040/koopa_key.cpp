@@ -43,6 +43,7 @@
 #include "ov000/course_scene.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // Frames mStepTimer counts after the end flag is seen, before the zoom, and before the placement.
 #define KOOPA_KEY_START_DELAY_FRAMES 68
@@ -81,11 +82,11 @@ BOOL LoadKoopaKeyNsbmd(void) {
 BOOL KoopaKey::SetCurrentFunc(KoopaKeyFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -132,7 +133,7 @@ void KoopaKey::CreateTrackedEmitter() {
 
 BOOL KoopaKey::AdvancePathToMarkerThenDrop() {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mVerticalAcceleration = -0x300;
         u32 fallbackIndex = mParamIndex;
@@ -160,7 +161,7 @@ BOOL KoopaKey::AdvancePathToMarkerThenDrop() {
         CreateTrackedEmitterPair();
         CreateTrackedEmitter();
         StartSoundId(SE_OBJ_KEY_APP, &mPos);
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (step == 1) {
             if (mPath.AdvancePath(&mPos) != 0) {
                 mVelocity.x = 0;
@@ -223,14 +224,14 @@ BOOL KoopaKey::AdvanceBreakTilesDownUntilCount(u32 countLimit) {
 
 BOOL KoopaKey::AdvanceCarriedState() {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mStepTimer = 80;
         mRotation.mAngleY = 0;
         mCarriedState = KOOPA_KEY_CARRIED_STEP_BRANCH_ON_END_FLAG;
         mUnk_51c = 0;
         StartZoomChange(0xc00, 30, 0, 0);
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (GetObjectBySlot(gSharedSlotIndex)->mActionsBlocked != 0) {
             mVisible = 0;
         }
@@ -424,7 +425,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
 }
 
 BOOL KoopaKey::AdvanceFirstStepOnly() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     }
     return TRUE;

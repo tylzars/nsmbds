@@ -51,6 +51,7 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // mYukiModelKind: the landed yuki is drawn with mModels[3] and mLandedYukiScale.
 #define MOMINOKI_YUKI_MODEL_KIND_LANDED 4
@@ -126,12 +127,12 @@ void Mominoki::ReactToBlueShellSlide() {
 BOOL Mominoki::SetCurrentFunc(MominokiFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = 0;
+            mCurrentFuncStep = FUNC_STEP_ENTER;
             (this->*mCurrentFunc)(funcArgument);
         }
     }
@@ -139,11 +140,11 @@ BOOL Mominoki::SetCurrentFunc(MominokiFn newFunc, s32 funcArgument) {
 }
 
 BOOL Mominoki::AdvanceUntilPlayerNear(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mCurrentFuncStep++;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         PlaneVector nearestOffset;
         FindNearestSlotObject(&nearestOffset.mX, &nearestOffset.mY);
         s32 absoluteDistanceX = nearestOffset.mX;
@@ -158,13 +159,13 @@ BOOL Mominoki::AdvanceUntilPlayerNear(s32 funcArgument) {
 }
 
 BOOL Mominoki::AdvanceSwayState(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mTimer = 46;
         mSwayOffset = 0;
         mIsSwayMovingDown = 0;
         StartSoundId(SE_OBJ_SNOW_FALL, &mYukiPos);
         mCurrentFuncStep++;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mTimer--;
         if (mTimer == 0) {
             if (mIsMirrored != 0) {
@@ -209,11 +210,11 @@ BOOL Mominoki::AdvanceSwayState(s32 funcArgument) {
 }
 
 BOOL Mominoki::AdvanceStartFallState(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mTimer = 16;
         mGravity = 0x80;
         mCurrentFuncStep++;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mRotation.mAngleZ = mEdaRotation.mAngleZ;
         mScale.y += 0x20;
         mVelocity.y -= mGravity;
@@ -237,7 +238,7 @@ BOOL Mominoki::AdvanceStartFallState(s32 funcArgument) {
 }
 
 BOOL Mominoki::AdvanceFallState(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mSwayOffset = 0;
         mIsSwayMovingDown = 0;
         mTimer = 20;
@@ -247,7 +248,7 @@ BOOL Mominoki::AdvanceFallState(s32 funcArgument) {
         mUnk_6b0 = 14;
         mEdaAngleZUnits = 0;
         mCurrentFuncStep++;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mUnk_6b0 == 0) {
             if (mEdaAngleZUnits < 13) {
                 mEdaAngleZUnits += 3;
@@ -363,7 +364,7 @@ BOOL Mominoki::AdvanceFallState(s32 funcArgument) {
 }
 
 BOOL Mominoki::AdvanceShrinkYukiState(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCollider.RemoveFromColliderList();
         mYukiPos.z = 0x200000;
         StartSoundId(SE_OBJ_YUKIDAMA_BREAK, &mYukiPos);
@@ -376,7 +377,7 @@ BOOL Mominoki::AdvanceShrinkYukiState(s32 funcArgument) {
             CreateEmitterAt(0xe1, &emitterPos);
         }
         mCurrentFuncStep++;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mUnk_6b0 == 0) {
             if (mEdaAngleZUnits < 13) {
                 mEdaAngleZUnits += 3;
@@ -433,14 +434,14 @@ BOOL Mominoki::AdvanceShrinkYukiState(s32 funcArgument) {
 }
 
 BOOL Mominoki::AdvanceHoldThenNoYuki(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         if (mContactPlayer != NULL) {
             mUnk_6b0 = 0;
         } else {
             mUnk_6b0 = 0xa0;
         }
         mCurrentFuncStep++;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mTimer == 0) {
             if (mIsMirrored != 0) {
                 mEdaRotation.mAngleZ = -0x1800;
@@ -508,7 +509,7 @@ BOOL Mominoki::AdvanceHoldThenNoYuki(s32 funcArgument) {
 }
 
 BOOL Mominoki::AdvanceNoYukiState(s32 isSoundSuppressed) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCollider.RemoveFromColliderList();
         if (isSoundSuppressed == 0) {
             StartSoundId(SE_OBJ_YUKIDAMA_BREAK, &mPos);

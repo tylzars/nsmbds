@@ -36,6 +36,7 @@
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
 #include "timing.h"
+#include "func_step.h"
 
 const TileBoundsRecord gHanabiTopBounds = {0, 0, 0};
 const TileBoundsRecord gHanabiSideBounds = {0, 0x6000, 0x6000};
@@ -51,12 +52,12 @@ Process *CreateHanabi(void) {
 
 void Hanabi::SetCurrentFunc(HanabiFn newFunc) {
     if (mCurrentFunc != 0) {
-        mCurrentFuncStep = -1;
+        mCurrentFuncStep = FUNC_STEP_EXIT;
         (this->*mCurrentFunc)();
     }
     mPrevFunc = mCurrentFunc;
     mCurrentFunc = newFunc;
-    mCurrentFuncStep = 0;
+    mCurrentFuncStep = FUNC_STEP_ENTER;
     (this->*mCurrentFunc)();
 }
 
@@ -65,12 +66,12 @@ void Hanabi::AdvanceCurrentFunc() {
 }
 
 BOOL Hanabi::AdvanceMoveUntilTopLostOrSide() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mHanabiNsbmdAndNsbca.StartAnimation(0, 0, 0x1200, 0);
         mVelocity.x = gHanabiMoveVelocityXByFacing[mFacing];
         mUnk_4f1 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -95,7 +96,7 @@ BOOL Hanabi::AdvanceMoveUntilTopLostOrSide() {
 }
 
 BOOL Hanabi::AdvanceFlipFacingAndRotateYaw() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         if (IsFuncEqual(&mPrevFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide)) {
             mHanabiNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         } else {
@@ -104,7 +105,7 @@ BOOL Hanabi::AdvanceFlipFacingAndRotateYaw() {
         mFacing = mFacing ^ 1;
         mVelocity.x = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -149,7 +150,7 @@ BOOL Hanabi::IgniteAndTryJump() {
 }
 
 BOOL Hanabi::AdvanceIgnitedJumpUntilLanded() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mHanabiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0x2000;
@@ -157,7 +158,7 @@ BOOL Hanabi::AdvanceIgnitedJumpUntilLanded() {
         mRotation.mAngleY = gFacingAngleY[mFacing];
         mTimer = 0x120;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mTimer > 0x116) {
             mEmitter175Handle = KeepOrAddEmitterEntry(mEmitter175Handle, 0xaf, mNode2Position, NULL, NULL, NULL, NULL);
         }
@@ -183,11 +184,11 @@ BOOL Hanabi::AdvanceIgnitedJumpUntilLanded() {
 }
 
 BOOL Hanabi::AdvanceIgnitedMoveUntilFlipOrTimer() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mHanabiNsbmdAndNsbca.StartAnimation(1, 0, 0xc00, 0);
         mVelocity.x = gHanabiIgnitedVelocityXByFacing[mFacing];
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mEmitter176Handle = KeepOrAddEmitterEntry(mEmitter176Handle, 0xb0, mNode2Position, NULL, NULL, NULL, NULL);
         mEmitter177Handle = KeepOrAddEmitterEntry(mEmitter177Handle, 0xb1, mNode2Position, NULL, NULL, NULL, NULL);
         AdvanceVelocityY();
@@ -241,14 +242,14 @@ BOOL Hanabi::AdvanceIgnitedMoveUntilFlipOrTimer() {
 }
 
 BOOL Hanabi::AdvanceIgnitedStandUntilTimerEnds() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mHanabiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
         mRotation.mAngleY = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mEmitter176Handle = KeepOrAddEmitterEntry(mEmitter176Handle, 0xb0, mNode2Position, NULL, NULL, NULL, NULL);
         mEmitter177Handle = KeepOrAddEmitterEntry(mEmitter177Handle, 0xb1, mNode2Position, NULL, NULL, NULL, NULL);
         AdvanceVelocityY();
@@ -268,12 +269,12 @@ BOOL Hanabi::AdvanceIgnitedStandUntilTimerEnds() {
 }
 
 BOOL Hanabi::AdvanceRiseAndRotateYaw() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mVelocity.y = 0x4000;
         mTimer = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3 >> 15) * 4 + 0x10;
         StartSoundId(SE_OBJ_HANABI_HYU, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         AdvancePositionByAngle();
         mRotation.mAngleY = mRotation.mAngleY + (gRotateYawPerCallByFacing[mFacing] << 2);
         if (mTimer == 0) {
@@ -286,7 +287,7 @@ BOOL Hanabi::AdvanceRiseAndRotateYaw() {
 }
 
 BOOL Hanabi::AdvanceBurstEnlargeColliderThenEnd() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         {
             Vector emitterPosition = ComputeVectorSum(mPos, mCenterOffset);
             CreateEmitterAt(0xb2, &emitterPosition);
@@ -302,7 +303,7 @@ BOOL Hanabi::AdvanceBurstEnlargeColliderThenEnd() {
         mCollider.mParams.mHalfHeight = 0x12000;
         mCollider.mParams.mContactCallback = ResolveHanabiContact;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mUnk_4f1 = mUnk_4f1 + 1;
         if (mUnk_4f1 < 0x10) {
             return TRUE;

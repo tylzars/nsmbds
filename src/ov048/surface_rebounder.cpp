@@ -29,6 +29,7 @@
 #include "ov000/tile_map_view_ov000.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 static inline BOOL IsEitherInvulnerableTimerSet(SlotPlayer *slotPlayer) {
     return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
@@ -48,11 +49,11 @@ BOOL LoadFileTableToObjVramOnceWrapper(void) {
 BOOL SurfaceRebounder::SetCurrentFunc(SurfaceRebounderFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -156,13 +157,13 @@ void SurfaceRebounder::AddRippleAndEmitterOnCrossing() {
 }
 
 BOOL SurfaceRebounder::AdvanceReboundState() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mHiddenTimer = 0;
         mVelocity.y = 0;
         mTrailAddTimer = 4;
         mVelocityHoldTimer = 0;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mHiddenTimer == 0) {
             if (mVelocityHoldTimer != 0) {
                 mVelocityHoldTimer = mVelocityHoldTimer - 1;

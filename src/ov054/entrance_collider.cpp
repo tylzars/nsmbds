@@ -2,6 +2,7 @@
 #include "ov000/course_scene.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // Values of mStep, mTimerKind and mConditionKind, and frames mTimer counts for each timer kind.
 #define ENTRANCE_COLLIDER_STEP_WAIT_CONTACT 0
@@ -31,11 +32,11 @@ Process *CreateEntranceCollider(void) {
 BOOL EntranceCollider::SetCurrentFunc(EntranceColliderFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -118,9 +119,9 @@ BOOL EntranceCollider::TryStartOnPlayerContact() {
 
 BOOL EntranceCollider::AdvanceContactThenStartEntrance() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         u8 isConditionMet = 0;
         if (mFlagHandles != 0) {
             if ((gFlags & mFlagMask) != 0) {

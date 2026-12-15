@@ -56,6 +56,7 @@
 #include "ov000/tile_map_view_ov000.h"
 #include "main/view_bounds_checks.h"
 #include "autoload_3/data_02085b10.h"
+#include "func_step.h"
 
 inline ThreePartQuadObject::~ThreePartQuadObject() {}
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
@@ -73,11 +74,11 @@ Process *CreateRiderStartedQuad(void) {
 BOOL RiderStartedQuad::SetCurrentFunc(RiderStartedQuadFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -102,7 +103,7 @@ BOOL RiderStartedQuad::TryCombineRiderPushedSideBit() {
 
 BOOL RiderStartedQuad::AdvanceHiddenState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mDrawFunc = &RiderStartedQuad::NopDraw;
         mPos.x = mHomePos.x;
@@ -111,7 +112,7 @@ BOOL RiderStartedQuad::AdvanceHiddenState(s32 funcArgument) {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if ((gFlags & mFlagMask) != 0) {
             SetCurrentFunc(&RiderStartedQuad::AdvanceShownState, 0);
         }
@@ -121,14 +122,14 @@ BOOL RiderStartedQuad::AdvanceHiddenState(s32 funcArgument) {
 
 BOOL RiderStartedQuad::AdvanceShownState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mLine.AddToList();
         mDrawFunc = &RiderStartedQuad::FlushBufferAndDrawAtRoundedPosition;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
             mLine.RemoveFromList();
             SetCurrentFunc(&RiderStartedQuad::AdvanceHiddenState, 0);
@@ -147,7 +148,7 @@ BOOL RiderStartedQuad::AdvanceMovingState(s32 funcArgument) {
     const RiderStartedQuadVelocity *rowForX;
     const RiderStartedQuadVelocity *rowForY;
     s32 targetVelocityY;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         u32 speedIndex = (mCreationParam & 0x3000000) >> 24;
         if (speedIndex >= 3) {
@@ -166,7 +167,7 @@ BOOL RiderStartedQuad::AdvanceMovingState(s32 funcArgument) {
         mTargetVelocity.x = rowForTargetX->mVelocityX;
         mTargetVelocity.y = targetVelocityY;
         mTargetVelocity.z = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvancePosByVelocity();
         if (mIsYClamped != 0) {
             if (mPos.y > -0x128000) {

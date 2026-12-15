@@ -9,6 +9,7 @@
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 ProcessKindRecord gKindRecord267 = {{CreateGrowingPartQuadBar, 0x10b, 0x110}, LoadPartQuadBarFilesWrapper};
 
@@ -84,12 +85,12 @@ s32 GrowingPartQuadBar::AdvanceOnExecute() {
 BOOL GrowingPartQuadBar::SetCurrentFunc(GrowingPartQuadBarFn newFunc, s32 argument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(argument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(argument);
     }
     return TRUE;
@@ -104,9 +105,9 @@ BOOL GrowingPartQuadBar::AdvanceCurrentFuncOrDefault(s32 argument) {
 
 BOOL GrowingPartQuadBar::AdvanceToBlinkOnSlotSignal(s32 argument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (GetSlotSignal(mOwnerSlot) == 3) {
             SetCurrentFunc(&GrowingPartQuadBar::AdvanceTimerBlinkAndRequestEnd, 0);
         }
@@ -117,9 +118,9 @@ BOOL GrowingPartQuadBar::AdvanceToBlinkOnSlotSignal(s32 argument) {
 BOOL GrowingPartQuadBar::AdvanceGrowPartQuadBarLength(s32 argument) {
     s8 step = mCurrentFuncStep;
     switch (step) {
-        case -1:
+        case FUNC_STEP_EXIT:
             break;
-        case 0:
+        case FUNC_STEP_ENTER:
             mCurrentFuncStep = step + 1;
             break;
         default:

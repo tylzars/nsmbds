@@ -35,6 +35,7 @@
 #include "code_0204e924.h"
 #include "code_0205a340.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
@@ -87,7 +88,7 @@ const BoundsRect gFifthKindBoundsRect = {0, 0x8000, 0x10000, 0x10000};
 const ColliderParams gFifthKindColliderParams = {0, 0, 0x6000, 0x6000, 4, 0, 1, 0, 0, NULL};
 
 BOOL ModelProjectile::DrawFifthKindModelAfterFirstCall() {
-    if (mDrawFuncStep == 0) {
+    if (mDrawFuncStep == FUNC_STEP_ENTER) {
         mDrawFuncStep = mDrawFuncStep + 1;
     } else {
         DrawWithKindModelInPool();
@@ -96,14 +97,14 @@ BOOL ModelProjectile::DrawFifthKindModelAfterFirstCall() {
 }
 
 BOOL ModelProjectile::AdvanceFifthKind() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mRotationPerCall = 0x800;
         mColliderEnabled = 1;
         mVelocity = Vector(-0x1c00, 0x4c00, 0);
         mVelocityYPerCall = -0x300;
         mVelocityYLimit = -0x4800;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         UpdateVelocityY();
         UpdatePos();
         StartSoundIdUnlessRunning(SE_EMY_HONE, &mPos);

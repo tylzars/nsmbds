@@ -55,6 +55,7 @@
 #include "angle.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
@@ -171,11 +172,11 @@ BOOL PulsingMushroom::TryCreateModelsOrLocateTexture() {
 BOOL PulsingMushroom::SetCurrentFunc(PulsingMushroomFn newFunc, s32 funcArg) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(BOOL(PulsingMushroom::*)(s32)) mCurrentFunc)(funcArg);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(BOOL(PulsingMushroom::*)(s32)) mCurrentFunc)(funcArg);
     }
     return TRUE;
@@ -231,9 +232,9 @@ void PulsingMushroom::RefreshLinesAndRescaleRiders() {
 
 BOOL PulsingMushroom::AdvanceWiden() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep == -1) {
+    } else if (funcStep == FUNC_STEP_EXIT) {
         mWidthAngle = -ANGLE_HALF_TURN;
         mTimer = 80;
     } else {
@@ -255,9 +256,9 @@ BOOL PulsingMushroom::AdvanceWiden() {
 
 BOOL PulsingMushroom::AdvanceHoldWidened() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep == -1) {
+    } else if (funcStep == FUNC_STEP_EXIT) {
         mQuiverAngle = 0;
         mTimer = 32;
     } else {
@@ -271,10 +272,10 @@ BOOL PulsingMushroom::AdvanceHoldWidened() {
 
 BOOL PulsingMushroom::AdvanceQuiverWidened() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         StartSoundId(SE_OBJ_YOKO_KINO_CONST, &mPos);
-    } else if (funcStep == -1) {
+    } else if (funcStep == FUNC_STEP_EXIT) {
         mWidthAngle = -ANGLE_HALF_TURN;
         mTimer = 16;
     } else {
@@ -292,9 +293,9 @@ BOOL PulsingMushroom::AdvanceQuiverWidened() {
 
 BOOL PulsingMushroom::AdvanceHoldAfterQuiverWidened() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep == -1) {
+    } else if (funcStep == FUNC_STEP_EXIT) {
         mTimer = 46;
     } else {
         mTimer = mTimer - 1;
@@ -307,9 +308,9 @@ BOOL PulsingMushroom::AdvanceHoldAfterQuiverWidened() {
 
 BOOL PulsingMushroom::AdvanceNarrow() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep == -1) {
+    } else if (funcStep == FUNC_STEP_EXIT) {
         mWidthAngle = 0;
         mTimer = 80;
     } else {
@@ -331,9 +332,9 @@ BOOL PulsingMushroom::AdvanceNarrow() {
 
 BOOL PulsingMushroom::AdvanceHoldNarrowed() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep == -1) {
+    } else if (funcStep == FUNC_STEP_EXIT) {
         mQuiverAngle = 0;
         mTimer = 32;
     } else {
@@ -347,10 +348,10 @@ BOOL PulsingMushroom::AdvanceHoldNarrowed() {
 
 BOOL PulsingMushroom::AdvanceQuiverNarrowed() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         StartSoundId(SE_OBJ_YOKO_KINO_EXPAND, &mPos);
-    } else if (funcStep == -1) {
+    } else if (funcStep == FUNC_STEP_EXIT) {
         mWidthAngle = 0;
         mTimer = 16;
     } else {
@@ -368,9 +369,9 @@ BOOL PulsingMushroom::AdvanceQuiverNarrowed() {
 
 BOOL PulsingMushroom::AdvanceHoldAfterQuiverNarrowed() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep == -1) {
+    } else if (funcStep == FUNC_STEP_EXIT) {
         mTimer = 46;
     } else {
         mTimer = mTimer - 1;

@@ -43,6 +43,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 static inline SlotPlayer *GetColliderOwnerAsPlayer(Collider *collider) {
     return (SlotPlayer *) collider->mOwner;
@@ -165,12 +166,12 @@ BOOL WaterlandUzu::AdvanceNormalState() {
 BOOL WaterlandUzu::SetCurrentFunc(WaterlandUzuFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -196,8 +197,8 @@ void WaterlandUzu::StartSoundAboveUnlessRunning() {
 
 BOOL WaterlandUzu::AdvanceTimerThenShrinkState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step != -1) {
-        if (step == 0) {
+    if (step != FUNC_STEP_EXIT) {
+        if (step == FUNC_STEP_ENTER) {
             mCurrentFuncStep = step + 1;
             mTimer = 0xd2;
             mCollider.AddToColliderList();
@@ -220,8 +221,8 @@ BOOL WaterlandUzu::AdvanceTimerThenShrinkState(s32 funcArgument) {
 
 BOOL WaterlandUzu::AdvanceShrinkState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step != -1) {
-        if (step == 0) {
+    if (step != FUNC_STEP_EXIT) {
+        if (step == FUNC_STEP_ENTER) {
             mCurrentFuncStep = step + 1;
             mCollider.RemoveFromColliderList();
             mTimer = 0xf0;
@@ -248,9 +249,9 @@ const BoundsRect gWaterlandUzuBoundsRect = {0, 0x30000, 0x10000, 0x30000};
 
 BOOL WaterlandUzu::AdvanceGrowState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step != -1) {
+    if (step != FUNC_STEP_EXIT) {
         switch (step) {
-            case 0:
+            case FUNC_STEP_ENTER:
                 mCurrentFuncStep = step + 1;
                 mVisible = 1;
                 break;

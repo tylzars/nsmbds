@@ -9,6 +9,7 @@
 #include "main/plane_vector.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 ProcessKindRecord gBalanceARecord = {{CreateBalanceA, 0xaa, 0xd1}, LoadBalanceANsbmd};
 
@@ -28,11 +29,11 @@ BOOL BalanceA::TryCreateModelsOrLocateTexture() {
 BOOL BalanceA::SetCurrentFunc(BalanceAFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -69,9 +70,9 @@ void BalanceA::UpdateTiltSpeed() {
 
 BOOL BalanceA::AdvanceTiltState(s32 funcArgument) {
     s8 currentStep = mCurrentFuncStep;
-    if (currentStep == 0) {
+    if (currentStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentStep + 1;
-    } else if (currentStep != -1) {
+    } else if (currentStep != FUNC_STEP_EXIT) {
         mTiltAngle = mTiltAngle + mTiltSpeed;
         if (mTiltAngle <= -0x2a00) {
             mTiltAngle = -0x2a00;
@@ -94,13 +95,13 @@ BOOL BalanceA::AdvanceTiltState(s32 funcArgument) {
 
 BOOL BalanceA::AdvanceFallState(s32 funcArgument) {
     s8 currentStep = mCurrentFuncStep;
-    if (currentStep == 0) {
+    if (currentStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentStep + 1;
         mTargetVelocity.x = 0;
         mTargetVelocity.y = -0x2000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x300;
-    } else if (currentStep != -1) {
+    } else if (currentStep != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
     }

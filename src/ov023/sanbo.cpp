@@ -41,6 +41,7 @@
 #include "main/emitter_managers.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 static inline BOOL AreValuesEqual(s32 firstValue, s32 secondValue) {
     if (firstValue == secondValue) {
@@ -98,12 +99,12 @@ BOOL Sanbo::TryCreateModelsOrLocateTexture() {
 BOOL Sanbo::SetCurrentFunc(SanboFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -117,9 +118,9 @@ void Sanbo::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
 }
 
 BOOL Sanbo::AdvanceMoveSwayAndFall(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         s32 i;
         s32 previousFallingIndex = 0;
         if ((mFallingMask ^ mRemovedSegmentBits) == 0) {

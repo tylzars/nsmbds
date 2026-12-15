@@ -40,6 +40,7 @@
 #include "code_02044cc8.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // Values of mThrowStep in AdvanceJumpAndThrowHammers.
 #define HAMMER_BROS_THROW_STEP_WAIT_VOLLEY 0
@@ -118,11 +119,11 @@ BOOL LoadHammerBrosFilesAndTexPlttBase(void) {
 BOOL HammerBros::SetCurrentFunc(HammerBrosFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -342,13 +343,13 @@ void HammerBros::AdvanceRotationToFacing() {
 
 BOOL HammerBros::AdvanceJumpAndThrowHammers() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_5bc = 0;
         mThrowStep = HAMMER_BROS_THROW_STEP_WAIT_VOLLEY;
         mThrowHoldTimer = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         u8 previousFacing = mFacing;
         RefreshFacing();
         if (previousFacing != mFacing) {

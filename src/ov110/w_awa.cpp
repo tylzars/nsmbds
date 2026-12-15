@@ -38,6 +38,7 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // mScaleCycleStep: the four steps of the scale cycle, which stretch and relax the scale along y and then x.
 #define W_AWA_SCALE_CYCLE_STEP_GROW_Y 0
@@ -66,11 +67,11 @@ BOOL LoadWAwaNsbmd(void) {
 BOOL WAwa::SetCurrentFunc(WAwaFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -206,7 +207,7 @@ void WAwa::AdvanceScaleCycle(s32 isTimerRunning) {
 
 BOOL WAwa::AdvanceScaleCycleThenShrink() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mIsTimerRunning = 0;
         mTimer = 0;
@@ -223,7 +224,7 @@ BOOL WAwa::AdvanceScaleCycleThenShrink() {
             mScale.y = 0xf80;
             mScale.x = 0x1100;
         }
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceSlotPushes();
         if (mIsTimerRunning != 0) {
             if (mTimer != 0) {
@@ -259,13 +260,13 @@ BOOL WAwa::AdvanceScaleCycleThenShrink() {
 
 BOOL WAwa::AdvanceShrinkState() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mCollider.RemoveFromColliderList();
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mVisible = 0;
     } else {
         mScale.x -= 0x400;
@@ -281,9 +282,9 @@ BOOL WAwa::AdvanceShrinkState() {
 
 BOOL WAwa::AdvanceHiddenState() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1 && mFlagHandles != 0 && (mFlagMask & gFlags) == 0) {
+    } else if (step != FUNC_STEP_EXIT && mFlagHandles != 0 && (mFlagMask & gFlags) == 0) {
         SetCurrentFunc(&gWAwaGrowFuncEntry);
     }
     return TRUE;
@@ -291,13 +292,13 @@ BOOL WAwa::AdvanceHiddenState() {
 
 BOOL WAwa::AdvanceGrowState() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mVisible = 1;
         mScale.x = 0;
         mScale.y = 0;
         mScale.z = 0;
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mCollider.AddToColliderList();
     } else {
         mScale.x += 0x400;

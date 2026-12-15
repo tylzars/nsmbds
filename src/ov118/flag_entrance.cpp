@@ -33,6 +33,7 @@
 #include "ov011/data_ov011.h"
 #include "ov054/file_table_slot_image_oam_entries.h"
 #include "code_02044cc8.h"
+#include "func_step.h"
 
 ProcessKindRecord gFlagEntranceRecord = {{CreateFlagEntrance, 0x107, 0x106}, FlagEntrance::LoadFlagEntranceFiles};
 const ColliderParams gFlagEntranceColliderParams = {0, 0x14000, 0xa000, 0x14000, 4,
@@ -87,11 +88,11 @@ void ResolveFlagEntranceContact(Collider *collider, Collider *otherCollider) {
 BOOL FlagEntrance::SetCurrentFunc(FlagEntranceFn newFunc, s32 argument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(argument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(argument);
     }
     return TRUE;
@@ -106,7 +107,7 @@ void FlagEntrance::AdvanceCurrentFuncOrDefault(s32 argument) {
 
 BOOL FlagEntrance::AdvanceFirstStepOnly(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
     }
     return TRUE;
@@ -114,9 +115,9 @@ BOOL FlagEntrance::AdvanceFirstStepOnly(s32 funcArgument) {
 
 BOOL FlagEntrance::EnableOnSecondStep(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         Vector burstPosition;
         burstPosition.x = mPos.x;
         burstPosition.y = mPos.y + 0x18000;
@@ -130,9 +131,9 @@ BOOL FlagEntrance::EnableOnSecondStep(s32 funcArgument) {
 
 BOOL FlagEntrance::DisableOnSecondStep(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         Vector burstPosition;
         burstPosition.x = mPos.x;
         burstPosition.y = mPos.y + 0x18000;

@@ -5,6 +5,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "main/main_oam_entries.h"
 #include "timing.h"
+#include "func_step.h"
 
 BoundsRecord gFallingPlatformBoundsRecord = {-0x10000, 0x10000, 0x10000, 0x8000, NULL, NULL, NULL};
 
@@ -19,11 +20,11 @@ Process *CreateFallingPlatform(void) {
 BOOL FallingPlatform::SetCurrentFunc(FallingPlatformFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -38,11 +39,11 @@ void FallingPlatform::AdvanceCurrentFuncOrDefault() {
 
 BOOL FallingPlatform::AdvanceJitterThenFall() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mOffsetX = 0;
         mFallTimer = 11;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         u16 timer = mFallTimer;

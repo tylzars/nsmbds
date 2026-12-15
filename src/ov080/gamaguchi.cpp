@@ -41,6 +41,7 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // mHopStep: the phases of one hop.
 #define GAMAGUCHI_HOP_STEP_IN_AIR 0
@@ -60,11 +61,11 @@ BOOL LoadGamaguchiFiles() {
 BOOL Gamaguchi::SetCurrentFunc(GamaguchiFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -201,9 +202,9 @@ void Gamaguchi::ReactToProjectile() {
 
 BOOL Gamaguchi::AdvanceUntilPlayerWithin() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (IsPlayerWithinXYDistance(0x50000, 0x40000) != 0) {
             SetCurrentFunc(&gGamaguchiFallFuncEntry);
             Vector emitterPos(mPos.x, mPos.y + 0xc000, mPos.z);
@@ -215,13 +216,13 @@ BOOL Gamaguchi::AdvanceUntilPlayerWithin() {
 
 BOOL Gamaguchi::AdvanceAnimationUntilPlayerWithin() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
         mModel.StartAnimation(2, 0, 0x800, 0);
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (IsPlayerWithinXYDistance(0x50000, 0x40000) != 0) {
             SetCurrentFunc(&gGamaguchiFallFuncEntry);
         }
@@ -233,7 +234,7 @@ BOOL Gamaguchi::AdvanceAnimationUntilPlayerWithin() {
 
 BOOL Gamaguchi::AdvanceFallUntilFirstTimerEnds() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
@@ -241,7 +242,7 @@ BOOL Gamaguchi::AdvanceFallUntilFirstTimerEnds() {
         mFirstTimer = 4;
         mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
         mRotation.mAngleY = gFacingAngleY[mFacing];
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -260,7 +261,7 @@ BOOL Gamaguchi::AdvanceFallUntilFirstTimerEnds() {
 
 BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mModel.StartAnimation(0, 0x40000000, 0x1000, 0);
         mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
@@ -273,7 +274,7 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
         mIsHopInPlace = 0;
         Vector firstStepEmitterPos(mPos.x + gGamaguchiEmitterOffsetXByFacing[mFacing], mPos.y, mPos.z);
         CreateEmitterAt(0x6e, &firstStepEmitterPos);
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mFaceNearestTimer != 0) {
             mFaceNearestTimer = mFaceNearestTimer - 1;
         }
@@ -347,7 +348,7 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
 
 BOOL Gamaguchi::AdvancePulseScaleYThenHop() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
@@ -357,7 +358,7 @@ BOOL Gamaguchi::AdvancePulseScaleYThenHop() {
         mPulseIndex = 0;
         mIsPulseShrinking = 0;
         mPulseStepCount = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -399,11 +400,11 @@ BOOL Gamaguchi::AdvancePulseScaleYThenHop() {
 
 BOOL Gamaguchi::AdvanceHideThenEndWithContent() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mVisible = 0;
         mCoinCreateCount = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         RequestEndAndAdjustEntry(1);
         CreateEmitterAboveSelf(this, 0x6c);
         CreateEmitterAboveSelf(this, 0x6d);
@@ -415,11 +416,11 @@ BOOL Gamaguchi::AdvanceHideThenEndWithContent() {
 
 BOOL Gamaguchi::AdvanceCreateCoinsThenRequestEnd() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mVisible = 0;
         mCoinCreateCount = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mCoinCreateCount = mCoinCreateCount + 1;
         if (mCoinCreateCount >= 5) {
             RequestEndAndAdjustEntry(1);

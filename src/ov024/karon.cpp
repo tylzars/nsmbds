@@ -35,6 +35,7 @@
 #include "ov000/world_object.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 static inline BOOL IsSameFuncEntry(KaronFn *funcEntry, KaronFn *otherFuncEntry) {
     if (funcEntry == otherFuncEntry) {
@@ -62,11 +63,11 @@ BOOL LoadKaronFiles(void) {
 BOOL Karon::SetCurrentFunc(KaronFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -201,13 +202,13 @@ u32 Karon::RefreshContactBits() {
 
 BOOL Karon::AdvanceMoveByFacing() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mModel.StartAnimation(2, 0, 0x800, 0);
         mKaronHeadNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mVelocity.x = gKaronVelocityXByFacing[mFacing];
         mLastSurfaceVelocityX = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         u32 contactBits = RefreshContactBits();
@@ -242,12 +243,12 @@ BOOL Karon::AdvanceMoveByFacing() {
 
 BOOL Karon::AdvanceFlipFacingAndRotateYaw() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mRotation.mAngleY = gFacingByHorizontalBits[mFacing];
         mFacing = mFacing ^ 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshContactBits();
@@ -261,13 +262,13 @@ BOOL Karon::AdvanceFlipFacingAndRotateYaw() {
 
 BOOL Karon::AdvanceNodeAngleOscillation() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mIsNodeAngleActive = 1;
         mNodeAngleIndex = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mVelocity.x = 0;
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -361,7 +362,7 @@ void Karon::AdvanceHeadDetachAndFall() {
 
 BOOL Karon::AdvanceDetachAnimation() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
@@ -372,7 +373,7 @@ BOOL Karon::AdvanceDetachAnimation() {
         mCollider.mParams.mSecondCategoryMask =
             mCollider.mParams.mSecondCategoryMask & ~COLLIDER_SECOND_BIT_CARRIED_SLIDING;
         mCollider.mParams.mFlags = mCollider.mParams.mFlags | COLLIDER_FLAG_IGNORED_BY_REACTIVE;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshContactBits();
@@ -387,14 +388,14 @@ BOOL Karon::AdvanceDetachAnimation() {
 
 BOOL Karon::AdvanceHoldDetached() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         if (mHoldTimerSelector != 0) {
             mDetachedHoldTimer = 0xc0;
         } else {
             mDetachedHoldTimer = 0x80;
         }
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshContactBits();
@@ -411,7 +412,7 @@ BOOL Karon::AdvanceHoldDetached() {
 
 BOOL Karon::AdvanceHeadReattach() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mIsHeadAtNode = 0;
         mUnk_6bf = 0;
@@ -419,7 +420,7 @@ BOOL Karon::AdvanceHeadReattach() {
         mFirstTimer = 0x20;
         mHeadAngleToggleFrames = 0;
         mHasStartedReattachAnimation = 0;
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mHoldTimerSelector = 0;
         mCollider.mParams.mSecondCategoryMask =
             mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_SLIDING;

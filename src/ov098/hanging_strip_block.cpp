@@ -38,6 +38,7 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 ProcessKindRecord gStripRecord = {{CreateHangingStripBlock, 0x102, 0xab}, LoadHangingStripBlockFiles};
 HangingStripBlockFn gStripDefaultFuncEntry = &HangingStripBlock::AdvanceResolveStrikeBreakAndSide;
@@ -158,11 +159,11 @@ BOOL LoadHangingStripBlockFiles(void) {
 BOOL HangingStripBlock::SetCurrentFunc(HangingStripBlockFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -308,9 +309,9 @@ BOOL HangingStripBlock::ResolveStrikeBreakAndSide() {
 
 BOOL HangingStripBlock::AdvanceResolveStrikeBreakAndSide() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         ResolveStrikeBreakAndSide();
     }
     return TRUE;
@@ -318,10 +319,10 @@ BOOL HangingStripBlock::AdvanceResolveStrikeBreakAndSide() {
 
 BOOL HangingStripBlock::AdvanceStripOffsetThenDefault() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mStripOffsetTimer = 4;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         ResolveStrikeBreakAndSide();
         if (mStripOffsetTimer != 0) {
             mStripOffsetTimer = mStripOffsetTimer - 1;
@@ -344,7 +345,7 @@ BOOL HangingStripBlock::AdvanceStripOffsetThenDefault() {
 
 BOOL HangingStripBlock::AdvanceBroken() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mUnk_a70 = 0;
     }

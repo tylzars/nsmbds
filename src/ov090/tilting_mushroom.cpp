@@ -52,6 +52,7 @@
 #include "ov090/unk_types.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "func_step.h"
 
 const AngleAccelerations gAngleAccelerations = {{3, 6, 0xc, 0x180}};
 
@@ -260,21 +261,21 @@ BOOL TiltingMushroom::TryCreateModelsOrLocateTexture() {
 BOOL TiltingMushroom::SetCurrentFunc(TiltingMushroomFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
 BOOL TiltingMushroom::AdvanceTilt(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCap.AddLinesAtOwner(this);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         AdvanceTiltAngle(mCap.GetPlayerSideOnCap(mPos.x));
         BOOL hasChanged = mTiltAngle != mAppliedTiltAngle;
         if (hasChanged != 0) {

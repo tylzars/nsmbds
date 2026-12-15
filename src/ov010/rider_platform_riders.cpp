@@ -36,6 +36,7 @@
 #include "code_02061d7c.h"
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
+#include "func_step.h"
 
 BOOL RiderPlatform::TryCreateModelsOrLocateTexture() {
     return mThreePartQuad.TryLocateTextureById(0xc70b0596);
@@ -53,11 +54,11 @@ void RiderPlatform::FlushAndDraw() {
 s32 RiderPlatform::SetCurrentFunc(RiderPlatformFn newFunc, s32 argument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(argument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(argument);
     }
     return 1;
@@ -90,14 +91,14 @@ void RiderPlatform::UpdateRiders() {
 }
 
 s32 RiderPlatform::AdvanceLineAndRiders(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mDrawFunc = &RiderPlatform::FlushAndDraw;
         mLine.AddToList();
         u8 *flags = mRiderFlags;
         flags[0] = 0;
         flags[1] = 0;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         UpdateRiders();
         mLine.mAngle = mRotation.mAngleZ;
         mLine.RefreshPointsFromOwner();

@@ -36,6 +36,7 @@
 #include "ov010/tile_follower_platform_scale.h"
 #include "ov010/rotated_strip.h"
 #include "ov010/coin.h"
+#include "func_step.h"
 
 ProcessKindRecord gWavePlatformRecord = {{CreateWavePlatform, 0xb0, 0xd7}, LoadThreePartQuadTextureFile};
 
@@ -48,11 +49,11 @@ Process *CreateWavePlatform(void) {
 s32 RiderPlatform::SetSecondCurrentFunc(RiderPlatformFn newFunc, s32 argument) {
     if (mSecondCurrentFunc != newFunc) {
         if (mSecondCurrentFunc != 0) {
-            mSecondCurrentFuncStep = -1;
+            mSecondCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mSecondCurrentFunc)(argument);
         }
         mSecondCurrentFunc = newFunc;
-        mSecondCurrentFuncStep = 0;
+        mSecondCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mSecondCurrentFunc)(argument);
     }
     return 1;
@@ -78,14 +79,14 @@ void RiderPlatform::UpdateAngleFromWave() {
 }
 
 s32 RiderPlatform::AdvanceFirstStepOnly(s32 funcArgument) {
-    if (mSecondCurrentFuncStep == 0) {
+    if (mSecondCurrentFuncStep == FUNC_STEP_ENTER) {
         mSecondCurrentFuncStep++;
     }
     return 1;
 }
 
 s32 RiderPlatform::AdvanceFallAndEndIfOutOfBounds(s32 funcArgument) {
-    if (mSecondCurrentFuncStep == 0) {
+    if (mSecondCurrentFuncStep == FUNC_STEP_ENTER) {
         mSecondCurrentFuncStep++;
         mVelocity.x = 0;
         mVelocity.y = 0;
@@ -94,7 +95,7 @@ s32 RiderPlatform::AdvanceFallAndEndIfOutOfBounds(s32 funcArgument) {
         mTargetVelocity.y = -0x2800;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x200;
-    } else if (mSecondCurrentFuncStep != -1) {
+    } else if (mSecondCurrentFuncStep != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RequestEndIfOutOfBounds(0);

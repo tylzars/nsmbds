@@ -27,6 +27,7 @@
 #include "autoload_3/scratch_matrix.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 Process *CreateTogeMetBody(void) {
     return new TogeMetBody;
@@ -107,11 +108,11 @@ BOOL TogeMetBody::TryCreateModelsOrLocateTexture() {
 BOOL TogeMetBody::SetCurrentFunc(TogeMetBodyFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -123,10 +124,10 @@ void TogeMetBody::AdvanceCurrentFunc(s32 funcArgument) {
 
 BOOL TogeMetBody::AdvanceCrawl(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mMoveSpeed = gMoveSpeedByCrawlDirection[mCrawlDirection];
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1 && mMoveSpeed != 0) {
+    } else if (step != FUNC_STEP_EXIT && mMoveSpeed != 0) {
         Vector unusedVector;
         s32 slopeTableIndex = (u16) mMainTileContact.mSlopeAngle >> 4;
         mVelocity.x = (((s64) mMoveSpeed * data_02080304[slopeTableIndex * 2 + 1] + 0x800) >> 12);
@@ -176,7 +177,7 @@ BOOL TogeMetBody::AdvanceCrawl(s32 funcArgument) {
 
 BOOL TogeMetBody::ReverseCrawlAndTurn(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mMainTileContact.ReverseCrawlAt(&mPathPoints[mAnglePathIndex]);
         mCrawlSideIndex = mMainTileContact.mCrawlSide;
         mCrawlDirection = mMainTileContact.mCrawlDirection;
@@ -189,7 +190,7 @@ BOOL TogeMetBody::ReverseCrawlAndTurn(s32 funcArgument) {
         mVelocity.y = 0;
         mVelocity.z = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mRotation.mAngleY = mRotation.mAngleY + gRotateYawPerCallByFacing[mCrawlDirection];
         if (mRotation.mAngleY == gFacingAngleY[mCrawlDirection]) {
             SetCurrentFunc(&TogeMetBody::AdvanceCrawl, 0);

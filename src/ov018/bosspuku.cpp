@@ -45,6 +45,7 @@
 #include "timing.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 #define BOSSPUKU_FOG_PULSE_RAISE_FRAMES 6
 #define BOSSPUKU_FOG_PULSE_LOWER_FRAMES 4
@@ -316,12 +317,12 @@ void Bosspuku::ReactToGroundPoundDive() {
 BOOL Bosspuku::SetCurrentFunc(BosspukuFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = 0;
+            mCurrentFuncStep = FUNC_STEP_ENTER;
             (this->*mCurrentFunc)(funcArgument);
         }
     }
@@ -329,7 +330,7 @@ BOOL Bosspuku::SetCurrentFunc(BosspukuFn newFunc, s32 funcArgument) {
 }
 
 BOOL Bosspuku::AdvanceUntilBitSet(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mSpeedPerCall = 0x100;
         mBosspukuNsbmdAndNsbca.StartAnimation(3, 0, 0x800, 0);
         mAnimationKind = 0;
@@ -338,7 +339,7 @@ BOOL Bosspuku::AdvanceUntilBitSet(s32 funcArgument) {
         mChildCreatePos.y = mPos.y;
         mChildCreatePos.z = mPos.z;
         mCurrentFuncStep++;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if ((mFlagMask & gFlags) != 0) {
             StartDefaultActionWithGroundMove(GetObjectBySlot(0));
             mViewLeftX = gViewLeft[0];
@@ -358,12 +359,12 @@ BOOL Bosspuku::AdvanceUntilBitSet(s32 funcArgument) {
 }
 
 BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mBosspukuNsbmdAndNsbca.StartAnimation(3, 0, 0x800, 0);
         mAnimationKind = 0;
         mUnk_579 = 0;
         mCurrentFuncStep++;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         SlotPlayer *nearestSlotPlayer = FindNearestSlotObject(NULL, NULL);
         s8 ownerSlot = nearestSlotPlayer->mOwnerSlot;
         AdvancePosByVelocity();
@@ -429,13 +430,13 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 funcArgument) {
 
 BOOL Bosspuku::AdvanceDiveThenRise(s32 funcArgument) {
     SlotPlayer *nearestSlotPlayer = FindNearestSlotObject(NULL, NULL);
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mBosspukuNsbmdAndNsbca.StartAnimation(4, 0, 0x800, 0);
         mAnimationKind = 1;
         mVerticalAcceleration = -0x600;
         mVerticalTarget = -0x3000;
         mCurrentFuncStep++;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         s8 ownerSlot = nearestSlotPlayer->mOwnerSlot;
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
@@ -470,7 +471,7 @@ const s32 gBosspukuScoreKindByDamageLevel[4] = {4, 5, 6, 6};
 
 BOOL Bosspuku::AdvanceJumpArc(s32 funcArgument) {
     FindNearestSlotObject(NULL, NULL);
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         u8 jumpIndex = AdvanceRandomAndSetCaller() & 3;
         s32 jumpVelocity = gBosspukuJumpVelocities[jumpIndex];
         mVelocity.y = jumpVelocity;
@@ -485,7 +486,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 funcArgument) {
         }
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep++;
-    } else if (mCurrentFuncStep == -1) {
+    } else if (mCurrentFuncStep == FUNC_STEP_EXIT) {
         mVerticalTarget = 0;
         mVerticalAcceleration = 0;
     } else {
@@ -549,7 +550,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 funcArgument) {
 }
 
 BOOL Bosspuku::AdvanceDefeatSquash(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         GetObjectBySlot(0)->mStompChainCount = 0;
         gSharedSlotIndex = 0;
         gCourseEndFlags |= COURSE_END_SLOT0_BIT;
@@ -563,7 +564,7 @@ BOOL Bosspuku::AdvanceDefeatSquash(s32 funcArgument) {
         mDrawScaleOverride = 1;
         mSquashFrames = 0;
         mCurrentFuncStep++;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mSquashFrames < 8) {
             mSquashScale.x += 0x400;
             mSquashScale.y -= 0x200;
@@ -714,10 +715,10 @@ inline void Bosspuku::ReduceDefeatFallVelocity() {
 }
 
 BOOL Bosspuku::AdvanceDefeatFog(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         StartDefeatFog();
         mCurrentFuncStep++;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mBosspukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         mBosspukuNsbtp.AdvanceAnimationFrame();
         switch (mDefeatStep) {

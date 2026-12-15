@@ -36,6 +36,7 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 Process *CreateChildBlockParent(void) {
     return new ChildBlockParent();
@@ -53,11 +54,11 @@ BOOL LoadKinojiFilesAndObjVramFiles(void) {
 BOOL ChildBlockParent::SetCurrentFunc(ChildBlockParentFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -114,7 +115,7 @@ void ChildBlockParent::AdvanceEmittersByAnimationFrame() {
 
 BOOL ChildBlockParent::AdvanceCreateItemsThenShuffle() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mStep = 0;
@@ -125,7 +126,7 @@ BOOL ChildBlockParent::AdvanceCreateItemsThenShuffle() {
         mIsGatherStarted = 0;
         mCreateStep = 0;
         (GetObjectBySlot(0))->StartGoalJumpSurpriseOrFacingZero(0);
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mWaitTimer != 0) {
             mWaitTimer = mWaitTimer - 1;
         }
@@ -201,9 +202,9 @@ BOOL ChildBlockParent::AdvanceCreateItemsThenShuffle() {
 
 BOOL ChildBlockParent::AdvanceChildMaskAndRepick() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         s32 allButSecondMask = (1 << mSecondSpecialIndex) ^ -1;
         s32 otherBlocksMask = allButSecondMask & 0x3f;
         if (otherBlocksMask == (mChildMask & allButSecondMask)) {
@@ -241,10 +242,10 @@ BOOL ChildBlockParent::AdvanceChildMaskAndRepick() {
 
 BOOL ChildBlockParent::AdvanceUntilWaitTimerEnds() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mWaitTimer = 2 * FRAMES_PER_SECOND;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mWaitTimer != 0) {
             mWaitTimer = mWaitTimer - 1;
         }
@@ -259,14 +260,14 @@ BOOL ChildBlockParent::AdvanceUntilWaitTimerEnds() {
 
 BOOL ChildBlockParent::AdvanceUntilRegisteredIdOrTimeout() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mFirstTimer = 3 * FRAMES_PER_SECOND;
         mTimeoutLatch = 0;
         if ((u8) (mKind + 254) <= 1) {
             GetObjectBySlot(gCurrentSlot)->mUnk_780 &= ~0x20000000;
         }
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mTimeoutLatch == 0) {
             if (CountByRegisteredId(this, PROCESS_KIND_CONTENT_CHILD) != 0) {
                 SetCurrentFunc(&gChildMaskRepickFuncEntry);
@@ -283,7 +284,7 @@ BOOL ChildBlockParent::AdvanceUntilRegisteredIdOrTimeout() {
 
 BOOL ChildBlockParent::AdvanceCreateBlockUntilBumpReady() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mStep = 0;
@@ -291,7 +292,7 @@ BOOL ChildBlockParent::AdvanceCreateBlockUntilBumpReady() {
         mCreateStep = 0;
         mIsBumpReady = 0;
         (GetObjectBySlot(0))->StartGoalJumpSurpriseOrFacingZero(0);
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mWaitTimer != 0) {
             mWaitTimer = mWaitTimer - 1;
         }
@@ -327,9 +328,9 @@ BOOL ChildBlockParent::AdvanceCreateBlockUntilBumpReady() {
 
 BOOL ChildBlockParent::AdvanceUntilChildMaskSet() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mChildMask != 0) {
             SetCurrentFunc(&gRegisteredIdOrTimeoutFuncEntry);
         }
@@ -340,9 +341,9 @@ BOOL ChildBlockParent::AdvanceUntilChildMaskSet() {
 
 BOOL ChildBlockParent::AdvanceFrameOnly() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
@@ -350,9 +351,9 @@ BOOL ChildBlockParent::AdvanceFrameOnly() {
 
 BOOL ChildBlockParent::AdvanceUntilNoRegisteredIds() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         s32 throwingBrosCount = CountByRegisteredId(this, PROCESS_KIND_THROWING_BROS);
         s32 fireBrosCount = CountByRegisteredId(this, PROCESS_KIND_FIRE_BROS);
         s32 boomerangBrosCount = CountByRegisteredId(this, PROCESS_KIND_BOOMERANG_BROS);
@@ -367,10 +368,10 @@ BOOL ChildBlockParent::AdvanceUntilNoRegisteredIds() {
 
 BOOL ChildBlockParent::AdvanceRequestEndAfterFirstTimer() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mFirstTimer = 3 * FRAMES_PER_SECOND;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mFirstTimer == 0) {
             RequestEnd();
             StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);

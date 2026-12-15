@@ -29,6 +29,7 @@
 #include "main/display_and_geometry_init.h"
 #include "main/rect_records.h"
 #include "timing.h"
+#include "func_step.h"
 
 #define PUKUPUKU_CREATOR_CHILD_KIND_IN_RECT 6
 
@@ -53,11 +54,11 @@ BOOL LoadPukupukuFilesWrapper(void) {
 BOOL PukupukuCreator::SetCurrentFunc(PukupukuCreatorFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -140,10 +141,10 @@ s32 PukupukuCreator::FindEmptyChildIndexAndClearEnded() {
 }
 
 BOOL PukupukuCreator::AdvanceCreateWhileInRect() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mTimer = PUKUPUKU_CREATOR_START_DELAY_FRAMES;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         SlotPlayer *player = GetCurrentSlotObject();
         if (IsInsideRect(player) != 0) {
             if (mTimer != 0) {
@@ -343,12 +344,12 @@ void PukupukuCreator::AddPlayerTravelInRect() {
 }
 
 BOOL PukupukuCreator::AdvanceCreateRuns() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mTimer = PUKUPUKU_CREATOR_START_DELAY_FRAMES;
         mTravelDistance = 0;
         mLastCreateTimer = 0;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         u8 isCreateDelayed = 0;
         SlotPlayer *firstPlayer;
         SlotPlayer *secondPlayer;

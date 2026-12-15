@@ -32,6 +32,7 @@
 #include "ov054/flag_tile_rect.h"
 #include "ov054/coin_creator.h"
 #include "ov054/entrance_collider.h"
+#include "func_step.h"
 
 ViewTopObjectCreatorFn gViewTopInRectFuncEntry = &ViewTopObjectCreator::AdvanceCreateInRect;
 ViewTopObjectCreatorFn gViewTopOnceFuncEntry = &ViewTopObjectCreator::AdvanceCreateOnce;
@@ -55,11 +56,11 @@ BOOL ViewTopObjectCreator::NopLoadFiles() {
 BOOL ViewTopObjectCreator::SetCurrentFunc(ViewTopObjectCreatorFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -137,9 +138,9 @@ void ViewTopObjectCreator::StartCreatingFor(SlotPlayer *slotPlayer) {
 BOOL ViewTopObjectCreator::AdvanceCreateInRect() {
     s32 j;
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (GetSlotCount() == 1) {
             if ((gGlobalReactionFlags & 0x1e) != 0) {
                 SlotPlayer *currentSlotPlayer = GetCurrentSlotObject();
@@ -181,13 +182,13 @@ BOOL ViewTopObjectCreator::AdvanceCreateInRect() {
 BOOL ViewTopObjectCreator::AdvanceCreateOnce() {
     s8 step = mCurrentFuncStep;
     u32 offsetIndex;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         SlotPlayer *currentSlotObject = GetCurrentSlotObject();
         mCreateRemaining[0] = 5;
         mPlayers[0] = currentSlotObject;
         mObjectKinds[0] = gViewTopOnceObjectKinds[mKindIndex];
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mCreateRemaining[0] != 0) {
             s8 slotIndex = mPlayers[0]->mOwnerSlot;
             Vector createPos(0, 0, 0x80000);

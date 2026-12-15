@@ -31,6 +31,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "angle.h"
+#include "func_step.h"
 
 Process *CreateSeesaw(void) {
     return new Seesaw;
@@ -51,11 +52,11 @@ BOOL Seesaw::TryCreateModelsOrLocateTexture() {
 BOOL Seesaw::SetCurrentFunc(SeesawCurrentFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -89,11 +90,11 @@ BOOL Seesaw::TrySetAngleAccelerationFromRiders() {
 }
 
 BOOL Seesaw::AdvanceHiddenState(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mDrawFunc = &Seesaw::NopDraw;
         mLine.RemoveFromList();
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if ((gFlags & mFlagMask) != 0) {
             SetCurrentFunc(&Seesaw::AdvanceShownState, 0);
         }
@@ -102,13 +103,13 @@ BOOL Seesaw::AdvanceHiddenState(s32 funcArgument) {
 }
 
 BOOL Seesaw::AdvanceShownState(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mDrawFunc = &Seesaw::DrawModelWithAngleZ;
         mLine.AddToList();
         mAnglePerCall = 0;
         mAngleAcceleration = 0;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         s32 anglePerCall = mAnglePerCall + mAngleAcceleration;
         if (anglePerCall < -0x7f) {
             anglePerCall = -0x7f;

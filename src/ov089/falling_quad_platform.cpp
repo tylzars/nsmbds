@@ -46,6 +46,7 @@
 #include "ov011/data_ov011.h"
 #include "autoload_3/data_02085b10.h"
 #include "main/line_attachment.h"
+#include "func_step.h"
 
 inline ThreePartQuadObject::~ThreePartQuadObject() {}
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
@@ -59,11 +60,11 @@ Process *CreateFallingQuadPlatform(void) {
 BOOL FallingQuadPlatform::SetCurrentFunc(FallingQuadPlatformFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -85,9 +86,9 @@ BOOL FallingQuadPlatform::IsPlayerOnLine() {
 }
 
 BOOL FallingQuadPlatform::AdvanceUntilRiddenThenFall(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (IsPlayerOnLine() != 0) {
             SetCurrentFunc(&FallingQuadPlatform::AdvanceFall, 0);
         }
@@ -96,7 +97,7 @@ BOOL FallingQuadPlatform::AdvanceUntilRiddenThenFall(s32 funcArgument) {
 }
 
 BOOL FallingQuadPlatform::AdvanceFall(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
@@ -105,7 +106,7 @@ BOOL FallingQuadPlatform::AdvanceFall(s32 funcArgument) {
         mTargetVelocity.y = -0x4000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x200;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
     }

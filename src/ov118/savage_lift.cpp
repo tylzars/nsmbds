@@ -22,6 +22,7 @@
 #include "code_02044cc8.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 ProcessKindRecord gSavageLiftRecord = {{CreateSavageLift, 0xd7, 0x107}, LoadSavageLiftNsbmd};
 
@@ -49,12 +50,12 @@ void SavageLift::AdvanceSequence() {
 void SavageLift::SetCurrentFunc(SavageLiftFn newFunc, s32 argument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(argument);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = 0;
+            mCurrentFuncStep = FUNC_STEP_ENTER;
             (this->*mCurrentFunc)(argument);
         }
     }
@@ -75,10 +76,10 @@ BOOL SavageLift::IsRiddenByGroupOne() {
 
 BOOL SavageLift::AdvanceUntilRidden(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mVelocity.y = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (IsRiddenByGroupOne() != 0) {
             StartSoundId(SE_EMY_BIG_KURIBO_WALK, &mPos);
             AdvanceSequence();
@@ -89,12 +90,12 @@ BOOL SavageLift::AdvanceUntilRidden(s32 funcArgument) {
 
 BOOL SavageLift::AdvanceLowerThenRise(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mVelocity.y = -0x800;
         mVelocityYPerFrame = -(mVelocity.y >> 4);
         mHomeY = mPos.y;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         s32 prevVelocityY = mVelocity.y;
         mVelocity.y = prevVelocityY + mVelocityYPerFrame;
         if (((mVelocity.y ^ prevVelocityY) & 0x80000000) != 0) {
@@ -110,7 +111,7 @@ BOOL SavageLift::AdvanceLowerThenRise(s32 funcArgument) {
 
 BOOL SavageLift::AdvanceVelocityToZeroThenSineWave(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mHomeY = mPos.y;
         mVelocityYPerFrame = -(mVelocity.y / 10);
         mSineAngle = 0;
@@ -120,7 +121,7 @@ BOOL SavageLift::AdvanceVelocityToZeroThenSineWave(s32 funcArgument) {
             mSineAnglePerFrame = -0x200;
         }
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (step == 1) {
             s32 prevVelocityY = mVelocity.y;
             mVelocity.y = prevVelocityY + mVelocityYPerFrame;
@@ -160,7 +161,7 @@ BOOL SavageLift::AdvanceVelocityToZeroThenSineWave(s32 funcArgument) {
 
 BOOL SavageLift::AdvanceVelocityUntilDistance(s32 argument) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mVelocity.y = (((argument >> 16) & 0xff) << 8) & ~0xff;
         if ((argument & 0xf0000000) != 0) {
             mVelocity.y = -mVelocity.y;
@@ -168,7 +169,7 @@ BOOL SavageLift::AdvanceVelocityUntilDistance(s32 argument) {
         }
         mHomeY = mPos.y;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         ClearLineFlagBits(POINT_LINE_FLAG_Y_NOT_CARRIED);
     } else {
         if (mVelocity.y > 0x2000) {
@@ -190,7 +191,7 @@ BOOL SavageLift::AdvanceVelocityUntilDistance(s32 argument) {
 
 BOOL SavageLift::AdvanceTiltWithSineHeight(s32 argument) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mVelocity.y = 0;
         mHomeY = mPos.y;
         mSineAngle = 0;
@@ -201,7 +202,7 @@ BOOL SavageLift::AdvanceTiltWithSineHeight(s32 argument) {
             mTiltAnglePerFrame = -0x100;
         }
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mPos.y = mHomeY;
     } else {
         s32 sineValue = data_02080304[(mSineAngle >> 4) * 2];
@@ -236,11 +237,11 @@ BOOL SavageLift::AdvanceTiltWithSineHeight(s32 argument) {
 
 BOOL SavageLift::AdvanceWaitTimer(s32 waitFrames) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mVelocity.y = 0;
         mWaitTimer = waitFrames;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mWaitTimer = mWaitTimer - 1;
         if (mWaitTimer < 0) {
             AdvanceSequence();
@@ -251,11 +252,11 @@ BOOL SavageLift::AdvanceWaitTimer(s32 waitFrames) {
 
 BOOL SavageLift::AdvanceStopped(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mVelocity.y = 0;
         IsRiddenByGroupOne();
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         IsRiddenByGroupOne();
     }
     return TRUE;

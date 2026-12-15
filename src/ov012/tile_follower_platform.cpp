@@ -49,6 +49,7 @@
 #include "ov010/tile_follower.h"
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
+#include "func_step.h"
 
 ProcessKindRecord gTileFollowerPlatformRecord = {{CreateTileFollowerPlatform, 0xb6, 0xdd}, LoadFileAndResetNextZIndex};
 // Row picked by bit 16 of the creation word, column by bits 24 and 25: the speed of the tile follower.
@@ -68,11 +69,11 @@ Process *CreateTileFollowerPlatform(void) {
 BOOL TileFollowerPlatform::SetCurrentFunc(TileFollowerPlatformFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -121,11 +122,11 @@ void TileFollowerPlatform::StartTileFollower() {
 
 BOOL TileFollowerPlatform::AdvanceHiddenState(s32 funcArgument) {
     s32 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         StartScaleShrink();
         mLine.RemoveFromList();
-    } else if (funcStep == -1) {
+    } else if (funcStep == FUNC_STEP_EXIT) {
         mPos.x = mStartPos.x;
         mPos.y = mStartPos.y;
         mPos.z = mStartPos.z;
@@ -143,9 +144,9 @@ BOOL TileFollowerPlatform::AdvanceHiddenState(s32 funcArgument) {
 
 BOOL TileFollowerPlatform::AdvanceUntilRiddenThenFollow(s32 funcArgument) {
     s32 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(&TileFollowerPlatform::AdvanceHiddenState, 0);
         } else {
@@ -160,10 +161,10 @@ BOOL TileFollowerPlatform::AdvanceUntilRiddenThenFollow(s32 funcArgument) {
 
 BOOL TileFollowerPlatform::AdvanceFollowTiles(s32 funcArgument) {
     s32 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         StartTileFollower();
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(&TileFollowerPlatform::AdvanceHiddenState, 0);
         } else {

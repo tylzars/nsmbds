@@ -41,6 +41,7 @@
 #include "timing.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // Values of mStep in AdvanceTiltBonesUntilPlayerNear.
 #define POT_KOOPA_JR_TILT_STEP_UNTIL_PLAYER_NEAR 0
@@ -106,12 +107,12 @@ const s32 gBonePeakHeight[7] = {0x60000, 0x4c000, 0x50000, 0x38000, 0x40000, 0x3
 BOOL PotKoopaJr::SetCurrentFunc(PotKoopaJrFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = 0;
+            mCurrentFuncStep = FUNC_STEP_ENTER;
             (this->*mCurrentFunc)(funcArgument);
         }
     }
@@ -120,7 +121,7 @@ BOOL PotKoopaJr::SetCurrentFunc(PotKoopaJrFn newFunc, s32 funcArgument) {
 
 BOOL PotKoopaJr::AdvanceTiltBonesUntilPlayerNear(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mPotModel.StartAnimation(1, 0x40000000, 0x800, 0);
         mKoopaJrModel.StartAnimation(5, 0, 0x800, 0);
         mTiltCount = 0;
@@ -129,7 +130,7 @@ BOOL PotKoopaJr::AdvanceTiltBonesUntilPlayerNear(s32 funcArgument) {
         mPrevTiltIndex = 7;
         mStep = POT_KOOPA_JR_TILT_STEP_UNTIL_PLAYER_NEAR;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mStep == POT_KOOPA_JR_TILT_STEP_UNTIL_PLAYER_NEAR) {
             s32 horizontalOffset;
             s32 verticalOffset;
@@ -203,11 +204,11 @@ BOOL PotKoopaJr::AdvanceTiltBonesUntilPlayerNear(s32 funcArgument) {
 
 BOOL PotKoopaJr::AdvanceAnimationBeforeFlyBones(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mKoopaJrModel.StartAnimation(0, 0x40000000, 0x800, 0);
         mUnk_ac6 = 20;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mUnk_ac6 = mUnk_ac6 - 1;
         if (mUnk_ac6 == 0) {
             StartSoundId(SE_EMY_KPJR_LAUGH, &mPos);
@@ -226,7 +227,7 @@ const u8 gBoneModelIndex[8] = {2, 0, 4, 0, 1, 3, 1, 0};
 
 BOOL PotKoopaJr::AdvanceFlyBones(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mKoopaJrModel.StartAnimation(1, 0x40000000, 0x800, 0);
         mBoneTarget.x = mPos.x;
         mBoneTarget.y = mPos.y;
@@ -240,7 +241,7 @@ BOOL PotKoopaJr::AdvanceFlyBones(s32 funcArgument) {
         mUnk_ac6 = 0;
         mNodeEmitterFrames = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mStateCounter == 0) {
             for (s32 i = 0; i < 7; i++) {
                 mBoneParabolas.AdvanceParabola(&mBonePositions[i], i);
@@ -279,10 +280,10 @@ BOOL PotKoopaJr::AdvanceFlyBones(s32 funcArgument) {
 
 BOOL PotKoopaJr::AdvanceRotateToFirstAngle(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mStateCounter = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mKoopaJrRotation.mAngleY = mKoopaJrRotation.mAngleY + gRotateYawPerCallByFacing[0];
         if (mKoopaJrRotation.mAngleY == gFacingAngleY[0]) {
             SetCurrentFunc(&PotKoopaJr::AdvancePotSequence, 0);
@@ -298,14 +299,14 @@ BOOL PotKoopaJr::AdvanceRotateToFirstAngle(s32 funcArgument) {
 
 BOOL PotKoopaJr::AdvancePotSequence(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mPotModel.StartAnimation(0, 0x40000000, 0x800, 0);
         mKoopaJrModel.StartAnimation(6, 0, 0x800, 0);
         StartSoundId(SE_PLY_JUMPDAI, &mPos);
         mStateCounter = 0;
         mStep = POT_KOOPA_JR_POT_SEQUENCE_STEP_SOUND_THEN_START_NEXT_ANIMATION;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         switch (mStep) {
             case POT_KOOPA_JR_POT_SEQUENCE_STEP_SOUND_THEN_START_NEXT_ANIMATION: {
                 u16 frameIndex = mPotModel.mFrameIndexCounter.mFramePosition >> 12;
@@ -383,10 +384,10 @@ BOOL PotKoopaJr::AdvancePotSequence(s32 funcArgument) {
 
 BOOL PotKoopaJr::AdvanceAnimationBeforeSecondAngle(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mKoopaJrModel.StartAnimation(2, 0x40000000, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mKoopaJrModel.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(&PotKoopaJr::AdvanceRotateToSecondAngle, 0);
         }
@@ -397,10 +398,10 @@ BOOL PotKoopaJr::AdvanceAnimationBeforeSecondAngle(s32 funcArgument) {
 
 BOOL PotKoopaJr::AdvanceRotateToSecondAngle(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mKoopaJrModel.StartAnimation(3, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mKoopaJrRotation.mAngleY = mKoopaJrRotation.mAngleY + gRotateYawPerCallByFacing[1];
         if (mKoopaJrRotation.mAngleY == -ANGLE_QUARTER_TURN) {
             SetCurrentFunc(&PotKoopaJr::AdvanceUntilSignaled, 0);
@@ -414,7 +415,7 @@ const u8 gTiltCounts[4] = {0xb, 7, 0xb, 0};
 
 BOOL PotKoopaJr::AdvanceUntilSignaled(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mKoopaJrModel.StartAnimation(4, 0x40000000, 0x800, 0);
         StartSoundId(SE_EMY_KPJR_LAUGH, &mPos);
         s32 zoneRect[3];
@@ -424,7 +425,7 @@ BOOL PotKoopaJr::AdvanceUntilSignaled(s32 funcArgument) {
         gTileMapView->StoreScrollLimit((rightEdge << 4) >> 16, 0);
         ResetFollowXAndHoldTimer();
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mKoopaJrModel.mFrameIndexCounter.AdvanceFrame();
         if ((u16) (mKoopaJrModel.mFrameIndexCounter.mFramePosition >> 12) == 9) {
             mVisibilityFrame = 0x1000;
@@ -441,9 +442,9 @@ const s32 gBoneFrameCounts[8] = {0x3c, 0x32, 0x28, 0x34, 0x26, 0x2d, 0x2a, 0x30}
 
 BOOL PotKoopaJr::AdvanceCreateKoopaJr(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mKoopaJrModel.mFrameIndexCounter.AdvanceFrame();
         if ((u16) (mKoopaJrModel.mFrameIndexCounter.mFramePosition >> 12) == 0x24) {
             ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mAdvanceRequested = 1;

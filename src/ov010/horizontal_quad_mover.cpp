@@ -32,6 +32,7 @@
 #include "main/slot_players.h"
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
+#include "func_step.h"
 
 static inline BOOL IsScaleStateValueEqual(s32 value, s32 expected) {
     return value == expected;
@@ -55,11 +56,11 @@ Process *CreateHorizontalQuadMover(void) {
 BOOL HorizontalQuadMover::SetCurrentFunc(HorizontalQuadMoverFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -71,11 +72,11 @@ void HorizontalQuadMover::AdvanceCurrentFunc(s32 funcArgument) {
 
 BOOL HorizontalQuadMover::AdvanceHiddenState(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         StartScaleShrink();
         mLine.RemoveFromList();
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mOffsetX = 0;
         mVelocityX = 0;
         mFacing = mStartLimitIndex;
@@ -98,10 +99,10 @@ BOOL HorizontalQuadMover::AdvanceMovingState(s32 funcArgument) {
     s32 currentOffset;
 
     step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mLine.AddToList();
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         fromIndex = mFacing & 1;
         currentOffset = mOffsetX;
         maxSpeed = mMaxSpeed;

@@ -37,6 +37,7 @@
 #include "autoload_3/data_0208b320.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 static inline BOOL AreIntegersEqual(s32 first, s32 second) {
     return first == second;
@@ -53,11 +54,11 @@ Process *CreateIYukidama(void) {
 BOOL IYukidama::SetCurrentFunc(IYukidamaFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -69,10 +70,10 @@ void IYukidama::AdvanceCurrentFunc(s32 funcArgument) {
 
 BOOL IYukidama::AdvanceRollAndGrow(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mRolledDistance = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mVelocity.x > 0) {
             mFacing = FACING_RIGHT;
         } else {

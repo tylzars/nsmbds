@@ -36,6 +36,7 @@
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
 #include "timing.h"
+#include "func_step.h"
 
 inline StraightLine::StraightLine() {}
 
@@ -80,11 +81,11 @@ void PendulumPlatform::SetRenderObjectCallback(NNSG3dSbcCallBackFunc sbcCallback
 BOOL PendulumPlatform::SetCurrentFunc(PendulumPlatformFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -172,12 +173,12 @@ void PendulumPlatform::UpdateAmplitude(s32 inputValue, s32 otherInputCount) {
 
 BOOL PendulumPlatform::AdvanceRiderDriven(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mPhase = 0;
         mUnk_594 = mPhase;
         mRotation.mAngleZ = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         s32 direction;
         s32 directionInputCount;
         s32 otherInputCount;

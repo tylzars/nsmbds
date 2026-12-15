@@ -38,6 +38,7 @@
 #include "code_02044cc8.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // mModelKind: which model is drawn; the creation parameter sets the ceiling bit (1) and the shell bit (2).
 #define MET_MODEL_KIND_BODY 0
@@ -66,12 +67,12 @@ Process *CreateMet(void) {
 BOOL Met::SetCurrentFunc(MetFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc || funcArgument != 0) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -90,7 +91,7 @@ void Met::AdvanceUpsideDownPitchAndFunc(s32 funcArgument) {
 
 BOOL Met::AdvanceMoveOnGround(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mModelKind = MET_MODEL_KIND_BODY;
         mMetBodyNsbmdAndMetNsbca.StartAnimation(0, 0, 0x1c00, 0);
         mVelocity.x = gMetMoveVelocityXByFacing[mFacing];
@@ -99,7 +100,7 @@ BOOL Met::AdvanceMoveOnGround(s32 funcArgument) {
         mTargetVelocity.y = -0x4000;
         mUnk_57e = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
@@ -152,7 +153,7 @@ BOOL Met::AdvanceSlideState() {
 
 BOOL Met::AdvanceMoveAlongCeiling(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mModelKind = MET_MODEL_KIND_CEILING_BODY;
         mMetBodyNsbmdAndMetNsbca.StartAnimation(0, 0, 0x1c00, 0);
         mVelocity.x = gMetMoveVelocityXByFacing[mFacing];
@@ -160,7 +161,7 @@ BOOL Met::AdvanceMoveAlongCeiling(s32 funcArgument) {
         mVerticalTarget = 0x4000;
         mUnk_57e = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         PlaneVector playerOffset;
         u32 knockUpFlags = gGlobalReactionFlags;
         if (((knockUpFlags & 0xa) != 0 && ((1 << mContainingRectId) & gKnockUpRectMasks[0]) != 0) ||
@@ -318,7 +319,7 @@ const u16 gMetRecoveryPitchOffsets[2] = {0xa00, 0xf600};
 
 BOOL Met::AdvanceUpsideDownUntilRecovered(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mModelKind = MET_MODEL_KIND_SHELL;
         mFlags = mFlags & 0xfffe;
         mUnk_57e = 0x1ff;
@@ -326,7 +327,7 @@ BOOL Met::AdvanceUpsideDownUntilRecovered(s32 funcArgument) {
         mTargetVelocity.y = -0x4000;
         mChainCount = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mFlags = mFlags | 1;
     } else {
         AdvanceVelocityY();
@@ -358,12 +359,12 @@ BOOL Met::AdvanceUpsideDownUntilRecovered(s32 funcArgument) {
 
 BOOL Met::AdvanceFlipFacingAndRotateYaw(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mMetBodyNsbmdAndMetNsbca.StartAnimation(0, 0, 0x1c00, 0);
         mFacing = mFacing ^ 1;
         mVelocity.x = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         s16 targetAngle;
         AdvanceVelocityY();
         AdvancePositionByAngle();

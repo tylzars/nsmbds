@@ -51,6 +51,7 @@
 #include "ov090/unk_types.h"
 #include "angle.h"
 #include "timing.h"
+#include "func_step.h"
 
 // mAmplitudeStep: how the wave amplitude is chosen each time the wave wraps.
 #define TRAVEL_AMPLITUDE_STEP_GROW 0
@@ -66,11 +67,11 @@ Process *CreateTravelingRockingMushroom(void) {
 BOOL TravelingRockingMushroom::SetCurrentFunc(TravelingRockingMushroomFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->**mCurrentFuncEntry)();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->**mCurrentFuncEntry)();
     }
     return TRUE;
@@ -85,7 +86,7 @@ void TravelingRockingMushroom::AdvanceCurrentFuncOrDefault() {
 
 BOOL TravelingRockingMushroom::AdvanceUntilRiddenThenTravel() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mIsPositiveHalf = 0;
         mInitialHeightAmplitudeInteger = mHeightAmplitude >> 12;
@@ -95,7 +96,7 @@ BOOL TravelingRockingMushroom::AdvanceUntilRiddenThenTravel() {
         mHeightAmplitude = mInitialHeightAmplitudeInteger << 12;
         mWaveAngle = ANGLE_HALF_TURN;
         RefreshFromWaveAngle();
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (IsPlayerOnLines() != 0) {
             SetCurrentFunc(&gTravelFuncEntry);
         }
@@ -105,7 +106,7 @@ BOOL TravelingRockingMushroom::AdvanceUntilRiddenThenTravel() {
 
 BOOL TravelingRockingMushroom::AdvanceTravel() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
@@ -117,7 +118,7 @@ BOOL TravelingRockingMushroom::AdvanceTravel() {
         mAngleAmplitude = mGrowingAngleAmplitude;
         mHeightAmplitude = mGrowingHeightAmplitudeInteger << 12;
         mAmplitudeStep = TRAVEL_AMPLITUDE_STEP_GROW;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mFollowsTiles != 0) {
             mTileFollower.AdvanceUnlessStopped();
             PlaneVector followerPos = mTileFollower.GetPos();

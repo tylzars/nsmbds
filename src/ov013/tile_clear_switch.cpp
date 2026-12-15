@@ -43,6 +43,7 @@
 #include "ov040/peach_and_sign.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 ProcessKindRecord gTileClearSwitchRecord = {{CreateTileClearSwitch, 0x109, 0x9b}, 0};
 
@@ -74,12 +75,12 @@ void NopTileClearSwitchSideContact(void *callbackArg) {}
 BOOL TileClearSwitch::SetCurrentFunc(BOOL (TileClearSwitch::*newFunc)(s32), s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(mCurrentFunc))(funcArgument);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = 0;
+            mCurrentFuncStep = FUNC_STEP_ENTER;
             (this->*(mCurrentFunc))(funcArgument);
         }
     }
@@ -88,9 +89,9 @@ BOOL TileClearSwitch::SetCurrentFunc(BOOL (TileClearSwitch::*newFunc)(s32), s32 
 
 BOOL TileClearSwitch::AdvanceReadKindUntilContact(s32 handlerArg) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mKind == 0x3ffff) {
             Process *foundObject = FindNextObjectOfKind(0x72, NULL);
             if (foundObject != NULL) {
@@ -112,7 +113,7 @@ BOOL TileClearSwitch::AdvanceReadKindUntilContact(s32 handlerArg) {
 
 BOOL TileClearSwitch::AdvanceContactThenEnterClear(s32 handlerArg) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         SlotPlayer *player = GetObjectBySlot(0);
         player->mStompChainCount = 0;
         gSharedSlotIndex = 0;
@@ -128,7 +129,7 @@ BOOL TileClearSwitch::AdvanceContactThenEnterClear(s32 handlerArg) {
                                (BoundsContactFn) NopTileClearSwitchUndersideContact,
                                (BoundsContactFn) NopTileClearSwitchSideContact, 0, 0, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mTimer != 0) {
             mTimer = mTimer - 1;
         }
@@ -187,7 +188,7 @@ void TileClearSwitch::ClearTileRowRight() {
 
 BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
     s16 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mTimerEndCount = 0;
         mTimer = 10;
         mLeftwardClearPos.x = mPos.x;
@@ -209,7 +210,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
             ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mAdvanceRequested = 1;
         }
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         switch (mStep) {
             case TILE_CLEAR_SWITCH_STEP_CLEAR_LEFTWARD_ROW:
                 mTimer = mTimer - 1;

@@ -23,6 +23,7 @@
 #include "main/second_startup_screen.h"
 #include "ov011/unk_types.h"
 #include "ov011/data_ov011.h"
+#include "func_step.h"
 
 Process *CreateTogepukuCreator(void) {
     return new TogepukuCreator;
@@ -36,11 +37,11 @@ BOOL LoadTogepukuFilesWrapper(void) {
 BOOL TogepukuCreator::SetCurrentFunc(TogepukuCreatorFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)();
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)();
     }
     return TRUE;
@@ -71,11 +72,11 @@ s32 TogepukuCreator::CreateChildAtViewEdge(SlotPlayer *slotObject) {
 
 BOOL TogepukuCreator::AdvanceCreateWhileInRect() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mFirstTimer = 0;
         mChildId = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         SlotPlayer *slotObject = GetCurrentSlotObject();
         if (slotObject == NULL) {
             RequestEndAndAdjustEntry(0);

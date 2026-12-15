@@ -36,6 +36,7 @@
 #include "code_02059220.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 ProcessKindRecord gKindRecord143 = {{CreateGessoKind143, 0x8f, 0xa6}, LoadGessoFiles};
 ProcessKindRecord gKindRecord144 = {{CreateGessoKind144, 0x90, 0xa7}, LoadGessoFiles};
@@ -97,11 +98,11 @@ BOOL Gesso::TryCreateModelsOrLocateTexture() {
 BOOL Gesso::SetCurrentFunc(GessoFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -112,14 +113,14 @@ void Gesso::AdvanceCurrentFunc(s32 funcArgument) {
 }
 
 BOOL Gesso::AdvanceGrowIn(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mGessoNsbmdAndNsbca[0].StartAnimation(1, 0x40000000, 0x800, 0);
         mScale.x = 0;
         mScale.y = 0;
         mScale.z = 0;
         mGrowScale = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if ((mFlagMask & gFlags) != 0) {
             if (mVisible == 0) {
                 mVisible = 1;
@@ -149,7 +150,7 @@ BOOL Gesso::AdvanceGrowIn(s32 funcArgument) {
 
 BOOL Gesso::AdvanceSink(s32 funcArgument) {
     Vector playerPos;
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mGessoNsbmdAndNsbca[0].StartAnimation(1, 0x40000000, 0x800, 0);
         mTargetVelocity.x = 0;
         mTargetVelocity.y = -0x800;
@@ -158,7 +159,7 @@ BOOL Gesso::AdvanceSink(s32 funcArgument) {
         mTopContactBits = 0;
         mRiseTimer = 0x20;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mDetachTimer != 0) {
             mGessoNsbmdAndNsbca[0].mFrameIndexCounter.AdvanceFrame();
             return TRUE;
@@ -209,7 +210,7 @@ BOOL Gesso::AdvanceSink(s32 funcArgument) {
 }
 
 BOOL Gesso::AdvanceRise(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mRiseCount = mRiseCount + 1;
         mGessoNsbmdAndNsbca[0].StartAnimation(0, 0x40000000, 0x800, 0);
         u32 horizontalOffset;
@@ -225,7 +226,7 @@ BOOL Gesso::AdvanceRise(s32 funcArgument) {
         mTargetVelocity.x = gSignByDirection[mFacing] * 0x2400;
         mTargetVelocity.y = 0x2400;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mDetachTimer != 0) {
             mGessoNsbmdAndNsbca[0].mFrameIndexCounter.AdvanceFrame();
             return TRUE;

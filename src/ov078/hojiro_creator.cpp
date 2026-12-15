@@ -28,6 +28,7 @@
 #include "main/display_and_geometry_init.h"
 #include "main/connection_callback_queue.h"
 #include "main/rect_records.h"
+#include "func_step.h"
 
 Process *CreateHojiroCreator() {
     return new HojiroCreator;
@@ -41,11 +42,11 @@ BOOL LoadHojiroFilesWrapper() {
 BOOL HojiroCreator::SetCurrentFunc(HojiroCreatorFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -128,14 +129,14 @@ void HojiroCreator::CreateChildPairWhenTimerEnds(SlotPlayer *player, s32 slotInd
 
 BOOL HojiroCreator::AdvanceCreateWhileInRect() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mFirstCreateTimer = 0;
         mSecondCreateTimer = 0;
         mCreateCount = 0;
         mUnk_410 = 0;
         mUnk_414 = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (GetSlotCount() == 1) {
             SlotPlayer *currentPlayer = GetCurrentSlotObject();
             if (IsInsideRect(currentPlayer) != 0) {

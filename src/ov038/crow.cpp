@@ -33,6 +33,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "angle.h"
+#include "func_step.h"
 
 Process *CreateCrow(void) {
     return new Crow;
@@ -40,12 +41,12 @@ Process *CreateCrow(void) {
 
 BOOL Crow::SetCurrentFunc(CrowFn newFunc) {
     if (mCurrentFunc != 0) {
-        mCurrentFuncStep = -1;
+        mCurrentFuncStep = FUNC_STEP_EXIT;
         (this->*mCurrentFunc)();
     }
     mPrevFunc = mCurrentFunc;
     mCurrentFunc = newFunc;
-    mCurrentFuncStep = 0;
+    mCurrentFuncStep = FUNC_STEP_ENTER;
     (this->*mCurrentFunc)();
     return TRUE;
 }
@@ -55,13 +56,13 @@ void Crow::AdvanceCurrentFunc() {
 }
 
 BOOL Crow::AdvanceMoveUntilPastViewCenter() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCrowNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
         mVelocity.x = gVelocityXOrMoveSpeedByFacing[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         s8 nearestOwnerSlot = FindNearestSlotObject(NULL, NULL)->mOwnerSlot;
         AdvancePosByVelocity();
         Vector *slotViewVelocity = &gSlotViewVelocity[nearestOwnerSlot];
@@ -79,12 +80,12 @@ BOOL Crow::AdvanceMoveUntilPastViewCenter() {
 }
 
 BOOL Crow::AdvanceArcThenPickDiveOrArcCapped() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCrowNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mMoveSpeed = gVelocityXOrMoveSpeedByFacing[mFacing];
         mUnk_4d8 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mUnk_4d8 = mUnk_4d8 + 0x100000;
         ApproachTargetValue(&mMoveSpeed, gMoveSpeedOrTargetByFacing[mFacing], 0x20);
         mVelocity.x = MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) (mUnk_4d8 >> 12) >> 4) * 2 + 1]);
@@ -116,7 +117,7 @@ BOOL Crow::AdvanceArcThenPickDiveOrArcCapped() {
 }
 
 BOOL Crow::AdvanceDiveState() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCrowNsbmdAndNsbca.StartAnimation(3, 0x40000000, 0x800, 0);
         mDiveTableIndex = (mPos.y - mTargetPos.y - 0x30000) >> 16;
         if ((s16) mDiveTableIndex < 0) {
@@ -127,7 +128,7 @@ BOOL Crow::AdvanceDiveState() {
         mDiveVelocityYAngle = 0;
         mAngleZTurnRemaining = 0x1c000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         SlotPlayer *slotPlayer = GetObjectBySlot(mTargetSlot);
         Vector *slotPlayerPos = &slotPlayer->mPos;
         if (mUnk_4d8 < 0x10000000) {
@@ -166,13 +167,13 @@ const s16 gCrowAngleYByFacing[2] = {0x3000, -0x3000};
 const s16 gCrowDiveAnglePerCall[8] = {0x100, 0xc0, 0xa0, 0x80, 0x60, 0x50, 0x48, 0x40};
 
 BOOL Crow::AdvanceApproachVelocityTargets() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCrowNsbmdAndNsbca.StartAnimation(0, 0, 0x2000, 0);
         mTargetVelocity.x = gCrowTargetVelocityXByFacing[mFacing];
         mVerticalTarget = 0x4000;
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         Vector *slotViewVelocity = &gSlotViewVelocity[mTargetSlot];
         mPos.x = mPos.x + slotViewVelocity->x;
         AdvancePosByVelocity();
@@ -192,11 +193,11 @@ BOOL Crow::AdvanceApproachVelocityTargets() {
 }
 
 BOOL Crow::AdvanceArcCapped() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCrowNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
         mMoveSpeed = gMoveSpeedOrTargetByFacing[mFacing];
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mUnk_4d8 = mUnk_4d8 + 0x100000;
         if (mUnk_4d8 > 0x10000000) {
             mUnk_4d8 = 0x10000000;

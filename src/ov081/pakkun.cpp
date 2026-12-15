@@ -45,6 +45,7 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 ProcessKindRecord gLargePakkunRecord = {{CreateLargePakkun, 0x66, 0xe6}, LoadPakkunFiles};
 const TileBoundsRecord gPakkunBoundsRecord = {0, 0, 0};
@@ -81,11 +82,11 @@ BOOL Pakkun::TryCreateModelsOrLocateTexture() {
 BOOL Pakkun::SetCurrentFunc(PakkunFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -97,10 +98,10 @@ void Pakkun::AdvanceCurrentFunc(s32 funcArgument) {
 
 BOOL Pakkun::AdvanceRotateAndAddProjectile(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mPakkunNsbmdAndNsbca.StartAnimation(2, 0x40000000, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (RefreshSurfaceVelocity() != 0) {
@@ -135,10 +136,10 @@ BOOL Pakkun::AdvanceRotateAndAddProjectile(s32 funcArgument) {
 
 BOOL Pakkun::AdvanceFaceUntilAnimationEnds(s32 argument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mPakkunNsbmdAndNsbca.StartAnimation(3, 0x40000000, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (RefreshSurfaceVelocity() != 0) {
@@ -164,7 +165,7 @@ BOOL Pakkun::AdvanceFaceUntilAnimationEnds(s32 argument) {
 
 BOOL Pakkun::AdvanceShrinkCreateThenEnd(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCollider.RemoveFromColliderList();
         mSecondCollider.RemoveFromColliderList();
         mPakkunNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
@@ -179,7 +180,7 @@ BOOL Pakkun::AdvanceShrinkCreateThenEnd(s32 funcArgument) {
             mCreateRemaining = 0;
         }
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (RefreshSurfaceVelocity() != 0) {

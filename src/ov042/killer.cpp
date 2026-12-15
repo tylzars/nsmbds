@@ -42,6 +42,7 @@
 #include "angle.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // Start delay frames of a shot (mStartTimer) and of its rear emitter (mEmitterStartTimer), and frames the emitter keeps
 // its first depth (mEmitterDepthTimer).
@@ -93,11 +94,11 @@ BOOL LoadMagKillerNsbmd(void) {
 BOOL Killer::SetCurrentFunc(KillerFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -382,11 +383,11 @@ void Killer::AdvanceTiltBetweenLimits() {
 
 BOOL Killer::AdvanceFlyAndCreateEmitter() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mUnk_5e0 = 0;
         mSpeedPatternIndex = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvancePosByVelocity();
         if (mHighParamNibble != 0) {
             mPos.x = mPos.x + gSlotViewVelocity[0].x;

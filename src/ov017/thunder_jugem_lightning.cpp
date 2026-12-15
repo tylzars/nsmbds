@@ -9,6 +9,7 @@
 #include "ov015/boss_packun.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 #define THUNDER_LIGHTNING_ACTIVE_FRAMES 16
 #define THUNDER_LIGHTNING_END_FRAMES 11
@@ -24,11 +25,11 @@ Process *CreateThunderJugemLightning(void) {
 BOOL ThunderJugemLightning::SetCurrentFunc(ThunderJugemLightningFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -39,7 +40,7 @@ void ThunderJugemLightning::AdvanceCurrentFunc(s32 funcArgument) {
 }
 
 BOOL ThunderJugemLightning::AdvanceStrike(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mAlwaysInView = 1;
         mCollider.SetupCollider(this, &gThunderJugemLightningColliderParams, 0);
         mColliderOffsetX = 0;
@@ -61,7 +62,7 @@ BOOL ThunderJugemLightning::AdvanceStrike(s32 funcArgument) {
         mShrinking = 0;
         StartSoundId(SE_AMB_THUNDER, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep == -1) {
+    } else if (mCurrentFuncStep == FUNC_STEP_EXIT) {
         mAlwaysInView = 0;
     } else {
         u8 previousStrikeTimeout = mStrikeTimeout;

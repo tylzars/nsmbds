@@ -51,6 +51,7 @@
 #include "autoload_3/data_02085b10.h"
 #include "ov090/unk_types.h"
 #include "code_02044cc8.h"
+#include "func_step.h"
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
@@ -73,11 +74,11 @@ BOOL RockingMushroom::TryCreateModelsOrLocateTexture() {
 BOOL RockingMushroom::SetCurrentFunc(RockingMushroomFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -136,9 +137,9 @@ BOOL RockingMushroom::IsPlayerOnLines() {
 }
 
 BOOL RockingMushroom::AdvanceUntilRidden(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (IsPlayerOnLines() != 0) {
             SetCurrentFunc(&RockingMushroom::AdvanceRocking, 0);
         }
@@ -147,9 +148,9 @@ BOOL RockingMushroom::AdvanceUntilRidden(s32 funcArgument) {
 }
 
 BOOL RockingMushroom::AdvanceRocking(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mWaveAngle = mWaveAngle + mWaveAnglePerCall;
     }
     return TRUE;

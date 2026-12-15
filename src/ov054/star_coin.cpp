@@ -50,6 +50,7 @@
 #include "code_02057b94.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // Values of mStep in AdvanceRiseHoldAndFall, and frames mHoldTimer holds in the hold step.
 #define STAR_COIN_STEP_RISE 0
@@ -81,11 +82,11 @@ BOOL LoadStarCoinFiles(void) {
 BOOL StarCoin::SetCurrentFunc(StarCoinFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -157,9 +158,9 @@ BOOL StarCoin::IsVerticallyOutsideView(Vector *objectPos, OutsideViewBounds *bou
 }
 
 BOOL StarCoin::AdvanceSpinUntilCollected() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         TryCollectOnContact();
         mRotation.mAngleY = gSpinRotation.mAngleY;
     }
@@ -167,7 +168,7 @@ BOOL StarCoin::AdvanceSpinUntilCollected() {
 }
 
 BOOL StarCoin::AdvanceRiseHoldAndFall() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
         mVelocity.y = 0x3800;
@@ -182,7 +183,7 @@ BOOL StarCoin::AdvanceRiseHoldAndFall() {
         if ((u8) (gSlotFlags[0] & 1) != 0) {
             mFallsUpward = 1;
         }
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mRotation.mAngleY += 0x1800;
         if (mStep == STAR_COIN_STEP_RISE) {
             AdvanceVelocityY();

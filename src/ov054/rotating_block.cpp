@@ -31,6 +31,7 @@
 #include "ov010/content_block.h"
 #include "ov010/bumping_block.h"
 #include "ov054/roulette_block.h"
+#include "func_step.h"
 
 const u32 gRotatingBlockAngleLimits[2] = {0x8000, 0x10000};
 
@@ -69,11 +70,11 @@ Process *CreateRotatingBlockKind253(void) {
 BOOL RotatingBlock::SetCurrentFunc(RotatingBlockFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -176,9 +177,9 @@ BOOL RotatingBlock::ResolveContacts() {
 
 BOOL RotatingBlock::AdvanceRotating() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         ResolveContacts();
         if (mIsStopped != 0) {
             return TRUE;
@@ -237,10 +238,10 @@ BOOL RotatingBlock::AdvanceRotating() {
 
 BOOL RotatingBlock::AdvanceBumpUp() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mVelocity.y = 0x2800;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mVelocity.y = mVelocity.y - 0x400;
         if (mVelocity.y <= -0x2000) {
             mVelocity.y = -0x2000;
@@ -283,10 +284,10 @@ BOOL RotatingBlock::AdvanceBumpUp() {
 
 BOOL RotatingBlock::AdvanceBumpDown() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mVelocity.y = -0x2800;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mVelocity.y = mVelocity.y + 0x400;
         if (mVelocity.y >= 0x2000) {
             mVelocity.y = 0x2000;

@@ -53,6 +53,7 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // Not read. An 8-byte object defined before every other object of this file gives its member-pointer
 // constants their order; the values are made up.
@@ -85,11 +86,11 @@ void RideHeightMushroom::FlushBufferAndDrawAtPosition() {
 BOOL RideHeightMushroom::SetCurrentFunc(RideHeightMushroomFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -220,12 +221,12 @@ void RideHeightMushroom::StartParticlesAtTop() {
 
 BOOL RideHeightMushroom::AdvanceRemoved(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mCollider.RemoveFromColliderList();
         RemoveLines();
         mDrawFunc = &RideHeightMushroom::NopDraw;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if ((gFlags & mFlagMask) != 0) {
             if (mMovesBothWays != 0) {
                 mHeight = mStartHeight;
@@ -243,7 +244,7 @@ BOOL RideHeightMushroom::AdvanceRemoved(s32 funcArgument) {
 
 BOOL RideHeightMushroom::AdvanceUntilRidden(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mHeight = mStartHeight;
         mHeightSpeed = 0;
@@ -252,7 +253,7 @@ BOOL RideHeightMushroom::AdvanceUntilRidden(s32 funcArgument) {
             StartParticlesAtTop();
         }
         mDrawFunc = &RideHeightMushroom::FlushBufferAndDrawAtPosition;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mIsFlagControlled != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(&RideHeightMushroom::AdvanceVanishing, 0);
         } else if (GetRiderContactCode() != 0) {
@@ -264,9 +265,9 @@ BOOL RideHeightMushroom::AdvanceUntilRidden(s32 funcArgument) {
 
 BOOL RideHeightMushroom::AdvanceOneWayToRiddenHeight(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mIsFlagControlled != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(&RideHeightMushroom::AdvanceVanishing, 0);
         } else {
@@ -279,12 +280,12 @@ BOOL RideHeightMushroom::AdvanceOneWayToRiddenHeight(s32 funcArgument) {
 
 BOOL RideHeightMushroom::AdvanceTowardRiddenHeight(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mCollider.AddToColliderList();
         AddLines();
         mDrawFunc = &RideHeightMushroom::FlushBufferAndDrawAtPosition;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mIsFlagControlled != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(&RideHeightMushroom::AdvanceVanishing, 0);
         } else if (GetRiderContactCode() != 0) {
@@ -303,12 +304,12 @@ BOOL RideHeightMushroom::AdvanceTowardRiddenHeight(s32 funcArgument) {
 
 BOOL RideHeightMushroom::AdvanceTowardStartHeight(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mCollider.AddToColliderList();
         AddLines();
         mDrawFunc = &RideHeightMushroom::FlushBufferAndDrawAtPosition;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mIsFlagControlled != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(&RideHeightMushroom::AdvanceVanishing, 0);
         } else if (GetRiderContactCode() != 0) {
@@ -325,11 +326,11 @@ BOOL RideHeightMushroom::AdvanceTowardStartHeight(s32 funcArgument) {
 
 BOOL RideHeightMushroom::AdvanceVanishing(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mTimer = 16;
         StartParticlesAtTop();
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
             SetCurrentFunc(&RideHeightMushroom::AdvanceRemoved, 0);

@@ -15,6 +15,7 @@
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
 #include "main/file_slot.h"
+#include "func_step.h"
 
 FlagToggleBlockFn gFlagToggleBlockTrackFlagFuncEntry = &FlagToggleBlock::AdvanceTrackFlag;
 FlagToggleBlockFn gFlagToggleBlockBumpUpFuncEntry = &FlagToggleBlock::AdvanceBumpUp;
@@ -34,11 +35,11 @@ Process *CreateFlagToggleBlock(void) {
 BOOL FlagToggleBlock::SetCurrentFunc(FlagToggleBlockFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -70,9 +71,9 @@ BOOL FlagToggleBlock::TryStartBump() {
 
 BOOL FlagToggleBlock::AdvanceTrackFlag() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         TryStartBump();
         if ((mFlagMask & gFlags) != 0) {
             mIsFlagSet = 1;
@@ -105,11 +106,11 @@ void FlagToggleBlock::ToggleFlag() {
 
 BOOL FlagToggleBlock::AdvanceBumpUp() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         ToggleFlag();
         mVelocity.y = 0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         mVelocity.y = mVelocity.y - 0x400;
         if (mVelocity.y <= -0x2000) {
             mVelocity.y = -0x2000;
@@ -142,11 +143,11 @@ BOOL FlagToggleBlock::AdvanceBumpUp() {
 
 BOOL FlagToggleBlock::AdvanceBumpDown() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         ToggleFlag();
         mVelocity.y = -0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         mVelocity.y = mVelocity.y + 0x480;
         if (mVelocity.y >= 0x2000) {
             mVelocity.y = 0x2000;

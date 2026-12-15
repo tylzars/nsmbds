@@ -34,6 +34,7 @@
 #include "main/file_ids.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 ProcessKindRecord gWigglerRecord = {{CreateWiggler, 0x6f, 0x81}, LoadWigglerFiles};
 
@@ -109,11 +110,11 @@ const s32 gTileBoundsBySize[2][3] = {{0, 0x8000, 0x8000}, {0, 0x10000, 0x10000}}
 
 BOOL Wiggler::SetCurrentFunc(WigglerFn newFunc) {
     if (mCurrentFunc != 0) {
-        mCurrentFuncStep = -1;
+        mCurrentFuncStep = FUNC_STEP_EXIT;
         (this->*mCurrentFunc)();
     }
     mCurrentFunc = newFunc;
-    mCurrentFuncStep = 0;
+    mCurrentFuncStep = FUNC_STEP_ENTER;
     (this->*mCurrentFunc)();
     return TRUE;
 }
@@ -123,7 +124,7 @@ void Wiggler::AdvanceCurrentFunc() {
 }
 
 BOOL Wiggler::AdvanceMoveAlongGround() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         if (mSpeedLevel != 0) {
             mSegmentModels[0].StartAnimation(2, 0, 0x800, 0);
         }
@@ -134,7 +135,7 @@ BOOL Wiggler::AdvanceMoveAlongGround() {
         mTargetVelocity.z = 0;
         mReverseTimer = 0x28;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -178,7 +179,7 @@ BOOL Wiggler::AdvanceMoveAlongGround() {
 }
 
 BOOL Wiggler::AdvanceFlipOver() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mSegmentModels[0].StartAnimation(1, 0, 0x800, 0);
         CreateEmitterAt(0xae, &mPos);
         u32 sizeFlag = mCreationParam & 1;
@@ -192,7 +193,7 @@ BOOL Wiggler::AdvanceFlipOver() {
         mVelocity.y = 0x3000 << sizeFlag;
         mVelocity.z = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() == 0) {
@@ -221,10 +222,10 @@ BOOL Wiggler::AdvanceFlipOver() {
 }
 
 BOOL Wiggler::AdvanceFlipBack() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mStateCounter = 0x30;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() == 0) {
@@ -255,13 +256,13 @@ BOOL Wiggler::AdvanceFlipBack() {
 }
 
 BOOL Wiggler::AdvanceAfterStomp() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mSegmentModels[0].StartAnimation(1, 0, 0x800, 0);
         CreateEmitterAt(0xae, &mPos);
         mStateCounter = 0;
         mVelocity.x = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep == -1) {
+    } else if (mCurrentFuncStep == FUNC_STEP_EXIT) {
         mAnimationSpeed = 0x2000;
     } else {
         AdvanceVelocityY();
@@ -298,11 +299,11 @@ BOOL Wiggler::AdvanceAfterStomp() {
 }
 
 BOOL Wiggler::AdvanceReverse() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mVelocity.x = 0;
         mFacing = mFacing ^ 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() == 0) {

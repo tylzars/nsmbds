@@ -41,6 +41,7 @@
 #include "ov010/unk_types.h"
 #include "itcm/tile_contact_itcm.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // mKind: how the coin was created (low nibble of the creation parameter).
 #define COIN_KIND_PLACED 0
@@ -135,11 +136,11 @@ Process *CreateCoin(void) {
 BOOL Coin::SetCurrentFunc(CoinFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -287,9 +288,9 @@ void Coin::AdvanceExtraScale() {
 
 BOOL Coin::AdvanceStationary() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         TryEndIfCollected();
         if (mFallSlowed != 0) {
             AdvancePulseScale();
@@ -315,7 +316,7 @@ BOOL Coin::AdvanceStationary() {
 
 BOOL Coin::AdvanceScatter() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mTargetVelocity.x = 0x4000;
         mTargetVelocity.y = -0x8000;
@@ -348,7 +349,7 @@ BOOL Coin::AdvanceScatter() {
         mMainTileContact.SetBoundsFromObject(this, &gCoinTopBounds, &gCoinUndersideBounds, &gCoinSideBounds, NULL);
         mLandingCount = 0;
         mFlags |= 4;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         BOOL isRising = FALSE;
         if (mLandingCount == 0) {
             isRising = mVelocity.y > 0;
@@ -386,7 +387,7 @@ BOOL Coin::AdvanceScatter() {
 
 BOOL Coin::AdvanceScatterThenSlide() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mTargetVelocity.x = 0x4000;
         mTargetVelocity.y = -0x8000;
@@ -407,7 +408,7 @@ BOOL Coin::AdvanceScatterThenSlide() {
         mMainTileContact.SetBoundsFromObject(this, &gCoinTopBounds, NULL, &gCoinSideBounds, NULL);
         mLandingCount = 0;
         mFlags |= 4;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (TryEndIfCollected()) {
             return TRUE;
         }
@@ -467,7 +468,7 @@ BOOL Coin::AdvanceScatterThenSlide() {
 
 BOOL Coin::AdvanceDropFall() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mTargetVelocity.x = 0x4000;
         mTargetVelocity.y = -0x8000;
@@ -476,7 +477,7 @@ BOOL Coin::AdvanceDropFall() {
         mMainTileContact.SetBoundsFromObject(this, &gCoinTopBounds, NULL, &gCoinSideBounds, NULL);
         mFlags |= 4;
         mLandingCount = 0;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (TryEndIfCollected()) {
             return TRUE;
         }
@@ -506,9 +507,9 @@ BOOL Coin::AdvanceDropFall() {
 
 BOOL Coin::AdvanceStraightMove() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         TryEndIfCollected();
         this->AdvancePosByVelocity();
         AdvancePulseScale();
@@ -518,7 +519,7 @@ BOOL Coin::AdvanceStraightMove() {
 
 BOOL Coin::AdvanceAngledMoveWithTrail() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mVelocity.x = MUL_FIXED12_ROUNDED(data_02080304[((gMoveAngleByIndex[mAngleIndex] >> 4) * 2) + 1], 0x800);
         mVelocity.y = -MUL_FIXED12_ROUNDED(data_02080304[(gMoveAngleByIndex[mAngleIndex] >> 4) * 2], 0x800);
@@ -530,7 +531,7 @@ BOOL Coin::AdvanceAngledMoveWithTrail() {
         mTrailPos.z = mPos.z;
         mTrailPos.x -= 0x8000;
         mTrailPos.y += 0x10000;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         TryEndIfCollected();
         this->AdvancePosByVelocity();
         AdvancePulseScale();
@@ -555,9 +556,9 @@ BOOL Coin::AdvanceAngledMoveWithTrail() {
 
 BOOL Coin::AdvanceUntilCreatorGone() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (FindObjectById(mCreatorId) == NULL) {
             SetCurrentFunc(&gMoveThenFallFuncEntry);
         }
@@ -567,11 +568,11 @@ BOOL Coin::AdvanceUntilCreatorGone() {
 
 BOOL Coin::AdvanceMoveThenFall() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mVisible = 1;
         mMoveTimer = 32;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mBounds.mContactFlags & BOUNDS_CONTACT_FLAG_COIN_COLLECTED) {
             this->RequestEnd();
             return TRUE;
@@ -594,7 +595,7 @@ BOOL Coin::AdvanceMoveThenFall() {
 
 BOOL Coin::AdvanceCollectedThenAddCoin() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mEndDelayTimer = 28;
         mTargetVelocity.x = 0x1000;
@@ -603,7 +604,7 @@ BOOL Coin::AdvanceCollectedThenAddCoin() {
         mVerticalAcceleration = -0x300;
         mVelocity.y = 0x3000;
         mKind = COIN_KIND_COLLECTED;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         this->AdvanceVelocityY();
         this->AdvancePositionByAngle();
         if (mDrawFrameTimer != 0) {
@@ -635,7 +636,7 @@ BOOL Coin::AdvanceCollectedThenAddCoin() {
 
 BOOL Coin::AdvanceFallToFacingSide() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mTargetVelocity.x = 0x4000;
         mTargetVelocity.y = -0x8000;
@@ -649,7 +650,7 @@ BOOL Coin::AdvanceFallToFacingSide() {
         mCollisionActive = 0;
         mCollisionTimer = 6;
         mFlags |= 4;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (TryEndIfCollected()) {
             return TRUE;
         }

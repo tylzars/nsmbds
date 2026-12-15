@@ -33,6 +33,7 @@
 #include "main/file_slot_loading.h"
 #include "main/view_bounds_checks.h"
 #include "code_0205a340.h"
+#include "func_step.h"
 
 static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
@@ -87,7 +88,7 @@ BOOL ModelProjectile::SetupThirdKind() {
 }
 
 BOOL ModelProjectile::DrawKindModelAfterFirstCall() {
-    if (mDrawFuncStep == 0) {
+    if (mDrawFuncStep == FUNC_STEP_ENTER) {
         mDrawFuncStep = mDrawFuncStep + 1;
     } else {
         DrawWithKindModelInPool();
@@ -96,7 +97,7 @@ BOOL ModelProjectile::DrawKindModelAfterFirstCall() {
 }
 
 BOOL ModelProjectile::AdvanceThirdKind() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = gThirdKindVelocityXs[mDirection];
         mVelocity.y = 0x2800;
@@ -105,7 +106,7 @@ BOOL ModelProjectile::AdvanceThirdKind() {
         mRotation.mAngleX = 0;
         mRotation.mAngleY = 0;
         mRotation.mAngleZ = 0;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mDirection != 0) {
             mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
         } else {

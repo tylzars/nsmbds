@@ -31,6 +31,7 @@
 #include "angle.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 static inline BOOL IsBasabasaFuncEqual(BasabasaFn *funcPtr, BasabasaFn otherFunc) {
     return *funcPtr == otherFunc;
@@ -57,11 +58,11 @@ BOOL LoadBasabasaFiles(void) {
 
 BOOL Basabasa::SetCurrentFunc(BasabasaFn newFunc) {
     if (mCurrentFunc != 0) {
-        mCurrentFuncStep = -1;
+        mCurrentFuncStep = FUNC_STEP_EXIT;
         (this->*mCurrentFunc)();
     }
     mCurrentFunc = newFunc;
-    mCurrentFuncStep = 0;
+    mCurrentFuncStep = FUNC_STEP_ENTER;
     (this->*mCurrentFunc)();
     return TRUE;
 }
@@ -90,10 +91,10 @@ void Basabasa::ReactToStomp() {
 }
 
 BOOL Basabasa::AdvanceInitialState() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mModels[mModelIndex].StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         s32 nearestOffsetX;
         s32 nearestOffsetY;
         SlotPlayer *nearestSlotObject = FindNearestSlotObject(&nearestOffsetX, &nearestOffsetY);
@@ -133,11 +134,11 @@ BOOL Basabasa::AdvanceInitialState() {
 
 BOOL Basabasa::AdvanceDiveState() {
     SlotPlayer *slotPlayer = GetObjectBySlot(mNearestOwnerSlot);
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         StartSoundId(SE_EMY_BASABASA, &mPos);
         mVerticalTarget = -0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         ApproachTargetVelocityY();
         AdvancePosByVelocity();
         if (slotPlayer != NULL) {
@@ -152,7 +153,7 @@ BOOL Basabasa::AdvanceDiveState() {
 
 BOOL Basabasa::AdvanceTurnAndReduceAngleXState() {
     SlotPlayer *slotPlayer = GetObjectBySlot(mNearestOwnerSlot);
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mModelIndex = 1;
         mModels[mModelIndex].StartAnimation(0, 0, 0xc00, 0);
         mTargetVelocity.x = gBasabasaTargetVelocityXByFacing[mFacing];
@@ -161,7 +162,7 @@ BOOL Basabasa::AdvanceTurnAndReduceAngleXState() {
         mVerticalAcceleration = -0x100;
         mSpeedPerCall = 0x100;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         ApproachTargetVelocityX();
         ApproachTargetVelocityY();
         AdvancePosByVelocity();
@@ -188,12 +189,12 @@ BOOL Basabasa::AdvanceTurnAndReduceAngleXState() {
 }
 
 BOOL Basabasa::AdvanceRiseState() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mModels[mModelIndex].StartAnimation(0, 0, 0x1000, 0);
         mVerticalTarget = 0x1000;
         mVerticalAcceleration = -0x40;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         ApproachTargetVelocityY();
         AdvancePosByVelocity();
         mModels[mModelIndex].mFrameIndexCounter.AdvanceFrame();

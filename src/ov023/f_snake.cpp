@@ -35,6 +35,7 @@
 #include "code_02044cc8.h"
 #include "code_01ffcedc.h"
 #include "timing.h"
+#include "func_step.h"
 
 Process *CreateSecondFSnake() {
     return new FSnake;
@@ -77,11 +78,11 @@ BOOL FSnake::TryCreateModelsOrLocateTexture() {
 BOOL FSnake::SetCurrentFunc(FSnakeFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -219,7 +220,7 @@ void FSnake::UpdateRotationToNearest() {
 }
 
 BOOL FSnake::AdvanceHop(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
         s16 horizontalVelocity = gHopVelocityXByFacing[mFacing];
@@ -231,7 +232,7 @@ BOOL FSnake::AdvanceHop(s32 funcArgument) {
         mTargetVelocity.y = -0x4000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x100;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mVelocity.y < 0) {
@@ -244,10 +245,10 @@ BOOL FSnake::AdvanceHop(s32 funcArgument) {
 }
 
 BOOL FSnake::AdvanceHoldThenHop(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mHoldTimer = 16;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mHoldTimer = mHoldTimer - 1;
         if (mHoldTimer == 0) {
             SetCurrentFunc(&FSnake::AdvanceHop, 0);
@@ -257,7 +258,7 @@ BOOL FSnake::AdvanceHoldThenHop(s32 funcArgument) {
 }
 
 BOOL FSnake::AdvanceDefeatedFall(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mCollider.RemoveFromColliderList();
         RemoveTrailCollidersWrapper();
@@ -268,7 +269,7 @@ BOOL FSnake::AdvanceDefeatedFall(s32 funcArgument) {
         mTargetVelocity.y = -0x4000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x100;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
     }

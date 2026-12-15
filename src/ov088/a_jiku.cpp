@@ -50,6 +50,7 @@
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_3/data_02085b10.h"
 #include "code_02044cc8.h"
+#include "func_step.h"
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
@@ -90,11 +91,11 @@ void AJiku::FlushBufferAndDrawWithModel() {
 BOOL AJiku::SetCurrentFunc(AJikuFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -182,11 +183,11 @@ void AJiku::AddLinesToList() {
 
 BOOL AJiku::AdvanceHiddenState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mDrawFunc = &AJiku::NopDraw;
         RemoveLinesFromList2();
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if ((gFlags & mFlagMask) != 0) {
             SetCurrentFunc(&AJiku::AdvanceShownState, 0);
         }
@@ -196,12 +197,12 @@ BOOL AJiku::AdvanceHiddenState(s32 funcArgument) {
 
 BOOL AJiku::AdvanceShownState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mRotation.mAngleZ = 0;
         AddLinesToList();
         mDrawFunc = &AJiku::FlushBufferAndDrawWithModel;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(&AJiku::AdvanceHiddenState, 0);
         } else {

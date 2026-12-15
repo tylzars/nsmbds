@@ -42,6 +42,7 @@
 #include "code_01ffc968.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 const s32 gJumpStepPlayerOffsets[2] = {0x4000, 0x8000};
 const s32 gJumpStepLaunchSpeeds[2] = {0x4400, 0x6800};
@@ -116,11 +117,11 @@ void ResolveJumpStepPlayerContact(Collider *jumpStepCollider, Collider *playerCo
 BOOL JumpStep::SetCurrentFunc(JumpStepFn *funcEntry) {
     if (mCurrentFuncEntry != funcEntry) {
         if (mCurrentFuncEntry != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = funcEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -223,10 +224,10 @@ void JumpStep::AdvancePlayerLaunch(s32 slot) {
 
 BOOL JumpStep::AdvanceCompressAndLaunch() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mVerticalAcceleration = -0x200;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mCompressTimer != 0) {
             mCompressTimer = mCompressTimer - 1;
         }
@@ -347,7 +348,7 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
 }
 
 BOOL JumpStep::NopHandler() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     }
     return TRUE;

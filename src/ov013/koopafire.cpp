@@ -40,6 +40,7 @@
 #include "angle.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 s8 gLastPolygonIdOffset = -1;
 const s32 gVerticalOffsetsAndVelocities[4] = {-0xd0000, 0xd0000, 0x1400, -0x1400};
@@ -108,11 +109,11 @@ s32 Koopafire::TryCreateModelsOrLocateTexture() {
 BOOL Koopafire::SetCurrentFunc(KoopafireFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(mCurrentFunc))(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(mCurrentFunc))(funcArgument);
     }
     return TRUE;
@@ -163,7 +164,7 @@ s32 Koopafire::ResolvePlayerContact() {
 
 BOOL Koopafire::AdvanceConstantLeftVelocity(s32 handlerArg) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mVelocity.x = -0x1400;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -172,7 +173,7 @@ BOOL Koopafire::AdvanceConstantLeftVelocity(s32 handlerArg) {
         ClearRotationAngleZ();
         mNsbtaAnimationObject.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvancePosByVelocity();
         mNsbtaAnimationObject.AdvanceAnimationFrame();
         mTimer = mTimer - 1;
@@ -189,7 +190,7 @@ BOOL Koopafire::AdvanceConstantLeftVelocity(s32 handlerArg) {
 
 BOOL Koopafire::AdvanceReduceSpeedThenCoast(s32 handlerArg) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         SetAngledEmitterIds();
         SetAngleFromParam();
         mSpeed = 0x3000;
@@ -201,7 +202,7 @@ BOOL Koopafire::AdvanceReduceSpeedThenCoast(s32 handlerArg) {
         mTimer = 0x17c;
         mNsbtaAnimationObject.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mTimer >= 0x170) {
             s32 angleIndex = (u16) mAngle >> 4;
             s32 speed = mSpeed;
@@ -226,7 +227,7 @@ BOOL Koopafire::AdvanceReduceSpeedThenCoast(s32 handlerArg) {
 
 BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mAimFrames = -1;
         mTimer = 0x10e;
         if (((mCreationParam >> 12) & 15) != 0) {
@@ -238,7 +239,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
         ClearModelAngle();
         mAngle = -ANGLE_HALF_TURN;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (step == 1) {
             mPos.x = mPos.x - mSpeed;
             mNsbtaAnimationObject.AdvanceAnimationFrame();
@@ -293,7 +294,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
 
 BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mAimFrames = -1;
         mTimer = 0x10e;
         mNsbtaAnimationObject.StartAnimation(0, 0, 0x800, 0);
@@ -301,7 +302,7 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
         SetAimedEmitterIds();
         InitAimPosFromPlayerOffset();
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (step == 1) {
             if (mTimer > 0x102) {
                 mSpeed -= 0x12a;

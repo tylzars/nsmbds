@@ -38,6 +38,7 @@
 #include "ov000/tile_map_view_ov000.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 Process *CreateSurfaceJumper();
 
@@ -152,12 +153,12 @@ void SurfaceJumper::ReactToPowerThreeContact() {
 BOOL SurfaceJumper::SetCurrentFunc(SurfaceJumperFn newFunc, s32 funcArg) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArg);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = 0;
+            mCurrentFuncStep = FUNC_STEP_ENTER;
             (this->*mCurrentFunc)(funcArg);
         }
     }
@@ -165,7 +166,7 @@ BOOL SurfaceJumper::SetCurrentFunc(SurfaceJumperFn newFunc, s32 funcArg) {
 }
 
 BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mSpeedPerCall = gSurfaceJumperSpeedPerCallByLevel[mLevel];
         if (mIsBosspukuChild != 1) {
             mVelocity.x = gSurfaceJumperMoveVelocityByFacing[mFacing];
@@ -176,7 +177,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 funcArgument) {
         }
         mRotation.mAngleY = gFacingAngleY[mFacing];
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         ApproachTargetVelocityX();
         AdvancePositionByAngle();
         s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
@@ -303,7 +304,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 funcArgument) {
 const s32 gSurfaceJumperMoveVelocitiesByLevel[3][2] = {{0x2000, -0x2000}, {0x3000, -0x3000}, {0x4000, -0x4000}};
 BOOL SurfaceJumper::AdvanceDiveThenRise(s32 funcArgument) {
     FindNearestSlotObject(NULL, NULL);
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         if (mIsBosspukuChild == 1) {
             if (mBosspukuId != 0) {
                 Process *boss = FindObjectById(mBosspukuId);
@@ -336,7 +337,7 @@ BOOL SurfaceJumper::AdvanceDiveThenRise(s32 funcArgument) {
         }
         mVerticalTarget = -0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         ApproachTargetVelocityY();
         AdvancePositionByAngle();
         s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
@@ -361,7 +362,7 @@ BOOL SurfaceJumper::AdvanceDiveThenRise(s32 funcArgument) {
 
 BOOL SurfaceJumper::AdvanceJumpArc(s32 funcArgument) {
     FindNearestSlotObject(NULL, NULL);
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         u8 randomIndex = AdvanceRandomAndSetCaller() & 3;
         mSavedVelocityX = mVelocity.x;
         mRotation.mAngleY = gSurfaceJumperJumpAngleYByFacing[mFacing];
@@ -395,7 +396,7 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 funcArgument) {
         }
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep == -1) {
+    } else if (mCurrentFuncStep == FUNC_STEP_EXIT) {
         if (mIsBosspukuChild == 0) {
             mVelocity.x = mSavedVelocityX;
         }
@@ -443,7 +444,7 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 funcArgument) {
 const TileBoundsRecord gSurfaceJumperTileBounds = {0, 0, -0x10000};
 const s32 gSurfaceJumperDiveAccelerations[3] = {-0x400, -0x600, -0x800};
 BOOL SurfaceJumper::AdvanceDefeatedFall(s32 defeatKind) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mDefeatKind = defeatKind;
         if (defeatKind != 2) {
             s16 savedAngleY = mRotation.mAngleY;
@@ -467,7 +468,7 @@ BOOL SurfaceJumper::AdvanceDefeatedFall(s32 defeatKind) {
         }
         mUnk_4c2 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mDefeatKind == 2) {
             ApproachTargetVelocityX();
         }
@@ -509,7 +510,7 @@ BOOL SurfaceJumper::AdvanceDefeatedFall(s32 defeatKind) {
 }
 
 BOOL SurfaceJumper::AdvanceClearChildAndEnd(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         if (mBosspukuId != 0) {
             Process *boss = FindObjectById(mBosspukuId);
             if (boss != NULL) {

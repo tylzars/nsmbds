@@ -36,6 +36,7 @@
 #include "ov010/content_object.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 RouletteBlockFn gRouletteBlockCycleIconFuncEntry = &RouletteBlock::AdvanceCycleIcon;
 RouletteBlockFn gRouletteBlockBumpUpFuncEntry = &RouletteBlock::AdvanceBumpUp;
@@ -61,11 +62,11 @@ Process *CreateRouletteBlock(void) {
 BOOL RouletteBlock::SetCurrentFunc(RouletteBlockFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -160,10 +161,10 @@ void RouletteBlock::CreateAtPosition() {
 
 BOOL RouletteBlock::AdvanceCycleIcon() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mIconTimer = 9;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (TryResolveContacts() != 0) {
             return TRUE;
         }
@@ -182,10 +183,10 @@ BOOL RouletteBlock::AdvanceCycleIcon() {
 
 BOOL RouletteBlock::AdvanceBumpUp() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mVelocity.y = 0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         mVelocity.y = mVelocity.y - 0x400;
         if (mVelocity.y <= -0x2000) {
             mVelocity.y = -0x2000;
@@ -224,10 +225,10 @@ BOOL RouletteBlock::AdvanceBumpUp() {
 
 BOOL RouletteBlock::AdvanceBumpDown() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mVelocity.y = -0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         mVelocity.y = mVelocity.y + 0x400;
         if (mVelocity.y >= 0x2000) {
             mVelocity.y = 0x2000;

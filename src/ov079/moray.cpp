@@ -38,6 +38,7 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // mKind: the big moray is the one created as PROCESS_KIND_MORAY_BIG.
 #define MORAY_KIND_BIG 2
@@ -65,11 +66,11 @@ BOOL LoadMorayFiles() {
 BOOL Moray::SetCurrentFunc(MorayFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)();
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)();
     }
     return TRUE;
@@ -419,11 +420,11 @@ void Moray::StartSoundAtFrame() {
 
 BOOL Moray::AdvanceMoveAcross() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mModel.StartAnimation(1, 0, 0x1000, 0);
         mVelocity.x = gMorayMoveVelocity[mFacing];
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         AdvancePosByVelocity();
         if (mBoundToRect != 0) {
             FlipAtViewEdge((GetCurrentSlotObject())->mOwnerSlot);
@@ -436,13 +437,13 @@ BOOL Moray::AdvanceMoveAcross() {
 
 BOOL Moray::AdvanceUntilPlayerInRect() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mModel.StartAnimation(0, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         u8 playersInRectCount = 0;
         if (GetSlotCount() == 1) {
             if (IsObjectInRectBounds(GetCurrentSlotObject(), mRectId) != 0) {
@@ -473,7 +474,7 @@ const s32 gMorayChaseVelocitySpeedKindOther[2] = {0xc00, -0xc00};
 const s32 gMorayChaseVelocitySpeedKindZero[2] = {0x1000, -0x1000};
 BOOL Moray::AdvanceChasePlayer() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mModel.StartAnimation(0, 0, 0x800, 0);
         if (mSpeedKind == 0) {
@@ -483,7 +484,7 @@ BOOL Moray::AdvanceChasePlayer() {
         }
         mVelocity.y = 0;
         mVelocity.z = 0;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mFirstTimer == 0) {
             Vector playerPos = (GetCurrentSlotObject())->mPos;
             if (mFacing == FACING_RIGHT) {
@@ -539,14 +540,14 @@ BOOL Moray::AdvanceChasePlayer() {
 
 BOOL Moray::AdvanceUntilPlayerNear() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mModel.StartAnimation(5, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
         mNearestPlayerTimer = 0;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mNearestPlayerTimer != 0) {
             mNearestPlayerTimer = mNearestPlayerTimer - 1;
         }
@@ -585,7 +586,7 @@ const s32 gMorayFarVelocitySpeedKindOther[2] = {0x1600, -0x1600};
 ProcessKindRecord gMorayBigRecord = {{CreateMorayBig, 0x4c, 0x58}, LoadMorayFiles};
 BOOL Moray::AdvanceStrike() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
             mModel.StartAnimation(4, 0x40000000, 0x800, 0);
@@ -593,7 +594,7 @@ BOOL Moray::AdvanceStrike() {
             mModel.StartAnimation(3, 0x40000000, 0x800, 0);
         }
         StartSoundId(SE_EMY_UTSUBO_POUNCE, &mPos);
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         s32 homePosX = mHomePosX;
         s32 strikeNodeOffsetX = mStrikeNodePos.x - homePosX;
         mPos.x = homePosX + (strikeNodeOffsetX >> 2);

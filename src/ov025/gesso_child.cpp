@@ -28,6 +28,7 @@
 #include "main/file_slot_loading.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "func_step.h"
 
 const s8 gGessoChildStartVelocityYNegated[] = {-8, 8, 8, -8};
 const u8 gGessoChildReversalCountXByFacing[] = {0, 1, 1, 0};
@@ -54,11 +55,11 @@ BOOL GessoChild::TryCreateModelsOrLocateTexture() {
 BOOL GessoChild::SetCurrentFunc(GessoChildFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)();
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)();
     }
     return TRUE;
@@ -69,10 +70,10 @@ void GessoChild::AdvanceCurrentFunc() {
 }
 
 BOOL GessoChild::AdvanceLifetimeMoveAndAnimation() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mGessoNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mLifetimeRemaining = mLifetimeRemaining - 1;
         if (mLifetimeRemaining == 0) {
             RequestEndAndAdjustEntry(1);

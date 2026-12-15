@@ -36,6 +36,7 @@
 #include "ov000/tile_map_view_ov000.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 BigPukupukuFn gVelocityYFromTablesFuncEntry = &BigPukupuku::AdvanceVelocityYFromTablesAndMove;
 
@@ -85,11 +86,11 @@ BOOL LoadBigPukupukuFilesAndTexPlttBase(void) {
 BOOL BigPukupuku::SetCurrentFunc(BigPukupukuFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -155,9 +156,9 @@ void BigPukupuku::ReactToProjectile() {
 
 BOOL BigPukupuku::AdvanceVelocityYFromTablesAndMove() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if ((gCourseFrames & 7) == 0) {
             u8 tableIndex = mBobTableIndex & 1;
             if (mBobKind != 0) {
@@ -192,10 +193,10 @@ BOOL BigPukupuku::AdvanceVelocityYFromTablesAndMove() {
 
 BOOL BigPukupuku::AdvanceUntilNearestInBoxThenChase() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mTimer = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
         u8 stateAtEntry = mUnk_4ce;
         if (stateAtEntry == 0 || stateAtEntry == 2) {

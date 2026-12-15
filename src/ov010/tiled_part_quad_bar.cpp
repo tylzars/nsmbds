@@ -13,6 +13,7 @@
 #include "ov010/hanging_strip.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 const ColliderParams gTiledPartQuadBarColliderParams = {0, 0, 0x10000, 0x10000, 4,
                                                         7, 2, 0x18,    0,       ResolveEnemyOrPlayerContact};
@@ -48,12 +49,12 @@ void NopPartQuadBarSideContact(void) {}
 BOOL TiledPartQuadBar::SetCurrentFunc(TiledPartQuadBarFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = 0;
+            mCurrentFuncStep = FUNC_STEP_ENTER;
             (this->*mCurrentFunc)(funcArgument);
         }
     }
@@ -61,7 +62,7 @@ BOOL TiledPartQuadBar::SetCurrentFunc(TiledPartQuadBarFn newFunc, s32 funcArgume
 }
 
 BOOL TiledPartQuadBar::AdvanceRotateAndAccelerate(s32 handlerArg) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mVelocity.y = 0x6000;
         mAcceleration.y = 0x400;
         if (mDirection == TILED_PART_QUAD_BAR_DIRECTION_POSITIVE_X) {
@@ -87,7 +88,7 @@ BOOL TiledPartQuadBar::AdvanceRotateAndAccelerate(s32 handlerArg) {
         }
         AddTransientToPool(21, &transientPos, 0, mDirection, mSlotIndex, mHalfTileBit | mSetIndex);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mKind == 1 || mKind == 26) {
             if (mDirection == TILED_PART_QUAD_BAR_DIRECTION_POSITIVE_X) {
                 mRotation.mAngleZ += 0x800;
@@ -110,12 +111,12 @@ BOOL TiledPartQuadBar::AdvanceRotateAndAccelerate(s32 handlerArg) {
 }
 
 BOOL TiledPartQuadBar::AdvanceEndTimerAlternateOffset(s32 handlerArg) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCollider.SetupCollider(this, &gTiledPartQuadBarColliderParams, 0);
         mEndTimer = TILED_PART_QUAD_BAR_SHAKE_FRAMES;
         StartSoundId(SE_EMY_BATTAN_WALK, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep == -1) {
+    } else if (mCurrentFuncStep == FUNC_STEP_EXIT) {
         mCollider.RemoveFromColliderList();
     } else {
         mEndTimer = mEndTimer - 1;
@@ -134,11 +135,11 @@ BOOL TiledPartQuadBar::AdvanceEndTimerAlternateOffset(s32 handlerArg) {
 
 BOOL TiledPartQuadBar::AdvanceMoveAndShorten(s32 handlerArg) {
     s32 distance;
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mOffsetTileCount = 1;
         mShortenAmount = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep == -1) {
+    } else if (mCurrentFuncStep == FUNC_STEP_EXIT) {
         mBounds.RemoveFromList();
     } else {
         switch (mDirection) {

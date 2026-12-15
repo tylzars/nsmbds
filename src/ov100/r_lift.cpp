@@ -31,6 +31,7 @@
 #include "ov100/rect_lift.h"
 #include "code_02044cc8.h"
 #include "main/file_ids.h"
+#include "func_step.h"
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
@@ -51,11 +52,11 @@ BOOL RLift::TryCreateModelsOrLocateTexture() {
 BOOL RLift::SetCurrentFunc(RLiftFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -68,12 +69,12 @@ void RLift::AdvanceCurrentFunc(s32 funcArgument) {
 }
 
 BOOL RLift::AdvanceHoldThenSpin(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mHoldTimer--;
         if (mHoldTimer == 0) {
             SetCurrentFunc(&RLift::AdvanceSpinThenHold, 0);
@@ -83,10 +84,10 @@ BOOL RLift::AdvanceHoldThenSpin(s32 funcArgument) {
 }
 
 BOOL RLift::AdvanceSpinThenHold(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mSpinTimer = 0x40;
-    } else if (mCurrentFuncStep == -1) {
+    } else if (mCurrentFuncStep == FUNC_STEP_EXIT) {
         mRotation.mAngleZ = mRotation.mAngleZ & -0x8000;
     } else {
         mRotation.mAngleZ = mRotation.mAngleZ + 0x200;

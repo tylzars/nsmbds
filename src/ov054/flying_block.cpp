@@ -44,6 +44,7 @@
 #include "ov000/world_object.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 ProcessKindRecord gFlyingBlockRecord = {{CreateFlyingBlock, 0x104, 0x104}, LoadFlyingBlockFiles};
 
@@ -91,11 +92,11 @@ BOOL FlyingBlock::TryCreateModelsOrLocateTexture() {
 
 void FlyingBlock::SetCurrentFunc(FlyingBlockFn newFunc, s32 funcArg) {
     if (mCurrentFunc != 0) {
-        mCurrentFuncStep = -1;
+        mCurrentFuncStep = FUNC_STEP_EXIT;
         (this->*(mCurrentFunc))(funcArg);
     }
     mCurrentFunc = newFunc;
-    mCurrentFuncStep = 0;
+    mCurrentFuncStep = FUNC_STEP_ENTER;
     (this->*(mCurrentFunc))(funcArg);
 }
 
@@ -104,10 +105,10 @@ void FlyingBlock::AdvanceCurrentFunc(s32 funcArg) {
 }
 
 BOOL FlyingBlock::AdvanceFlying(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mPataBlockNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         u32 holdTimerSelector = (mCreationParam >> 20) & 0xf;
         if (holdTimerSelector != 0) {
             mHoldTimer = mHoldTimer - 1;
@@ -125,7 +126,7 @@ BOOL FlyingBlock::AdvanceFlying(s32 funcArgument) {
 
 BOOL FlyingBlock::AdvanceBumpUp(s32 funcArgument) {
     Vector *bumpStartPos = &mPosBeforeWave;
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mVelocity.x = 0;
         mVelocity.y = 0x2000;
         mVelocity.z = 0;
@@ -133,7 +134,7 @@ BOOL FlyingBlock::AdvanceBumpUp(s32 funcArgument) {
         bumpStartPos->y = mPos.y;
         bumpStartPos->z = mPos.z;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mVelocity.y = mVelocity.y - 0x480;
         if (mVelocity.y <= -0x2000) {
             mVelocity.y = -0x2000;
@@ -150,19 +151,19 @@ BOOL FlyingBlock::AdvanceBumpUp(s32 funcArgument) {
 }
 
 BOOL FlyingBlock::AdvanceUsedBlock(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mBounds.mOptionFlags = 0;
         mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
         mRemovesBoundsOnPause = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mRemovesBoundsOnPause = 2;
     }
     return TRUE;
 }
 
 BOOL FlyingBlock::AdvanceRevealUsedBlock(s32 funcArg) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mBounds.mOptionFlags = 0;
         mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
         mIsFading = 1;
@@ -171,7 +172,7 @@ BOOL FlyingBlock::AdvanceRevealUsedBlock(s32 funcArg) {
         mIsVisible = 1;
         mRemovesBoundsOnPause = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mIsFading != 0) {
             mFadeAlpha = mFadeAlpha + 1;
             mFadeAlpha = mFadeAlpha & 0x1f;

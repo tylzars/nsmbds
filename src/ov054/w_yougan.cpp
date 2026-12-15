@@ -38,6 +38,7 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 const TileBoundsRecord gWYouganKindMaskSetTopBounds = {0x86002001, -49152, 0xb000, {-32768}};
 ProcessKindRecord gWYouganRecord = {{CreateWYougan, 0x79, 0x8c}, LoadWYouganNsbmdAndObjVramFiles};
@@ -75,11 +76,11 @@ Process *CreateWYougan(void) {
 BOOL WYougan::SetCurrentFunc(WYouganFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)();
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)();
     }
     return TRUE;
@@ -127,14 +128,14 @@ BOOL WYougan::IsOutsideView() {
 
 BOOL WYougan::AdvanceLaunchFromOwner() {
     s32 i;
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mTimer = 0;
         mUnk_d57 = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15;
         mPresentMask = 0;
         mHiddenMask = 0xffff;
         mKindMask = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mPresentMask != 0 && mHiddenMask == 0xffff) {
             mPresentMask = 0;
             SetCurrentFunc(&WYougan::AdvanceStartTimerThenStartDrop);
@@ -176,7 +177,7 @@ BOOL WYougan::AdvanceLaunchFromOwner() {
 }
 
 BOOL WYougan::AdvanceStartTimerThenStartDrop() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         if (gBombMenboAndWYouganActiveCount != 0) {
             RequestEndAndAdjustEntry(1);
             return TRUE;
@@ -184,7 +185,7 @@ BOOL WYougan::AdvanceStartTimerThenStartDrop() {
         gBombMenboAndWYouganActiveCount++;
         mFirstTimer = 0x20;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep == -1) {
+    } else if (mCurrentFuncStep == FUNC_STEP_EXIT) {
         gBombMenboAndWYouganActiveCount--;
     } else if (mFirstTimer == 0) {
         SetCurrentFunc(&WYougan::AdvanceDropFromViewTop);
@@ -259,7 +260,7 @@ BOOL WYougan::AdvanceDropFromViewTop() {
     Vector slotWorldPos;
     s32 i;
     u16 slotBit;
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mTimer = 0;
         mBlockedMask = 0;
         mKindMask = 0;
@@ -268,7 +269,7 @@ BOOL WYougan::AdvanceDropFromViewTop() {
         mKindIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) * 10) >> 15;
         mFastDropsRemaining = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mPresentMask != 0 && mHiddenMask == 0xffff) {
             RequestEndAndAdjustEntry(1);
             return TRUE;

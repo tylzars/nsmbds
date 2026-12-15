@@ -59,6 +59,7 @@
 #include "timing.h"
 #include "ov010/quad_grid.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 PlaneVector gZeroTextureOffset(0, 0);
 const ChainParams gChainParams[4] = {{0x8500, 0x2600, 0x4000, 6, 0},
@@ -263,11 +264,11 @@ Process *CreateCarryingSegmentChain(void) {
 BOOL SegmentChain::SetCurrentFunc(SegmentChainFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -277,9 +278,9 @@ void SegmentChain::AdvanceCurrentFunc(s32 funcArgument) {
 }
 
 BOOL SegmentChain::AdvanceUntilCarriedFound(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (TryFindCarried() != 0) {
             SetCurrentFunc(&SegmentChain::AdvanceUntilCarriedBitSet, 0);
         }
@@ -288,14 +289,14 @@ BOOL SegmentChain::AdvanceUntilCarriedFound(s32 funcArgument) {
 }
 
 BOOL SegmentChain::AdvanceUntilCarriedBitSet(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         SlotPlayer *carried = (SlotPlayer *) mCarried;
         Vector carriedPos(mPos);
         carriedPos.y += 0x40000;
         carriedPos.z = -0x80000;
         carried->StartApproachTargetPosAndFlag(&carriedPos);
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if ((((SlotPlayer *) mCarried)->mUnk_77c & PLAYER_FLAG_APPROACH_DONE) != 0) {
             SetCurrentFunc(&SegmentChain::AdvanceCarryUntilTimer, 0);
         }
@@ -304,11 +305,11 @@ BOOL SegmentChain::AdvanceUntilCarriedBitSet(s32 funcArgument) {
 }
 
 BOOL SegmentChain::AdvanceCarryUntilTimer(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mTimer = 0x10;
         SetParamsFromLowBits();
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         UpdateSegmentsAndOffsets();
         Vector carryPos(mCarryOffset);
         carryPos.x += mPos.x;
@@ -323,10 +324,10 @@ BOOL SegmentChain::AdvanceCarryUntilTimer(s32 funcArgument) {
 }
 
 BOOL SegmentChain::AdvanceCarryToTargetAngle(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mTargetAngle = mParams->mTargetAngle;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         BOOL reached = AdvanceAngleToTarget();
         UpdateTiltAngle();
         UpdateSegmentsAndOffsets();
@@ -345,12 +346,12 @@ BOOL SegmentChain::AdvanceCarryToTargetAngle(s32 funcArgument) {
 }
 
 BOOL SegmentChain::AdvanceUntilZoomMatchesMinCalls(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mTimer = 0x80;
         gIsAlternateFollowActive[mCarriedSlot] = 1;
         gZoomFactorCounts[mCarriedSlot][3]++;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         UpdateSegmentsAndOffsets();
         Vector carryPos(mCarryOffset);
         u8 carriedSlot = mCarriedSlot;
@@ -373,10 +374,10 @@ BOOL SegmentChain::AdvanceUntilZoomMatchesMinCalls(s32 funcArgument) {
 ProcessKindRecord gCarryingSegmentChainRecord = {{CreateCarryingSegmentChain, 0xca, 0xf9}, LoadIDokanNsbtxWrapper};
 
 BOOL SegmentChain::AdvanceSquashGrowth(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mTimer = 8;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         UpdateSegmentsAndOffsets();
         Vector carryPos(mCarryOffset);
         SlotPlayer *carried = (SlotPlayer *) mCarried;
@@ -409,10 +410,10 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 funcArgument) {
 }
 
 BOOL SegmentChain::AdvanceSquashShrink(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mTimer = 8;
-    } else if (mCurrentFuncStep == -1) {
+    } else if (mCurrentFuncStep == FUNC_STEP_EXIT) {
         mSquashAmount = 0;
     } else {
         mSquashAmount -= 0x1000;
@@ -425,10 +426,10 @@ BOOL SegmentChain::AdvanceSquashShrink(s32 funcArgument) {
 }
 
 BOOL SegmentChain::AdvanceAngleToUpright(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mTargetAngle = ANGLE_QUARTER_TURN;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         BOOL reached = AdvanceAngleToTarget();
         if (reached != 0) {
             SetCurrentFunc(&SegmentChain::AdvanceUntilCarriedFound, 0);

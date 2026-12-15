@@ -45,6 +45,7 @@
 #include "ov000/course_scene.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // Not read. The data order of this file needs this object here; what it held is not known.
 static const s32 sUnreadPair[2] = {1, 2};
@@ -87,12 +88,12 @@ s32 PeachAndSign::TryCreateModelsOrLocateTexture() {
 BOOL PeachAndSign::SetCurrentFunc(PeachAndSignFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = 0;
+            mCurrentFuncStep = FUNC_STEP_ENTER;
             (this->*mCurrentFunc)(funcArgument);
         }
     }
@@ -101,11 +102,11 @@ BOOL PeachAndSign::SetCurrentFunc(PeachAndSignFn newFunc, s32 funcArgument) {
 
 BOOL PeachAndSign::AdvanceOhCryThenFlipSign(s32 argument) {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mPeachNsbmdAndNsbca.StartAnimation(2, 0, 0x1000, 0);
         mStep = PEACH_AND_SIGN_OH_CRY_STEP_WAIT_OH_FLAG;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         switch (mStep) {
             case PEACH_AND_SIGN_OH_CRY_STEP_WAIT_OH_FLAG:
                 if ((gCourseEndFlags & 0x200000) != 0) {
@@ -165,11 +166,11 @@ BOOL PeachAndSign::AdvanceOhCryThenFlipSign(s32 argument) {
 
 BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mPeachNsbmdAndNsbca.StartAnimation(2, 0, 0x1000, 0);
         mStep = PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_OH;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         switch (mStep) {
             case PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_OH:
                 if (mAdvanceRequested != 0) {
@@ -369,10 +370,10 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
 
 BOOL PeachAndSign::AdvanceFlipSignAfterRequest(s32 argument) {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mStep = PEACH_AND_SIGN_FLIP_STEP_WAIT_ADVANCE;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         switch (mStep) {
             case PEACH_AND_SIGN_FLIP_STEP_WAIT_ADVANCE:
                 if (mAdvanceRequested != 0) {

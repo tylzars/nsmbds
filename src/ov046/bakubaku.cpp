@@ -38,6 +38,7 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 static inline BOOL IsEitherInvulnerableTimerSet(SlotPlayer *slotPlayer) {
     return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
@@ -71,11 +72,11 @@ BOOL LoadBakubakuFiles(void) {
 BOOL Bakubaku::SetCurrentFunc(BakubakuFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -265,7 +266,7 @@ void Bakubaku::AdvancePatrolMovement() {
 
 BOOL Bakubaku::AdvancePatrolUntilPlayerNear() {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mVelocity.x = gBakubakuVelocityXByFacing[mFacing];
         mVelocity.y = 0;
@@ -275,7 +276,7 @@ BOOL Bakubaku::AdvancePatrolUntilPlayerNear() {
         mModel.StartAnimation(0, 0, 0x800, 0);
         mSpeedPerCall = 16;
         mHasFlippedFacing = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvancePatrolMovement();
         if (AdvanceRotateYawIfFlipped()) {
             mModel.mFrameIndexCounter.mSpeedPerCall = 0x800;
@@ -374,10 +375,10 @@ void Bakubaku::AdvanceTowardOffsetToNearest(s32 speed) {
 
 BOOL Bakubaku::AdvanceTowardNearestUntilNear() {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mModel.StartAnimation(0, 0, 0x800, 0);
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceTowardNearestSlotObject(0x1400);
         AdvanceRotateYawIfFlipped();
         if (mIsRotatingYaw == 0) {
@@ -404,7 +405,7 @@ BOOL Bakubaku::AdvanceSuckThenBite() {
     s32 frame;
     SlotPlayer *contactPlayer;
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         s32 zero = 0;
         mModel.StartAnimation(1, 0x40000000, 0x800, zero);
@@ -414,7 +415,7 @@ BOOL Bakubaku::AdvanceSuckThenBite() {
         mIsPlayerAtNode = zero;
         mAnimationHoldTimer = zero;
         mHasStartedAnimationHold = zero;
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mPos.z = 0x80000;
     } else {
         frame = (mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000;
@@ -528,11 +529,11 @@ BOOL Bakubaku::AdvanceSuckThenBite() {
 
 BOOL Bakubaku::AdvanceTowardOffsetUntilTimerEnds() {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mFirstTimer = 0x5a;
         mModel.StartAnimation(0, 0, 0x800, 0);
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceTowardOffsetToNearest(mApproachSpeed);
         AdvanceRotateYawIfFlipped();
         if (mFirstTimer == 0) {
@@ -545,11 +546,11 @@ BOOL Bakubaku::AdvanceTowardOffsetUntilTimerEnds() {
 
 BOOL Bakubaku::AdvanceEatenUntilTimerEnds() {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mEatenTimer = 0x40;
         StartSoundId(SE_VOC_BAKU_EATEN, &mPos);
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         s32 frame = (mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000;
         if (frame == 0x2a000 && mPrevAnimationFrame != frame) {
             StartSoundId(SE_EMY_BAKU_PAKU, &mPos);

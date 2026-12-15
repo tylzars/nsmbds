@@ -33,6 +33,7 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
@@ -129,11 +130,11 @@ void SPulley::DrawModelThenFlushAndDrawQuads() {
 BOOL SPulley::SetCurrentFunc(SPulleyFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -207,10 +208,10 @@ u32 SPulley::GetPlatformRiderBits() {
 }
 
 BOOL SPulley::AdvanceHiddenState(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mDrawFunc = &SPulley::NopDraw;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if ((gFlags & mFlagMask) != 0) {
             mOffsetY = mStartOffsetY;
             CreatePlatforms();
@@ -222,11 +223,11 @@ BOOL SPulley::AdvanceHiddenState(s32 funcArgument) {
 }
 
 BOOL SPulley::AdvanceUntilRiderOn(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mOffsetYPerCall = 0;
         mDrawFunc = &SPulley::DrawModelThenFlushAndDrawQuads;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
             RequestEndAndClearPlatforms();
             SetCurrentFunc(&SPulley::AdvanceHiddenState, 0);
@@ -251,10 +252,10 @@ BOOL SPulley::AdvanceUntilRiderOn(s32 funcArgument) {
 }
 
 BOOL SPulley::AdvanceRiderOnTimer(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mTimer = 4;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
             RequestEndAndClearPlatforms();
             SetCurrentFunc(&SPulley::AdvanceHiddenState, 0);
@@ -274,9 +275,9 @@ BOOL SPulley::AdvanceRiderOnTimer(s32 funcArgument) {
 }
 
 BOOL SPulley::AdvanceMoveByRiders(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
             RequestEndAndClearPlatforms();
             SetCurrentFunc(&SPulley::AdvanceHiddenState, 0);
@@ -368,11 +369,11 @@ BOOL SPulley::AdvanceMoveByRiders(s32 funcArgument) {
 }
 
 BOOL SPulley::AdvanceWaveAndScoreState(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mTimer = 16;
         StartPlatformWaves();
-    } else if (mCurrentFuncStep == -1) {
+    } else if (mCurrentFuncStep == FUNC_STEP_EXIT) {
         s32 riderSlot = mRiderSlot;
         if (riderSlot >= 0) {
             AddScoreAtOffsetUnlessTwoSlots(4, mScorePos.x, mScorePos.y, riderSlot);
@@ -391,10 +392,10 @@ BOOL SPulley::AdvanceWaveAndScoreState(s32 funcArgument) {
 }
 
 BOOL SPulley::AdvanceFallState(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         StartFallAndClearPlatforms();
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(&SPulley::AdvanceHiddenState, 0);
         }

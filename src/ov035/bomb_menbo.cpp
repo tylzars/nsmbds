@@ -32,6 +32,7 @@
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 ProcessKindRecord gBombMenboRecord = {{CreateBombMenbo, 0x51, 0x66}, LoadBombMenboFiles};
 const ColliderParams gBombMenboColliderParams = {0, 0x6000, 0xa000, 0x6000, 5,
@@ -46,11 +47,11 @@ Process *CreateBombMenbo(void) {
 
 BOOL BombMenbo::SetCurrentFunc(BombMenboFn newFunc) {
     if (mCurrentFunc != 0) {
-        mCurrentFuncStep = -1;
+        mCurrentFuncStep = FUNC_STEP_EXIT;
         (this->*mCurrentFunc)();
     }
     mCurrentFunc = newFunc;
-    mCurrentFuncStep = 0;
+    mCurrentFuncStep = FUNC_STEP_ENTER;
     (this->*mCurrentFunc)();
     return TRUE;
 }
@@ -159,7 +160,7 @@ BOOL BombMenbo::AdvanceMoveThenPickNextFunc() {
         isOutsideViewX = 1;
     }
     s8 currentStep = mCurrentFuncStep;
-    if (currentStep == 0) {
+    if (currentStep == FUNC_STEP_ENTER) {
         mBombMenboNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
         mBombMenboNsbmdAndNsbca.mFrameIndexCounter.mFramePosition = 0;
         if (nearestOffsetY > 0) {
@@ -185,7 +186,7 @@ BOOL BombMenbo::AdvanceMoveThenPickNextFunc() {
         mUnk_4b4 = 0;
         mHitSideContact = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (currentStep != -1) {
+    } else if (currentStep != FUNC_STEP_EXIT) {
         if (mPos.y == mPrevPos.y) {
             ApproachTargetVelocityX();
             mPos.x = mPos.x + mVelocity.x;
@@ -219,12 +220,12 @@ BOOL BombMenbo::AdvanceFlipFacingYawThenEnterState() {
     s32 nearestOffsetY;
     FindNearestSlotObjectAndOffsets(&nearestOffsetX, &nearestOffsetY);
     s8 currentStep = mCurrentFuncStep;
-    if (currentStep == 0) {
+    if (currentStep == FUNC_STEP_ENTER) {
         mBombMenboNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mFacing = mFacing ^ 1;
         mVelocity.x = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (currentStep != -1) {
+    } else if (currentStep != FUNC_STEP_EXIT) {
         mRotation.mAngleY = mRotation.mAngleY + gRotateYawPerCallByFacing[mFacing];
         if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
             if (mHitSideContact != 0) {
@@ -251,13 +252,13 @@ BOOL BombMenbo::AdvanceCreateBakudanThenPickNextFunc() {
     s32 nearestOffsetX;
     s32 nearestOffsetY;
     s8 currentStep = mCurrentFuncStep;
-    if (currentStep == 0) {
+    if (currentStep == FUNC_STEP_ENTER) {
         gBombMenboAndWYouganActiveCount = 1;
         mBombMenboNsbmdAndNsbca.StartAnimation(4, 0x40000000, 0x1000, 0);
         mBombMenboNsbmdAndNsbca.mFrameIndexCounter.mFramePosition = 0;
         mTimer = 0x30;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (currentStep == -1) {
+    } else if (currentStep == FUNC_STEP_EXIT) {
         gBombMenboAndWYouganActiveCount = 0;
     } else {
         mBombMenboNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();

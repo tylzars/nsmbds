@@ -29,6 +29,7 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 const s32 gVPakkunMoveVelocities[2] = {0x1000, -0x1000};
 const s16 gVPakkunTimerFrameCounts[2] = {0x30, 0x60};
@@ -83,11 +84,11 @@ BOOL VPakkun::TryCreateModelsOrLocateTexture() {
 BOOL VPakkun::SetCurrentFunc(VPakkunFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -166,7 +167,7 @@ void VPakkun::RefreshNodeOffsetPositions() {
 }
 
 BOOL VPakkun::AdvanceHoldThenForwardMove(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mVPakkunNsbmdAndNsbca.StartAnimation(gVPakkunAnimationIndices[mVariant], 0x40000000, 0x1000, 0);
         if ((mKindIndex & 2) != 0) {
             mHomeCoord = mPos.x;
@@ -182,7 +183,7 @@ BOOL VPakkun::AdvanceHoldThenForwardMove(s32 funcArgument) {
         mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask & ~2;
         mCollider.mParams.mContactCallback = NULL;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep == -1) {
+    } else if (mCurrentFuncStep == FUNC_STEP_EXIT) {
         mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask | 2;
         mCollider.mParams.mContactCallback = ResolveEnemyOrPlayerContact;
     } else {
@@ -212,7 +213,7 @@ BOOL VPakkun::AdvanceHoldThenForwardMove(s32 funcArgument) {
 
 BOOL VPakkun::AdvanceForwardMoveAndAnimation(s32 funcArgument) {
     PlaneVector unusedVector;
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mVPakkunNsbmdAndNsbca.StartAnimation(gVPakkunAnimationIndices[mVariant], 0x40000000, 0x1000, 0);
         u8 kindIndex = mKindIndex;
         if ((kindIndex & 2) != 0) {
@@ -235,7 +236,7 @@ BOOL VPakkun::AdvanceForwardMoveAndAnimation(s32 funcArgument) {
         RefreshFacingAndYaw();
         RefreshTargetFacing();
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mTimer != 0) {
             mTimer = mTimer - 1;
             AdvancePosByVelocity();
@@ -290,7 +291,7 @@ void VPakkun::UpdateNodeAngleToNearest() {
 }
 
 BOOL VPakkun::AdvanceRotateAndAddProjectiles(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         if (mVariant == 0) {
             mVPakkunNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
         }
@@ -301,7 +302,7 @@ BOOL VPakkun::AdvanceRotateAndAddProjectiles(s32 funcArgument) {
         mTargetVelocity.y = 0;
         mTargetVelocity.z = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         u8 rotationFinished = AdvanceRotateToFacing();
         if (rotationFinished != 0) {
             mHasAddedProjectile = 0;
@@ -343,7 +344,7 @@ BOOL VPakkun::AdvanceRotateAndAddProjectiles(s32 funcArgument) {
 
 BOOL VPakkun::AdvanceReverseMoveAndAnimation(s32 funcArgument) {
     PlaneVector unusedVector;
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mVPakkunNsbmdAndNsbca.StartAnimation(gVPakkunAnimationIndices[mVariant], 0x40000000, -0x1000, 0);
         mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition =
             (u16) (mVPakkunNsbmdAndNsbca.mFrameIndexCounter.GetFrameCount() - 1) << 12;
@@ -367,7 +368,7 @@ BOOL VPakkun::AdvanceReverseMoveAndAnimation(s32 funcArgument) {
         mTimer = 0x20;
         mTargetFacing = mTargetFacing ^ 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mTimer != 0) {
             mTimer = mTimer - 1;
             AdvancePosByVelocity();
@@ -399,7 +400,7 @@ BOOL VPakkun::AdvanceReverseMoveAndAnimation(s32 funcArgument) {
 }
 
 BOOL VPakkun::AdvanceBurstAndRequestEnd(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         Vector burstPos(mPos);
         Vector *centerOffset = &mCenterOffset;
         burstPos.x = burstPos.x + centerOffset->x;

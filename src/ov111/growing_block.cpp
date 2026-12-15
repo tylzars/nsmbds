@@ -20,6 +20,7 @@
 #include "ov010/content_block.h"
 #include "ov010/bumping_block.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 inline BOOL GrowingBlock::IsCurrentFuncEntryEqual(GrowingBlockFn *funcEntry) {
     return mCurrentFuncEntry == funcEntry;
@@ -36,11 +37,11 @@ Process *CreateGrowingBlock(void) {
 BOOL GrowingBlock::SetCurrentFunc(GrowingBlockFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -84,9 +85,9 @@ void GrowingBlock::UpdateBoundsFromHeight() {
 
 BOOL GrowingBlock::AdvanceUntilBump() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         StartBumpUpIfBumped();
     }
     return TRUE;
@@ -94,7 +95,7 @@ BOOL GrowingBlock::AdvanceUntilBump() {
 
 BOOL GrowingBlock::AdvanceBumpUp() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mVelocity.y = 0x2800;
         mTimer = 0x100;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -110,7 +111,7 @@ BOOL GrowingBlock::AdvanceBumpUp() {
             mHeightLevel = 3;
         }
         mBumpingUp = 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mVelocity.y = mVelocity.y - 0x400;
         if (mVelocity.y <= -0x2000) {
             mVelocity.y = -0x2000;
@@ -165,9 +166,9 @@ BOOL GrowingBlock::AdvanceBumpUp() {
 
 BOOL GrowingBlock::AdvanceHoldThenShrink() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mKeepsHeight == 0) {
             if (mTimer != 0) {
                 mTimer = mTimer - 1;

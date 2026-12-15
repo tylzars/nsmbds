@@ -24,6 +24,7 @@
 #include "code_02044cc8.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 Process *CreateIronBall(void) {
     return new IronBall;
@@ -44,11 +45,11 @@ BOOL IronBall::TryCreateModelsOrLocateTexture() {
 BOOL IronBall::SetCurrentFunc(IronBallFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)();
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)();
     }
     return TRUE;
@@ -78,9 +79,9 @@ void IronBall::RefreshSpeedFromSlope() {
 
 BOOL IronBall::AdvanceMoveAlongSlope() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
-    } else if (currentFuncStep != -1) {
+    } else if (currentFuncStep != FUNC_STEP_EXIT) {
         if (mGroupId != 0 && mStartRequested == 0) {
             AdvanceVelocityY();
             mPos.y = mPos.y + mVelocity.y;

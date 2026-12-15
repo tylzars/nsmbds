@@ -30,6 +30,7 @@
 #include "main/sound_requests.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 const s16 gBurner1x3FireCannonAngleZ[4] = {0, 0, 0x4000, 0x4000};
 const s16 gBurner1x3AngleZByDirection[4] = {0, -0x8000, 0x4000, -0x4000};
@@ -150,12 +151,12 @@ BOOL Burner1x3::AdvanceNormalState() {
 BOOL Burner1x3::SetCurrentFunc(Burner1x3Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -170,9 +171,9 @@ void Burner1x3::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
 
 BOOL Burner1x3::AdvanceAnimationAndSound(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mBurnerAllNsbta.AdvanceAnimationFrame();
         StartSoundIdUnlessRunning(SE_OBJ_BURNER_LEVEL, &mPos);
     }

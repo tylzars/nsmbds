@@ -42,6 +42,7 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 ProcessKindRecord gKindRecord100 = {{CreatePakkunWithBubble, 0x64, 0xe4}, LoadPakkunFilesAndBubbleNsbmd};
 const TileBoundsRecord gPakkunWithBubbleTopBounds = {0, 0, 0};
@@ -77,11 +78,11 @@ BOOL PakkunWithBubble::TryCreateModelsOrLocateTexture() {
 BOOL PakkunWithBubble::SetCurrentFunc(PakkunWithBubbleFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -105,10 +106,10 @@ void PakkunWithBubble::RefreshNodeOffsetPosition() {
 
 BOOL PakkunWithBubble::AdvanceRotateToSlotObjectAndSound(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mPakkunNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         PlaneVector nearestSlotVector;
         FindNearestSlotObject(&nearestSlotVector.mX, &nearestSlotVector.mY);
         AdvanceVelocityY();
@@ -141,7 +142,7 @@ BOOL PakkunWithBubble::AdvanceRotateToSlotObjectAndSound(s32 funcArgument) {
 
 BOOL PakkunWithBubble::AdvanceShrinkCreateThenEnd(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCollider.RemoveFromColliderList();
         mSecondCollider.RemoveFromColliderList();
         mPakkunNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
@@ -156,7 +157,7 @@ BOOL PakkunWithBubble::AdvanceShrinkCreateThenEnd(s32 funcArgument) {
         }
         mDefeated = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (RefreshSurfaceVelocity() != 0) {

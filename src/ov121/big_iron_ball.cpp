@@ -25,6 +25,7 @@
 #include "code_02044cc8.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 Process *CreateBigIronBall(void) {
     return new BigIronBall;
@@ -45,11 +46,11 @@ BOOL BigIronBall::TryCreateModelsOrLocateTexture() {
 BOOL BigIronBall::SetCurrentFunc(BigIronBallFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)();
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)();
     }
     return TRUE;
@@ -79,9 +80,9 @@ void BigIronBall::RefreshSpeedFromSlope() {
 
 BOOL BigIronBall::AdvanceMoveAlongSlope() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
-    } else if (currentFuncStep != -1) {
+    } else if (currentFuncStep != FUNC_STEP_EXIT) {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
         AdvancePositionByAngle();

@@ -30,6 +30,7 @@
 #include "code_02044cc8.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 const TileBoundsRecord gNetNokonokoUndersideBounds = {0, 0, 0xc000};
 u16 gNetNokonokoTexPlttBase;
@@ -88,12 +89,12 @@ BOOL NetNokonoko::TryCreateModelsOrLocateTexture() {
 BOOL NetNokonoko::SetCurrentFunc(NetNokonokoFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -104,7 +105,7 @@ void NetNokonoko::AdvanceCurrentFunc(s32 funcArgument) {
 }
 
 BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mIsMovingAlongY = 0;
         if ((mCreationParam & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(1, 0, 0x1200, 0);
@@ -117,7 +118,7 @@ BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 funcArgument) {
         mPos.z = gDepthPosZByIndex[mDepthIndex];
         mTravelledDistanceX = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         AdvancePosByVelocity();
         s32 absTravelledX = mTravelledDistanceX;
         if (absTravelledX < 0) {
@@ -150,7 +151,7 @@ BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 funcArgument) {
 }
 
 BOOL NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mIsMovingAlongY = 1;
         if ((mCreationParam & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
@@ -162,7 +163,7 @@ BOOL NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile(s32 funcArgument) {
         mCollider.mDepthFilter = gDepthFilterByIndex[mDepthIndex];
         mPos.z = gDepthPosZByIndex[mDepthIndex];
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         AdvancePosByVelocity();
         if (mMainTileContact.RefreshContactFlags(0) != 0) {
             mFacing = mFacing ^ 1;
@@ -184,7 +185,7 @@ BOOL NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile(s32 funcArgument) {
 }
 
 BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         if ((mCreationParam & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(1, 0, 0x1800, 0);
         } else {
@@ -195,7 +196,7 @@ BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 funcArgument) {
         mDepthIndex = mDepthIndex ^ 1;
         mCollider.mDepthFilter = gDepthFilterByIndex[mDepthIndex];
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         s32 rotationStep = gSignByDirection[mDepthIndex] * gRotateYawPerCallByFacing[mFacing];
         if ((mCreationParam & 0x1000) != 0) {
             rotationStep = rotationStep << 1;
@@ -219,7 +220,7 @@ BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 funcArgument) {
 }
 
 BOOL NetNokonoko::AdvanceFlipFacingAndAnimate(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         if ((mCreationParam & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(2, 0x40000000, 0x1800, 0);
         } else {
@@ -232,7 +233,7 @@ BOOL NetNokonoko::AdvanceFlipFacingAndAnimate(s32 funcArgument) {
         mCollider.mDepthFilter = gDepthFilterByIndex[mDepthIndex];
         mJumpStartY = mPos.y;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mNetNokonokoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         if (mNetNokonokoNsbmdAndNsbca.mFrameIndexCounter.mFramePosition >= 0xf000) {
             SetCurrentFunc(&NetNokonoko::AdvanceJumpRotateYawAndLand, 0);
@@ -243,7 +244,7 @@ BOOL NetNokonoko::AdvanceFlipFacingAndAnimate(s32 funcArgument) {
 }
 
 BOOL NetNokonoko::AdvanceJumpRotateYawAndLand(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         if ((mCreationParam & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(3, 0x40000000, 0x1800, 0);
         } else {
@@ -252,7 +253,7 @@ BOOL NetNokonoko::AdvanceJumpRotateYawAndLand(s32 funcArgument) {
         mNetNokonokoNsbmdAndNsbca.mFrameIndexCounter.mFramePosition = 0;
         mVelocity.y = 0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         s32 rotationStep = gSignByDirection[mDepthIndex] * gRotateYawPerCallByFacing[mFacing];
         if (mRotation.mAngleY != gAngleYByDepthIndex[mDepthIndex]) {
             if ((mCreationParam & 0x1000) != 0) {

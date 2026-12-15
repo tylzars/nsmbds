@@ -39,6 +39,7 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 #include "ov010/frame_cycles.h"
+#include "func_step.h"
 
 static inline BOOL IsLinkSessionKindDifferent(s32 value, s32 comparedValue) {
     if (value != comparedValue) {
@@ -67,11 +68,11 @@ Process *CreatePickupCoin() {
 BOOL PickupCoin::SetCurrentFunc(const PickupCoinFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -277,10 +278,10 @@ void PickupCoin::CreatePlacedCoin(s32 withSound) {
 }
 
 BOOL PickupCoin::AdvanceCreatePlacedCoinsState() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mTimer = 10 * FRAMES_PER_SECOND;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mTimer != 0) {
             mTimer--;
         }
@@ -299,10 +300,10 @@ BOOL PickupCoin::AdvanceCreatePlacedCoinsState() {
 }
 
 BOOL PickupCoin::AdvancePlacedCoinState() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mGrowStage = PICKUP_COIN_GROW_STAGE_OVERSHOOT;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mGrowStage == PICKUP_COIN_GROW_STAGE_OVERSHOOT) {
             mScale.x = mScale.x + 0x200;
             if (mScale.x >= 0x1800) {
@@ -326,7 +327,7 @@ BOOL PickupCoin::AdvancePlacedCoinState() {
 }
 
 BOOL PickupCoin::AdvanceDroppedCoinState() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         if (mKind == PICKUP_COIN_KIND_DROPPED_EXTRA) {
             mVelocity.x = gExtraVelocityXByFacing[mFacing];
@@ -353,7 +354,7 @@ BOOL PickupCoin::AdvanceDroppedCoinState() {
         mSideBounds.mFirst = 0x10000;
         mSideBounds.mSecond = 0x10000;
         mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mUnk_4ec = 0;
         if (mSolidProbeTimer != 0) {
             mSolidProbeTimer--;

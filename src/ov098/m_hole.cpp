@@ -20,6 +20,7 @@
 #include "ov011/slot_player_state.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 ProcessKindRecord gMHoleRecord = {{CreateMHole, 0xbb, 0xe9}, LoadMHoleNsbmd};
 
@@ -39,11 +40,11 @@ BOOL MHole::TryCreateModelsOrLocateTexture() {
 BOOL MHole::SetCurrentFunc(MHoleFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -94,13 +95,13 @@ void MHole::StartSoundOnZeroCrossing() {
 
 BOOL MHole::AdvanceWaveOnContact(s32 funcArgument) {
     s8 stepCopy = mCurrentFuncStep;
-    if (stepCopy == 0) {
+    if (stepCopy == FUNC_STEP_ENTER) {
         mCurrentFuncStep = stepCopy + 1;
         mBounds.AddToList();
         mPitchOffset = 0;
         mWaveAngle = 0;
         mWasKindOneContact = 0;
-    } else if (stepCopy == -1) {
+    } else if (stepCopy == FUNC_STEP_EXIT) {
         mBounds.RemoveFromList();
     } else {
         if (mTimer != 0) {
@@ -149,12 +150,12 @@ BOOL MHole::AdvanceWaveOnContact(s32 funcArgument) {
 
 BOOL MHole::AdvanceDecayFromNegativeOffset(s32 funcArgument) {
     s8 stepCopy = mCurrentFuncStep;
-    if (stepCopy == 0) {
+    if (stepCopy == FUNC_STEP_ENTER) {
         mCurrentFuncStep = stepCopy + 1;
         mPitchOffset = (mPitchOffset & 0xffff) - 0x70000;
         mPrevPitch = mRotation.mAngleX;
         mTimer = 0x10;
-    } else if (stepCopy != -1) {
+    } else if (stepCopy != FUNC_STEP_EXIT) {
         s32 pitchOffset = mPitchOffset;
         s32 decay = (pitchOffset >> 6) - 0x400;
         if (decay < -0x1000) {
@@ -194,12 +195,12 @@ BOOL MHole::AdvanceDecayFromNegativeOffset(s32 funcArgument) {
 
 BOOL MHole::AdvanceDecayFromPositiveOffset(s32 funcArgument) {
     s8 stepCopy = mCurrentFuncStep;
-    if (stepCopy == 0) {
+    if (stepCopy == FUNC_STEP_ENTER) {
         mCurrentFuncStep = stepCopy + 1;
         mPitchOffset = (mPitchOffset & 0xffff) + 0x20000;
         mPrevPitch = mRotation.mAngleX;
         mTimer = 0x10;
-    } else if (stepCopy != -1) {
+    } else if (stepCopy != FUNC_STEP_EXIT) {
         s32 pitchOffset = mPitchOffset;
         s32 decay = (pitchOffset >> 6) + 0x400;
         if (decay > 0xa00) {

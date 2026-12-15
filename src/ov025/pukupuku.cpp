@@ -41,6 +41,7 @@
 #include "angle.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 #define PUKUPUKU_CHASE_STEP_CRUISE 0
 #define PUKUPUKU_CHASE_STEP_HOME_IN 1
@@ -107,11 +108,11 @@ BOOL LoadPukupukuFilesAndTexPlttBase(void) {
 BOOL Pukupuku::SetCurrentFunc(PukupukuFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -296,9 +297,9 @@ void Pukupuku::SetupSpin() {
 }
 
 BOOL Pukupuku::AdvanceBobAndRotateToVelocity() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if ((gCourseFrames & 7) == 0) {
             u8 tableIndex = mBobTableIndex & 1;
             if (mHasCoinTrail != 0) {
@@ -361,10 +362,10 @@ BOOL Pukupuku::AdvanceBobAndRotateToVelocity() {
 }
 
 BOOL Pukupuku::AdvanceChaseSlotObject() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mChaseDelayTimer = 0;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         SlotPlayer *slotObject = FindNearestSlotObject(NULL, NULL);
         if (mChaseStep == PUKUPUKU_CHASE_STEP_CRUISE || mChaseStep == PUKUPUKU_CHASE_STEP_TURN_BACK) {
             if (mChaseDelayTimer != 0) {
@@ -461,11 +462,11 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
 }
 
 BOOL Pukupuku::AdvanceCrawl() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mCrawlSpeed = gSignByDirection[mFacing] << 11;
         mUnk_d3a = 0;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mUnk_d3a == 0) {
             u16 slopeAngle = mMainTileContact.mSlopeAngle;
             mVelocity.x = MUL_FIXED12_ROUNDED(mCrawlSpeed, data_02080304[(slopeAngle >> 4) * 2 + 1]);
@@ -489,14 +490,14 @@ BOOL Pukupuku::AdvanceCrawl() {
 }
 
 BOOL Pukupuku::AdvanceHop() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVerticalAcceleration = -0x300;
         mVelocity.x = gPukupukuVelocityXByFacing[mFacing];
         mVelocity.y = 0x3000;
         mVelocity.z = 0;
         mTargetVelocity.y = -0x4000;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         s32 nearestOffsetX;
         s32 nearestOffsetY;
         Vector velocityDirection(mVelocity);
@@ -540,11 +541,11 @@ BOOL Pukupuku::AdvanceHop() {
 }
 
 BOOL Pukupuku::AdvanceUntilSlotObjectNear() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mRotation.mAngleY = 0;
         mIsRotatingToFacing = 0;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         s32 nearestOffsetX;
         s32 nearestOffsetY;
         FindNearestSlotObject(&nearestOffsetX, &nearestOffsetY);
@@ -569,7 +570,7 @@ BOOL Pukupuku::AdvanceUntilSlotObjectNear() {
 }
 
 BOOL Pukupuku::AdvanceAccelerateAndBob() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mIsRotatingToFacing = 1;
         mVelocity.x = 0;
@@ -577,7 +578,7 @@ BOOL Pukupuku::AdvanceAccelerateAndBob() {
         mVelocity.z = 0;
         mTargetVelocity.x = gPukupukuTargetVelocityXByFacing[mFacing];
         mSpeedPerCall = 0x80;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if ((gCourseFrames & 7) == 0) {
             u8 tableIndex = mBobTableIndex & 1;
             mVelocity.y = mVelocity.y + gPukupukuBobStepY[tableIndex];

@@ -34,6 +34,7 @@
 #include "angle.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // Not read. The data order of this file needs this object here; what it held is not known.
 static const s32 sUnreadTriple[3] = {1, 2, 3};
@@ -118,12 +119,12 @@ BOOL ResolveWBenContact(Collider *collider, Collider *unusedCollider) {
 BOOL WBen::SetCurrentFunc(WBenFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = 0;
+            mCurrentFuncStep = FUNC_STEP_ENTER;
             (this->*mCurrentFunc)(funcArgument);
         }
     }
@@ -132,9 +133,9 @@ BOOL WBen::SetCurrentFunc(WBenFn newFunc, s32 funcArgument) {
 
 BOOL WBen::AdvanceUntilContactThenRotate(s32 funcArgument) {
     s16 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mHasContact != 0) {
             PlaneVector nearestOffset;
             FindNearestSlotObject(&nearestOffset.mX, &nearestOffset.mY);
@@ -192,9 +193,9 @@ BOOL WBen::AdvanceUntilContactThenRotate(s32 funcArgument) {
 
 BOOL WBen::AdvanceRotateAway(s32 funcArgument) {
     s16 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep == -1) {
+    } else if (funcStep == FUNC_STEP_EXIT) {
         switch (mFacing) {
             case 0:
             case 2:
@@ -270,11 +271,11 @@ BOOL WBen::AdvanceRotateAway(s32 funcArgument) {
 
 BOOL WBen::AdvanceUntilNearestOutOfRange(s32 funcArgument) {
     s16 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         StartSoundId(SE_OBJ_FLIPPER, &mPos);
         mSavedRotation.mAngleZ = mRotation.mAngleZ;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         PlaneVector nearestOffset;
         FindNearestSlotObject(&nearestOffset.mX, &nearestOffset.mY);
         s8 power = GetObjectBySlot(0)->mPower;
@@ -391,10 +392,10 @@ BOOL WBen::AdvanceUntilNearestOutOfRange(s32 funcArgument) {
 
 BOOL WBen::AdvanceQuiver(s32 funcArgument) {
     s16 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mTimer = 4;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (funcStep == -1) {
+    } else if (funcStep == FUNC_STEP_EXIT) {
         mRotation.mAngleZ = mSavedRotation.mAngleZ;
     } else {
         if (mTimer & 1) {
@@ -412,7 +413,7 @@ BOOL WBen::AdvanceQuiver(s32 funcArgument) {
 
 BOOL WBen::AdvanceRotateBack(s32 funcArgument) {
     s16 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         switch (mFacing) {
             case 0:
             case 1:
@@ -436,7 +437,7 @@ BOOL WBen::AdvanceRotateBack(s32 funcArgument) {
                 break;
         }
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (funcStep == -1) {
+    } else if (funcStep == FUNC_STEP_EXIT) {
         mSavedRotation.mAngleZ = mRotation.mAngleZ;
         StartSoundId(SE_OBJ_FLIPPER, &mPos);
     } else {

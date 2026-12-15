@@ -39,6 +39,7 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 #include "angle.h"
+#include "func_step.h"
 
 ProcessKindRecord gFingerRecord = {{CreateFinger, 0x98, 0xb0}, LoadFingerFiles};
 
@@ -118,12 +119,12 @@ BOOL Finger::AdvanceNormalState() {
 BOOL Finger::SetCurrentFunc(FingerFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -140,9 +141,9 @@ BOOL Finger::AdvanceApproachAngleAndAnimation(s32 funcArgument) {
     Vector targetPos = gFingerTargetPos;
     PlaneVector toTarget;
     s8 currentStep = mCurrentFuncStep;
-    if (currentStep != -1) {
+    if (currentStep != FUNC_STEP_EXIT) {
         switch (currentStep) {
-            case 0:
+            case FUNC_STEP_ENTER:
                 mCurrentFuncStep = currentStep + 1;
                 break;
             default:

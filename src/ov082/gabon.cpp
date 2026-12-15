@@ -23,6 +23,7 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 Process *CreateGabon(void) {
     return new Gabon;
@@ -34,12 +35,12 @@ static inline BOOL IsGabonFuncEqual(GabonFn *currentFuncPtr, GabonFn expectedFun
 
 BOOL Gabon::SetCurrentFunc(GabonFn newFunc) {
     if (mCurrentFunc != 0) {
-        mCurrentFuncStep = -1;
+        mCurrentFuncStep = FUNC_STEP_EXIT;
         (this->*mCurrentFunc)();
     }
     mPrevFunc = mCurrentFunc;
     mCurrentFunc = newFunc;
-    mCurrentFuncStep = 0;
+    mCurrentFuncStep = FUNC_STEP_ENTER;
     (this->*mCurrentFunc)();
     return TRUE;
 }
@@ -57,13 +58,13 @@ const s32 gGabonFlightVelocityXByFacing[2] = {-0x480, 0x480};
 
 BOOL Gabon::AdvanceHoldThenProjectileFlight() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mModel.StartAnimation(0, 0, 0x800, 0);
         mProjectileScale.x = 0x400;
         mProjectileScale.y = 0x400;
         mProjectileScale.z = 0x400;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -86,11 +87,11 @@ BOOL Gabon::AdvanceHoldThenProjectileFlight() {
 
 BOOL Gabon::AdvanceTurnState() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mModel.StartAnimation(0, 0, 0x800, 0);
         mFacing = mFacing ^ 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -112,7 +113,7 @@ const s32 gGabonThrowVelocityXByFacing[2] = {0x2000, -0x2000};
 
 BOOL Gabon::AdvanceProjectileFlightState() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mModel.StartAnimation(1, 0x40000000, 0x800, 0);
         StartSoundId(SE_EMY_YUKIDAMA_APP, &mPos);
         mIsProjectileShown = 1;
@@ -120,7 +121,7 @@ BOOL Gabon::AdvanceProjectileFlightState() {
         mProjectilePos.y = mThrowNodePos.y;
         mProjectilePos.z = mThrowNodePos.z;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -149,13 +150,13 @@ BOOL Gabon::AdvanceProjectileFlightState() {
 
 BOOL Gabon::AdvanceCarryProjectileState() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mModel.StartAnimation(2, 0x40000000, 0x800, 0);
         mProjectilePos.x = mCarriedNodePos.x;
         mProjectilePos.y = mCarriedNodePos.y;
         mProjectilePos.z = mCarriedNodePos.z;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -178,13 +179,13 @@ ProcessKindRecord gGabonRecord = {{CreateGabon, 0x9b, 0xb4}, LoadGabonFilesAndIY
 
 BOOL Gabon::AdvanceThrowProjectileState() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mModel.StartAnimation(3, 0x40000000, 0x800, 0);
         mProjectilePos.x = mCarriedNodePos.x;
         mProjectilePos.y = mCarriedNodePos.y;
         mProjectilePos.z = mCarriedNodePos.z;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {

@@ -42,6 +42,7 @@
 #include "code_02044cc8.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // mDefeatFlags: bit 1 makes mPos follow mBodyPos, bit 2 is set while the body falls.
 #define JUGEM_DEFEAT_FLAG_POS_FOLLOWS_BODY 1
@@ -110,12 +111,12 @@ BOOL Jugem::TryCreateModelsOrLocateTexture() {
 BOOL Jugem::SetCurrentFunc(JugemFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -131,12 +132,12 @@ BOOL Jugem::AdvanceFlyOff(s32 funcArgument) {
         return TRUE;
     }
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mJugemCloudAndBodyNsbmdAndNsbca[1].StartAnimation(0, 0, 0x800, 0);
         mSpeedPerCall = 0x60;
         mTargetVelocity.x = 0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         SlotPlayer *player = FindFollowedPlayer(mFollowMode, &offsetToPlayer[0], &offsetToPlayer[1]);
         s8 playerSlot = player->mOwnerSlot;
         ApproachTargetVelocityX();
@@ -158,7 +159,7 @@ BOOL Jugem::AdvanceGrowIn(s32 funcArgument) {
     SlotPlayer *player = FindFollowedPlayer(mFollowMode, &offsetToPlayer[0], &offsetToPlayer[1]);
     s8 step = mCurrentFuncStep;
     s8 playerSlot = player->mOwnerSlot;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mJugemCloudAndBodyNsbmdAndNsbca[1].StartAnimation(0, 0, 0x800, 0);
         mTargetReachedCount = 0;
         if (mPos.x > gViewLeft[playerSlot] + (gViewWidth[playerSlot] >> 1)) {
@@ -177,7 +178,7 @@ BOOL Jugem::AdvanceGrowIn(s32 funcArgument) {
         mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~0x93;
         StartSoundId(SE_EMY_JUGEM_APP, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         ApproachTargetVelocityX();
         AdvancePosByVelocity();
         Vector *slotDelta = &gSlotViewVelocity[playerSlot];
@@ -268,13 +269,13 @@ BOOL Jugem::AdvanceFollowPlayer(s32 funcArgument) {
     SlotPlayer *player = FindFollowedPlayer(mFollowMode, &offsetToPlayer[0], &offsetToPlayer[1]);
     s8 step = mCurrentFuncStep;
     s8 playerSlot = player->mOwnerSlot;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mMainTileContact.SetBoundsFromObject(this, &gJugemFollowTileBounds, NULL, NULL, NULL);
         mJugemCloudAndBodyNsbmdAndNsbca[1].StartAnimation(0, 0, 0x800, 0);
         RefreshTargetVelocity(playerSlot);
         mSpeedPerCall = 0x60;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         ApproachTargetVelocityX();
         AdvancePosByVelocity();
         Vector *slotDelta = &gSlotViewVelocity[playerSlot];
@@ -351,7 +352,7 @@ BOOL Jugem::AdvanceCreateAndThrow(s32 funcArgument) {
         return TRUE;
     }
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         Togezo *createdTogezo = CreateWithMaskedParam(&mPos, ((mCreationParam & 1) << 4) | 1);
         if (createdTogezo != NULL) {
             createdTogezo->mFirstCarrierObjectId = mId;
@@ -360,7 +361,7 @@ BOOL Jugem::AdvanceCreateAndThrow(s32 funcArgument) {
         }
         mJugemCloudAndBodyNsbmdAndNsbca[1].StartAnimation(1, 0x40000000, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         SlotPlayer *player = FindFollowedPlayer(mFollowMode, &offsetToPlayer[0], &offsetToPlayer[1]);
         s32 playerSlot = player->mOwnerSlot;
         ApproachTargetVelocityX();
@@ -441,13 +442,13 @@ BOOL Jugem::AdvanceEmptyCloud(s32 funcArgument) {
     s32 horizontalScale;
     s32 verticalScale;
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mFlags = mFlags | 0x120;
         mRiderSlot = -1;
         mTimer = 0x60;
         mFlags = mFlags | 0x80;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mFlags = mFlags & ~0x80;
     } else {
         if (mLifetimeRemaining < 0x2280 && UpdateCloudLifetime() != 0) {
@@ -555,7 +556,7 @@ BOOL Jugem::AdvanceCarryRider(s32 funcArgument) {
     TileContact *riderContact = &rider->mMainTileContact;
     rider->mUnk_780 = rider->mUnk_780 | 0x200000;
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         CreateEmitterAt(0xcb, &mPos);
         gIsAlternateFollowActive[rider->mOwnerSlot] = 1;
         Vector *riderPosStart = &rider->mPos;
@@ -571,7 +572,7 @@ BOOL Jugem::AdvanceCarryRider(s32 funcArgument) {
         mVelocity.y = -0x1800;
         mFlags = mFlags | 0x80;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mRiderSlot = -1;
         rider->mUnk_780 = rider->mUnk_780 & ~0x100000;
         rider->mRideId = 0;

@@ -35,6 +35,7 @@
 #include "main/screen_transition_process.h"
 #include "main/frame_counter.h"
 #include "ov054/file_table_slot_image_oam_entries.h"
+#include "func_step.h"
 
 const ColliderParams gFingerTargetColliderParams = {0, 0,    0x8000, 0x8000, 4,
                                                     0, 0x83, 0,      0,      ResolveEnemyOrPlayerContact};
@@ -125,12 +126,12 @@ BOOL FingerTarget::AdvanceNormalState() {
 BOOL FingerTarget::SetCurrentFunc(FingerTargetFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -145,8 +146,8 @@ void FingerTarget::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
 
 BOOL FingerTarget::AdvancePatrolHidden(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step != -1) {
-        if (step == 0) {
+    if (step != FUNC_STEP_EXIT) {
+        if (step == FUNC_STEP_ENTER) {
             mCurrentFuncStep = step + 1;
             mTargetVelocity.x = gFingerTargetVelocityX[mFacing];
             mSpeedPerCall = 0x100;
@@ -169,8 +170,8 @@ BOOL FingerTarget::AdvancePatrolHidden(s32 funcArgument) {
 
 BOOL FingerTarget::AdvanceHoldShownThenPatrol(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step != -1) {
-        if (step == 0) {
+    if (step != FUNC_STEP_EXIT) {
+        if (step == FUNC_STEP_ENTER) {
             mCurrentFuncStep = step + 1;
             mVelocity.x = 0;
             mVelocity.y = 0;

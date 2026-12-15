@@ -31,6 +31,7 @@
 #include "code_02044cc8.h"
 #include "angle.h"
 #include "timing.h"
+#include "func_step.h"
 
 // mMoveKind: how the body turns around its z axis while it moves.
 #define HOJIRO_MOVE_KIND_ANGLE_Z_SWING 0
@@ -55,11 +56,11 @@ BOOL LoadHojiroFiles() {
 BOOL Hojiro::SetCurrentFunc(GasagosoFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -196,10 +197,10 @@ void Hojiro::ReduceAnimationSpeed(s32 speedReduction) {
 
 BOOL Hojiro::AdvanceMoveBackAndForth() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mIsReversingFacing = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (AdvanceVelocityAndTryReverse() != 0) {
             mFacing ^= 1;
             mIsReversingFacing = 1;
@@ -230,7 +231,7 @@ BOOL Hojiro::AdvanceMoveBackAndForth() {
 
 BOOL Hojiro::AdvanceStopThenAccelerate() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         if (mMoveKind == HOJIRO_MOVE_KIND_ANGLE_Z_SWING) {
             mVelocity.x = gHojiroStartVelocityXKind0ByFacing[mFacing];
@@ -244,7 +245,7 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
         mSpeedPerCall = gHojiroSpeedPerCallByMoveKind[mMoveKind];
         mStep = HOJIRO_STOP_STEP_SLOW_DOWN;
         mUnk_5b2 = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         ApproachTargetVelocityX();
         AdvancePosByVelocity();
         if (mStep == HOJIRO_STOP_STEP_SLOW_DOWN) {

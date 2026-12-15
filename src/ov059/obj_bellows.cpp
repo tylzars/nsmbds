@@ -11,6 +11,7 @@
 #include "code_01ffc968.h"
 #include "ov011/slot_player_state.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 ProcessKindRecord gObjBellowsRecord = {{CreateObjBellows, 0xcb, 0xfa}, LoadObjBellowsNsbmd};
 
@@ -30,11 +31,11 @@ BOOL ObjBellows::TryCreateModelsOrLocateTexture() {
 BOOL ObjBellows::SetCurrentFunc(ObjBellowsFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -92,9 +93,9 @@ void ObjBellows::UpdateBoundsTopAndJointScales(s32 topY) {
 
 BOOL ObjBellows::AdvanceStepThenSwitchToContactWait(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         SetCurrentFunc(&ObjBellows::AdvanceUntilContactThenLower, 0);
     }
     return TRUE;
@@ -102,10 +103,10 @@ BOOL ObjBellows::AdvanceStepThenSwitchToContactWait(s32 funcArgument) {
 
 BOOL ObjBellows::AdvanceUntilContactThenLower(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         UpdateBoundsTopAndJointScales(0x20000);
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         switch (mContactLevel) {
             case 1:
                 mContactFlags = mContactFlags | 1;
@@ -124,10 +125,10 @@ BOOL ObjBellows::AdvanceUntilContactThenLower(s32 funcArgument) {
 
 BOOL ObjBellows::AdvanceLowerTopUntilNoContact(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         StartSoundId(SE_OBJ_CORK_PUSH, &mPos);
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         s32 topY = mBounds.mLocalTopLeft.mY;
         s32 topYPerCall = 0x10000;
         topYPerCall -= topY;
@@ -149,10 +150,10 @@ BOOL ObjBellows::AdvanceLowerTopUntilNoContact(s32 funcArgument) {
 
 BOOL ObjBellows::AdvanceRiseTop(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         StartSoundId(SE_OBJ_CORK_PULL, &mPos);
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         s32 topY = mBounds.mLocalTopLeft.mY;
         s32 topYPerCall = 0x20000;
         topYPerCall -= topY;

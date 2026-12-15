@@ -35,6 +35,7 @@
 #include "main/second_startup_screen.h"
 #include "ov011/unk_types.h"
 #include "ov011/data_ov011.h"
+#include "func_step.h"
 
 Process *CreateKeronpaCreator(void) {
     return new KeronpaCreator;
@@ -47,11 +48,11 @@ BOOL LoadKeronpaFilesWrapper(void) {
 BOOL KeronpaCreator::SetCurrentFunc(KeronpaCreatorFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -78,10 +79,10 @@ s32 KeronpaCreator::CreateChildAtRightEdge(SlotPlayer *slotObject) {
 
 BOOL KeronpaCreator::AdvanceCreateWhileInRect(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mChildId = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         SlotPlayer *slotObject = GetCurrentSlotObject();
         if (slotObject == NULL) {
             RequestEndAndAdjustEntry(0);

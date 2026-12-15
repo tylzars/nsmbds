@@ -35,6 +35,7 @@
 #include "code_0205a340.h"
 #include "code_0205a094.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
@@ -92,7 +93,7 @@ BOOL ModelProjectile::SetupFourthKind() {
 }
 
 BOOL ModelProjectile::DrawFourthKindModelAfterFirstCall() {
-    if (mDrawFuncStep == 0) {
+    if (mDrawFuncStep == FUNC_STEP_ENTER) {
         mDrawFuncStep = mDrawFuncStep + 1;
     } else {
         DrawWithKindModelInPool();
@@ -101,7 +102,7 @@ BOOL ModelProjectile::DrawFourthKindModelAfterFirstCall() {
 }
 
 BOOL ModelProjectile::AdvanceFourthKind() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mUnk_8c = 0;
         mUnk_90 = 0;
         mUnk_7c = 1;
@@ -110,7 +111,7 @@ BOOL ModelProjectile::AdvanceFourthKind() {
                               MUL_FIXED12_ROUNDED(data_02080304[angleTableOffset], 0x2800), 0);
         mVelocity = launchVelocity;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         UpdatePos();
         mRotation.mAngleZ = mRotation.mAngleZ + 0x400;
         Vector emitterPos;

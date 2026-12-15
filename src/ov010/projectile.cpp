@@ -47,6 +47,7 @@
 #include "ov000/tile_contact_tile_pairs.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
@@ -285,20 +286,20 @@ void Projectile::Update() {
 BOOL Projectile::SetCurrentFunc(ProjectileFn func, s32 argument) {
     if (mCurrentFunc != func) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(argument);
         }
         mCurrentFunc = func;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(argument);
     }
     return TRUE;
 }
 
 BOOL Projectile::AdvanceSlotKind(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (IsBoundsOutsideEverySlotView(&mPos, &gProjectileBoundsRect, mPosRectId) != 0 ||
             IsBoundsOutsideRectById(&mPos, &gProjectileBoundsRect, mPosRectId) != 0) {
             RemoveFromPool();
@@ -512,9 +513,9 @@ void Projectile::SetupDiagonal() {
 }
 
 BOOL Projectile::AdvanceDiagonal(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (IsBoundsOutsideEverySlotView(&mPos, &gProjectileBoundsRect, mPosRectId) != 0 ||
             IsBoundsOutsideRectById(&mPos, &gProjectileBoundsRect, mPosRectId) != 0) {
             RemoveFromPool();
@@ -575,9 +576,9 @@ extern "C" const s32 gSlopeVelocityYs[5][2] = {
     {0x4000, 0x4000}, {0x5c00, 0x3000}, {0x5c00, 0x3000}, {0x7800, 0x2000}, {0xa400, 0x1000}};
 
 BOOL Projectile::AdvanceKindThree(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (IsBoundsOutsideEverySlotView(&mPos, &gProjectileBoundsRect, mPosRectId) != 0 ||
             IsBoundsOutsideRectById(&mPos, &gProjectileBoundsRect, mPosRectId) != 0) {
             RemoveFromPool();

@@ -48,6 +48,7 @@
 #include "ov000/course_scene.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // Values of mKind: the large cannon firing a big shot and the cannon firing small shots.
 #define KILLER_CANNON_KIND_MAGNUM 0
@@ -150,11 +151,11 @@ BOOL LoadMagnumBatteryFiles(void) {
 BOOL KillerCannon::SetCurrentFunc(KillerCannonFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->**mCurrentFuncEntry)();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->**mCurrentFuncEntry)();
     }
     return TRUE;
@@ -290,11 +291,11 @@ BOOL KillerCannon::TryCreateWhenTimerEnds() {
 
 BOOL KillerCannon::AdvanceCreateOrBreakApart() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mTimer = 48;
         mUnk_a3d = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mIsStruck != 0 && mKind != KILLER_CANNON_KIND_MAGNUM) {
             s32 struckSlot;
             if (mStruckSlots[0] != -1) {
@@ -322,7 +323,7 @@ BOOL KillerCannon::AdvanceCreateOrBreakApart() {
 
 BOOL KillerCannon::AdvanceDefeatedFlightState() {
     s32 tileRow;
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         Vector partPos(mPos);
         mMiddlePartPos.x = partPos.x;
@@ -359,7 +360,7 @@ BOOL KillerCannon::AdvanceDefeatedFlightState() {
         mEndTimer = 10 * FRAMES_PER_SECOND;
         mBounds.RemoveFromList();
         mDefeated = 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mTopPartAngle.mAngleZ = mTopPartAngle.mAngleZ + 0x1000;
         mMiddlePartAngle.mAngleZ = mMiddlePartAngle.mAngleZ + 0x1000;
         mTopPartVelocity.x = mTopPartVelocity.x + mVelocityXPerCall;

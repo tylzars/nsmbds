@@ -40,6 +40,7 @@
 #include "ov010/unk_types.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // Values of mStep in AdvanceJumpAndPulse.
 #define RED_COIN_JUMP_STEP_ARC 0
@@ -69,11 +70,11 @@ Process *CreateRedCoin(void) {
 BOOL RedCoin::SetCurrentFunc(RedCoinFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -130,9 +131,9 @@ void RedCoin::CreateContentByPower() {
 }
 
 BOOL RedCoin::AdvanceUntilFlagSet() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if ((mFlagMask & gFlags) != 0) {
             mIsEnabled = 1;
             SetCurrentFunc(&gRedCoinDefaultFuncEntry);
@@ -142,9 +143,9 @@ BOOL RedCoin::AdvanceUntilFlagSet() {
 }
 
 BOOL RedCoin::AdvanceCollectUntilFlagClear() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (TryCollectOnContact() == 0) {
             if ((mFlagMask & gFlags) == 0) {
                 gRedCoinCounts[mCounterIndex] = 0;
@@ -157,7 +158,7 @@ BOOL RedCoin::AdvanceCollectUntilFlagClear() {
 }
 
 BOOL RedCoin::AdvanceJumpAndPulse() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mStep = RED_COIN_JUMP_STEP_ARC;
         mTimer = 0;
@@ -177,7 +178,7 @@ BOOL RedCoin::AdvanceJumpAndPulse() {
         mBoundsOffset.mY = 0x10;
         mViewBoundsSize.mX = 0x20;
         mViewBoundsSize.mY = 0x20;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mStep == RED_COIN_JUMP_STEP_ARC) {
             AdvanceVelocityY();
             AdvancePositionByAngle();

@@ -28,6 +28,7 @@
 #include "ov042/togezo.h"
 #include "main/connection_callback_queue.h"
 #include "main/rect_records.h"
+#include "func_step.h"
 Process *CreateJugemCreator(void) {
     return new JugemCreator;
 }
@@ -40,11 +41,11 @@ BOOL LoadJugemAndTogezoFilesWrapper(void) {
 BOOL JugemCreator::SetCurrentFunc(JugemCreatorFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -121,14 +122,14 @@ void JugemCreator::SetChildFlagIfNotNull(ReactiveObject *childObject) {
 }
 
 BOOL JugemCreator::AdvanceCreateWhileInRect() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mFirstCreateTimer = 0;
         mSecondCreateTimer = 0;
         mFirstTimer = 0;
         mFirstChildId = 0;
         mSecondChildId = 0;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mFirstChild = FindObjectById<ReactiveObject>(mFirstChildId);
         if (GetSlotCount() == 1) {
             SlotPlayer *currentPlayer = GetCurrentSlotObject();

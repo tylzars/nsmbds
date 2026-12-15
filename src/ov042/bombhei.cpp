@@ -58,6 +58,7 @@
 #include "code_02059220.h"
 #include "main/sound_ids.h"
 #include "timing.h"
+#include "func_step.h"
 
 // Frames mFuseTimer counts before the fuse expires, and frames mStartTimer delays the surface check of a spawned one.
 #define BOMBHEI_FUSE_FRAMES 0xf0
@@ -107,12 +108,12 @@ BOOL Bombhei::TryCreateModelsOrLocateTexture() {
 BOOL Bombhei::SetCurrentFunc(BombheiFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -124,11 +125,11 @@ void Bombhei::AdvanceCurrentFunc(s32 funcArgument) {
 
 BOOL Bombhei::AdvanceMoveUntilWall(s32 handlerArg) {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mBombheiNsbmdAndNsbca.StartAnimation(1, 0, 0x800, 0);
         mVelocity.x = gMoveVelocityXByFacing[mFacing];
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
@@ -148,13 +149,13 @@ BOOL Bombhei::AdvanceMoveUntilWall(s32 handlerArg) {
 
 BOOL Bombhei::AdvanceFlipFacingAndRotate(s32 handlerArg) {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mBombheiNsbmdAndNsbca.StartAnimation(1, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.z = 0;
         mFacing = mFacing ^ 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
@@ -181,11 +182,11 @@ BOOL Bombhei::TryExpireFuse() {
 
 BOOL Bombhei::AdvanceMoveAndCountFuse(s32 handlerArg) {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mRotation.mAngleY = gFacingAngleY[mFacing];
         mBombheiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mHasCreatorBit != 0 && mHasLanded == 0) {
@@ -216,7 +217,7 @@ BOOL Bombhei::AdvanceMoveAndCountFuse(s32 handlerArg) {
 
 BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mBombheiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mChainCount = 0;
         mSpeedPerCall = 0x100;
@@ -228,7 +229,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         mCollider.mParams.mContactCallback = ResolveSlidingContact;
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mChainCount = 0;
         mSpeedPerCall = 0;
         mTargetVelocity.x = 0;
@@ -329,13 +330,13 @@ void Bombhei::SetFacingAndPushVelocity() {
 
 BOOL Bombhei::AdvanceMoveAndReverseAtWalls(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mChainCount = 0;
         mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveMovingContact;
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mChainCount = 0;
         mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~COLLIDER_CATEGORY_MASK_THROWN_OR_SLIDING;
         mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveEnemyOrPlayerContact;
@@ -371,7 +372,7 @@ const u8 gTransientInitByteByTileValue[4] = {5, 2, 1, 6};
 
 BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         CreateEmitterAt(19, &mPos);
         CreateEmitterAt(20, &mPos);
         CreateEmitterAt(21, &mPos);
@@ -390,7 +391,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 funcArgument) {
         mRotation.mAngleY = gFacingAngleY[mFacing];
         mPos.y = mPos.y + 0x8000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mColliderStartTimer != 0) {
             mColliderStartTimer = mColliderStartTimer - 1;
             if (mColliderStartTimer != 0) {
@@ -450,10 +451,10 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 funcArgument) {
 
 BOOL Bombhei::AdvanceWhileCarried(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mBombheiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mCollider.SetupCollider(this, &gBombheiColliderParams, 0);
         mCollider.AddToColliderList();
         mRotation.mAngleY = gFacingAngleY[mFacing];
@@ -474,7 +475,7 @@ const s32 gStartVelocityYByKind[4] = {0x800, -0x800, 0, 0};
 
 BOOL Bombhei::AdvanceMoveFromParamVelocity(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         u8 kindBits = mCreationParam & 3;
         mBombheiNsbmdAndNsbca.StartAnimation(1, 0, 0x800, 0);
         mCollider.SetupCollider(this, &gBombheiColliderParams, 0);
@@ -491,7 +492,7 @@ BOOL Bombhei::AdvanceMoveFromParamVelocity(s32 funcArgument) {
         mFirstTimer = 0x20;
         mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~0x10;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 0x10;
         mPos.z = 0x80000;
     } else {
@@ -592,7 +593,7 @@ hit: {
     mFacing = contactSide;
     SetFacingAndPushVelocity();
     mLastPlayerSlot = other->mOwnerSlot;
-    mCurrentFuncStep = 0;
+    mCurrentFuncStep = FUNC_STEP_ENTER;
     SetCurrentFunc(&Bombhei::AdvanceMoveAndReverseAtWalls, 0);
     return;
 }
@@ -737,7 +738,7 @@ s32 Bombhei::ReactToHazard() {
     mVelocity.x = gSideVelocityX[mFacing];
     mVelocity.y = 0x3000;
     mVelocity.z = 0;
-    mCurrentFuncStep = 0;
+    mCurrentFuncStep = FUNC_STEP_ENTER;
     return SetCurrentFunc(&Bombhei::AdvanceMoveAndCountFuse, 0);
 }
 
@@ -764,7 +765,7 @@ void Bombhei::ReactToProjectile() {
 void Bombhei::ReactToGroundPoundDive() {
     mFacing = mContactSide;
     mLastPlayerSlot = mOwnerSlot;
-    mCurrentFuncStep = 0;
+    mCurrentFuncStep = FUNC_STEP_ENTER;
     SetCurrentFunc(&Bombhei::AdvanceSlideAndHalveAtWalls, 0);
 }
 

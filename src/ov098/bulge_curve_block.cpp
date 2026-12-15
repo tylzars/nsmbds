@@ -35,6 +35,7 @@
 #include "ov010/unk_types.h"
 #include "itcm/tile_contact_itcm.h"
 #include "code_02044cc8.h"
+#include "func_step.h"
 
 BulgeCurveBlockFn gCurveDefaultFuncEntry = &BulgeCurveBlock::AdvanceResolveStrikeAndBreak;
 BulgeCurveBlockFn gCurveInitialFuncEntry = &BulgeCurveBlock::AdvanceStartCurveWhenFlagged;
@@ -149,11 +150,11 @@ BOOL LoadBulgeCurveBlockFiles(void) {
 BOOL BulgeCurveBlock::SetCurrentFunc(BulgeCurveBlockFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -282,9 +283,9 @@ BOOL BulgeCurveBlock::ResolveStrikeAndBreak() {
 
 BOOL BulgeCurveBlock::AdvanceResolveStrikeAndBreak() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         ResolveStrikeAndBreak();
     }
     return TRUE;
@@ -292,9 +293,9 @@ BOOL BulgeCurveBlock::AdvanceResolveStrikeAndBreak() {
 
 BOOL BulgeCurveBlock::AdvanceStartCurveWhenFlagged() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if ((mFlagMask & gFlags) != 0) {
             SetCurrentFunc(&gCurveDefaultFuncEntry);
             mCurve.StartCycle(0, 0);
@@ -305,9 +306,9 @@ BOOL BulgeCurveBlock::AdvanceStartCurveWhenFlagged() {
 
 BOOL BulgeCurveBlock::AdvanceEndWhenCurveFinished() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mCurve.mFinished != 0) {
             RequestEnd();
         }

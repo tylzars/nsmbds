@@ -22,6 +22,7 @@
 #include "ov010/coin.h"
 #include "ov096/unk_types.h"
 #include "code_02044cc8.h"
+#include "func_step.h"
 
 ProcessKindRecord gKuruma4Record = {{CreateKuruma4, 0xb7, 0xde}, LoadKuruma4FilesAndResetNextZIndex};
 
@@ -216,11 +217,11 @@ void Kuruma4::FlushBufferAndDrawWithModel() {
 BOOL Kuruma4::SetCurrentFunc(Kuruma4Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -289,11 +290,11 @@ void Kuruma4::UpdateAnglePerCallFromRider() {
 
 BOOL Kuruma4::AdvanceHiddenState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mDrawFunc = &Kuruma4::NopDraw;
         RemoveLinesFromList2();
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if ((gFlags & mFlagMask) != 0) {
             SetCurrentFunc(&Kuruma4::AdvanceShownState, 0);
         }
@@ -303,7 +304,7 @@ BOOL Kuruma4::AdvanceHiddenState(s32 funcArgument) {
 
 BOOL Kuruma4::AdvanceShownState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mPos.x = mHomePos.x;
         mPos.y = mHomePos.y;
@@ -319,7 +320,7 @@ BOOL Kuruma4::AdvanceShownState(s32 funcArgument) {
         }
         AddLinesToList();
         mDrawFunc = &Kuruma4::FlushBufferAndDrawWithModel;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(&Kuruma4::AdvanceHiddenState, 0);
         } else {

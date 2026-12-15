@@ -18,6 +18,7 @@
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
 #include "ov098/unk_types.h"
+#include "func_step.h"
 
 ProcessKindRecord gWanwanAnchorRecord = {{CreateWanwanAnchor, 0x2c, 0x3a}, LoadWPileNsbtxAndWanwanFiles};
 
@@ -40,11 +41,11 @@ BOOL WanwanAnchor::TryCreateModelsOrLocateTexture() {
 BOOL WanwanAnchor::SetCurrentFunc(WanwanAnchorFn newFunc, s32 argument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(argument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(argument);
     }
     return TRUE;
@@ -133,9 +134,9 @@ void WanwanAnchor::RefreshBoundsFromHeight() {
 
 BOOL WanwanAnchor::AdvanceUntilGroundPounded(s32 argument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         s32 poundLevel = ComputeGroundPoundLevel();
         if (poundLevel != 1) {
             if (poundLevel == 2) {
@@ -152,14 +153,14 @@ BOOL WanwanAnchor::AdvanceUntilGroundPounded(s32 argument) {
 
 BOOL WanwanAnchor::AdvanceSinkToTarget(s32 argument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         if (mIsGiantGroundPound != 0) {
             mTargetHeight = 0x1000;
         } else {
             mTargetHeight = mTargetHeight - 0x10000;
         }
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         s32 previousHeight = mHeight;
         mHeight = previousHeight - 0x2000;
         RefreshBoundsFromHeight();

@@ -35,6 +35,7 @@
 #include "autoload_3/course_tables_rect_entries.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 const s16 gBurner1x6AngleZByDirection[4] = {0, -0x8000, 0x4000, -0x4000};
 const ColliderParams gBurner1x6ColliderParams[4] = {
@@ -173,12 +174,12 @@ BOOL Burner1x6::AdvanceNormalState() {
 BOOL Burner1x6::SetCurrentFunc(Burner1x6Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -193,10 +194,10 @@ void Burner1x6::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
 
 BOOL Burner1x6::AdvanceBurnerHidden(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mTimer = 0x78;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if ((gCourseEndFlags & COURSE_END_SLOT_BITS) == 0) {
             if (mTimer < 0x2d) {
                 const Burner1x6Offset *offsetRow = &gBurner1x6OffsetByDirection[mDirection];
@@ -213,9 +214,9 @@ BOOL Burner1x6::AdvanceBurnerHidden(s32 funcArgument) {
 }
 
 BOOL Burner1x6::AdvanceBurnerShown(s32 funcArgument) {
-    if (mCurrentFuncStep != -1) {
+    if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         switch (mCurrentFuncStep) {
-            case 0:
+            case FUNC_STEP_ENTER:
                 mCurrentFuncStep++;
                 mTimer = 0x5a;
                 break;

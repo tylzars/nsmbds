@@ -17,6 +17,7 @@
 #include "itcm/irq_wake.h"
 #include "main/file_slot.h"
 #include "timing.h"
+#include "func_step.h"
 
 BoundsRecord gFallingBlockBoundsRecord = {-0x8000, 0x10000, 0x8000, 0x8000, FallingBlock::RecordPlayerContactSlot,
                                           NULL,    NULL};
@@ -32,11 +33,11 @@ Process *CreateFallingBlock(void) {
 BOOL FallingBlock::SetCurrentFunc(FallingBlockFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -82,11 +83,11 @@ void FallingBlock::UpdateContactTimerAndEnd() {
 
 BOOL FallingBlock::AdvanceJitterThenFall() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mFallTimer = 0x70;
         mOffsetX = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         UpdateContactTimerAndEnd();
         AdvanceVelocityY();
         AdvancePositionByAngle();

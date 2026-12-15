@@ -34,6 +34,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 Process *CreateSFlag(void) {
     return new SFlag();
@@ -103,12 +104,12 @@ s32 SFlag::AdvanceOnExecute() {
 BOOL SFlag::SetCurrentFunc(SFlagFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -124,9 +125,9 @@ void SFlag::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
 BOOL SFlag::AdvanceUntilPoleRunDoneThenRise(s32 funcArgument) {
     s32 step;
     step = mCurrentFuncStep;
-    if (step != -1) {
+    if (step != FUNC_STEP_EXIT) {
         switch (step) {
-            case 0:
+            case FUNC_STEP_ENTER:
                 mCurrentFuncStep = step + 1;
                 break;
             default:

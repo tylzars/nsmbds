@@ -52,6 +52,7 @@
 #include "ov010/unk_types.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // mMovementKind: 1 makes the block orbit instead of bumping up.
 #define CONTENT_BLOCK_MOVEMENT_ORBIT 1
@@ -140,11 +141,11 @@ void StrikeObjectTouchingBlock(Collider *blockCollider, Collider *touchingCollid
 BOOL ContentBlock::SetCurrentFunc(ContentBlockFn *newFunc) {
     if (mCurrentFuncEntry != newFunc) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->**mCurrentFuncEntry)();
         }
         mCurrentFuncEntry = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->**mCurrentFuncEntry)();
     }
     return TRUE;
@@ -362,10 +363,10 @@ void ContentBlock::FinishBump() {
 
 BOOL ContentBlock::AdvanceBumpUp() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mVelocity.y = 0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mVelocity.y = mVelocity.y - 0x480;
         if (mVelocity.y <= -0x2000) {
             mVelocity.y = -0x2000;
@@ -400,11 +401,11 @@ BOOL ContentBlock::AdvanceBumpUp() {
 
 BOOL ContentBlock::AdvanceBumpDown() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mVelocity.y = -0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mHasTopContact = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mVelocity.y = mVelocity.y + 0x480;
         if (mVelocity.y >= 0x2000) {
             mVelocity.y = 0x2000;
@@ -445,7 +446,7 @@ BOOL ContentBlock::AdvanceBumpDown() {
 
 BOOL ContentBlock::AdvanceIncrementStepOnce() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
     }
     return TRUE;
@@ -466,7 +467,7 @@ void ContentBlock::RefreshOrbitAngleAndPos() {
 
 BOOL ContentBlock::AdvanceOrbit() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mOrbitCenter.mX = mPos.x + gContentBlockOrbitCenterXByFacing[mFacing];
         mOrbitCenter.mY = mPos.y;
@@ -476,7 +477,7 @@ BOOL ContentBlock::AdvanceOrbit() {
         RefreshOrbitAngleAndPos();
         mBumpActive = 0;
         mIsContentCreated = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         CreateContentAndJumpOrKnockSlots();
         if (mIsOrbitReturning == 0) {
             mOrbitSweep = mOrbitSweep + 0x300;

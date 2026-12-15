@@ -28,6 +28,7 @@
 #include "main/view_bounds_checks.h"
 #include "code_0205a340.h"
 #include "code_0205a094.h"
+#include "func_step.h"
 
 static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
@@ -87,7 +88,7 @@ BOOL ModelProjectile::DrawSecondKindModel() {
 }
 
 BOOL ModelProjectile::AdvanceSecondKind() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = gSecondKindVelocityXs[mInitValue & 1];
         mVelocity.y = 0x2600;
@@ -95,7 +96,7 @@ BOOL ModelProjectile::AdvanceSecondKind() {
         mVelocityYPerCall = -0x1e0;
         mRotation.mAngleY = gSecondKindDirectionAngles[mInitValue & 1];
         mUnk_8c = 9;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mUnk_8c != 0) {
             mUnk_8c = mUnk_8c - 1;
         }

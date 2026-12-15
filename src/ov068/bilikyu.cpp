@@ -25,6 +25,7 @@
 #include "autoload_3/scratch_matrix.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 Process *CreateBilikyu(void) {
     return new Bilikyu;
@@ -46,11 +47,11 @@ const ColliderParams gBilikyuColliderParams = {0x0, 0x0,  0xa000, 0xa000, 0x4,
 BOOL Bilikyu::SetCurrentFunc(BilikyuFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -74,11 +75,11 @@ void Bilikyu::UpdateBobOffset() {
 
 BOOL Bilikyu::AdvanceElecShown(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mBilikyuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mElecNsbtp.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         UpdateBobOffset();
         mBilikyuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         mElecNsbtp.AdvanceAnimationFrame();
@@ -89,12 +90,12 @@ BOOL Bilikyu::AdvanceElecShown(s32 funcArgument) {
 
 BOOL Bilikyu::AdvanceElecHidden(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mBilikyuNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
         mTimer = 0x78;
         StartSoundId(SE_PLY_TOUCH_BIRI, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         UpdateBobOffset();
         mBilikyuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         if (mBilikyuNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {

@@ -10,6 +10,7 @@
 #include "ov000/tile_contact_find.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "timing.h"
+#include "func_step.h"
 
 GoombaOrBombheiCreatorFn gGoombaOrBombheiCreatorHandler = &GoombaOrBombheiCreator::AdvanceCreateOnTimerOrEnd;
 
@@ -29,11 +30,11 @@ BOOL LoadGoombaOrBombheiCreatorFiles() {
 BOOL GoombaOrBombheiCreator::SetCurrentFunc(const GoombaOrBombheiCreatorFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -70,11 +71,11 @@ void GoombaOrBombheiCreator::CreateBombheiUnlessAtLimit() {
 }
 
 BOOL GoombaOrBombheiCreator::AdvanceCreateOnTimerOrEnd() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mTimer = FRAMES_PER_SECOND;
         mTimerTableIndex = 0;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (GetTileValueAtFixedPos(mPos.x + 0x8000, mPos.y - 0x8000) == 0) {
             RequestEndAndAdjustEntry(1);
             return TRUE;

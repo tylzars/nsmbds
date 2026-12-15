@@ -61,6 +61,7 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 #define SAND_WORM_SQUASH_STEP_FLATTEN 0
 #define SAND_WORM_SQUASH_STEP_HOLD 1
@@ -115,11 +116,11 @@ BOOL LoadSandWormFiles() {
 BOOL SandWorm::SetCurrentFunc(SandWormFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -638,13 +639,13 @@ BOOL SandWorm::TryFinishFlipRotation() {
 
 BOOL SandWorm::AdvanceUntilFlag() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         s32 z = 0;
         mVelocity.x = z;
         mVelocity.y = z;
         mVelocity.z = z;
-    } else if (currentFuncStep != -1) {
+    } else if (currentFuncStep != FUNC_STEP_EXIT) {
         if ((gFlags & ((u64) 1 << (mFirstFlagHandle - 1))) != 0) {
             SetCurrentFunc(&gSandWormIntroRiseFuncEntry);
             StartShakeOnMatchingSlots(7, mContainingRectId);
@@ -658,11 +659,11 @@ BOOL SandWorm::AdvanceUntilFlag() {
 
 BOOL SandWorm::AdvanceIntroRise() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         mHandlerTimer = 0x40;
         mUnk_982 = 1;
-    } else if (currentFuncStep != -1) {
+    } else if (currentFuncStep != FUNC_STEP_EXIT) {
         if (mHandlerTimer != 0) {
             mHandlerTimer--;
         }
@@ -699,12 +700,12 @@ BOOL SandWorm::AdvanceIntroRise() {
 
 BOOL SandWorm::AdvanceIntroEnd() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         s32 z = 0;
         mModel.StartAnimation(z, z, 0x800, z);
         mHandlerTimer = 0x80;
-    } else if (currentFuncStep != -1) {
+    } else if (currentFuncStep != FUNC_STEP_EXIT) {
         if (mHandlerTimer == 0x60) {
             StartDefaultActionWithGroundMove(GetObjectBySlot(mGrabbedSlot));
             mUnk_97e = 0;
@@ -724,7 +725,7 @@ BOOL SandWorm::AdvanceIntroEnd() {
 
 BOOL SandWorm::AdvanceRelocateWhileHidden() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         mHandlerTimer = 0x40;
         mPositionIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) * 10) >> 15;
@@ -737,7 +738,7 @@ BOOL SandWorm::AdvanceRelocateWhileHidden() {
             }
         }
         mPositionHalfOffset = ((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15;
-    } else if (currentFuncStep != -1) {
+    } else if (currentFuncStep != FUNC_STEP_EXIT) {
         u8 positionIndex = mPositionIndex;
         s32 targetX = mHomePos.x + 0x20000 + (positionIndex << 16) + (mPositionHalfOffset << 15);
         if (mHandlerTimer != 0) {
@@ -818,7 +819,7 @@ BOOL SandWorm::AdvanceRelocateWhileHidden() {
 
 BOOL SandWorm::AdvanceRisePartial() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         s32 z = 0;
         mModel.StartAnimation(2, 0x40000000, 0x800, z);
@@ -830,7 +831,7 @@ BOOL SandWorm::AdvanceRisePartial() {
             mPartialRiseShakeEndPosY = mHiddenPosY + 0x18000;
         }
         StartSoundId(SE_EMY_SB_PREAPP, &mPos);
-    } else if (currentFuncStep != -1) {
+    } else if (currentFuncStep != FUNC_STEP_EXIT) {
         if (mHandlerTimer != 0) {
             mHandlerTimer--;
         }
@@ -867,7 +868,7 @@ BOOL SandWorm::AdvanceRisePartial() {
 
 BOOL SandWorm::AdvancePartialRiseHold() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         s32 z = 0;
         mModel.StartAnimation(z, z, 0x800, z);
@@ -889,7 +890,7 @@ BOOL SandWorm::AdvancePartialRiseHold() {
         } else {
             mOscillationFrames = 0x100;
         }
-    } else if (currentFuncStep != -1) {
+    } else if (currentFuncStep != FUNC_STEP_EXIT) {
         UpdateOscillation();
         mVelocity.y = 0;
         AdvancePositionByAngle();
@@ -933,7 +934,7 @@ BOOL SandWorm::AdvancePartialRiseHold() {
 
 BOOL SandWorm::AdvanceRiseFull() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         s32 z = 0;
         mModel.StartAnimation(2, 0x40000000, 0x800, z);
@@ -944,7 +945,7 @@ BOOL SandWorm::AdvanceRiseFull() {
             mVelocity.y = 0x4000;
             mHandlerTimer = z;
         }
-    } else if (currentFuncStep == -1) {
+    } else if (currentFuncStep == FUNC_STEP_EXIT) {
         mTimedFullRise = 0;
     } else {
         if (mHandlerTimer != 0) {
@@ -985,7 +986,7 @@ BOOL SandWorm::AdvanceRiseFull() {
 
 BOOL SandWorm::AdvanceAimAndShoot() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         s32 z = 0;
         mModel.StartAnimation(1, 0x40000000, 0x800, z);
@@ -1000,7 +1001,7 @@ BOOL SandWorm::AdvanceAimAndShoot() {
         } else {
             mOscillationFrames = 0x100;
         }
-    } else if (currentFuncStep != -1) {
+    } else if (currentFuncStep != FUNC_STEP_EXIT) {
         UpdateOscillation();
         AdvancePositionByAngle();
         if (mAimAngleStored == 0) {
@@ -1054,12 +1055,12 @@ BOOL SandWorm::AdvanceAimAndShoot() {
 
 BOOL SandWorm::AdvanceHoldBeforeSubmerge() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         s32 z = 0;
         mModel.StartAnimation(z, z, 0x800, z);
         mHandlerTimer = gSandWormSubmergeHoldTimers[GetDamageLevel()];
-    } else if (currentFuncStep != -1) {
+    } else if (currentFuncStep != FUNC_STEP_EXIT) {
         UpdateOscillation();
         AdvancePositionByAngle();
         if (mHandlerTimer != 0) {
@@ -1075,7 +1076,7 @@ BOOL SandWorm::AdvanceHoldBeforeSubmerge() {
 
 BOOL SandWorm::AdvanceSubmerge() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         s32 z = 0;
         mModel.StartAnimation(4, 0x40000000, 0x800, z);
@@ -1084,7 +1085,7 @@ BOOL SandWorm::AdvanceSubmerge() {
         StartSoundId(SE_EMY_SB_DISAPP, &mPos);
         StartShakeOnMatchingSlots(7, mContainingRectId);
         mUnk_94c = 1;
-    } else if (currentFuncStep == -1) {
+    } else if (currentFuncStep == FUNC_STEP_EXIT) {
         RemovePartColliders();
     } else {
         AdvancePositionByAngle();
@@ -1110,7 +1111,7 @@ BOOL SandWorm::AdvanceSubmerge() {
 
 BOOL SandWorm::AdvanceFallToHidden() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         mModel.StartAnimation(3, 0x40000000, 0x800, 0);
         if (mPos.y <= mPartialRiseLimitPosY) {
@@ -1130,7 +1131,7 @@ BOOL SandWorm::AdvanceFallToHidden() {
         mTargetVelocity.z = z;
         CreateEmittersAtHomeHeight();
         StartSoundId(SE_EMY_SB_DISAPP, &mPos);
-    } else if (currentFuncStep != -1) {
+    } else if (currentFuncStep != FUNC_STEP_EXIT) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         u32 reachedHiddenY = 0;
@@ -1148,7 +1149,7 @@ BOOL SandWorm::AdvanceFallToHidden() {
 
 BOOL SandWorm::AdvanceCarryPlayerDown() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         s32 z = 0;
         mModel.StartAnimation(5, 0x40000000, 0x800, z);
@@ -1157,7 +1158,7 @@ BOOL SandWorm::AdvanceCarryPlayerDown() {
         mVelocity.x = 0;
         mVelocity.y = -0x3000;
         mAlwaysInView = 1;
-    } else if (currentFuncStep == -1) {
+    } else if (currentFuncStep == FUNC_STEP_EXIT) {
         mAlwaysInView = 0;
     } else {
         AdvanceVelocityY();
@@ -1189,7 +1190,7 @@ BOOL SandWorm::AdvanceCarryPlayerDown() {
 
 BOOL SandWorm::AdvanceThrowPlayerAway() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         SlotPlayer *slotPlayer = GetObjectBySlot(mGrabbedSlot);
         mThrownSlot = mGrabbedSlot;
@@ -1227,7 +1228,7 @@ BOOL SandWorm::AdvanceThrowPlayerAway() {
         slotPlayer->mUnk_77c |= 0x80000000;
         mVelocity.x = 0;
         mVelocity.y = 0x3000;
-    } else if (currentFuncStep == -1) {
+    } else if (currentFuncStep == FUNC_STEP_EXIT) {
         SlotPlayer *slotPlayer = GetObjectBySlot(mThrownSlot);
         slotPlayer->mUnk_778 &= ~PLAYER_FLAG_FAST_RISE;
         AddPartColliders();
@@ -1250,13 +1251,13 @@ BOOL SandWorm::AdvanceThrowPlayerAway() {
 
 BOOL SandWorm::AdvanceStopThenSubmerge() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         mSpeedPerCall = 0x300;
         mVelocity.y = 0;
         mTargetVelocity.x = 0;
         mModel.StartAnimation(3, 0x40000000, 0x800, 0);
-    } else if (currentFuncStep != -1) {
+    } else if (currentFuncStep != FUNC_STEP_EXIT) {
         ApproachTargetVelocityX();
         AdvancePositionByAngle();
         s32 leftLimitX = mHomePos.x;
@@ -1277,7 +1278,7 @@ BOOL SandWorm::AdvanceStopThenSubmerge() {
 
 BOOL SandWorm::AdvanceSquash() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         mModel.StartAnimation(5, 0x40000000, 0x800, 0);
         mVelocity.x = 0;
@@ -1291,7 +1292,7 @@ BOOL SandWorm::AdvanceSquash() {
         mFlashToggle = 0;
         mFlashIntervalTimer = 0;
         mFlashRemaining = 0x20;
-    } else if (currentFuncStep == -1) {
+    } else if (currentFuncStep == FUNC_STEP_EXIT) {
         SlotPlayer *slotPlayer = GetObjectBySlot(mGrabbedSlot);
         ((void (*)(SlotPlayer *))(*(void ***) slotPlayer)[46])(slotPlayer);
     } else {
@@ -1353,7 +1354,7 @@ void SandWorm::StartSoundAtFrame() {
 
 BOOL SandWorm::AdvanceDefeat() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
         StopSeqAndClearRequest(30);
         s32 z = 0;
@@ -1373,7 +1374,7 @@ BOOL SandWorm::AdvanceDefeat() {
         mDefeatStepTimer = 0;
         mDefeatPartCount = 0;
         mLastSoundFrame = 0;
-    } else if (currentFuncStep != -1) {
+    } else if (currentFuncStep != FUNC_STEP_EXIT) {
         AdvancePositionByAngle();
         u32 reachedRiseLimit = 0;
         if (mPos.y >= mRiseLimitPosY) {
@@ -1488,9 +1489,9 @@ void SandWorm::UpdateDefeatParts() {
 
 BOOL SandWorm::AdvanceDefeatFinish() {
     s8 currentFuncStep = mCurrentFuncStep;
-    if (currentFuncStep == 0) {
+    if (currentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = currentFuncStep + 1;
-    } else if (currentFuncStep != -1) {
+    } else if (currentFuncStep != FUNC_STEP_EXIT) {
         UpdateDefeatParts();
         *mSandWormNsbva.mAnimationObject = mVisibilityFrame;
         StartSoundAtFrame();

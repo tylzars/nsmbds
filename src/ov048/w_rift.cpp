@@ -8,6 +8,7 @@
 #include "types.h"
 #include "main/plane_vector.h"
 #include "code_02044cc8.h"
+#include "func_step.h"
 
 Process *CreateWRift(void) {
     return new WRift();
@@ -29,11 +30,11 @@ BOOL WRift::TryCreateModelsOrLocateTexture() {
 BOOL WRift::SetCurrentFunc(WRiftFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -156,9 +157,9 @@ void WRift::UpdateOffsetAndPosY() {
 
 BOOL WRift::AdvanceTiltState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         s32 newSpeed = mAngleSpeed + mAngleAcceleration;
         if (newSpeed < -127) {
             newSpeed = -127;

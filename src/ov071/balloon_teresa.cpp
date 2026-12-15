@@ -42,6 +42,7 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // mKind: how this Balloon Teresa is drawn and which condition it follows.
 #define BALLOON_TERESA_KIND_IMAGE 0
@@ -103,11 +104,11 @@ BOOL LoadBalloonTeresaObjVramFiles(void) {
 BOOL BalloonTeresa::SetCurrentFunc(BalloonTeresaFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -586,7 +587,7 @@ void BalloonTeresa::UpdateApproachInsideRect() {
 
 BOOL BalloonTeresa::AdvanceApproachSlotObject() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         if (mUsesModel == 0) {
             mSequenceKind = BALLOON_TERESA_SEQUENCE_KIND_NORMAL;
@@ -595,7 +596,7 @@ BOOL BalloonTeresa::AdvanceApproachSlotObject() {
             mModel.StartAnimation(0, 0, 0x800, 0);
             mBalloonTeresaNsbtp.StartAnimation(0, 0, 0x800, 0);
         }
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mKind == BALLOON_TERESA_KIND_MODEL) {
             if (IsInsideViewBounds() != 0) {
                 mSpeedTableIndex = 3;
@@ -631,10 +632,10 @@ BOOL BalloonTeresa::AdvanceApproachSlotObject() {
 
 BOOL BalloonTeresa::AdvanceShrinkOnFlag() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
         mUniformScale = 0x3000;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         mUniformScale = mUniformScale - 0x400;
         if (mUniformScale <= 0x1200) {
             mUniformScale = 0x1200;
@@ -658,9 +659,9 @@ BOOL BalloonTeresa::AdvanceShrinkOnFlag() {
 
 BOOL BalloonTeresa::AdvanceGrowWhileApproaching() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         UpdateApproachSlotObject();
         mUniformScale = mUniformScale + 13;
         if (mUniformScale >= 0x3000) {

@@ -34,6 +34,7 @@
 #include "ov011/data_ov011.h"
 #include "main/connection_callback_queue.h"
 #include "main/rect_records.h"
+#include "func_step.h"
 
 Process *CreateGasagosoCreator() {
     return new GasagosoCreator();
@@ -47,11 +48,11 @@ BOOL LoadGasagosoFilesWrapper() {
 BOOL GasagosoCreator::SetCurrentFunc(GasagosoCreatorFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -125,12 +126,12 @@ void GasagosoCreator::CreateChildPairWhenTimerEnds(SlotPlayer *player, s32 isSec
 
 BOOL GasagosoCreator::AdvanceCreateWhileInRect() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mFirstCreateTimer = 0;
         mSecondCreateTimer = 0;
         mCreateCount = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         SlotPlayer *slotObject;
         SlotPlayer *slotOneObject;
         if (GetSlotCount() == 1) {

@@ -44,6 +44,7 @@
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
 #include "ov000/course_scene.h"
+#include "func_step.h"
 
 const ColliderParams gDamagingEdgeCornerColliderParams = {0, 0,    0x4000, 0x8000, 4,
                                                           0, 0x81, 0,      0,      ResolveEdgeColliderContact};
@@ -81,11 +82,11 @@ BOOL DamagingEdgeMover::TryCreateModelsOrLocateTexture() {
 BOOL DamagingEdgeMover::SetCurrentFunc(DamagingEdgeMoverFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -338,17 +339,17 @@ void ResolveEdgeSideContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
 }
 
 BOOL DamagingEdgeMover::AdvanceStill(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
     }
     return TRUE;
 }
 
 BOOL DamagingEdgeMover::AdvanceSpeedUp(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mCurrentSpeedPerFrame = mCurrentLeg->mSpeedPerFrame;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mAxisSpeed = mAxisSpeed + mCurrentSpeedPerFrame;
         mAxisOffset = mAxisOffset + mAxisSpeed;
         mCurrentFuncTimer--;
@@ -367,11 +368,11 @@ BOOL DamagingEdgeMover::AdvanceSpeedUp(s32 funcArgument) {
 }
 
 BOOL DamagingEdgeMover::AdvanceCruise(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mAxisSpeed = mCurrentLeg->mCruiseSpeed;
         mCurrentSpeedPerFrame = 0;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mAxisOffset = mAxisOffset + mAxisSpeed;
         mCurrentFuncTimer--;
         if (mCurrentFuncTimer == 0) {
@@ -383,10 +384,10 @@ BOOL DamagingEdgeMover::AdvanceCruise(s32 funcArgument) {
 }
 
 BOOL DamagingEdgeMover::AdvanceSlowDown(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mCurrentSpeedPerFrame = -mCurrentLeg->mSpeedPerFrame;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mAxisSpeed = mAxisSpeed + mCurrentSpeedPerFrame;
         mAxisOffset = mAxisOffset + mAxisSpeed;
         mCurrentFuncTimer--;
@@ -399,11 +400,11 @@ BOOL DamagingEdgeMover::AdvanceSlowDown(s32 funcArgument) {
 }
 
 BOOL DamagingEdgeMover::AdvancePause(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
         mAxisSpeed = 0;
         mAxisOffset = mCurrentLeg->mEndOffset;
-    } else if (mCurrentFuncStep == -1) {
+    } else if (mCurrentFuncStep == FUNC_STEP_EXIT) {
         s32 nextLegIndex = (mLegIndex + 1) & 1;
         mLegIndex = nextLegIndex;
         mCurrentLeg = &mTravelLegs[nextLegIndex];

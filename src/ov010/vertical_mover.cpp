@@ -26,6 +26,7 @@
 #include "ov000/unk_types.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "main/smoothed_value.h"
+#include "func_step.h"
 
 inline NinePartQuadObject::~NinePartQuadObject() {}
 
@@ -48,11 +49,11 @@ Process *CreateVerticalMover(void) {
 BOOL VerticalMover::SetCurrentFunc(VerticalMoverFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -64,13 +65,13 @@ void VerticalMover::AdvanceCurrentFunc(s32 funcArgument) {
 
 BOOL VerticalMover::AdvanceHiddenState(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         SetNopDrawFunc(this);
         mPos.y = mHomeY;
         mLimitIndex = mStartLimitIndex;
         mBounds.RemoveFromList();
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if ((gFlags & mFlagMask) != 0) {
             SetCurrentFunc(&VerticalMover::AdvanceMovingState, 0);
         }
@@ -87,14 +88,14 @@ BOOL VerticalMover::AdvanceMovingState(s32 funcArgument) {
     s32 velocity;
     s32 maxSpeed;
     s32 funcStepOrPosY = mCurrentFuncStep;
-    if (funcStepOrPosY == 0) {
+    if (funcStepOrPosY == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStepOrPosY + 1;
         SetFlushAndDrawFunc(this);
         mBounds.AddToList();
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-    } else if (funcStepOrPosY == -1) {
+    } else if (funcStepOrPosY == FUNC_STEP_EXIT) {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;

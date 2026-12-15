@@ -19,6 +19,7 @@
 #include "code_02044cc8.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // Values of mBroKind, set from the process kind.
 #define THROWING_BROS_KIND_HAMMER 0
@@ -75,11 +76,11 @@ BOOL AllKindsLoadFilesAndTexPlttBase(void) {
 BOOL ThrowingBros::SetCurrentFunc(ThrowingBrosFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -199,13 +200,13 @@ void ThrowingBros::AdvanceRotationToFacing() {
 
 BOOL ThrowingBros::AdvanceJumpAndThrowHammers() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mHandlerFrames = 0;
         mThrowStep = THROWING_BROS_THROW_STEP_WAIT_VOLLEY;
         mThrowHoldTimer = 0;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         u8 previousFacing = mFacing;
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
         if (previousFacing != mFacing) {
@@ -284,14 +285,14 @@ BOOL ThrowingBros::AdvanceJumpAndThrowHammers() {
 
 BOOL ThrowingBros::AdvanceJumpAndThrowKindThree() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mCycleIndex = 0;
         mIsPeriodicJumping = 0;
         mHandlerFrames = 0x90;
         mActionFrames = AdvanceRandomAndSetCallerWrapper() >> 16;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         u8 previousFacing = mFacing;
         u8 onGround = 0;
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
@@ -390,13 +391,13 @@ void ThrowingBros::UpdateMoveAndAddPendingThrow(s32 horizontalVelocity) {
 
 BOOL ThrowingBros::AdvanceMoveAndThrowBoomerangs() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mCycleIndex = (AdvanceRandomAndSetCallerWrapper() >> 16) & 3;
         mActionFrames = 0;
         mHandlerFrames = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mHandlerFrames = mHandlerFrames + 1;
         if ((mHandlerFrames & 0xf) == 0) {
             u8 previousFacing = mFacing;

@@ -28,6 +28,7 @@
 #include "ov054/view_top_object_creator.h"
 #include "ov054/flag_tile_rect.h"
 #include "ov054/entrance_collider.h"
+#include "func_step.h"
 
 ProcessKindRecord gCoinCreatorRecord = {{CreateCoinCreator, 0x5c, 0x77}, 0};
 
@@ -40,11 +41,11 @@ Process *CreateCoinCreator(void) {
 BOOL CoinCreator::SetCurrentFunc(CoinCreatorFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -59,9 +60,9 @@ void CoinCreator::AdvanceCurrentFuncOrDefault() {
 
 BOOL CoinCreator::AdvanceCreateCoins() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mUsesGlobalCount != 0) {
             if (gSeqVariables[0] > 0) {
                 mIsActive = 1;

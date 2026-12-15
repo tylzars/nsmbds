@@ -49,6 +49,7 @@
 #include "code_02044cc8.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 // AdvanceFirstKind: mVelocityXStage steps through the velocity limits (bit 0 picks the side) until its done bit is set.
 #define MODEL_PROJECTILE_VELOCITY_X_DONE_BIT 0x80
@@ -96,7 +97,7 @@ BOOL ModelProjectile::DrawKindModel() {
 }
 
 BOOL ModelProjectile::AdvanceFirstKind() {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocityXStage = gFirstKindVelocityXStages[mDirection];
         mVelocityYStage = 0;
@@ -111,7 +112,7 @@ BOOL ModelProjectile::AdvanceFirstKind() {
         mRotation.mAngleX = 0;
         mRotation.mAngleY = ANGLE_QUARTER_TURN;
         mRotation.mAngleZ = 0;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mUnk_7c != 0) {
             mUnk_7c = mUnk_7c - 1;
         }
@@ -285,11 +286,11 @@ void ModelProjectile::Draw() {
 BOOL ModelProjectile::SetDrawFunc(ModelProjectileFn newFunc) {
     if (mDrawFunc != newFunc) {
         if (mDrawFunc != 0) {
-            mDrawFuncStep = -1;
+            mDrawFuncStep = FUNC_STEP_EXIT;
             (this->*mDrawFunc)();
         }
         mDrawFunc = newFunc;
-        mDrawFuncStep = 0;
+        mDrawFuncStep = FUNC_STEP_ENTER;
         (this->*mDrawFunc)();
     }
     return TRUE;
@@ -306,11 +307,11 @@ void ModelProjectile::Update() {
 BOOL ModelProjectile::SetCurrentFunc(ModelProjectileFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)();
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)();
     }
     return TRUE;

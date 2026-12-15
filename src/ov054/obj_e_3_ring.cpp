@@ -35,6 +35,7 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 ProcessKindRecord gObjE3RingRecord = {{CreateObjE3Ring, 0x97, 0xaf}, LoadObjE3RingFiles};
 
@@ -45,12 +46,12 @@ Process *CreateObjE3Ring(void) {
 BOOL ObjE3Ring::SetCurrentFunc(ObjE3RingFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -65,9 +66,9 @@ BOOL ObjE3Ring::AdvanceAngleThenCurrentFunc(s32 funcArgument) {
 }
 
 BOOL ObjE3Ring::AdvanceUntilPlayerInside(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         for (s32 i = 0; i < GetSlotCount(); i++) {
             SlotPlayer *player = GetObjectBySlot(i);
             if (player == NULL) {
@@ -131,12 +132,12 @@ void ObjE3Ring::ApproachTargetValuePerCall(s16 *valuePtr, s16 target, s32 amount
 }
 
 BOOL ObjE3Ring::AdvanceShrinkAndRemove(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mDefeated = 1;
         mSpinAnglePerCall = gSignByDirection[mFacing ^ 1] * 0xd00;
         mSpeedHoldTimer = 9;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mDefeated != 0) {
             s32 newScale = mScale.x - 0x120;
             if (newScale < 0) {

@@ -40,6 +40,7 @@
 #include "ov011/unk_types.h"
 #include "ov011/data_ov011.h"
 #include "timing.h"
+#include "func_step.h"
 
 static inline void SetCurrentFuncMoveSpinAndEmit(ObjCork *cork) {
     cork->SetCurrentFunc(&ObjCork::AdvanceMoveSpinAndEmit, 0);
@@ -69,11 +70,11 @@ BOOL BellowsCorkParent::TryCreateModelsOrLocateTexture() {
 BOOL BellowsCorkParent::SetCurrentFunc(BellowsCorkParentFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -112,10 +113,10 @@ BOOL BellowsCorkParent::TryClaimAttachedPlayer() {
 
 BOOL BellowsCorkParent::AdvanceUntilBellowsContact(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mBellows->mContactFlags = mBellows->mContactFlags & ~3;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         u32 bellowsBits = mBellows->mContactFlags;
         if ((bellowsBits & 1) != 0) {
             mHeightPerCall = 0x200;
@@ -130,10 +131,10 @@ BOOL BellowsCorkParent::AdvanceUntilBellowsContact(s32 funcArgument) {
 
 BOOL BellowsCorkParent::AdvanceGrowHeight(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mTimer = 20;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (mTimer <= 10) {
             ObjCork *cork = mCork;
             cork->mPos.y = cork->mPos.y + (mHeightPerCall << 1);
@@ -153,7 +154,7 @@ BOOL BellowsCorkParent::AdvanceGrowHeight(s32 funcArgument) {
 
 BOOL BellowsCorkParent::AdvanceLaunchCorkThenReduceHeight(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mBellows->RequestEnd();
         mBellows = NULL;
@@ -166,7 +167,7 @@ BOOL BellowsCorkParent::AdvanceLaunchCorkThenReduceHeight(s32 funcArgument) {
         angleSineCosine[2] = 0;
         CreateEmitterAtWithThreeHalfwords(0x98, &emitterPos, angleSineCosine);
         CreateEmitterAtWithThreeHalfwords(0x99, &emitterPos, angleSineCosine);
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         mHeight -= 0x2000;
         if (mHeight <= 0) {
             mHeight = 0;
@@ -178,9 +179,9 @@ BOOL BellowsCorkParent::AdvanceLaunchCorkThenReduceHeight(s32 funcArgument) {
 
 BOOL BellowsCorkParent::AdvanceUntilPlayerClaimed(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (TryClaimAttachedPlayer() != 0) {
             ReactiveObject *claimedPlayer = mLine;
             Vector approachPos = mPos;

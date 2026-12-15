@@ -37,6 +37,7 @@
 #include "ov054/coin_creator.h"
 #include "ov054/entrance_collider.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 ProcessKindRecord gFlagTileRectRecord = {{CreateFlagTileRect, 0xce, 0x78}, 0};
 
@@ -51,11 +52,11 @@ Process *CreateFlagTileRect(void) {
 BOOL FlagTileRect::SetCurrentFunc(FlagTileRectFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*(*mCurrentFuncEntry))();
         }
         mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
@@ -138,9 +139,9 @@ void FlagTileRect::RefreshTiles(s32 useTableValue, s32 skipEffects) {
 
 BOOL FlagTileRect::AdvanceTrackFlag() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         u64 maskedFlagBits = mFlagMask & gFlags;
         if (mIsInverted == 0) {
             if (maskedFlagBits != mPrevFlagBits) {

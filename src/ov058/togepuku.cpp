@@ -35,6 +35,7 @@
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 Process *CreateTogepuku(void) {
     return new Togepuku;
@@ -42,12 +43,12 @@ Process *CreateTogepuku(void) {
 
 BOOL Togepuku::SetCurrentFunc(TogepukuFn newFunc) {
     if (mCurrentFunc != 0) {
-        mCurrentFuncStep = -1;
+        mCurrentFuncStep = FUNC_STEP_EXIT;
         (this->*mCurrentFunc)();
     }
     mPrevFunc = mCurrentFunc;
     mCurrentFunc = newFunc;
-    mCurrentFuncStep = 0;
+    mCurrentFuncStep = FUNC_STEP_ENTER;
     (this->*mCurrentFunc)();
     return TRUE;
 }
@@ -58,7 +59,7 @@ void Togepuku::AdvanceCurrentFunc() {
 
 BOOL Togepuku::AdvanceFollowSurfaceThenDive() {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         if (mUnk_4b5 != 0) {
             mSpeedPerCall = 0x140;
         } else {
@@ -66,7 +67,7 @@ BOOL Togepuku::AdvanceFollowSurfaceThenDive() {
         }
         mTogepukuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         s8 ownerSlot = FindNearestSlotObject(NULL, NULL)->mOwnerSlot;
         AdvancePosByVelocity();
         ApproachTargetVelocityX();
@@ -128,11 +129,11 @@ BOOL Togepuku::AdvanceFollowSurfaceThenDive() {
 BOOL Togepuku::AdvanceDiveThenRise() {
     SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mVerticalAcceleration = -0x400;
         mVerticalTarget = -0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         s8 ownerSlot = nearestSlotObject->mOwnerSlot;
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
@@ -155,14 +156,14 @@ BOOL Togepuku::AdvanceDiveThenRise() {
 BOOL Togepuku::AdvanceJumpUntilBelowSurface() {
     FindNearestSlotObject(NULL, NULL);
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mVelocity.y = 0x4e00;
         mVerticalTarget = -0x4e00;
         mSavedVelocityX = mVelocity.x;
         mVelocity.x = gSignByDirection[mFacing] << 13;
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mVelocity.x = mSavedVelocityX;
         mVerticalTarget = 0;
         mVerticalAcceleration = 0;

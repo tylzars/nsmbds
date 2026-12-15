@@ -42,6 +42,7 @@
 #include "code_01ff9010.h"
 #include "code_01ffc968.h"
 #include "timing.h"
+#include "func_step.h"
 
 HiddenBlockFn gDefaultCurrentFunc = &HiddenBlock::AdvanceCreateOnUpwardContact;
 
@@ -82,11 +83,11 @@ void HiddenBlock::ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *othe
 BOOL HiddenBlock::SetCurrentFunc(HiddenBlockFn *newEntry) {
     if (mCurrentFuncEntry != newEntry) {
         if (mCurrentFuncEntry != NULL) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->**mCurrentFuncEntry)();
         }
         mCurrentFuncEntry = newEntry;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->**mCurrentFuncEntry)();
     }
     return TRUE;
@@ -128,9 +129,9 @@ BOOL HiddenBlock::IsOffsetTileValueZero() {
 
 BOOL HiddenBlock::AdvanceCreateOnUpwardContact() {
     s8 funcStep = mCurrentFuncStep;
-    if (funcStep == 0) {
+    if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-    } else if (funcStep != -1) {
+    } else if (funcStep != FUNC_STEP_EXIT) {
         if (mTimer != 0) {
             mTimer = mTimer - 1;
         }

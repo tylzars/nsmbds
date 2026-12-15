@@ -8,6 +8,7 @@
 #include "types.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 Process *CreateObjCork(void) {
     return new ObjCork;
@@ -25,11 +26,11 @@ BOOL ObjCork::TryCreateModelsOrLocateTexture() {
 BOOL ObjCork::SetCurrentFunc(ObjCorkFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -41,7 +42,7 @@ void ObjCork::AdvanceCurrentFunc(s32 funcArgument) {
 
 BOOL ObjCork::AdvanceFirstStepOnly(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
     }
     return TRUE;
@@ -49,7 +50,7 @@ BOOL ObjCork::AdvanceFirstStepOnly(s32 funcArgument) {
 
 BOOL ObjCork::AdvanceMoveSpinAndEmit(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mVelocity.y = 0x8000;
@@ -59,7 +60,7 @@ BOOL ObjCork::AdvanceMoveSpinAndEmit(s32 funcArgument) {
         mTargetVelocity.z = 0;
         mVerticalAcceleration = 0;
         StartSoundId(SE_OBJ_CORK_PON, &mPos);
-    } else if (step != -1) {
+    } else if (step != FUNC_STEP_EXIT) {
         if (RequestEndIfOutOfBounds(0) != 0) {
             return TRUE;
         }

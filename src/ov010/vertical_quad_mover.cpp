@@ -31,6 +31,7 @@
 #include "main/slot_players.h"
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
+#include "func_step.h"
 
 static inline BOOL IsScaleStateValueEqual(s32 value, s32 expected) {
     return value == expected;
@@ -48,11 +49,11 @@ Process *CreateVerticalQuadMover(void) {
 BOOL VerticalQuadMover::SetCurrentFunc(VerticalQuadMoverFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -64,11 +65,11 @@ void VerticalQuadMover::AdvanceCurrentFunc(s32 funcArgument) {
 
 BOOL VerticalQuadMover::AdvanceHiddenState(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
-    if (step == 0) {
+    if (step == FUNC_STEP_ENTER) {
         mCurrentFuncStep = step + 1;
         StartScaleShrink();
         mLine.RemoveFromList();
-    } else if (step == -1) {
+    } else if (step == FUNC_STEP_EXIT) {
         mPos.x = mHomePos.x;
         mPos.y = mHomePos.y;
         mPos.z = mHomePos.z;
@@ -89,13 +90,13 @@ BOOL VerticalQuadMover::AdvanceMovingState(s32 funcArgument) {
     s32 stepY;
     s32 maxSpeed;
     s32 stepThenVerticalPosition = mCurrentFuncStep;
-    if (stepThenVerticalPosition == 0) {
+    if (stepThenVerticalPosition == FUNC_STEP_ENTER) {
         mCurrentFuncStep = stepThenVerticalPosition + 1;
         mLine.AddToList();
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-    } else if (stepThenVerticalPosition != -1) {
+    } else if (stepThenVerticalPosition != FUNC_STEP_EXIT) {
         fromIndex = mLimitIndex & 1;
         stepThenVerticalPosition = mPos.y;
         maxSpeed = mMaxSpeed;

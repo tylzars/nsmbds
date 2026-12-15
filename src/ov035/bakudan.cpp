@@ -34,6 +34,7 @@
 #include "ov035/bakudan.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "main/sound_ids.h"
+#include "func_step.h"
 
 Process *CreateBakudan(void) {
     return new Bakudan;
@@ -106,11 +107,11 @@ BOOL Bakudan::AdvanceDefeatedFlightState() {
 BOOL Bakudan::SetCurrentFunc(BakudanFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
+            mCurrentFuncStep = FUNC_STEP_EXIT;
             (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
-        mCurrentFuncStep = 0;
+        mCurrentFuncStep = FUNC_STEP_ENTER;
         (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
@@ -121,7 +122,7 @@ void Bakudan::AdvanceCurrentFunc(s32 funcArgument) {
 }
 
 BOOL Bakudan::AdvanceFallWithRipple(s32 funcArgument) {
-    if (mCurrentFuncStep == 0) {
+    if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mBakudanNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
         mVelocity.x = 0;
         mVelocity.y = -0x3400;
@@ -130,7 +131,7 @@ BOOL Bakudan::AdvanceFallWithRipple(s32 funcArgument) {
         mUnk_4cd = 0;
         mUnk_4ce = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (mCurrentFuncStep != -1) {
+    } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         ApproachFallVelocityLimit();
         AdvancePositionByAngle();
         s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
