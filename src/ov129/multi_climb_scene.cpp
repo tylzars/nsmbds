@@ -211,7 +211,7 @@ s32 MultiClimbScene::TryInitOnCreate() {
     mMicSetup.mRingBufferSize = 1024;
     mMicSetup.mCopyBuffer = mMicCopyBuffer;
     mMicSetup.mCopyCapacity = 1000;
-    mMicSetup.mSampleType = MICROPHONE_SAMPLE_TYPE_COPY_BYTES_SECOND;
+    mMicSetup.mSampleType = MICROPHONE_SAMPLE_TYPE_BYTES_SECOND;
     mMicSetup.mSampleRate = 8000;
     mMicSetup.mPeakFlags = PEAK_FLAG_TRACK_AMPLITUDE;
     InitMicHardware();
@@ -402,7 +402,7 @@ BOOL MultiClimbScene::TryAssignRanksAndStartRankTimer() {
                     mRankByPlayer[i] = mNextRank;
                     tiedCount++;
                     s32 heightValue = ((0x3e0000 - mPlayers[i].mPosY) >> 16) * 220 >> 8;
-                    if (mPlayers[i].mState != MULTI_PLAYER_STATE_CRASH_END_IMAGES) {
+                    if (mPlayers[i].mState != MULTI_PLAYER_STATE_CRASH_THEN_END_IMAGES) {
                         mRankRows.mRows[i].mSecondValue = heightValue;
                         mRankRows.mRows[i].mHasSecondValue = 1;
                     } else {
@@ -416,14 +416,14 @@ BOOL MultiClimbScene::TryAssignRanksAndStartRankTimer() {
             s32 groundedCount = 0;
             for (s32 i = 0; i < 4; i++) {
                 if ((mPlayers[i].mPosY >> 12) == 992 &&
-                    mPlayers[i].mState != MULTI_PLAYER_STATE_CRASH_END_IMAGES) {
+                    mPlayers[i].mState != MULTI_PLAYER_STATE_CRASH_THEN_END_IMAGES) {
                     groundedCount++;
                 }
             }
             if (groundedCount != 0) {
                 for (s32 i = 0; i < 4; i++) {
                     if ((mPlayers[i].mPosY >> 12) == 992 &&
-                        mPlayers[i].mState == MULTI_PLAYER_STATE_CRASH_END_IMAGES) {
+                        mPlayers[i].mState == MULTI_PLAYER_STATE_CRASH_THEN_END_IMAGES) {
                         mRankByPlayer[i] += groundedCount;
                     }
                 }
@@ -448,7 +448,7 @@ BOOL MultiClimbScene::TryAssignRanksAndStartRankTimer() {
         if (GetParticipantByte(i, mRankTimerDoneByte.mReservedByteIndex) == 0 && (gParticipantFlags[i] & 2) != 0) {
             pendingCount++;
         }
-        if (mPlayers[i].mState == MULTI_PLAYER_STATE_CRASH_END_IMAGES) {
+        if (mPlayers[i].mState == MULTI_PLAYER_STATE_CRASH_THEN_END_IMAGES) {
             pendingCount--;
         }
     }
@@ -727,7 +727,7 @@ void MultiClimbScene::AdvanceFallUntilGround(s32 playerIndex) {
         return;
     }
     mPlayers[playerIndex].mPosY = 0x3e0000;
-    mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_CRASH_END_IMAGES;
+    mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_CRASH_THEN_END_IMAGES;
     mPlayers[playerIndex].mInvulnerableTimer = 0;
     mPlayers[playerIndex].mCrashEndTimer = 96;
     StartSound2(NCS_SE_VS_BAL_FALL);

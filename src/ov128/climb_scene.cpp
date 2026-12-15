@@ -222,7 +222,7 @@ s32 ClimbScene::TryInitOnCreate() {
     mMicSetup.mRingBufferSize = 1024;
     mMicSetup.mCopyBuffer = mMicCopyBuffer;
     mMicSetup.mCopyCapacity = 1000;
-    mMicSetup.mSampleType = MICROPHONE_SAMPLE_TYPE_COPY_BYTES_SECOND;
+    mMicSetup.mSampleType = MICROPHONE_SAMPLE_TYPE_BYTES_SECOND;
     mMicSetup.mSampleRate = 8000;
     mMicSetup.mPeakFlags = PEAK_FLAG_TRACK_AMPLITUDE;
     InitMicHardware();
@@ -319,7 +319,7 @@ void ClimbScene::AdvanceCountdownThenStartRun() {
         return;
     }
     RemoveButtonsOfKind(13);
-    mState = CLIMB_STATE_ENTER_END_STATE_OR_ADVANCE_RUN;
+    mState = CLIMB_STATE_END_OR_ADVANCE_RUN;
     SetupFollowersAndFlyImageSequence();
     StartTimeLimit();
     StartMicPrompt();
@@ -616,7 +616,7 @@ void ClimbScene::AdvanceFallUntilGround(s32 playerIndex) {
         return;
     }
     mPlayers[playerIndex].mPosY = 4063232;
-    mPlayers[playerIndex].mState = PLAYER_STATE_TIMER_THEN_SET_CRASH_END_IMAGES;
+    mPlayers[playerIndex].mState = PLAYER_STATE_CRASH_THEN_END_IMAGES;
     mPlayers[playerIndex].mInvulnerableTimer = 0;
     mPlayers[playerIndex].mCrashTimer = 96;
     StartSound2(NCS_SE_VS_BAL_FALL);
@@ -721,7 +721,7 @@ void ClimbScene::AdvanceInvulnerableOrStartHurt(s32 playerIndex) {
         if (sideDistance > 15 || sideDistance < -15 || heightDistance > 32 || heightDistance < -24) {
             continue;
         }
-        mPlayers[playerIndex].mState = PLAYER_STATE_ENTER_FLY_STATE_WHEN_HURT_IMAGES_END;
+        mPlayers[playerIndex].mState = PLAYER_STATE_HURT_IMAGES_THEN_FLY;
         mPlayers[playerIndex].mImageSequence = 2;
         mPlayers[playerIndex].mImageIndex = 0;
         mPlayers[playerIndex].mImageShownFrames = 0;
@@ -876,7 +876,7 @@ void ClimbScene::AdvanceFollowers(s32 playerIndex) {
     s32 notFollowingCount = 0;
     for (s32 i = 0; i < 2; i++) {
         if (mPlayers[playerIndex].mFollowerIsLive[i] != 0 &&
-            mPlayers[playerIndex].mFollowerState[i] != FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS) {
+            mPlayers[playerIndex].mFollowerState[i] != FOLLOWER_STATE_ADVANCE_OFFSETS) {
             notFollowingCount++;
         }
     }
@@ -895,7 +895,7 @@ void ClimbScene::AdvanceFollowers(s32 playerIndex) {
         if (mPlayers[playerIndex].mFollowerIsLive[i] != 0) {
             (this->*gFollowerStateAdvanceFuncs[mPlayers[playerIndex].mFollowerState[i]])(playerIndex, i);
             AdvanceFollowerBurst(playerIndex, i);
-            if (mPlayers[playerIndex].mFollowerState[i] != FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS) {
+            if (mPlayers[playerIndex].mFollowerState[i] != FOLLOWER_STATE_ADVANCE_OFFSETS) {
                 notFollowingCountAfter = (s32) (notFollowingCountAfter + 1);
                 notFollowingCountAfter = (u32) notFollowingCountAfter;
             }
@@ -929,7 +929,7 @@ void ClimbScene::AdvanceFollowerBurst(s32 playerIndex, s32 followerIndex) {
 }
 
 void ClimbScene::EnterFollowStateAtPlayer(s32 playerIndex, s32 followerIndex) {
-    mPlayers[playerIndex].mFollowerState[followerIndex] = FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS;
+    mPlayers[playerIndex].mFollowerState[followerIndex] = FOLLOWER_STATE_ADVANCE_OFFSETS;
     mPlayers[playerIndex].mFollowerPosX[followerIndex] =
         mPlayers[playerIndex].mPosX + mPlayers[playerIndex].mFollowerOffsetX[followerIndex];
     mPlayers[playerIndex].mFollowerPosY[followerIndex] =
@@ -1091,7 +1091,7 @@ void ClimbScene::AdvanceMicStateSteps(s32 playerIndex, s32 followerIndex) {
             mPlayers[playerIndex].mFollowerOffsetY[followerIndex]) {
             mPlayers[playerIndex].mFollowerOffsetY[followerIndex] =
                 ComputeFollowerTargetOffsetY(playerIndex, followerIndex) << 12;
-            mPlayers[playerIndex].mFollowerState[followerIndex] = FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS;
+            mPlayers[playerIndex].mFollowerState[followerIndex] = FOLLOWER_STATE_ADVANCE_OFFSETS;
             mPlayers[playerIndex].mFollowerOffsetSpeedPerCall[followerIndex] = 768;
             mPlayers[playerIndex].mFollowerMicVelocityY[followerIndex] = 1024;
             s32 micLevelFourth = mPlayers[playerIndex].mFollowerMicLevel[followerIndex];
@@ -1251,7 +1251,7 @@ void ClimbScene::SetupRandomObstacles() {
         }
         mObstacles[obstacleIndex].mVariant = firstVariant;
         mObstacles[obstacleIndex].mImageIndex = 0;
-        mObstacles[obstacleIndex].mState = OBSTACLE_STATE_TIMER_THEN_ENTER_MOVE_STATE;
+        mObstacles[obstacleIndex].mState = OBSTACLE_STATE_TIMER_THEN_MOVE;
         mObstacles[obstacleIndex].mTimer = 0;
         mObstacles[obstacleIndex].mUnk_18 = 0;
         s32 orbitKindRandom = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15;
@@ -1289,7 +1289,7 @@ void ClimbScene::SetupRandomObstacles() {
         mObstacles[obstacleIndex + 1].mVariant =
             (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
         mObstacles[obstacleIndex + 1].mImageIndex = 0;
-        mObstacles[obstacleIndex + 1].mState = OBSTACLE_STATE_TIMER_THEN_ENTER_MOVE_STATE;
+        mObstacles[obstacleIndex + 1].mState = OBSTACLE_STATE_TIMER_THEN_MOVE;
         mObstacles[obstacleIndex + 1].mTimer = 0;
         mObstacles[obstacleIndex + 1].mUnk_18 = 0;
         if (rowTop >= 640) {
@@ -1366,7 +1366,7 @@ void ClimbScene::AdvanceMoveToSideEdge(s32 obstacleIndex) {
     if (edgeCount == 0) {
         return;
     }
-    mObstacles[obstacleIndex].mState = OBSTACLE_STATE_TIMER_THEN_ENTER_MOVE_STATE;
+    mObstacles[obstacleIndex].mState = OBSTACLE_STATE_TIMER_THEN_MOVE;
     mObstacles[obstacleIndex].mDirection ^= 1;
     mObstacles[obstacleIndex].mTimer =
         ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15) * 16;
@@ -1381,7 +1381,7 @@ void ClimbScene::AdvanceTimerFlippingDirection(s32 obstacleIndex) {
     if (mObstacles[obstacleIndex].mTimer != 0) {
         mObstacles[obstacleIndex].mTimer--;
     } else {
-        mObstacles[obstacleIndex].mState = OBSTACLE_STATE_TIMER_THEN_ENTER_MOVE_STATE;
+        mObstacles[obstacleIndex].mState = OBSTACLE_STATE_TIMER_THEN_MOVE;
     }
 }
 

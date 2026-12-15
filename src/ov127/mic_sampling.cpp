@@ -92,9 +92,9 @@ u16 CopyMicSamples() {
         copiedCount = (peakIndex = (peakAmplitude = 0));
         DC_InvalidateRange((void *) ((u32) gMicState.mReadPtr & ~31), 32);
         switch (gMicState.mAutoParam.mType) {
-            case MICROPHONE_SAMPLE_TYPE_COPY_BYTES_FIRST:
+            case MICROPHONE_SAMPLE_TYPE_BYTES_FIRST:
 
-            case MICROPHONE_SAMPLE_TYPE_COPY_BYTES_SECOND:
+            case MICROPHONE_SAMPLE_TYPE_BYTES_SECOND:
                 byteDestination = (s8 *) gMicState.mCopyBuffer;
                 break;
 
@@ -112,9 +112,9 @@ u16 CopyMicSamples() {
 
         while ((u32) gMicState.mReadPtr != lastAddress && copiedCount < gMicState.mCopyCapacity) {
             switch (gMicState.mAutoParam.mType) {
-                case MICROPHONE_SAMPLE_TYPE_COPY_BYTES_FIRST:
+                case MICROPHONE_SAMPLE_TYPE_BYTES_FIRST:
 
-                case MICROPHONE_SAMPLE_TYPE_COPY_BYTES_SECOND:
+                case MICROPHONE_SAMPLE_TYPE_BYTES_SECOND:
                     *byteDestination = *(gMicReadPtr++);
                     sampleValue = *(byteDestination++);
                     break;

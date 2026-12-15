@@ -21,9 +21,9 @@ class TouchButton;
 #define PEAK_FLAG_TRACK_AMPLITUDE 2
 
 // gMicState.mAutoParam.mType values, named by the copy loop each takes in the sample reader.
-#define MICROPHONE_SAMPLE_TYPE_COPY_BYTES_FIRST 0
+#define MICROPHONE_SAMPLE_TYPE_BYTES_FIRST 0
 
-#define MICROPHONE_SAMPLE_TYPE_COPY_BYTES_SECOND 2
+#define MICROPHONE_SAMPLE_TYPE_BYTES_SECOND 2
 
 typedef struct MicState {
     void InitMicSampleAnalysis();
