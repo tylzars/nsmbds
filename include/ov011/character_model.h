@@ -34,13 +34,14 @@ struct CharacterModelSet {
     /* 04 */ ModelRender *mPartModels[4];
 };
 
-#define CHARACTER_MODEL_PART_INDEX_NO_FLAGS 0
+// Values of CharacterModel.mPartIndex.
+#define CHARACTER_MODEL_PART_NO_FLAGS 0
 
-#define CHARACTER_MODEL_PART_INDEX_LOW_OR_CAP 1
+#define CHARACTER_MODEL_PART_LOW_OR_CAP 1
 
-#define CHARACTER_MODEL_PART_INDEX_HIGH 2
+#define CHARACTER_MODEL_PART_HIGH 2
 
-#define CHARACTER_MODEL_PART_INDEX_LOW_OR_CAP_AND_HIGH 3
+#define CHARACTER_MODEL_PART_LOW_OR_CAP_AND_HIGH 3
 
 class CharacterModel {
 public:

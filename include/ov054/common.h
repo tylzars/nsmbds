@@ -289,7 +289,7 @@ typedef struct GaugeStateEntry {
     /* 08 */ ValueGaugeVoidNoArgFn mStateFunc;
 } GaugeStateEntry;
 
-#define VALUE_GAUGE_STATE_SLIDE_IN_ON_COLOR_TIMER 0
+#define VALUE_GAUGE_STATE_SLIDE_IN_COLOR_TIMER 0
 
 #define VALUE_GAUGE_STATE_SLIDE_IN 1
 
@@ -299,7 +299,7 @@ typedef struct GaugeStateEntry {
 
 #define VALUE_GAUGE_STATE_BLINK_ANCHOR 4
 
-#define VALUE_GAUGE_LAUNCH_STATE_FOLLOW_ANCHOR_OFFSET 0
+#define VALUE_GAUGE_LAUNCH_STATE_FOLLOW_ANCHOR 0
 
 #define VALUE_GAUGE_LAUNCH_STATE_LAUNCH_ICONS 1
 

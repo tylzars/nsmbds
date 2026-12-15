@@ -73,9 +73,10 @@ struct TravelLeg {
 
 #define DAMAGING_EDGE_KIND_BOTH_SIDES 6
 
-#define DAMAGING_EDGE_SCAN_MODE_NO_TOP_AND_SIDE_CONTACT 1
+// Values of bits 29 and 30 of the creation parameter: the contacts the bounds do not report.
+#define DAMAGING_EDGE_SCAN_MODE_NO_TOP_AND_SIDE 1
 
-#define DAMAGING_EDGE_SCAN_MODE_NO_UNDERSIDE_CONTACT 2
+#define DAMAGING_EDGE_SCAN_MODE_NO_UNDERSIDE 2
 
 class DamagingEdgeMover : public ReactiveObject {
 public:

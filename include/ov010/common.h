@@ -214,9 +214,10 @@ public:
 
 class TileFollower;
 
-#define TILE_FOLLOWER_HANDLER_KIND_DIAGONAL_RISE 2
+// Values of TileFollower.mHandlerKind that follow a diagonal slope.
+#define TILE_FOLLOWER_HANDLER_DIAGONAL_RISE 2
 
-#define TILE_FOLLOWER_HANDLER_KIND_DIAGONAL_LOWER 3
+#define TILE_FOLLOWER_HANDLER_DIAGONAL_LOWER 3
 
 class RiderPlatform;
 

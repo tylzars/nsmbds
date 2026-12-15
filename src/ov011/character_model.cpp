@@ -48,7 +48,7 @@ CharacterModel::CharacterModel() {
     mBlendRatio = 0x1000;
     mCharacterIndex = 0;
     mBodyIndex = 0;
-    mPartIndex = CHARACTER_MODEL_PART_INDEX_NO_FLAGS;
+    mPartIndex = CHARACTER_MODEL_PART_NO_FLAGS;
     mPartFrameCounter.ResetFrameCounter(0, 0, 0, 0);
     nodeMatrix = mNodeMatrices;
     for (i = 0; i < 10; i++) {
@@ -239,25 +239,25 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_PART_LOW) != 0 ||
         (u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_CAP) != 0) {
         if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_PART_HIGH) != 0) {
-            mPartIndex = CHARACTER_MODEL_PART_INDEX_LOW_OR_CAP_AND_HIGH;
+            mPartIndex = CHARACTER_MODEL_PART_LOW_OR_CAP_AND_HIGH;
         } else {
-            mPartIndex = CHARACTER_MODEL_PART_INDEX_LOW_OR_CAP;
+            mPartIndex = CHARACTER_MODEL_PART_LOW_OR_CAP;
         }
     } else {
         if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_PART_HIGH) != 0) {
-            mPartIndex = CHARACTER_MODEL_PART_INDEX_HIGH;
+            mPartIndex = CHARACTER_MODEL_PART_HIGH;
         } else {
-            mPartIndex = CHARACTER_MODEL_PART_INDEX_NO_FLAGS;
+            mPartIndex = CHARACTER_MODEL_PART_NO_FLAGS;
         }
     }
     partModel = modelSet->mPartModels[mPartIndex];
     switch (mPartIndex) {
-        case CHARACTER_MODEL_PART_INDEX_NO_FLAGS:
+        case CHARACTER_MODEL_PART_NO_FLAGS:
             partMatData0 = mModelSets[mBodyIndex].mPartModels[mPartIndex]->GetMatData(1);
             partMatData0->mTexPlttBase = gPartTexPlttBaseOffsets[paletteRow] +
                                          GetMatTexPlttBase(gPartNoFlagsTexPlttBaseIndices[mCharacterIndex][mBodyIndex]);
             break;
-        case CHARACTER_MODEL_PART_INDEX_HIGH:
+        case CHARACTER_MODEL_PART_HIGH:
             partMatData2 = mModelSets[mBodyIndex].mPartModels[mPartIndex]->GetMatData(1);
             partMatData2->mTexPlttBase = gPartTexPlttBaseOffsets[paletteRow] +
                                          GetMatTexPlttBase(gPartHighTexPlttBaseIndices[mCharacterIndex][mBodyIndex]);

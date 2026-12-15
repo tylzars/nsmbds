@@ -829,12 +829,12 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *slotPlayer, s32 slotIndex) {
     currentPos.z = slotPlayer->mPos.z;
     Rotation h(slotPlayer->mRotation);
     switch (slotPlayer->mViewCenterKind) {
-        case SLOT_PLAYER_STATE_VIEW_CENTER_KIND_FOLLOW_PLAYER:
+        case SLOT_PLAYER_VIEW_FOLLOW_PLAYER:
             viewCenterPos.x = currentPos.x;
             viewCenterPos.y = currentPos.y;
             viewCenterPos.z = currentPos.z;
             break;
-        case SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_ANCHOR_X:
+        case SLOT_PLAYER_VIEW_APPROACH_ANCHOR_X:
             viewCenterEntry = &gSlotViewCenterPos[slotIndex];
             viewCenterPos.x = viewCenterEntry->x;
             viewCenterPos.y = viewCenterEntry->y;
@@ -844,7 +844,7 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *slotPlayer, s32 slotIndex) {
             approachTarget.mX = slotPlayer->mGuidedByObjectState.mAnchorPos.x;
             ApproachTargetValueByFraction(&viewCenterPos.x, approachTarget.mX, 0x200, 0x6000, 0x1000);
             break;
-        case SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_ANCHOR_XY:
+        case SLOT_PLAYER_VIEW_APPROACH_ANCHOR_XY:
             viewCenterEntry = &gSlotViewCenterPos[slotIndex];
             viewCenterPos.x = viewCenterEntry->x;
             viewCenterPos.y = viewCenterEntry->y;
@@ -855,13 +855,13 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *slotPlayer, s32 slotIndex) {
             ApproachTargetValueByFraction(&viewCenterPos.x, approachTarget.mX, 0x200, 0x6000, 0x1000);
             ApproachTargetValueByFraction(&viewCenterPos.y, approachTarget.mY, 0x200, 0x6000, 0x1000);
             break;
-        case SLOT_PLAYER_STATE_VIEW_CENTER_KIND_HOLD_CENTER:
+        case SLOT_PLAYER_VIEW_HOLD_CENTER:
             viewCenterEntry = &gSlotViewCenterPos[slotIndex];
             viewCenterPos.x = viewCenterEntry->x;
             viewCenterPos.y = viewCenterEntry->y;
             viewCenterPos.z = viewCenterEntry->z;
             break;
-        case SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_PLAYER_Y:
+        case SLOT_PLAYER_VIEW_APPROACH_PLAYER_Y:
             viewCenterEntry = &gSlotViewCenterPos[slotIndex];
             viewCenterPos.x = viewCenterEntry->x;
             viewCenterPos.y = viewCenterEntry->y;
@@ -870,10 +870,10 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *slotPlayer, s32 slotIndex) {
             viewCenterPos.x = currentPos.x;
             viewCenterPos.z = currentPos.z;
             if (ApproachTargetValueByFraction(&viewCenterPos.y, approachTarget.mY, 0x200, 0x8000, 0x1000) == 0) {
-                slotPlayer->mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_FOLLOW_PLAYER;
+                slotPlayer->mViewCenterKind = SLOT_PLAYER_VIEW_FOLLOW_PLAYER;
             }
             break;
-        case SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_PLAYER_XY_FAST: {
+        case SLOT_PLAYER_VIEW_APPROACH_PLAYER_XY_FAST: {
             s32 xApproachResult;
             viewCenterEntry = &gSlotViewCenterPos[slotIndex];
             viewCenterPos.x = viewCenterEntry->x;
@@ -886,7 +886,7 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *slotPlayer, s32 slotIndex) {
             s32 yApproachResult =
                 ApproachTargetValueByFraction(&viewCenterPos.y, approachTarget.mY, 0x800, 0x8000, 0x2000);
             if (xApproachResult == 0 && yApproachResult == 0) {
-                slotPlayer->mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_FOLLOW_PLAYER;
+                slotPlayer->mViewCenterKind = SLOT_PLAYER_VIEW_FOLLOW_PLAYER;
             }
             break;
         }
@@ -903,7 +903,7 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *slotPlayer, s32 slotIndex) {
             s32 yApproachResult =
                 ApproachTargetValueByFraction(&viewCenterPos.y, approachTarget.mY, 0x200, 0x8000, 0x1000);
             if (xApproachResult == 0 && yApproachResult == 0) {
-                slotPlayer->mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_FOLLOW_PLAYER;
+                slotPlayer->mViewCenterKind = SLOT_PLAYER_VIEW_FOLLOW_PLAYER;
             }
             break;
         }

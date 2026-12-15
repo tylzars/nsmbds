@@ -565,10 +565,10 @@ inline void DamagingEdgeMover::InitBounds(u32 parameter, u32 isHorizontal) {
     }
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT;
     switch ((parameter & 0x60000000) >> 29) {
-        case DAMAGING_EDGE_SCAN_MODE_NO_TOP_AND_SIDE_CONTACT:
+        case DAMAGING_EDGE_SCAN_MODE_NO_TOP_AND_SIDE:
             mBounds.mScanFlags = BOUNDS_SCAN_FLAG_NO_TOP_CONTACT | BOUNDS_SCAN_FLAG_NO_SIDE_CONTACT;
             break;
-        case DAMAGING_EDGE_SCAN_MODE_NO_UNDERSIDE_CONTACT:
+        case DAMAGING_EDGE_SCAN_MODE_NO_UNDERSIDE:
             mBounds.mScanFlags = BOUNDS_SCAN_FLAG_NO_UNDERSIDE_CONTACT;
             break;
     }

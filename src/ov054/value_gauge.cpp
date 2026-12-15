@@ -94,7 +94,7 @@ s32 ValueGauge::TryInitOnCreate() {
     }
     mAnchorOffsetY = -20;
     mIconOffsetY = 0;
-    EnterStateByIndex(VALUE_GAUGE_STATE_SLIDE_IN_ON_COLOR_TIMER);
+    EnterStateByIndex(VALUE_GAUGE_STATE_SLIDE_IN_COLOR_TIMER);
     EnterLaunchStateByIndex(2);
     mIconMask = 0;
     mTimer = 0;
@@ -253,7 +253,7 @@ void ValueGauge::AdvanceRiseToSlotValue() {
         }
         if (TryMarkFullIcons() != 0) {
             EnterStateByIndex(VALUE_GAUGE_STATE_BLINK_ANCHOR);
-            EnterLaunchStateByIndex(VALUE_GAUGE_LAUNCH_STATE_FOLLOW_ANCHOR_OFFSET);
+            EnterLaunchStateByIndex(VALUE_GAUGE_LAUNCH_STATE_FOLLOW_ANCHOR);
         } else {
             EnterStateByIndex(VALUE_GAUGE_STATE_SLIDE_OUT);
         }
@@ -272,7 +272,7 @@ void ValueGauge::AdvanceSlideOut() {
     if (mAnchorOffsetY != -20) {
         return;
     }
-    EnterStateByIndex(VALUE_GAUGE_STATE_SLIDE_IN_ON_COLOR_TIMER);
+    EnterStateByIndex(VALUE_GAUGE_STATE_SLIDE_IN_COLOR_TIMER);
 }
 
 BOOL ValueGauge::EnterBlinkAnchorState() {
@@ -295,7 +295,7 @@ void ValueGauge::AdvanceBlinkAnchor() {
         mAnchorVisible = (mAnchorVisible + 1) & 1;
         return;
     }
-    EnterStateByIndex(VALUE_GAUGE_STATE_SLIDE_IN_ON_COLOR_TIMER);
+    EnterStateByIndex(VALUE_GAUGE_STATE_SLIDE_IN_COLOR_TIMER);
 }
 
 void ValueGauge::AdvanceFollowAnchorOffset() {

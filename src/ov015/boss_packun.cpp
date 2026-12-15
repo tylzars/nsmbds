@@ -657,18 +657,18 @@ BOOL BossPackun::AdvanceIntroWithPrelude(s32 funcArgument) {
         GetObjectBySlot(0)->mUnk_77c |= 0x80;
         mJointOverrideKind = BOSS_PACKUN_OVERRIDE_NONE;
         mYawKind = BOSS_PACKUN_YAW_KIND_NONE;
-        mStep = BOSS_PACKUN_INTRO_STEP_UNTIL_BLEND_FRAME;
+        mStep = BOSS_PACKUN_INTRO_UNTIL_PRELUDE_END;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         switch (mStep) {
-            case BOSS_PACKUN_INTRO_STEP_UNTIL_BLEND_FRAME:
+            case BOSS_PACKUN_INTRO_UNTIL_PRELUDE_END:
                 mModelAndAnimation.AdvanceAnimationBlend();
                 if (((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition << 4) >> 16 == 22) {
                     mCounter = 0;
-                    mStep = BOSS_PACKUN_INTRO_STEP_UNTIL_ANIMATION_END;
+                    mStep = BOSS_PACKUN_INTRO_UNTIL_ANIMATION_END;
                 }
                 break;
-            case BOSS_PACKUN_INTRO_STEP_UNTIL_ANIMATION_END:
+            case BOSS_PACKUN_INTRO_UNTIL_ANIMATION_END:
                 mModelAndAnimation.AdvanceAnimationBlend();
                 if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     SetCurrentFunc(&BossPackun::AdvanceChaseThenLeap, 0);
@@ -748,12 +748,12 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
         if (startKind == 3) {
             mYawKind = BOSS_PACKUN_YAW_KIND_TURN_TO_FACING;
         }
-        mStep = BOSS_PACKUN_CHASE_STEP_RAMP_ANIMATION_SPEED;
+        mStep = BOSS_PACKUN_CHASE_RAMP_ANIMATION_SPEED;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         mModelAndAnimation.AdvanceAnimationBlend();
         switch (mStep) {
-            case BOSS_PACKUN_CHASE_STEP_APPROACH_VERTICAL_TARGET:
+            case BOSS_PACKUN_CHASE_UNTIL_VERTICAL_TARGET:
                 if ((u16) (mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12) == 0) {
                     StartSoundId(SE_EMY_BP_FLAP, &mPos);
                 }
@@ -769,13 +769,13 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                     mTargetVelocity.x = gTargetVelocityXByTierAndFacing[mDamageTaken / 30][mFacing];
                     mVerticalCycleFrames = 0;
                     mMaxAnimationSpeed >>= 1;
-                    mStep = BOSS_PACKUN_CHASE_STEP_FLY_UNTIL_LEAP_START;
+                    mStep = BOSS_PACKUN_CHASE_FLY_UNTIL_LEAP_START;
                 } else {
                     AdvanceVelocityY();
                     AdvancePositionByAngle();
                 }
                 break;
-            case BOSS_PACKUN_CHASE_STEP_FLY_UNTIL_LEAP_START: {
+            case BOSS_PACKUN_CHASE_FLY_UNTIL_LEAP_START: {
                 if (mModelAndAnimation.mFrameIndexCounter.mSpeedPerCall > mMaxAnimationSpeed) {
                     mModelAndAnimation.mFrameIndexCounter.mSpeedPerCall -= 0x100;
                 }
@@ -830,7 +830,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                     }
                 }
                 if (isLeapStart != 0) {
-                    mStep = BOSS_PACKUN_CHASE_STEP_UNTIL_LEAP_FRAME;
+                    mStep = BOSS_PACKUN_CHASE_UNTIL_LEAP_FRAME;
                     break;
                 }
                 BOOL isEdgeReached = FALSE;
@@ -872,7 +872,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 }
                 break;
             }
-            case BOSS_PACKUN_CHASE_STEP_UNTIL_LEAP_FRAME: {
+            case BOSS_PACKUN_CHASE_UNTIL_LEAP_FRAME: {
                 u32 frameNumber = (((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition) << 4) >> 16;
                 if (frameNumber >= 22 && frameNumber < 25) {
                     mVerticalTarget = -0x8000;
@@ -882,22 +882,22 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                     StartSoundId(SE_EMY_BP_ATTACK, &mPos);
                     mUnk_6e6 = 1;
                     mHasPlayerContact = 0;
-                    mStep = BOSS_PACKUN_CHASE_STEP_UNTIL_LEAP_ANIMATION_END;
+                    mStep = BOSS_PACKUN_CHASE_LEAP_ANIMATION_END;
                 } else if (mModelAndAnimation.mFrameIndexCounter.mSpeedPerCall < 0x2000) {
                     mModelAndAnimation.mFrameIndexCounter.mSpeedPerCall += 0x400;
                 }
                 break;
             }
-            case BOSS_PACKUN_CHASE_STEP_UNTIL_LEAP_ANIMATION_END:
+            case BOSS_PACKUN_CHASE_LEAP_ANIMATION_END:
                 if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     mAnimationIndex = 1;
                     mModelAndAnimation.StartAnimationBlend(1, 10, 0, 0x2000, 0);
                     mUnk_6e6 = 2;
                     mCounter = 5;
-                    mStep = BOSS_PACKUN_CHASE_STEP_FALL_UNTIL_LANDED;
+                    mStep = BOSS_PACKUN_CHASE_FALL_UNTIL_LANDED;
                 }
                 break;
-            case BOSS_PACKUN_CHASE_STEP_FALL_UNTIL_LANDED: {
+            case BOSS_PACKUN_CHASE_FALL_UNTIL_LANDED: {
                 ApproachTargetVelocityY();
                 AdvancePositionByAngle();
                 if (mCounter == 0) {
@@ -915,7 +915,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                             mAnimationIndex = 5;
                             mModelAndAnimation.StartAnimationBlend(5, 10, 0x40000000, 0x800, 0);
                             StartShakeOnMatchingSlots(6, mContainingRectId);
-                            mStep = BOSS_PACKUN_CHASE_STEP_UNTIL_LANDED_ANIMATION_END;
+                            mStep = BOSS_PACKUN_CHASE_LANDED_ANIMATION_END;
                         } else {
                             SetCurrentFunc(&BossPackun::AdvanceSlamAndCreateEmitters, 0);
                         }
@@ -926,25 +926,25 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 }
                 break;
             }
-            case BOSS_PACKUN_CHASE_STEP_UNTIL_LANDED_ANIMATION_END:
+            case BOSS_PACKUN_CHASE_LANDED_ANIMATION_END:
                 if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     mAnimationIndex = 6;
                     mModelAndAnimation.StartAnimationBlend(6, 10, 0x40000000, 0x800, 0);
                     mVelocity.x = 0;
                     mVelocity.y = 0;
-                    mStep = BOSS_PACKUN_CHASE_STEP_UNTIL_RECOVER_ANIMATION_END;
+                    mStep = BOSS_PACKUN_CHASE_RECOVER_ANIMATION_END;
                 } else if (mCounter != 0) {
                     mCounter--;
                 }
                 break;
-            case BOSS_PACKUN_CHASE_STEP_UNTIL_RECOVER_ANIMATION_END:
+            case BOSS_PACKUN_CHASE_RECOVER_ANIMATION_END:
                 if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     ResetChaseParams();
-                    mStep = BOSS_PACKUN_CHASE_STEP_RAMP_ANIMATION_SPEED;
+                    mStep = BOSS_PACKUN_CHASE_RAMP_ANIMATION_SPEED;
                 }
                 mModelAndAnimation.AdvanceAnimationBlend();
                 break;
-            case BOSS_PACKUN_CHASE_STEP_RAMP_ANIMATION_SPEED: {
+            case BOSS_PACKUN_CHASE_RAMP_ANIMATION_SPEED: {
                 if (mYawKind == BOSS_PACKUN_YAW_KIND_TURN_AROUND) {
                     mRotation.mAngleY += gBossPackunAngleYPerCallByFacing[mFacing];
                     if (mRotation.mAngleY == gBossPackunAngleYLimitByFacing[mFacing]) {
@@ -997,7 +997,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 }
                 if (mCounter == 0 && mMaxAnimationSpeed == mModelAndAnimation.mFrameIndexCounter.mSpeedPerCall) {
                     mVerticalTarget = 0x1800;
-                    mStep = BOSS_PACKUN_CHASE_STEP_APPROACH_VERTICAL_TARGET;
+                    mStep = BOSS_PACKUN_CHASE_UNTIL_VERTICAL_TARGET;
                     if (mDamageTaken < 30) {
                         mVerticalAcceleration = 0x80;
                     } else if (mDamageTaken < 60) {
@@ -1067,7 +1067,7 @@ BOOL BossPackun::AdvanceDamageableWithEmitter(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mSpeedPerCall = 0;
         mVelocity.x = 0;
-        mStep = BOSS_PACKUN_DAMAGEABLE_STEP_UNTIL_START_ANIMATION_END;
+        mStep = BOSS_PACKUN_DAMAGE_START_ANIMATION_END;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         BOOL isEmitting = TRUE;
@@ -1083,14 +1083,14 @@ BOOL BossPackun::AdvanceDamageableWithEmitter(s32 funcArgument) {
         }
         mModelAndAnimation.AdvanceAnimationBlend();
         switch (mStep) {
-            case BOSS_PACKUN_DAMAGEABLE_STEP_UNTIL_START_ANIMATION_END:
+            case BOSS_PACKUN_DAMAGE_START_ANIMATION_END:
                 if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     if (mDamageTaken < 0x5a) {
                         if (mWasDamaged == 0) {
                             mAnimationIndex = 12;
                             mModelAndAnimation.StartAnimationBlend(12, 10, 0, 0x800, 0);
                             mCounter = (3 - mDamageTaken / 30) * 180;
-                            mStep = BOSS_PACKUN_DAMAGEABLE_STEP_UNTIL_COUNTER_OR_DAMAGE;
+                            mStep = BOSS_PACKUN_DAMAGE_COUNTER_OR_DAMAGE;
                         } else {
                             SetCurrentFunc(&BossPackun::AdvanceAnimationThenJumpOrChase, 0);
                         }
@@ -1099,20 +1099,20 @@ BOOL BossPackun::AdvanceDamageableWithEmitter(s32 funcArgument) {
                     }
                 }
                 break;
-            case BOSS_PACKUN_DAMAGEABLE_STEP_UNTIL_COUNTER_OR_DAMAGE:
+            case BOSS_PACKUN_DAMAGE_COUNTER_OR_DAMAGE:
                 if (mWasDamaged == 0) {
                     if (mCounter != 0) {
                         mCounter--;
                     } else {
                         mAnimationIndex = 3;
                         mModelAndAnimation.StartAnimationBlend(3, 10, 0x40000000, 0x800, 0);
-                        mStep = BOSS_PACKUN_DAMAGEABLE_STEP_UNTIL_END_ANIMATION_END;
+                        mStep = BOSS_PACKUN_DAMAGE_END_ANIMATION_END;
                     }
                 } else {
                     SetCurrentFunc(&BossPackun::AdvanceAnimationThenJumpOrChase, 0);
                 }
                 break;
-            case BOSS_PACKUN_DAMAGEABLE_STEP_UNTIL_END_ANIMATION_END:
+            case BOSS_PACKUN_DAMAGE_END_ANIMATION_END:
                 if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     if (mDamageTaken < 0x5a) {
                         SetCurrentFunc(&BossPackun::AdvanceAnimationThenJumpOrChase, 0);
@@ -1193,27 +1193,27 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
         if (startKind == 2) {
             mYawKind = BOSS_PACKUN_YAW_KIND_TURN_AROUND;
         }
-        mStep = BOSS_PACKUN_JUMP_STEP_LOWER_FIRST_JOINT_ANGLE;
+        mStep = BOSS_PACKUN_JUMP_LOWER_FIRST_JOINT_ANGLE;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         switch (mStep) {
-            case BOSS_PACKUN_JUMP_STEP_LOWER_FIRST_JOINT_ANGLE:
+            case BOSS_PACKUN_JUMP_LOWER_FIRST_JOINT_ANGLE:
                 mPos.y -= 0x1000;
                 mFirstJointRotation.mAngleY -= 0x800;
                 mSecondJointRotation.mAngleY += 0x800;
                 if (mFirstJointRotation.mAngleY == -0x3000) {
-                    mStep = BOSS_PACKUN_JUMP_STEP_UNTIL_COUNTER;
+                    mStep = BOSS_PACKUN_JUMP_UNTIL_COUNTER;
                     mCounter = 5;
                 }
                 break;
-            case BOSS_PACKUN_JUMP_STEP_UNTIL_COUNTER:
+            case BOSS_PACKUN_JUMP_UNTIL_COUNTER:
                 mCounter--;
                 if (mCounter == 0) {
                     StartSoundId(SE_EMY_BP_FLAP, &mPos);
-                    mStep = BOSS_PACKUN_JUMP_STEP_RAISE_FIRST_JOINT_ANGLE;
+                    mStep = BOSS_PACKUN_JUMP_RAISE_FIRST_JOINT_ANGLE;
                 }
                 break;
-            case BOSS_PACKUN_JUMP_STEP_RAISE_FIRST_JOINT_ANGLE:
+            case BOSS_PACKUN_JUMP_RAISE_FIRST_JOINT_ANGLE:
                 if (mYawKind != BOSS_PACKUN_YAW_KIND_NONE) {
                     mRotation.mAngleY += gBossPackunYawPerCallByFacing[mFacing];
                     if (mRotation.mAngleY == gBossPackunYawTargetByFacing[mFacing]) {
@@ -1229,11 +1229,11 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                     mHasPlayerContact = 0;
                     mVelocity.y = 0x4800;
                     mVerticalAcceleration = -0x200;
-                    mStep = BOSS_PACKUN_JUMP_STEP_FLY_UNTIL_LANDED;
+                    mStep = BOSS_PACKUN_JUMP_FLY_UNTIL_LANDED;
                     CreateSecondEmitterAt(0x11, mPos);
                 }
                 break;
-            case BOSS_PACKUN_JUMP_STEP_FLY_UNTIL_LANDED: {
+            case BOSS_PACKUN_JUMP_FLY_UNTIL_LANDED: {
                 if (mYawKind != BOSS_PACKUN_YAW_KIND_NONE) {
                     mRotation.mAngleY += gBossPackunYawPerCallByFacing[mFacing];
                     if (mRotation.mAngleY == gBossPackunYawTargetByFacing[mFacing]) {
@@ -1262,7 +1262,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                     mDamageableKind = BOSS_PACKUN_DAMAGEABLE_KIND_NOT_BY_STOMP;
                     mHasPlayerContact = 0;
                     StartSoundId(SE_EMY_BP_FLAP, &mPos);
-                    mStep = BOSS_PACKUN_JUMP_STEP_HOP_UNTIL_COUNTER_OR_CONTACT;
+                    mStep = BOSS_PACKUN_JUMP_HOP_COUNTER_OR_CONTACT;
                 }
                 if (mVelocity.y <= 0 || mVelocity.y >= 0x3000 ||
                     ((((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition) << 4) >> 16) != 12) {
@@ -1270,7 +1270,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                 }
                 break;
             }
-            case BOSS_PACKUN_JUMP_STEP_HOP_UNTIL_COUNTER_OR_CONTACT: {
+            case BOSS_PACKUN_JUMP_HOP_COUNTER_OR_CONTACT: {
                 AdvanceVelocityY();
                 AdvancePositionByAngle();
                 BOOL isLandedAgain = FALSE;
@@ -1283,7 +1283,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                 if (isLandedAgain) {
                     CreateSecondEmitterAt(0x11, mPos);
                     if (mHasPlayerContact != 0 || mCounter == 0) {
-                        mStep = BOSS_PACKUN_JUMP_STEP_UNTIL_FACING_FRAME;
+                        mStep = BOSS_PACKUN_JUMP_UNTIL_FACING_FRAME;
                         mDamageableKind = BOSS_PACKUN_DAMAGEABLE_KIND_NOT_BY_STOMP;
                     } else {
                         mCounter--;
@@ -1311,27 +1311,27 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                 }
                 break;
             }
-            case BOSS_PACKUN_JUMP_STEP_UNTIL_FACING_FRAME:
+            case BOSS_PACKUN_JUMP_UNTIL_FACING_FRAME:
                 mModelAndAnimation.AdvanceAnimationBlend();
                 if (mYawKind == BOSS_PACKUN_YAW_KIND_NONE &&
                     ((((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition) << 4) >> 16) == 25) {
                     if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
-                        mStep = BOSS_PACKUN_JUMP_STEP_ROTATE_FACING;
+                        mStep = BOSS_PACKUN_JUMP_ROTATE_FACING;
                     } else {
                         SetCurrentFunc(&BossPackun::AdvanceChaseThenLeap, 0);
                     }
                 }
                 break;
-            case BOSS_PACKUN_JUMP_STEP_ROTATE_FACING:
+            case BOSS_PACKUN_JUMP_ROTATE_FACING:
                 mModelAndAnimation.AdvanceAnimationBlend();
                 mRotation.mAngleY += gBossPackunYawPerCallByFacing[mFacing];
                 if (gBossPackunYawTargetByFacing[mFacing] == mRotation.mAngleY) {
                     mFacing ^= 1;
                     mCounter = 20;
-                    mStep = BOSS_PACKUN_JUMP_STEP_UNTIL_COUNTER_AND_FRAME;
+                    mStep = BOSS_PACKUN_JUMP_UNTIL_COUNTER_AND_FRAME;
                 }
                 break;
-            case BOSS_PACKUN_JUMP_STEP_UNTIL_COUNTER_AND_FRAME:
+            case BOSS_PACKUN_JUMP_UNTIL_COUNTER_AND_FRAME:
                 if (mCounter == 0 &&
                     ((((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition) << 4) >> 16) == 25) {
                     SetCurrentFunc(&BossPackun::AdvanceChaseThenLeap, 0);
@@ -1343,8 +1343,8 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                 }
                 break;
         }
-        if (mStep >= BOSS_PACKUN_JUMP_STEP_HOP_UNTIL_COUNTER_OR_CONTACT &&
-            mStep <= BOSS_PACKUN_JUMP_STEP_UNTIL_FACING_FRAME && mYawKind != BOSS_PACKUN_YAW_KIND_NONE) {
+        if (mStep >= BOSS_PACKUN_JUMP_HOP_COUNTER_OR_CONTACT &&
+            mStep <= BOSS_PACKUN_JUMP_UNTIL_FACING_FRAME && mYawKind != BOSS_PACKUN_YAW_KIND_NONE) {
             if (mYawSpeed < 0x400) {
                 mYawSpeed += 0x80;
             }
@@ -1371,15 +1371,15 @@ BOOL BossPackun::AdvanceFallThenSlam(s32 funcArgument) {
         mDamageableKind = BOSS_PACKUN_DAMAGEABLE_KIND_FALL_SLAM;
         mSpeedPerCall = 0;
         mVelocity.x = 0;
-        mStep = BOSS_PACKUN_FALL_STEP_UNTIL_ANIMATION_END;
+        mStep = BOSS_PACKUN_FALL_UNTIL_ANIMATION_END;
         if ((u32) mAnimationIndex <= 1) {
-            mStep = BOSS_PACKUN_FALL_STEP_FALL_UNTIL_HOME;
+            mStep = BOSS_PACKUN_FALL_UNTIL_HOME;
         } else if (mAnimationIndex == 4) {
             mAnimationIndex = 0;
             mModelAndAnimation.StartAnimationBlend(0, 10, 0x40000000, 0x800, 0);
             mVerticalTarget = -0x8000;
             mVerticalAcceleration = -0xc00;
-            mStep = BOSS_PACKUN_FALL_STEP_UNTIL_ANIMATION_END;
+            mStep = BOSS_PACKUN_FALL_UNTIL_ANIMATION_END;
         } else if (mAnimationIndex == 11) {
             SetCurrentFunc(&BossPackun::AdvanceSlamAndCreateEmitters, 0);
         } else if (mDamageTaken < 0x5a) {
@@ -1391,14 +1391,14 @@ BOOL BossPackun::AdvanceFallThenSlam(s32 funcArgument) {
     } else if (mCurrentFuncStep != -1) {
         mModelAndAnimation.AdvanceAnimationBlend();
         switch (mStep) {
-            case BOSS_PACKUN_FALL_STEP_UNTIL_ANIMATION_END:
+            case BOSS_PACKUN_FALL_UNTIL_ANIMATION_END:
                 if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     mAnimationIndex = 1;
                     mModelAndAnimation.StartAnimationBlend(1, 10, 0, 0x2000, 0);
-                    mStep = BOSS_PACKUN_FALL_STEP_FALL_UNTIL_HOME;
+                    mStep = BOSS_PACKUN_FALL_UNTIL_HOME;
                 }
                 break;
-            case BOSS_PACKUN_FALL_STEP_FALL_UNTIL_HOME:
+            case BOSS_PACKUN_FALL_UNTIL_HOME:
                 ApproachTargetVelocityY();
                 AdvancePositionByAngle();
                 if (mVelocity.y < 0 && mPos.y <= mHomePos.y) {
@@ -1462,12 +1462,12 @@ BOOL BossPackun::AdvanceDefeatFog(s32 funcArgument) {
         mIsExecuteHoldSkipped = 1;
         mAnimationIndex = 2;
         mModelAndAnimation.StartAnimationBlend(2, 0, 0x40000000, 0x800, 0);
-        mStep = BOSS_PACKUN_DEFEAT_FOG_STEP_UNTIL_ANIMATION_END;
+        mStep = BOSS_PACKUN_DEFEAT_UNTIL_ANIMATION_END;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         mModelAndAnimation.AdvanceAnimationBlend();
         switch (mStep) {
-            case BOSS_PACKUN_DEFEAT_FOG_STEP_UNTIL_ANIMATION_END:
+            case BOSS_PACKUN_DEFEAT_UNTIL_ANIMATION_END:
                 if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0 && mIsFogEnabled == 0) {
                     mAnimationIndex = 13;
                     mModelAndAnimation.StartAnimationBlend(13, 2, 0x40000000, 0x800, 0);
@@ -1485,20 +1485,20 @@ BOOL BossPackun::AdvanceDefeatFog(s32 funcArgument) {
                     mIsFogEnabled = 1;
                     mFirstDefeatEmitterHandle = 0;
                     mSecondDefeatEmitterHandle = 0;
-                    mStep = BOSS_PACKUN_DEFEAT_FOG_STEP_UNTIL_FLASH_FRAME;
+                    mStep = BOSS_PACKUN_DEFEAT_UNTIL_FLASH_FRAME;
                     mFogRampCount = 0;
                 }
                 break;
-            case BOSS_PACKUN_DEFEAT_FOG_STEP_UNTIL_FLASH_FRAME:
+            case BOSS_PACKUN_DEFEAT_UNTIL_FLASH_FRAME:
                 if ((u16) (mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12) == 0x22) {
                     mIsFogFlashing = 1;
                     mFogRampRemaining = 6;
-                    mStep = BOSS_PACKUN_DEFEAT_FOG_STEP_RAMP_FOG_PULSES;
+                    mStep = BOSS_PACKUN_DEFEAT_RAMP_FOG_PULSES;
                     mFogFrames = 0;
                     SetSecondManagerPolygonAttrBits(0x8000);
                 }
                 break;
-            case BOSS_PACKUN_DEFEAT_FOG_STEP_RAMP_FOG_PULSES:
+            case BOSS_PACKUN_DEFEAT_RAMP_FOG_PULSES:
                 if (mFogRampKind == BOSS_PACKUN_FOG_RAMP_RAISE) {
                     mFogDensity += 12;
                     mFogRampRemaining--;
@@ -1514,7 +1514,7 @@ BOOL BossPackun::AdvanceDefeatFog(s32 funcArgument) {
                         mFogRampKind = BOSS_PACKUN_FOG_RAMP_RAISE;
                         mFogRampCount++;
                         if (mFogRampCount == 2) {
-                            mStep = BOSS_PACKUN_DEFEAT_FOG_STEP_RAISE_FOG_TO_FULL;
+                            mStep = BOSS_PACKUN_DEFEAT_RAISE_FOG_TO_FULL;
                         }
                     }
                 }
@@ -1527,7 +1527,7 @@ BOOL BossPackun::AdvanceDefeatFog(s32 funcArgument) {
                 }
                 G3X_SetFogTable(mFogTable);
                 break;
-            case BOSS_PACKUN_DEFEAT_FOG_STEP_RAISE_FOG_TO_FULL:
+            case BOSS_PACKUN_DEFEAT_RAISE_FOG_TO_FULL:
                 if (mFogDensity < 0xff) {
                     if (mFogDensity >= 0xf8) {
                         mFogDensity = 0xff;
@@ -1536,7 +1536,7 @@ BOOL BossPackun::AdvanceDefeatFog(s32 funcArgument) {
                     }
                 } else {
                     mFogRampRemaining = 20;
-                    mStep = BOSS_PACKUN_DEFEAT_FOG_STEP_UNTIL_FOG_FRAMES;
+                    mStep = BOSS_PACKUN_DEFEAT_UNTIL_FOG_FRAMES;
                 }
                 {
                     u32 fogWordThird = mFogDensity;
@@ -1547,7 +1547,7 @@ BOOL BossPackun::AdvanceDefeatFog(s32 funcArgument) {
                 }
                 G3X_SetFogTable(mFogTable);
                 break;
-            case BOSS_PACKUN_DEFEAT_FOG_STEP_UNTIL_FOG_FRAMES:
+            case BOSS_PACKUN_DEFEAT_UNTIL_FOG_FRAMES:
                 if (mFogFrames >= 0x50) {
                     Vector shiftedAnchorPos(mColliderAnchorPos);
                     if (mFacing == FACING_RIGHT) {

@@ -240,7 +240,7 @@ OamSourceEntry gOtherWinsOamEntriesKindOne1[2] = {{0x400200f8, 0x1340}, {0x41ee0
 OamSourceEntry gOwnWinsOamEntriesKindZero1[2] = {{0x800000f0, 0x1342}, {0x81e000f0, 0xffff1342}};
 void RoundResultScreen::EnterSlideInState() {
     mTimer = 60;
-    mState = ROUND_RESULT_SCREEN_STATE_SLIDE_IN_BUTTONS;
+    mState = ROUND_RESULT_STATE_SLIDE_IN_BUTTONS;
 }
 
 void RoundResultScreen::AdvanceSlideInButtons() {
@@ -248,7 +248,7 @@ void RoundResultScreen::AdvanceSlideInButtons() {
         BOOL hasArrived = ApproachTargetValueByFraction(&mButtonOffsets[0].mX, 0, 0x400, 0x30000, 0x800) == 0;
         mButtonOffsets[1].mX = -mButtonOffsets[0].mX;
         if (hasArrived) {
-            mState = ROUND_RESULT_SCREEN_STATE_BUTTON_INPUT;
+            mState = ROUND_RESULT_STATE_BUTTON_INPUT;
         }
     }
     if (mTimer > 0) {
@@ -271,7 +271,7 @@ void RoundResultScreen::AdvanceButtonInput() {
             case 0:
             case 1:
                 mSelectedButton = touchedButton;
-                mState = ROUND_RESULT_SCREEN_STATE_HOLD_THEN_REQUEST_SCENE;
+                mState = ROUND_RESULT_STATE_REQUEST_SCENE;
                 mHoldTimer = 30;
                 StartSoundId(SE_SYS_DECIDE, NULL);
                 break;
@@ -279,7 +279,7 @@ void RoundResultScreen::AdvanceButtonInput() {
     } else {
         u16 pressedBits = gParticipantInputBits[0].mPressedBits;
         if (pressedBits & 1) {
-            mState = ROUND_RESULT_SCREEN_STATE_BUTTON_OFFSET_GROW;
+            mState = ROUND_RESULT_STATE_BUTTON_OFFSET_GROW;
             mSelectedPaletteOffset = 2;
             mTimer = 3;
             StartSoundId(SE_SYS_DECIDE, NULL);
@@ -309,7 +309,7 @@ void RoundResultScreen::AdvanceButtonOffsetGrow() {
     buttonOffset->mY = offsetValue;
     mTimer--;
     if (mTimer == 0) {
-        mState = ROUND_RESULT_SCREEN_STATE_BUTTON_OFFSET_SHRINK;
+        mState = ROUND_RESULT_STATE_BUTTON_OFFSET_SHRINK;
         mTimer = 3;
     }
 }
@@ -321,7 +321,7 @@ void RoundResultScreen::AdvanceButtonOffsetShrink() {
     buttonOffset->mY = offsetValue;
     mTimer--;
     if (mTimer == 0) {
-        mState = ROUND_RESULT_SCREEN_STATE_HOLD_THEN_REQUEST_SCENE;
+        mState = ROUND_RESULT_STATE_REQUEST_SCENE;
         mHoldTimer = 30;
     }
 }
@@ -456,7 +456,7 @@ void RoundResultScreen::DrawWinsAndButtonsWrapperHold() {
 }
 
 void RoundResultScreen::WriteSelectionPalette(s32 paletteIndex) {
-    if (mState == ROUND_RESULT_SCREEN_STATE_HOLD_THEN_REQUEST_SCENE) {
+    if (mState == ROUND_RESULT_STATE_REQUEST_SCENE) {
         paletteIndex += 2;
     }
     MIi_CpuCopy32(SUB_BG_PLTT_U8 + gSelectionPaletteOffsets[paletteIndex], SUB_BG_PLTT_PTR, 0x20);

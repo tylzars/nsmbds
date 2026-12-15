@@ -166,46 +166,46 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
     s32 step = mCurrentFuncStep;
     if (step == FUNC_STEP_ENTER) {
         mPeachNsbmdAndNsbca.StartAnimation(2, 0, 0x1000, 0);
-        mStep = PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_OH;
+        mStep = PEACH_AND_SIGN_FALL_ADVANCE_OH;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != FUNC_STEP_EXIT) {
         switch (mStep) {
-            case PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_OH:
+            case PEACH_AND_SIGN_FALL_ADVANCE_OH:
                 if (mAdvanceRequested != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(3, 0x40000000, 0x1000, 0);
                     StartSoundId(SE_VOC_JRDM_PEACH_OH, &mPos);
                     mAdvanceRequested = 0;
-                    mStep = PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_CRY;
+                    mStep = PEACH_AND_SIGN_FALL_ADVANCE_CRY;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_CRY:
+            case PEACH_AND_SIGN_FALL_ADVANCE_CRY:
                 if (mAdvanceRequested != 0) {
                     StartSoundId(SE_VOC_JRDM_PEACH_CRY, &mPos);
                     mPeachNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x1000, 0);
                     mRotation.mAngleY = -ANGLE_QUARTER_TURN;
                     mAdvanceRequested = 0;
-                    mStep = PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_ANIMATION;
+                    mStep = PEACH_AND_SIGN_FALL_ADVANCE_ANIMATION;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_ANIMATION:
+            case PEACH_AND_SIGN_FALL_ADVANCE_ANIMATION:
                 if (mAdvanceRequested != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
                     mAdvanceRequested = 0;
-                    mStep = PEACH_AND_SIGN_FALL_STEP_TURN_TO_ANGLE;
+                    mStep = PEACH_AND_SIGN_FALL_TURN_TO_ANGLE;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_TURN_TO_ANGLE:
+            case PEACH_AND_SIGN_FALL_TURN_TO_ANGLE:
                 mRotation.mAngleY = mRotation.mAngleY - 0x80;
                 if (mRotation.mAngleY == -0x4980) {
-                    mStep = PEACH_AND_SIGN_FALL_STEP_FACE_FIRST_SLOT_OBJECT;
+                    mStep = PEACH_AND_SIGN_FALL_FACE_SLOT_OBJECT;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_FACE_FIRST_SLOT_OBJECT:
+            case PEACH_AND_SIGN_FALL_FACE_SLOT_OBJECT:
                 if (mAdvanceRequested != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(6, 0, 0x1000, 0);
                     mRotation.mAngleY = ANGLE_EIGHTH_TURN;
                     mAdvanceRequested = 0;
-                    mStep = PEACH_AND_SIGN_FALL_STEP_DECREASE_ANGLE_Y;
+                    mStep = PEACH_AND_SIGN_FALL_DECREASE_ANGLE_Y;
                 } else {
                     Vector *slotZeroObjectPos = &GetObjectBySlot(0)->mPos;
                     Vector argument;
@@ -222,17 +222,17 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
                     mRotation.mAngleY = angle - 0x2000;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_DECREASE_ANGLE_Y:
+            case PEACH_AND_SIGN_FALL_DECREASE_ANGLE_Y:
                 if (mAdvanceRequested != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(6, 0x40000000, 0x1000, 0);
                     StartSeqUnlessCurrent(BGM_KUPPACLEAR_DEMO, 0);
                     gCourseEndFlags |= 0x1000000;
-                    mStep = PEACH_AND_SIGN_FALL_STEP_ANIMATION_END_THEN_FALL;
+                    mStep = PEACH_AND_SIGN_FALL_ANIMATION_THEN_FALL;
                 } else if (mRotation.mAngleY != 0) {
                     mRotation.mAngleY = mRotation.mAngleY - 0x40;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_ANIMATION_END_THEN_FALL:
+            case PEACH_AND_SIGN_FALL_ANIMATION_THEN_FALL:
                 if (mPeachNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(7, 0, 0x1000, 0);
                     Vector *slotZeroObjectPos = &GetObjectBySlot(0)->mPos;
@@ -250,10 +250,10 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
                     mFirstFallEmitterEntry = 0;
                     mSecondFallEmitterEntry = 0;
                     mUnk_550 = 0;
-                    mStep = PEACH_AND_SIGN_FALL_STEP_FALL_UNTIL_LANDING;
+                    mStep = PEACH_AND_SIGN_FALL_UNTIL_LANDING;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_FALL_UNTIL_LANDING:
+            case PEACH_AND_SIGN_FALL_UNTIL_LANDING:
                 mFirstFallEmitterEntry =
                     KeepOrCreateSecondEmitterEntry(mFirstFallEmitterEntry, 32, mPos, NULL, NULL, NULL, NULL);
                 mSecondFallEmitterEntry =
@@ -262,45 +262,45 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
                 if (mMainTileContact.RefreshTopContactWithLine() != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(8, 0x40000000, 0x1000, 0);
                     mVelocity.y = 0;
-                    mStep = PEACH_AND_SIGN_FALL_STEP_ANIMATION_END_THEN_TIMER;
+                    mStep = PEACH_AND_SIGN_FALL_LAND_ANIMATION_END;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_ANIMATION_END_THEN_TIMER:
+            case PEACH_AND_SIGN_FALL_LAND_ANIMATION_END:
                 if (mPeachNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(9, 0, 0x1000, 0);
                     mUnk_564 = 10;
-                    mStep = PEACH_AND_SIGN_FALL_STEP_LANDED_COUNT_DOWN;
+                    mStep = PEACH_AND_SIGN_FALL_LANDED_COUNT_DOWN;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_LANDED_COUNT_DOWN:
+            case PEACH_AND_SIGN_FALL_LANDED_COUNT_DOWN:
                 mUnk_564 = mUnk_564 - 1;
                 if (mUnk_564 == 0) {
                     gCourseEndFlags &= ~0x1000000;
                     mUnk_564 = 50;
-                    mStep = PEACH_AND_SIGN_FALL_STEP_TURN_AND_SHIFT;
+                    mStep = PEACH_AND_SIGN_FALL_TURN_AND_SHIFT;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_TURN_AND_SHIFT:
+            case PEACH_AND_SIGN_FALL_TURN_AND_SHIFT:
                 if (mUnk_564 == 0) {
                     mRotation.mAngleY = mRotation.mAngleY + 0x200;
                     mPos.x = mPos.x + 0x200;
                     if (mRotation.mAngleY == ANGLE_QUARTER_TURN) {
                         mUnk_564 = 24;
-                        mStep = PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_THANK_YOU_VOICE;
+                        mStep = PEACH_AND_SIGN_FALL_THANK_YOU_VOICE;
                     }
                 } else {
                     mUnk_564 = mUnk_564 - 1;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_THANK_YOU_VOICE:
+            case PEACH_AND_SIGN_FALL_THANK_YOU_VOICE:
                 mUnk_564 = mUnk_564 - 1;
                 if (mUnk_564 == 0) {
                     StartSoundId(SE_VOC_P_THANK_YOU, &mPos);
                     mUnk_564 = 70;
-                    mStep = PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_FADE_OUT;
+                    mStep = PEACH_AND_SIGN_FALL_FADE_OUT;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_FADE_OUT:
+            case PEACH_AND_SIGN_FALL_FADE_OUT:
                 mUnk_564 = mUnk_564 - 1;
                 if (mUnk_564 == 0) {
                     gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = 0;
@@ -310,13 +310,13 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
                     gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();
                     mUnk_564 = 75;
                     mUnk_566 = 5;
-                    mStep = PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_KISS;
+                    mStep = PEACH_AND_SIGN_FALL_KISS;
                     StartSoundId(SE_SYS_WIPE_1, &mPos);
                 } else if (mUnk_564 == 30) {
                     gCourseEndFlags |= 0x8000000;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_KISS:
+            case PEACH_AND_SIGN_FALL_KISS:
                 mUnk_564 = mUnk_564 - 1;
                 if (mUnk_564 == 0) {
                     gScreenTransitionHolder.mScreenTransition.mSkipLevelStep = 1;
@@ -326,40 +326,40 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
                         mPeachNsbmdAndNsbca.StartAnimation(10, 0x40000000, 0x1000, 0);
                     }
                     mUnk_566 = 0;
-                    mStep = PEACH_AND_SIGN_FALL_STEP_KISS_FRAMES;
+                    mStep = PEACH_AND_SIGN_FALL_KISS_FRAMES;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_KISS_FRAMES:
+            case PEACH_AND_SIGN_FALL_KISS_FRAMES:
                 mUnk_566 = mUnk_566 + 1;
                 if (mUnk_566 == 91) {
                     StartSoundId(SE_VOC_M_HOEE, &mPos);
                     mUnk_564 = 0;
-                    mStep = PEACH_AND_SIGN_FALL_STEP_COUNT_UP_THEN_SECOND_WIPE;
+                    mStep = PEACH_AND_SIGN_FALL_SECOND_WIPE;
                 } else if (mUnk_566 == 71) {
                     gCourseEndFlags |= 0x2000000;
                     StartSoundId(SE_PLY_KISS, &mPos);
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_COUNT_UP_THEN_SECOND_WIPE:
+            case PEACH_AND_SIGN_FALL_SECOND_WIPE:
                 mUnk_564 = mUnk_564 + 1;
                 if (mUnk_564 == 41) {
                     gScreenTransitionHolder.mScreenTransition.mSkipLevelStep = 0;
                     mUnk_564 = 88;
                     StartSoundId(SE_SYS_WIPE_2, &mPos);
-                    mStep = PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_SET_FLAG;
+                    mStep = PEACH_AND_SIGN_FALL_SET_COURSE_END_FLAG;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_SET_FLAG:
+            case PEACH_AND_SIGN_FALL_SET_COURSE_END_FLAG:
                 mUnk_564 = mUnk_564 - 1;
                 if (mUnk_564 == 0) {
                     gCourseEndFlags |= 0x10;
-                    mStep = PEACH_AND_SIGN_FALL_STEP_DONE;
+                    mStep = PEACH_AND_SIGN_FALL_DONE;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_DONE:
+            case PEACH_AND_SIGN_FALL_DONE:
                 break;
         }
-        if (mStep != PEACH_AND_SIGN_FALL_STEP_DECREASE_ANGLE_Y) {
+        if (mStep != PEACH_AND_SIGN_FALL_DECREASE_ANGLE_Y) {
             mPeachNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         }
     }
@@ -376,10 +376,10 @@ BOOL PeachAndSign::AdvanceFlipSignAfterRequest(s32 argument) {
             case PEACH_AND_SIGN_FLIP_STEP_WAIT_ADVANCE:
                 if (mAdvanceRequested != 0) {
                     mUnk_564 = 125;
-                    mStep = PEACH_AND_SIGN_FLIP_STEP_COUNT_DOWN_THEN_FLIP_SIGN;
+                    mStep = PEACH_AND_SIGN_FLIP_STEP_FLIP_SIGN;
                 }
                 break;
-            case PEACH_AND_SIGN_FLIP_STEP_COUNT_DOWN_THEN_FLIP_SIGN:
+            case PEACH_AND_SIGN_FLIP_STEP_FLIP_SIGN:
                 if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
                     if (GetObjectBySlot(0)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                         if (mUnk_564 == 0) {

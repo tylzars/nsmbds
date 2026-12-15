@@ -728,11 +728,11 @@ void OpponentSearchScreen::EnterConnectPage() {
         gParticipantCharacterIndices[1] = 1;
     }
     if (mSearchKind != OPPONENT_SEARCH_KIND_PARENT_SESSION) {
-        mStep = OPPONENT_SEARCH_CONNECT_STEP_WAIT_LINK_CONNECTED;
+        mStep = OPPONENT_SEARCH_CONNECT_WAIT_CONNECTED;
     } else {
         mSubScreen.LoadSubScreen();
         gScreenTransitionHolder.mScreenTransition.RequestFadeInBothSlots();
-        mStep = OPPONENT_SEARCH_CONNECT_STEP_WAIT_LINK_STATE_CHANGE;
+        mStep = OPPONENT_SEARCH_CONNECT_WAIT_LINK_STATE;
     }
     mCounter = 0;
 }
@@ -761,7 +761,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
         gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
     }
     switch (mStep) {
-        case OPPONENT_SEARCH_CONNECT_STEP_WAIT_LINK_STATE_CHANGE: {
+        case OPPONENT_SEARCH_CONNECT_WAIT_LINK_STATE: {
             BOOL isLinkStateOne = gConnectionState == CONNECTION_STATE_PARENT_SESSION_STEP;
             if (isLinkStateOne) {
                 mCounter++;
@@ -769,12 +769,12 @@ void OpponentSearchScreen::AdvanceConnectPage() {
                     gStatusBits |= 0x8000;
                 }
             } else {
-                mStep = OPPONENT_SEARCH_CONNECT_STEP_WAIT_LINK_CONNECTED;
+                mStep = OPPONENT_SEARCH_CONNECT_WAIT_CONNECTED;
                 mCounter = 0;
             }
             break;
         }
-        case OPPONENT_SEARCH_CONNECT_STEP_WAIT_LINK_CONNECTED: {
+        case OPPONENT_SEARCH_CONNECT_WAIT_CONNECTED: {
             BOOL isLinkConnected = gConnectionLevel == 2;
             if (isLinkConnected) {
                 if (gPresentParticipantCount != 2) {
@@ -789,7 +789,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
                 } else {
                     gLinkSessionKind = 2;
                 }
-                mStep = OPPONENT_SEARCH_CONNECT_STEP_START_MAIN_SCREEN_THREAD;
+                mStep = OPPONENT_SEARCH_CONNECT_START_THREAD;
                 mCounter = 0;
             } else {
                 mCounter++;
@@ -799,25 +799,25 @@ void OpponentSearchScreen::AdvanceConnectPage() {
             }
             break;
         }
-        case OPPONENT_SEARCH_CONNECT_STEP_START_MAIN_SCREEN_THREAD:
+        case OPPONENT_SEARCH_CONNECT_START_THREAD:
             if (IsAnyParticipantMultiBootChild() == 0 || GetMpParameterFlag() != 0) {
                 StartThreadOrRunDirectly(InitMainScreenThreadEntry, 0, 20, NULL, 0x1000);
-                mStep = OPPONENT_SEARCH_CONNECT_STEP_WAIT_THREAD_END;
+                mStep = OPPONENT_SEARCH_CONNECT_WAIT_THREAD_END;
             }
             break;
-        case OPPONENT_SEARCH_CONNECT_STEP_WAIT_THREAD_END: {
+        case OPPONENT_SEARCH_CONNECT_WAIT_THREAD_END: {
             BOOL isStillLinkConnected = gConnectionLevel == 2;
             if (!isStillLinkConnected || TryFreeThreadStackIfTerminated() == 0) {
                 break;
             }
-            mStep = OPPONENT_SEARCH_CONNECT_STEP_SEND_VALUE;
+            mStep = OPPONENT_SEARCH_CONNECT_SEND_VALUE;
         }
-        case OPPONENT_SEARCH_CONNECT_STEP_SEND_VALUE:
+        case OPPONENT_SEARCH_CONNECT_SEND_VALUE:
             if (mValueExchange.TrySendValue((s32 *) &mSentValue) != 0) {
-                mStep = OPPONENT_SEARCH_CONNECT_STEP_WAIT_RECEIVED_BITS;
+                mStep = OPPONENT_SEARCH_CONNECT_WAIT_RECEIVED;
             }
             break;
-        case OPPONENT_SEARCH_CONNECT_STEP_WAIT_RECEIVED_BITS: {
+        case OPPONENT_SEARCH_CONNECT_WAIT_RECEIVED: {
             u8 receivedBits = mReceivedMask;
             BOOL hasAllBits = TRUE;
             s32 slotIndex;
@@ -829,11 +829,11 @@ void OpponentSearchScreen::AdvanceConnectPage() {
             }
             if (hasAllBits) {
                 SetOwnSyncBitWrapper(0);
-                mStep = OPPONENT_SEARCH_CONNECT_STEP_REQUEST_OBJECT;
+                mStep = OPPONENT_SEARCH_CONNECT_REQUEST_OBJECT;
             }
             break;
         }
-        case OPPONENT_SEARCH_CONNECT_STEP_REQUEST_OBJECT:
+        case OPPONENT_SEARCH_CONNECT_REQUEST_OBJECT:
             if (DoesAllHaveSyncBitWrapper(0) != 0) {
                 ClearOwnSyncBitWrapper(0);
                 InitByteExchangeRandomState();
@@ -844,11 +844,11 @@ void OpponentSearchScreen::AdvanceConnectPage() {
                 } else {
                     RequestObjectAndFadeOut(5, 0);
                 }
-                mStep = OPPONENT_SEARCH_CONNECT_STEP_DONE;
+                mStep = OPPONENT_SEARCH_CONNECT_DONE;
             }
             break;
     }
-    if (mStep >= OPPONENT_SEARCH_CONNECT_STEP_START_MAIN_SCREEN_THREAD && mStep < OPPONENT_SEARCH_CONNECT_STEP_DONE) {
+    if (mStep >= OPPONENT_SEARCH_CONNECT_START_THREAD && mStep < OPPONENT_SEARCH_CONNECT_DONE) {
         mCounter++;
         if (mCounter >= 0x1518) {
             gStatusBits |= 0x8000;
