@@ -5,7 +5,7 @@
 #include "types.h"
 #include "ov128/digit_glyph_entries.h"
 #include "ov128/attempts_remaining_entries.h"
-#include "ov128/unk_types.h"
+#include "ov128/common.h"
 #include "ov127/data_ov127.h"
 #include "ov127/flyer_entries_for_index.h"
 #include "ov127/piece_burst_entries.h"

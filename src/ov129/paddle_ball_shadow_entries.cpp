@@ -1,6 +1,6 @@
 #include "ov129/data_ov129.h"
 #include "ov129/paddle_ball_shadow_entries.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 
 void *gShadowEntry = gShadowEntryArray;
 s32 gBallImage33[2] = {-0x7e0bbf08, -0xff38};

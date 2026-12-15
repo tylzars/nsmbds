@@ -28,7 +28,7 @@
 #include "main/second_startup_screen.h"
 #include "main/file_slot.h"
 #include "main/slot_players.h"
-#include "ov000/unk_types.h"
+#include "ov000/common.h"
 #include "autoload_3/scratch_matrix.h"
 #include "code_02044cc8.h"
 #include "func_step.h"

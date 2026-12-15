@@ -19,7 +19,7 @@
 #include "main/plane_vector.h"
 #include "main/textured_strip.h"
 #include "ov052/two_player_course_intro_screen.h"
-#include "ov052/unk_types.h"
+#include "ov052/common.h"
 #include "main/sub_screen_animation.h"
 #include "registers.h"
 #include "autoload_2/process_create_delete.h"

@@ -3,7 +3,7 @@
 #include "ov129/multi_jump_scene.h"
 #include "ov129/multi_lives_scene.h"
 #include "types.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "ov129/player_counter_tally.h"
 #include "ov129/multi_character.h"
 #include "ov129/live_pool.h"
@@ -25,7 +25,7 @@
 #include "main/slot_players.h"
 #include "main/file_slot.h"
 #include "main/second_startup_screen.h"
-#include "ov127/unk_types.h"
+#include "ov127/common.h"
 #include "ov129/pen_markers.h"
 
 s32 *gMultiLivesIndicatorEntry = gMultiLivesIndicatorEntries;

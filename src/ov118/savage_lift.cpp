@@ -13,7 +13,7 @@
 #include "code_0204430c.h"
 #include "code_01ffef50.h"
 #include "autoload_2/process_create_delete.h"
-#include "ov118/unk_types.h"
+#include "ov118/common.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/line_attachment.h"
 #include "main/plane_vector.h"

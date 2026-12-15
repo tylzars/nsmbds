@@ -5,7 +5,7 @@
 #include "types.h"
 #include "main/file_slot.h"
 #include "main/second_startup_screen.h"
-#include "ov107/unk_types.h"
+#include "ov107/common.h"
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_02087660.h"
 #include "autoload_2/vector_arithmetic.h"

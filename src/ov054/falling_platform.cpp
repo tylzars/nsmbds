@@ -1,6 +1,6 @@
 #include "ov054/falling_platform.h"
 #include "main/save_blocks.h"
-#include "ov054/unk_types.h"
+#include "ov054/common.h"
 #include "ov054/file_table_slot_image_oam_entries.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/main_oam_entries.h"

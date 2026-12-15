@@ -1,7 +1,7 @@
 // The methods of SecondStartupScreen. Two files compile this text: the main file that keeps the functions, and the
 // overlay 1 file that holds the class vtable and destructors.
 #include "registers.h"
-#include "ov001/unk_types.h"
+#include "ov001/common.h"
 #include "ov001/startup_screen.h"
 #include "types.h"
 #include "main/system_init_and_sleep.h"

@@ -11,7 +11,7 @@
 #include "ov010/coin.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov010/quad_grid.h"
-#include "ov054/unk_types.h"
+#include "ov054/common.h"
 #include "registers.h"
 #include "code_02066e98.h"
 

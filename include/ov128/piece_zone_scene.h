@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov128/unk_types.h"
+#include "ov128/common.h"
 #include "code_0206f53c.h"
 #include "code_0206f3bc.h"
 #include "code_02047f30.h"

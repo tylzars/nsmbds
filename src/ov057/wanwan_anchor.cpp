@@ -1,6 +1,6 @@
 #include "ov057/w_pile_quad.h"
 #include "autoload_2/process_kinds.h"
-#include "ov057/unk_types.h"
+#include "ov057/common.h"
 #include "ov057/wanwan_anchor.h"
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_02085b10.h"
@@ -17,7 +17,7 @@
 #include "code_02061d7c.h"
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
-#include "ov098/unk_types.h"
+#include "ov098/common.h"
 #include "func_step.h"
 
 ProcessKindRecord gWanwanAnchorRecord = {{CreateWanwanAnchor, 0x2c, 0x3a}, LoadWPileNsbtxAndWanwanFiles};

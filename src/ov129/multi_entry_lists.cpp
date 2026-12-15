@@ -1,5 +1,5 @@
 #include "ov129/data_ov129.h"
-#include "ov127/unk_types.h"
+#include "ov127/common.h"
 
 s32 gMultiEntryList29[2] = {0x41f800f8, -0x2d6c};
 s32 gMultiEntryList2[2] = {0x41f800f8, -0x1d76};

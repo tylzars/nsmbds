@@ -24,7 +24,7 @@
 #include "main/remembered_game_state.h"
 #include "main/slot_players.h"
 #include "main/file_slot_loading.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 #include "autoload_2/vector.h"
 #include "code_01ff8f20.h"
 #include "code_01ffc968.h"
@@ -50,7 +50,7 @@
 #include "code_0207d1b8.h"
 #include "autoload_3/data_0208fb98.h"
 #include "autoload_3/data_02087650.h"
-#include "ov130/unk_types.h"
+#include "ov130/common.h"
 
 s16 gPickedTableIndex = -1;
 s16 gSecondTextIndex = -1;

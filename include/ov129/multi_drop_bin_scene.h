@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov129/entries_and_counters.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "ov129/player_cycle.h"
 #include "code_0206f3bc.h"
 #include "code_02048890.h"

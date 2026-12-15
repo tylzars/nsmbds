@@ -4,7 +4,7 @@
 #include "autoload_3/data_02085b10.h"
 #include "types.h"
 #include "ov129/multi_token_scene.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "ov129/pen_markers.h"
 #include "main/plane_vector.h"
 #include "autoload_2/object_lists.h"

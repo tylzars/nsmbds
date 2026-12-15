@@ -1,7 +1,7 @@
 #include "ov059/obj_bellows.h"
 #include "fixed12.h"
 #include "main/sound_requests.h"
-#include "ov059/unk_types.h"
+#include "ov059/common.h"
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/file_slot_loading.h"

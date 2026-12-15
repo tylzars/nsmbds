@@ -1,6 +1,6 @@
 #include "ov129/data_ov129.h"
 #include "ov129/multi_digit_glyph_entry_lists.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 
 s32 gMultiDigitGlyphEntryList0[2] = {0x41f800f8, -0x7d40};
 s32 gMultiDigitGlyphEntryList1[2] = {0x41f800f8, -0x7d3e};

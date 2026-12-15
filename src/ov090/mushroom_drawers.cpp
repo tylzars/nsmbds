@@ -23,7 +23,7 @@
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"
 #include "ov010/slot_shakes.h"
-#include "ov000/unk_types.h"
+#include "ov000/common.h"
 #include "ov011/slot_player_state.h"
 #include "main/file_slot.h"
 #include "main/text_reader_and_canvas.h"
@@ -36,7 +36,7 @@
 #include "main/line_rider.h"
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
-#include "ov011/unk_types.h"
+#include "ov011/common.h"
 #include "ov011/data_ov011.h"
 #include "main/sub_screen_animation.h"
 #include "ov000/collider.h"
@@ -48,7 +48,7 @@
 #include "main/frame_counter.h"
 #include "code_02066e98.h"
 #include "main/textured_strip.h"
-#include "ov090/unk_types.h"
+#include "ov090/common.h"
 #include "main/file_ids.h"
 
 const u32 gRideHeightCapFileIds[] = {FILE_ENEMY_I_KINOKO_ASHIB_U_NSBTX, FILE_ENEMY_I_KINOKO_ASHIB2U_NSBTX};

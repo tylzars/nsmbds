@@ -14,7 +14,7 @@
 #include "main/line_attachment.h"
 #include "main/textured_strip.h"
 #include "ov008/save_slot_scene.h"
-#include "ov008/unk_types.h"
+#include "ov008/common.h"
 #include "ov008/world_select_camera.h"
 #include "code_02062ac8.h"
 #include "code_020580c4.h"

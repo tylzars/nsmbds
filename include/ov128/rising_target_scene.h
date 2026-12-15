@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov128/unk_types.h"
+#include "ov128/common.h"
 
 #define RISING_TARGET_STATE_GAIN_RISE 1
 

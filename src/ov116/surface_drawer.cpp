@@ -10,7 +10,7 @@
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/file_slot_loading.h"
-#include "ov116/unk_types.h"
+#include "ov116/common.h"
 
 void LoadIYukiYukaNsbtx(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_I_YUKI_YUKA_NSBTX, 0);

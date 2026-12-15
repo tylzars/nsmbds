@@ -1,11 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "ov127/unk_types.h"
+#include "ov127/common.h"
 #include "ov130/animation_file.h"
 #include "ov130/model_render_default_scale.h"
 #include "main/file_slot.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 
 struct Quaternion;
 

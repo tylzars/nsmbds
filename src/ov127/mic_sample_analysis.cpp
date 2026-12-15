@@ -1,6 +1,6 @@
 #include "ov127/mic_sample_analysis.h"
 #include "types.h"
-#include "ov127/unk_types.h"
+#include "ov127/common.h"
 #include "main/file_slot_loading.h"
 #include "main/frame_counter.h"
 #include "ov127/climb_decor_marker_entries.h"

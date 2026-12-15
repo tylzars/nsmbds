@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov130/model_render_default_scale.h"
-#include "ov128/unk_types.h"
+#include "ov128/common.h"
 #include "code_0206f3bc.h"
 
 struct KindTableRecord;

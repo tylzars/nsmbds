@@ -1,6 +1,6 @@
 #include "ov057/w_pile_quad.h"
-#include "ov010/unk_types.h"
-#include "ov057/unk_types.h"
+#include "ov010/common.h"
+#include "ov057/common.h"
 #include "main/file_slot_loading.h"
 #include "ov010/rotating_platform.h"
 #include "ov010/three_part_quad.h"

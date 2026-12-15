@@ -13,7 +13,7 @@
 #include "main/file_slot.h"
 #include "main/second_startup_screen.h"
 #include "main/textured_strip.h"
-#include "ov009/unk_types.h"
+#include "ov009/common.h"
 #include "registers.h"
 #include "autoload_3/data_02085880.h"
 #include "autoload_3/data_02085bc0.h"

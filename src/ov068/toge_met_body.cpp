@@ -23,7 +23,7 @@
 #include "code_01ffef50.h"
 #include "ov000/tile_contact.h"
 #include "main/halt_screen_and_irq_wait.h"
-#include "ov068/unk_types.h"
+#include "ov068/common.h"
 #include "autoload_3/scratch_matrix.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"

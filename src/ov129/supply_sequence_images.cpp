@@ -2,7 +2,7 @@
 #include "ov129/supply_sequence_images.h"
 #include "ov129/multi_missile_scene.h"
 #include "types.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "ov130/model_render_default_scale.h"
 #include "main/plane_vector.h"
 #include "autoload_2/object_lists.h"

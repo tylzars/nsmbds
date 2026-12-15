@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
-#include "ov042/unk_types.h"
+#include "ov042/common.h"
 
 class Vector;
 struct TileBoundsRecord;

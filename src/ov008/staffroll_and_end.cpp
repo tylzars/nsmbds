@@ -10,7 +10,7 @@
 #include "code_0205a390.h"
 #include "code_02057b94.h"
 #include "main/sound_requests.h"
-#include "ov008/unk_types.h"
+#include "ov008/common.h"
 #include "ov008/world_select_camera.h"
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/scratch_matrix.h"

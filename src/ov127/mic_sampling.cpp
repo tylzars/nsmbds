@@ -3,7 +3,7 @@
 #include "main/file_slot.h"
 #include "ov127/mic_sample_analysis.h"
 #include "main/frame_counter.h"
-#include "ov127/unk_types.h"
+#include "ov127/common.h"
 #include "code_02065cb0.h"
 #include "code_0206d1cc.h"
 

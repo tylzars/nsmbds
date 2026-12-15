@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ov054/unk_types.h"
+#include "ov054/common.h"
 #include "types.h"
 
 class Process;

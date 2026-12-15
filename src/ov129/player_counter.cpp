@@ -2,7 +2,7 @@
 #include "ov130/mgvs_sound_ids.h"
 #include "main/connection_callback_queue.h"
 #include "ov127/scene.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "timing.h"
 
 void PlayerCounter::InitForPlayerWithAmount(s32 amount, s32 playerIndex) {

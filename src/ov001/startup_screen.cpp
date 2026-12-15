@@ -22,7 +22,7 @@
 #include "main/archive_slots.h"
 #include "main/sound_requests.h"
 #include "main/textured_strip.h"
-#include "ov001/unk_types.h"
+#include "ov001/common.h"
 #include "registers.h"
 #include "code_02060d30.h"
 #include "code_02061d7c.h"

@@ -11,7 +11,7 @@
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"
 #include "ov010/slot_shakes.h"
-#include "ov000/unk_types.h"
+#include "ov000/common.h"
 #include "ov011/slot_player_state.h"
 #include "main/file_slot.h"
 #include "main/sub_oam_entries.h"
@@ -23,7 +23,7 @@
 #include "main/line_rider.h"
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
-#include "ov011/unk_types.h"
+#include "ov011/common.h"
 #include "ov011/data_ov011.h"
 
 ProcessKindRecord gKindRecord22 = {{CreateKind22, 0x16, 0x1d}, 0};

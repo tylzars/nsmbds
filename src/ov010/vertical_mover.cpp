@@ -23,7 +23,7 @@
 #include "main/line_attachment.h"
 #include "code_0204baf0.h"
 #include "itcm/tile_contact_itcm.h"
-#include "ov000/unk_types.h"
+#include "ov000/common.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "main/smoothed_value.h"
 #include "func_step.h"

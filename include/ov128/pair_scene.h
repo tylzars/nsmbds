@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov128/unk_types.h"
+#include "ov128/common.h"
 #include "code_0206f3bc.h"
 
 #define PAIR_STATE_SETUP_CARDS_AND_ENTER_DEAL 0

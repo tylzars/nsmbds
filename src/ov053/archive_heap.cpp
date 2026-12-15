@@ -1,5 +1,5 @@
 #include "ov053/archive_heap.h"
-#include "ov053/unk_types.h"
+#include "ov053/common.h"
 #include "code_02044cc8.h"
 
 u8 gArchiveHeapBlock[0x2a800];

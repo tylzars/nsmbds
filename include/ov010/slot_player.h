@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov011/unk_types.h"
+#include "ov011/common.h"
 #include "main/line_rider.h"
 #include "ov010/path_progress_tracker.h"
 #include "main/text_reader_and_canvas.h"

@@ -8,7 +8,7 @@
 #include "ov129/participant_kind_entries.h"
 #include "ov129/multi_ball_decor_entry_table.h"
 #include "types.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "main/slot_players.h"
 #include "main/file_slot.h"
 #include "main/second_startup_screen.h"

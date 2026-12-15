@@ -1,6 +1,6 @@
 #include "ov048/balance_a.h"
 #include "main/sound_requests.h"
-#include "ov048/unk_types.h"
+#include "ov048/common.h"
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/file_slot_loading.h"

@@ -2,7 +2,7 @@
 #include "ov129/playable_card_hint_alternating_touch_entries.h"
 #include "ov129/multi_draggable_card_scene.h"
 #include "types.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 
 void *gPlayableCardHintEntry = gPlayableCardHintEntryArray;
 s32 gPlayableCardHintEntryArray[2] = {0x41f800f8, -0xdf63};

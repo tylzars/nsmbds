@@ -1,7 +1,7 @@
 #include "ov128/rising_target_scene.h"
 #include "main/course_table.h"
 #include "ov130/mgvs_sound_ids.h"
-#include "ov128/unk_types.h"
+#include "ov128/common.h"
 #include "ov128/ball_scene.h"
 #include "types.h"
 #include "ov128/ball_scene_ball_progress_and_fixed_decor_entries.h"

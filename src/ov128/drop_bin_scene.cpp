@@ -2,7 +2,7 @@
 #include "types.h"
 #include "autoload_2/sine_table.h"
 #include "ov128/chain.h"
-#include "ov128/unk_types.h"
+#include "ov128/common.h"
 #include "main/course_table.h"
 #include "ov130/mgvs_sound_ids.h"
 #include "autoload_3/data_0208b4c4.h"

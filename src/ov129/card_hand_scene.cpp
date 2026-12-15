@@ -17,7 +17,7 @@
 #include "main/sub_oam_entries.h"
 #include "main/display_and_geometry_init.h"
 #include "main/minigames_text_screen.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 #include "ov127/matrix_entry.h"
 #include "timing.h"
 #include "ov129/multi_scene_state_machine.h"

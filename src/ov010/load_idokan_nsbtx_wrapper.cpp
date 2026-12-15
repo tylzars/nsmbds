@@ -6,7 +6,7 @@
 #include "ov010/rotated_strip.h"
 #include "ov010/load_idokan_nsbtx_wrapper.h"
 #include "main/model_render.h"
-#include "ov010/unk_types.h"
+#include "ov010/common.h"
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
 

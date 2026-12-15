@@ -6,7 +6,7 @@
 #include "main/display_and_geometry_init.h"
 #include "main/slot_players.h"
 #include "main/file_slot.h"
-#include "ov000/unk_types.h"
+#include "ov000/common.h"
 #include "code_020580c4.h"
 
 const LightMaterialRow gLightMaterialTable[6] = {

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov017/unk_types.h"
+#include "ov017/common.h"
 
 class Process;
 

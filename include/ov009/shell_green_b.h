@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov009/unk_types.h"
+#include "ov009/common.h"
 
 struct ProcessKindRecord;
 

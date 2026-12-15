@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov129/player_counter_tally.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 
 class AnimationFile;
 class MissileTarget;

@@ -21,7 +21,7 @@
 #include "code_0204e924.h"
 #include "code_0204430c.h"
 #include "code_01ffef50.h"
-#include "ov068/unk_types.h"
+#include "ov068/common.h"
 #include "autoload_3/scratch_matrix.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"

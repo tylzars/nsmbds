@@ -23,7 +23,7 @@
 #include "main/textured_strip.h"
 #include "code_0204f4e0.h"
 #include "code_0204e924.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 #include "ov127/scene.h"
 #include "ov127/matrix_entry.h"
 #include "ov127/dealer.h"

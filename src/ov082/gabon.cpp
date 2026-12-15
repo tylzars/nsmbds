@@ -15,7 +15,7 @@
 #include "code_0204430c.h"
 #include "autoload_2/approach_target_values.h"
 #include "code_0205a094.h"
-#include "ov082/unk_types.h"
+#include "ov082/common.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/display_and_geometry_init.h"
 #include "autoload_2/process_create_delete.h"

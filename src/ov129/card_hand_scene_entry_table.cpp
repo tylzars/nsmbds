@@ -1,6 +1,6 @@
 #include "ov129/data_ov129.h"
 #include "ov129/card_hand_scene_entry_table.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 
 void *gCardHandSceneEntryTable[2] = {gCardHandSceneEntryTable0, gCardHandSceneEntryTable1};
 s32 gCardHandSceneEntryTable0[34] = {-0x7e2fbf08, 0xce,   -0x7e0fbf08, 0xd2,  -0x7fefbf08, 0xd6,  0x41c880f0, 0x106,

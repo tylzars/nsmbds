@@ -1,6 +1,6 @@
 #include "ov129/data_ov129.h"
 #include "ov129/rank_entries.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 
 void *gRankEntries[4] = {gRank0Entries, gRank1Entries, gRank2Entries, gRank3Entries};
 s32 gRank1Entries[6] = {0x780f8, 0xd24c, 0x180f8, 0xd24b, 0x41f000f8, -0x2d3c};

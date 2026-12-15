@@ -11,7 +11,7 @@
 #include "ov129/board_piece_kind_images.h"
 #include "ov129/board_hint_marker_image.h"
 #include "ov129/board_queue_piece_images_by_kind.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "ov129/multi_scene_state_machine.h"
 #include "ov129/entries_and_counters.h"
 #include "ov129/player_cycle.h"

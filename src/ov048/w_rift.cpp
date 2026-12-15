@@ -1,6 +1,6 @@
 #include "ov048/w_rift.h"
 #include "fixed12.h"
-#include "ov048/unk_types.h"
+#include "ov048/common.h"
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/file_slot_loading.h"

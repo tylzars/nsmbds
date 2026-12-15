@@ -1,7 +1,7 @@
 #include "ov129/card.h"
 #include "main/connection_callback_queue.h"
 #include "ov127/matrix_entry.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 
 void Card::SetupSuitRankAtPos(PlaneVector *pos, u8 suit, u8 rank, u8 faceUp) {
     mOwnerPlayer = -1;

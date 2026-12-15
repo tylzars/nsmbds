@@ -5,7 +5,7 @@
 #include "main/file_slot.h"
 #include "code_0205803c.h"
 #include "ov130/animation_file.h"
-#include "ov127/unk_types.h"
+#include "ov127/common.h"
 
 extern "C" void MTX_RotX33_(MtxFx33 *a, s32 b, s32 c);
 

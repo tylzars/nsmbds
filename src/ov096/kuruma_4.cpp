@@ -20,7 +20,7 @@
 #include "ov010/tile_follower_platform_scale.h"
 #include "ov010/rotated_strip.h"
 #include "ov010/coin.h"
-#include "ov096/unk_types.h"
+#include "ov096/common.h"
 #include "code_02044cc8.h"
 #include "func_step.h"
 

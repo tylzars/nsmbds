@@ -22,7 +22,7 @@
 #include "main/file_slot_loading.h"
 #include "main/kind_overlays.h"
 #include "main/sub_oam_entries.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 #include "main/end_fade_process.h"
 #include "code_02060f04.h"
 #include "code_02061d7c.h"
@@ -39,7 +39,7 @@
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/remembered_game_state.h"
-#include "ov130/unk_types.h"
+#include "ov130/common.h"
 #include "ov130/entry_cell_tables.h"
 #include "ov130/entry_menu_screen.h"
 

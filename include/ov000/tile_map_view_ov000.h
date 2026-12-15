@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov010/unk_types.h"
+#include "ov010/common.h"
 #include "ov000/reactive_object.h"
 
 struct TilePointRecord;

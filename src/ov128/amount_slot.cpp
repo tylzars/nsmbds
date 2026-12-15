@@ -1,7 +1,7 @@
 #include "ov128/amount_slot.h"
 #include "types.h"
 #include "fixed12.h"
-#include "ov128/unk_types.h"
+#include "ov128/common.h"
 #include "ov130/mgvs_sound_ids.h"
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_2/vector_arithmetic.h"
@@ -16,7 +16,7 @@
 #include "ov128/value_table_scene.h"
 #include "ov128/two_camera_scene.h"
 #include "ov128/oam_source_entries.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 #include "timing.h"
 #include "ov127/amount_slot_used_slots_entries.h"
 

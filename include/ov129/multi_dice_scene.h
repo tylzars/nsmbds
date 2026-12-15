@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov127/dealer.h"
 #include "ov129/player_counter_tally.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "ov129/player_cycle.h"
 
 typedef struct DieOrder {

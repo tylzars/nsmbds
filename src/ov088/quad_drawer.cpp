@@ -1,5 +1,5 @@
 #include "ov088/quad_drawer.h"
-#include "ov010/unk_types.h"
+#include "ov010/common.h"
 #include "registers.h"
 #include "ov010/rotating_platform.h"
 #include "ov010/three_part_quad.h"
@@ -9,7 +9,7 @@
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/file_slot_loading.h"
-#include "ov088/unk_types.h"
+#include "ov088/common.h"
 
 static inline void func_ov088_02180d2c_inline1(u32 texCoord, u16 x, u16 y) {
     reg_G3_TEXCOORD = texCoord;

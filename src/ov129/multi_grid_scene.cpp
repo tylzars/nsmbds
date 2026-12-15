@@ -28,7 +28,7 @@
 #include "main/sub_oam_entries.h"
 #include "main/display_and_geometry_init.h"
 #include "main/minigames_text_screen.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/file_loading.h"
 #include "registers.h"

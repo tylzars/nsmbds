@@ -1,5 +1,5 @@
 #include "autoload_2/sine_table.h"
-#include "ov128/unk_types.h"
+#include "ov128/common.h"
 #include "main/slot_players.h"
 #include "main/course_table.h"
 #include "ov130/mgvs_sound_ids.h"

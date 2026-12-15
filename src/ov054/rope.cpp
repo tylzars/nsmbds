@@ -4,7 +4,7 @@
 #include "ov000/tile_map_view_ov000.h"
 #include "fixed12.h"
 #include "ov010/hanging_strip.h"
-#include "ov054/unk_types.h"
+#include "ov054/common.h"
 #include "registers.h"
 #include "code_01ffc8a8.h"
 #include "code_01ffc968.h"

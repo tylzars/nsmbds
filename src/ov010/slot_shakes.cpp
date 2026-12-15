@@ -14,7 +14,7 @@
 #include "ov010/bounded_nine_part_quad_object.h"
 #include "ov010/tile_follower_platform_scale.h"
 #include "ov010/slot_shakes.h"
-#include "ov010/unk_types.h"
+#include "ov010/common.h"
 #include "ov010/carrying_segment_chain.h"
 #include "ov010/slot_player_value_tables.h"
 #include "main/plane_vector.h"
@@ -33,11 +33,11 @@
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"
-#include "ov000/unk_types.h"
+#include "ov000/common.h"
 #include "ov011/slot_player_state.h"
 #include "main/text_reader_and_canvas.h"
 #include "main/line_rider.h"
-#include "ov011/unk_types.h"
+#include "ov011/common.h"
 #include "ov011/data_ov011.h"
 
 const ChainParams gDefaultChainParams[2] = {{0x8000, 0x4000, 0x4000, 0x30, 0}, {0xa000, 0x2000, 0x4000, 0x12, 0}};

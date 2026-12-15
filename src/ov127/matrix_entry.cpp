@@ -5,8 +5,8 @@
 #include "main/screen_oam.h"
 #include "main/entry_menu_bg_data.h"
 #include "ov127/scene.h"
-#include "main/unk_types.h"
-#include "ov127/unk_types.h"
+#include "main/common.h"
+#include "ov127/common.h"
 
 void TouchButton::AdvanceHandler() {
     if (mKind == TOUCH_BUTTON_KIND_REMOVED) {

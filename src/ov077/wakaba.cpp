@@ -5,7 +5,7 @@
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/file_slot_loading.h"
-#include "ov077/unk_types.h"
+#include "ov077/common.h"
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 #include "code_01ffcedc.h"

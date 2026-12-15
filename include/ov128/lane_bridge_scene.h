@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov128/unk_types.h"
+#include "ov128/common.h"
 
 struct KindTableRecord;
 

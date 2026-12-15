@@ -9,7 +9,7 @@
 #include "types.h"
 #include "main/system_init_and_sleep.h"
 #include "autoload_2/process_create_delete.h"
-#include "ov001/unk_types.h"
+#include "ov001/common.h"
 
 NoLevelFade::NoLevelFade() {
     StartFadeIn(0, 0);

@@ -2,7 +2,7 @@
 #include "ov129/multi_missile_scene_entries.h"
 #include "ov129/multi_missile_scene.h"
 #include "types.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "ov129/player_counter_tally.h"
 #include "main/plane_vector.h"
 #include "autoload_2/object_lists.h"

@@ -18,7 +18,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
-#include "ov010/unk_types.h"
+#include "ov010/common.h"
 #include "ov010/tile_follower_platform_scale.h"
 #include "main/second_startup_screen.h"
 #include "main/model_render.h"

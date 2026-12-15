@@ -1,7 +1,7 @@
 #pragma once
 #include "types.h"
 #include "main/emitter_managers.h"
-#include "ov010/unk_types.h"
+#include "ov010/common.h"
 #include "main/model_render.h"
 #include "ov010/projectile.h"
 #include "ov010/model_projectile.h"

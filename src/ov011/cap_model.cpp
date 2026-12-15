@@ -5,7 +5,7 @@
 #include "main/file_slot_loading.h"
 #include "main/model_render.h"
 #include "main/slot_players.h"
-#include "ov011/unk_types.h"
+#include "ov011/common.h"
 #include "code_0205a050.h"
 #include "code_0205a340.h"
 #include "code_02059220.h"

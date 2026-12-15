@@ -4,10 +4,10 @@
 #include "ov129/reflecting_image_entries.h"
 #include "ov129/multi_dragged_actor_scene.h"
 #include "types.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "ov129/pen_markers.h"
 #include "ov129/entries_and_counters.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 #include "main/byte_exchange.h"
 #include "ov127/data_ov127.h"
 

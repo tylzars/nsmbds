@@ -12,7 +12,7 @@
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/kind_overlays.h"
 #include "main/sub_oam_entries.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 #include "code_01ff80e0.h"
 #include "code_01ffa438.h"
 #include "code_02061d7c.h"
@@ -28,7 +28,7 @@
 #include "itcm/irq_wake.h"
 #include "main/file_slot.h"
 #include "main/archive_slots.h"
-#include "ov130/unk_types.h"
+#include "ov130/common.h"
 #include "registers.h"
 #include "code_02060e68.h"
 

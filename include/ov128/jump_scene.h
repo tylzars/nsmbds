@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov127/character.h"
-#include "ov128/unk_types.h"
+#include "ov128/common.h"
 #include "code_02067510.h"
 #include "code_0206f3bc.h"
 

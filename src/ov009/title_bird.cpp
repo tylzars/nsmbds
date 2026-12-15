@@ -1,5 +1,5 @@
 #include "ov009/title_bird.h"
-#include "ov009/unk_types.h"
+#include "ov009/common.h"
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/file_slot_loading.h"

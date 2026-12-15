@@ -6,7 +6,7 @@
 #include "ov129/bonus_puff_images.h"
 #include "ov129/multi_piece_scene.h"
 #include "types.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "ov129/entries_and_counters.h"
 #include "ov127/data_ov127.h"
 #include "ov129/multi_catcher_scene.h"

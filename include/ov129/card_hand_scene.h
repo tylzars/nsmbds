@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov129/card.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "ov129/player_cycle.h"
 
 struct KindTableRecord;

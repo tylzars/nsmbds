@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov011/character_model.h"
-#include "ov010/unk_types.h"
+#include "ov010/common.h"
 #include "ov010/color_approach.h"
 #include "ov000/reactive_object.h"
 

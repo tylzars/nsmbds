@@ -10,7 +10,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "ov010/quad_grid.h"
 #include "ov010/tiled_part_quad_bar.h"
-#include "ov106/unk_types.h"
+#include "ov106/common.h"
 
 void LoadNLiftLineNsbtx(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_N_LIFT_LINE_NSBTX, 0);

@@ -12,7 +12,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
-#include "ov128/unk_types.h"
+#include "ov128/common.h"
 #include "registers.h"
 #include "code_02061d7c.h"
 #include "code_02063b4c.h"

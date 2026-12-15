@@ -8,7 +8,7 @@
 #include "main/file_slot.h"
 #include "main/second_startup_screen.h"
 #include "main/display_and_geometry_init.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "autoload_2/object_lists.h"
 #include "autoload_2/approach_target_values.h"

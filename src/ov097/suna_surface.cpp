@@ -7,7 +7,7 @@
 #include "main/sub_oam_entries.h"
 #include "main/file_slot_loading.h"
 #include "main/textured_strip.h"
-#include "ov097/unk_types.h"
+#include "ov097/common.h"
 #include "autoload_2/process_create_delete.h"
 #include "code_02044cc8.h"
 

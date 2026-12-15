@@ -4,7 +4,7 @@
 #include "main/plane_vector.h"
 #include "ov127/matrix_entry.h"
 #include "fixed12.h"
-#include "ov127/unk_types.h"
+#include "ov127/common.h"
 #include "main/slot_players.h"
 #include "main/file_slot.h"
 #include "main/second_startup_screen.h"

@@ -4,7 +4,7 @@
 #include "ov010/bounded_nine_part_quad_object.h"
 #include "ov010/tile_follower_platform_scale.h"
 #include "ov010/slot_shakes.h"
-#include "ov010/unk_types.h"
+#include "ov010/common.h"
 #include "ov010/carrying_segment_chain.h"
 #include "ov010/slot_player_value_tables.h"
 #include "ov000/tile_contact_find.h"

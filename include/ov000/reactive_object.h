@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov000/tile_contact.h"
 #include "main/line_attachment.h"
-#include "ov000/unk_types.h"
+#include "ov000/common.h"
 #include "main/slot_players.h"
 
 struct ObjectEntry;

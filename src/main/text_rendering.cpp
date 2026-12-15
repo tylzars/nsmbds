@@ -6,7 +6,7 @@
 #include "main/connection_callback_queue.h"
 #include "registers.h"
 #include "main/wireless_connection_stages.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 #include "code_02055adc.h"
 
 s16 gRenderedTextIndex = -1;

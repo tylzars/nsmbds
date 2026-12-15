@@ -3,7 +3,7 @@
 #include "ov129/data_ov129.h"
 #include "main/course_table.h"
 #include "ov129/multi_piece_zone_scene.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "ov130/mgvs_sound_ids.h"
 #include "main/connection_callback_queue.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"

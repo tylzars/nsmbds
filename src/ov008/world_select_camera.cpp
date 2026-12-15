@@ -9,7 +9,7 @@
 #include "types.h"
 #include "main/text_reader_and_canvas.h"
 #include "main/sub_oam_entries.h"
-#include "ov008/unk_types.h"
+#include "ov008/common.h"
 #include "code_01ffbcac.h"
 #include "code_02062ac8.h"
 #include "code_02055adc.h"

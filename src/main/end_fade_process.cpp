@@ -19,7 +19,7 @@
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/brightness_fade.h"
 #include "main/main_oam_entries.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 #include "ov130/sound_engine.h"
 #include "ov130/object_archive_loading.h"
 #include "ov130/mgvs_sound_ids.h"

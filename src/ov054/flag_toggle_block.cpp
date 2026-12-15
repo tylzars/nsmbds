@@ -1,7 +1,7 @@
 #include "ov054/flag_toggle_block.h"
 #include "main/smoothed_value.h"
 #include "ov011/data_ov011.h"
-#include "ov054/unk_types.h"
+#include "ov054/common.h"
 #include "ov000/reactive_object.h"
 #include "types.h"
 #include "autoload_2/process_create_delete.h"

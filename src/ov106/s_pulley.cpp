@@ -28,7 +28,7 @@
 #include "ov010/coin.h"
 #include "ov010/quad_grid.h"
 #include "ov010/tiled_part_quad_bar.h"
-#include "ov106/unk_types.h"
+#include "ov106/common.h"
 #include "ov106/s_pulley.h"
 #include "code_02044cc8.h"
 #include "timing.h"

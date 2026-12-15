@@ -1,5 +1,5 @@
 #include "ov088/lift_drawer.h"
-#include "ov010/unk_types.h"
+#include "ov010/common.h"
 #include "registers.h"
 #include "ov010/rotating_platform.h"
 #include "ov010/three_part_quad.h"
@@ -9,7 +9,7 @@
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/file_slot_loading.h"
-#include "ov088/unk_types.h"
+#include "ov088/common.h"
 
 static inline void func_ov088_0217f418_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
     reg_G3_TEXCOORD = horizontalTextureCoord | (verticalTextureCoord << 16);

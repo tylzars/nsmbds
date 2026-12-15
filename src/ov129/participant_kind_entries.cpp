@@ -4,7 +4,7 @@
 #include "ov129/multi_missile_scene.h"
 #include "ov129/life_icon_entries.h"
 #include "types.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "ov129/entries_and_counters.h"
 #include "ov130/model_render_default_scale.h"
 #include "main/plane_vector.h"

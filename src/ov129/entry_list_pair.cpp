@@ -1,6 +1,6 @@
 #include "ov129/data_ov129.h"
 #include "ov129/entry_list_pair.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 
 s32 gPairFirstEntries[2] = {0x1fc00fc, -0xff5e};
 EntryListPair gEntryListPair = {gPairFirstEntries, gPairSecondEntries};

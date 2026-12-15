@@ -1,6 +1,6 @@
 #include "ov129/data_ov129.h"
 #include "ov129/paddle_give_up_region_j_entries.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 
 s32 gPaddle0Entries[2] = {-0x3e1ffe20, -0xcee8};
 s32 gPaddle1Entries[2] = {-0x3e1ffe20, -0xceef};

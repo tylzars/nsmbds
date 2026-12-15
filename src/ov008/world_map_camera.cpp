@@ -1,7 +1,7 @@
 #include "ov008/world_map_camera.h"
 #include "main/save_blocks.h"
 #include "ov008/world_map.h"
-#include "ov008/unk_types.h"
+#include "ov008/common.h"
 #include "ov008/world_map_scene.h"
 #include "types.h"
 #include "autoload_2/process_create_delete.h"

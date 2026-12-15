@@ -12,7 +12,7 @@
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/remembered_game_state.h"
 #include "main/sound_requests.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 #include "ov000/tile_map_view_display_layers.h"
 #include "main/textured_strip.h"
 #include "registers.h"

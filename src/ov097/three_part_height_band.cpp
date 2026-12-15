@@ -7,7 +7,7 @@
 #include "ov010/rotated_strip.h"
 #include "ov010/coin.h"
 #include "autoload_2/process_create_delete.h"
-#include "ov097/unk_types.h"
+#include "ov097/common.h"
 #include "ov097/three_part_height_band.h"
 #include "main/file_ids.h"
 

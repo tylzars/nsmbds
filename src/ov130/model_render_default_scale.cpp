@@ -1,5 +1,5 @@
 #include "ov130/sound_engine.h"
-#include "ov127/unk_types.h"
+#include "ov127/common.h"
 #include "ov130/object_archive_loading.h"
 #include "types.h"
 #include "ov130/mgvs_sound_ids.h"
@@ -28,7 +28,7 @@
 #include "main/remembered_game_state.h"
 #include "main/slot_players.h"
 #include "main/file_slot_loading.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 #include "autoload_2/vector.h"
 #include "code_01ff8f20.h"
 #include "code_01ffc968.h"
@@ -57,7 +57,7 @@
 #include "main/file_slot.h"
 #include "code_0207d1b8.h"
 #include "autoload_3/scratch_matrix.h"
-#include "ov130/unk_types.h"
+#include "ov130/common.h"
 #include "code_0205a340.h"
 
 const s32 gEntryCellRecordsByteSize = 360;

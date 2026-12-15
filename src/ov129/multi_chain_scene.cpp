@@ -7,7 +7,7 @@
 #include "main/entry_menu_bg_data.h"
 #include "autoload_2/approach_target_values.h"
 #include "main/connection_callback_queue.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 #include "autoload_2/sine_table.h"
 #include "ov129/live_scene.h"
 #include "ov129/player_counter_tally.h"

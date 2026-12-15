@@ -3,7 +3,7 @@
 #include "ov129/thrown_shot_rotated_entries.h"
 #include "ov129/multi_flyer_shot_scene.h"
 #include "types.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "ov129/multi_scene_state_machine.h"
 #include "ov129/entries_and_counters.h"
 #include "ov127/data_ov127.h"

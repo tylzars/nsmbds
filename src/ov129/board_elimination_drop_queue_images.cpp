@@ -10,7 +10,7 @@
 #include "ov129/board_hint_marker_image.h"
 #include "ov129/board_queue_piece_images_by_kind.h"
 #include "types.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "ov129/entries_and_counters.h"
 #include "ov129/player_cycle.h"
 #include "ov130/model_render_default_scale.h"

@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/save_blocks.h"
 #include "main/text_panel.h"
-#include "ov009/unk_types.h"
+#include "ov009/common.h"
 
 class SHana;
 class WorldObject;

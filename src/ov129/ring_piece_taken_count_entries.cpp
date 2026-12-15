@@ -6,7 +6,7 @@
 #include "ov129/ring_piece_next_player_box_entries.h"
 #include "ov129/ring_piece_center_image_entries.h"
 #include "types.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "ov127/part_dropper.h"
 #include "main/plane_vector.h"
 #include "autoload_2/object_lists.h"

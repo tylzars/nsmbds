@@ -29,7 +29,7 @@
 #include "ov000/selection_rows.h"
 #include "ov000/tile_map_view_display_layers.h"
 #include "ov052/opponent_search_button_image_entries.h"
-#include "ov052/unk_types.h"
+#include "ov052/common.h"
 #include "overlay_ids.h"
 #include "registers.h"
 #include "code_02060d30.h"

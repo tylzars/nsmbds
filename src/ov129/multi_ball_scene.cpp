@@ -3,7 +3,7 @@
 #include "code_0204f4e0.h"
 #include "ov129/multi_missile_scene_entries.h"
 #include "types.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 #include "ov129/live_scene.h"
 #include "ov129/player_counter_tally.h"
 #include "main/plane_vector.h"

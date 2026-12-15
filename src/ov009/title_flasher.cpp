@@ -1,6 +1,6 @@
 #include "ov009/title_flasher.h"
 #include "main/sound_requests.h"
-#include "ov009/unk_types.h"
+#include "ov009/common.h"
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_2/process_create_delete.h"

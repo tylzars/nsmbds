@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "ov128/unk_types.h"
-#include "main/unk_types.h"
+#include "ov128/common.h"
+#include "main/common.h"
 #include "code_0206f3bc.h"
 
 struct OamSourceEntry;

@@ -5,7 +5,7 @@
 #include "main/course_table.h"
 #include "main/save_blocks.h"
 #include "fixed12.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 #include "ov010/course_camera.h"
 
 static inline BOOL IsActionFuncEqual(SlotPlayer *slotPlayer, const SlotPlayerFn &a) {

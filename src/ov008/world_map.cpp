@@ -1,6 +1,6 @@
 #include "ov008/world_map.h"
 #include "main/save_blocks.h"
-#include "ov008/unk_types.h"
+#include "ov008/common.h"
 #include "main/kind_overlays.h"
 #include "types.h"
 #include "main/sub_oam_entries.h"

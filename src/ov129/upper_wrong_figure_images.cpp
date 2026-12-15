@@ -1,6 +1,6 @@
 #include "ov129/data_ov129.h"
 #include "ov129/upper_wrong_figure_images.h"
-#include "ov129/unk_types.h"
+#include "ov129/common.h"
 
 s32 gUpperWrongFigureImage0[4] = {-0x5e10ff10, 0x3000, -0x5e0fbf20, -0xdfa6};
 void *gUpperWrongFigureImages[4] = {gUpperWrongFigureImage0, gUpperWrongFigureImage1, gUpperWrongFigureImage2,

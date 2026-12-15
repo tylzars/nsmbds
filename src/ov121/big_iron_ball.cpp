@@ -18,7 +18,7 @@
 #include "main/file_slot_loading.h"
 #include "main/sound_requests.h"
 #include "main/emitter_managers.h"
-#include "ov121/unk_types.h"
+#include "ov121/common.h"
 #include "ov121/big_iron_ball.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/smoothed_value.h"

@@ -25,7 +25,7 @@
 #include "code_02057b94.h"
 #include "main/second_startup_screen.h"
 #include "main/slot_players.h"
-#include "ov000/unk_types.h"
+#include "ov000/common.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/sound_requests.h"
 #include "code_02044cc8.h"

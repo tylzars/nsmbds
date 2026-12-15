@@ -6,7 +6,7 @@
 #include "main/frame_counter.h"
 #include "main/slot_players.h"
 #include "main/textured_strip.h"
-#include "ov011/unk_types.h"
+#include "ov011/common.h"
 #include "code_0205a050.h"
 #include "code_0204baf0.h"
 #include "code_02057ba8.h"

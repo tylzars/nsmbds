@@ -2,7 +2,7 @@
 #include "ov000/reactive_object.h"
 #include "fixed12.h"
 #include "autoload_2/sine_table.h"
-#include "ov059/unk_types.h"
+#include "ov059/common.h"
 #include "registers.h"
 
 static inline s32 ScaleAroundThirtyOne(s32 value, s32 factor) {

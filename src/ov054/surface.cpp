@@ -3,7 +3,7 @@
 #include "fixed12.h"
 #include "main/smoothed_value.h"
 #include "types.h"
-#include "ov054/unk_types.h"
+#include "ov054/common.h"
 #include "ov000/reactive_object.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_3/data_02085a04.h"

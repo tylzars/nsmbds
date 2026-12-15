@@ -1,6 +1,6 @@
 #include "ov049/plain_ride_height_drawer.h"
 #include "main/smoothed_value.h"
-#include "ov049/unk_types.h"
+#include "ov049/common.h"
 #include "ov049/plain_ride_height_mushroom.h"
 #include "ov000/reactive_object.h"
 #include "autoload_2/process_create_delete.h"

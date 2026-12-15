@@ -1,7 +1,7 @@
 #include "main/byte_exchange.h"
 #include "types.h"
 #include "main/second_startup_screen.h"
-#include "main/unk_types.h"
+#include "main/common.h"
 #include "autoload_3/data_02088adc.h"
 #include "autoload_3/data_02088b4c.h"
 #include "main/display_and_geometry_init.h"
