@@ -30,6 +30,12 @@ typedef struct ObjectArgument {
     /* 0x02 */ u16 mFlatItemIndex;
 } ObjectArgument;
 
+// ObjectArgumentWord: a u32 object argument, read as ObjectArgument fields.
+typedef union ObjectArgumentWord {
+    u32 mWord;
+    ObjectArgument mFields;
+} ObjectArgumentWord;
+
 extern ScreenTransitionHolder gScreenTransitionHolder;
 extern s32 gLoopProcNumber;
 extern void (*gWrapPositionFunc)(void *position, s32 applyLimit);

@@ -222,7 +222,7 @@ void SetCurrentSlotValuesAndFlatItem(u8 storedValue) {
 
 u32 StopSeqAndRequestEntryFadeOut(void) {
     s32 itemInSubgroup;
-    ObjectArgument argumentRecord;
+    ObjectArgumentWord argumentRecord;
     u32 argumentWord;
     if (gTimeRemaining + 0xfff >> 12 != 0) {
         if (SplitFlatItemIndex(gFlatItemIndex, NULL, NULL, &itemInSubgroup)) {
@@ -232,10 +232,10 @@ u32 StopSeqAndRequestEntryFadeOut(void) {
             }
         }
     }
-    *((u32 *) (&argumentRecord)) = 0;
-    argumentRecord.mFlatItemIndex = gFlatItemIndex;
-    argumentRecord.mUnk_01 = gEntryId;
-    argumentWord = *((u32 *) (&argumentRecord));
+    argumentRecord.mWord = 0;
+    argumentRecord.mFields.mFlatItemIndex = gFlatItemIndex;
+    argumentRecord.mFields.mUnk_01 = gEntryId;
+    argumentWord = argumentRecord.mWord;
     RequestFadeOutAndEnableSubScreen(3, argumentWord);
     return 0;
 }

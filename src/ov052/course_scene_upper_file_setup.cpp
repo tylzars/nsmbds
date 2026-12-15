@@ -26,6 +26,7 @@
 #include "ov011/common.h"
 #include "autoload_3/course_tables_rect_entries.h"
 #include "autoload_3/course_and_remembered_game_state.h"
+#include "main/remembered_game_state.h"
 #include "main/display_and_geometry_init.h"
 #include "main/file_slot_loading.h"
 #include "main/sub_screen_animation.h"
@@ -124,8 +125,9 @@ inline void CourseScene::CreateBannerPanelAndScoreboard(s32 currentSlot) {
 
 void CourseScene::InitUpperFileIdSetup() {
     gIsAlternateFileSlotsActive = 1;
-    u32 params = mCreationParam;
-    s32 flatIndex = ((u16 *) &params)[1];
+    ObjectArgumentWord params;
+    params.mWord = mCreationParam;
+    s32 flatIndex = params.mFields.mFlatItemIndex;
     ClearCoinPositionsWrapper();
     gTileMapView->SetGraphicsModeAndBgControl();
     if (gIsChildCreatePending != 0) {
@@ -140,7 +142,7 @@ void CourseScene::InitUpperFileIdSetup() {
     }
     LoadOrReleaseOverlaysByRowValues(gCourseTables[13].mBytes, 1);
     u8 slotEntryIds[2];
-    slotEntryIds[1] = ((u8 *) &params)[1];
+    slotEntryIds[1] = params.mFields.mUnk_01;
     slotEntryIds[0] = slotEntryIds[1];
     Vector viewCenterPos;
     gUnreadPressToggle = 0;

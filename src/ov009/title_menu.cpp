@@ -2774,13 +2774,13 @@ void TitleSequence::InitVramLoadFilesAndEnterState(TitleMenu *titleMenu) {
 
 void ScrollingBackground::InitBuffersAndLoadCastleNcg() {
     if (mFirstLineBuffer == NULL) {
-        mFirstLineBuffer = AllocBufferFromCurrentHeap(0x180);
+        mFirstLineBuffer = (u16 *) AllocBufferFromCurrentHeap(0x180);
     }
     if (mSecondLineBuffer == NULL) {
-        mSecondLineBuffer = AllocBufferFromCurrentHeap(0x180);
+        mSecondLineBuffer = (u16 *) AllocBufferFromCurrentHeap(0x180);
     }
     if (mTileData == NULL) {
-        mTileData = AllocBufferFromCurrentHeap(0x2000);
+        mTileData = (u8 *) AllocBufferFromCurrentHeap(0x2000);
         LoadCompressedFileInto(FILE_BG_NCG_D_2D_TEN_I_DEMO_CASTLE_NCG_BIN, mTileData);
     }
     SetIrqWriteScrollHandler();
@@ -2834,7 +2834,7 @@ void ScrollingBackground::StopDmaAndFreeBuffers() {
 
 void ScrollingBackground::UpdateScrollLines() {
     s32 i;
-    u16 *linePtr = (u16 *) (mBufferIndex == 1 ? mFirstLineBuffer : mSecondLineBuffer);
+    u16 *linePtr = mBufferIndex == 1 ? mFirstLineBuffer : mSecondLineBuffer;
     s32 scaledScroll = gTitleSequence->mScrollOffset * 0x333;
     s32 firstScrollPosition = mFirstScrollPosition + (scaledScroll >> 12);
     s32 secondScrollPosition = mSecondScrollPosition + (scaledScroll >> 12);
@@ -2869,7 +2869,7 @@ void ScrollingBackground::WriteScrollAndTileData() {
                                 2);
     }
     u8 *characterMemory = BG3_CHAR_U8();
-    u8 *tileFramePtr = (u8 *) mTileData + gTileImageByteOffsets[mImageIndex];
+    u8 *tileFramePtr = mTileData + gTileImageByteOffsets[mImageIndex];
     MIi_CpuCopy16(tileFramePtr, characterMemory + 0x4000, 0x800);
     MIi_CpuCopy16(tileFramePtr + 0x400, characterMemory + 0x4800, 0x800);
 }

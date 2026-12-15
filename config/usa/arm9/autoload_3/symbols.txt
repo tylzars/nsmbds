@@ -121,8 +121,8 @@ gLoadedOverlays kind:bss(size=0x100) addr:0x02085d0c
 gIsAlternateFileSlotsActive kind:bss addr:0x02085e0c
 gSlotBufferNext kind:bss addr:0x02085e10
 gSlotBufferRemaining kind:bss addr:0x02085e14
-@617 kind:bss addr:0x02085e18 local
-@619 kind:bss addr:0x02085e24 local
+@621 kind:bss addr:0x02085e18 local
+@623 kind:bss addr:0x02085e24 local
 gAlternateFileSlots kind:bss addr:0x02085e30
 gFileSlots kind:bss(size=0xc00) addr:0x02086a30
 gIsEndFadeBitsHeld kind:bss(size=0x1) addr:0x02087630

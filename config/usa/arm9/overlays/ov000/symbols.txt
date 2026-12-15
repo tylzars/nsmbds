@@ -226,7 +226,7 @@ _ZN11CourseSceneC1Ev kind:function(arm,size=0xc4) addr:0x020a34a4
 _ZN11CourseScene20RefreshCounterDigitsEv kind:function(arm,size=0x1a8) addr:0x020a3568
 _ZN11CourseScene12DrawCountersEv kind:function(arm,size=0x2fc) addr:0x020a3710
 _Z17CreateCourseScenev kind:function(arm,size=0x2c) addr:0x020a3a0c
-__arraydtor$4973 kind:function(arm,size=0x24) addr:0x020a3a38 local
+__arraydtor$4977 kind:function(arm,size=0x24) addr:0x020a3a38 local
 _ZN13CameraProcessD1Ev kind:function(arm,size=0x2c) addr:0x020a3a5c weak
 _ZN13CameraProcessD0Ev kind:function(arm,size=0x34) addr:0x020a3a88 weak
 _ZN13CameraProcess10DrawObjectEv kind:function(arm,size=0x1c) addr:0x020a3abc
@@ -801,14 +801,14 @@ gLessFuncTable kind:data(any) addr:0x020c6c20
 _ZTV14ColliderObject kind:data(word[22]) addr:0x020c6c84
 gLinkLoadEntryIds kind:data(any) addr:0x020c6cdc
 gLinkMenuLayoutIds kind:data(any) addr:0x020c6ce0
-@4985 kind:data(any) addr:0x020c6ce8 local
-@4987 kind:data(any) addr:0x020c6cf0 local
-@4989 kind:data(any) addr:0x020c6cf8 local
-@4977 kind:data(any) addr:0x020c6d00 local
-@4991 kind:data(any) addr:0x020c6d08 local
-@4979 kind:data(any) addr:0x020c6d10 local
-@4981 kind:data(any) addr:0x020c6d18 local
-@4983 kind:data(any) addr:0x020c6d20 local
+@4989 kind:data(any) addr:0x020c6ce8 local
+@4991 kind:data(any) addr:0x020c6cf0 local
+@4993 kind:data(any) addr:0x020c6cf8 local
+@4981 kind:data(any) addr:0x020c6d00 local
+@4995 kind:data(any) addr:0x020c6d08 local
+@4983 kind:data(any) addr:0x020c6d10 local
+@4985 kind:data(any) addr:0x020c6d18 local
+@4987 kind:data(any) addr:0x020c6d20 local
 gCourseSceneRecord kind:data(any) addr:0x020c6d28
 gCommonLoadEntryIds kind:data(any) addr:0x020c6d30
 gNonLinkLoadEntryIds kind:data(any) addr:0x020c6d38
@@ -1298,10 +1298,10 @@ gCourseSceneFlags kind:bss addr:0x020ca8d0
 gAcquiredLayoutFile kind:bss addr:0x020ca8d4
 gSavedFramePlttVramState kind:bss addr:0x020ca8d8
 gShakeKnockUpRectMasks kind:bss addr:0x020ca8e0
-@4972 kind:bss addr:0x020ca8e8 local
+@4976 kind:bss addr:0x020ca8e8 local
 gStartEntrySetup kind:bss addr:0x020ca8f4
-@4974 kind:bss addr:0x020ca900 local
-@4975 kind:bss addr:0x020ca90c local
+@4978 kind:bss addr:0x020ca900 local
+@4979 kind:bss addr:0x020ca90c local
 gFingerTargetPos kind:bss addr:0x020ca918
 gSlotEntryPositions kind:bss addr:0x020ca928
 gCourseSceneAdvanceHandlers kind:bss addr:0x020ca948

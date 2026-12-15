@@ -334,8 +334,8 @@ _ZN8FileSlot8LoadFileEjj kind:function(arm,size=0x7c) addr:0x0200a234
 _ZN8FileSlotD0Ev kind:function(arm,size=0x58) addr:0x0200a2b0
 _ZN8FileSlotD1Ev kind:function(arm,size=0x50) addr:0x0200a308
 _ZN8FileSlotC1Ev kind:function(arm,size=0x30) addr:0x0200a358
-__arraydtor$618 kind:function(arm,size=0x24) addr:0x0200a388 local
-__arraydtor$616 kind:function(arm,size=0x24) addr:0x0200a3ac local
+__arraydtor$622 kind:function(arm,size=0x24) addr:0x0200a388 local
+__arraydtor$620 kind:function(arm,size=0x24) addr:0x0200a3ac local
 _Z26MoveIndexByRightLeftRepeatPii kind:function(arm,size=0x5c) addr:0x0200a3d0
 _Z23MoveIndexByDownUpRepeatPii kind:function(arm,size=0x5c) addr:0x0200a42c
 _Z22TryFindDownParticipantPjj kind:function(arm,size=0x40) addr:0x0200a488
@@ -1519,21 +1519,21 @@ gAfterIrqWaitHook kind:data(any) addr:0x02039824
 gMainInitFunctions kind:data(any) addr:0x02039828
 gMainFunctions kind:data(any) addr:0x02039830
 gHaltScreenBgPalette kind:data(word[24]) addr:0x02039838
-@1096 kind:data(any) addr:0x02039898 local
-@1097 kind:data(any) addr:0x020398b0 local
-@1098 kind:data(byte[21]) addr:0x020398c0 local
-@1099 kind:data(byte[10]) addr:0x020398d8 local
-@1100 kind:data(byte[9]) addr:0x020398e4 local
-@1101 kind:data(byte[9]) addr:0x020398f0 local
-@1102 kind:data(byte[9]) addr:0x020398fc local
-@1103 kind:data(byte[9]) addr:0x02039908 local
-@1104 kind:data(byte[6]) addr:0x02039914 local
-@1105 kind:data(any) addr:0x0203991c local
-@1106 kind:data(any) addr:0x0203992c local
-@1107 kind:data(any) addr:0x02039938 local
-@1108 kind:data(byte[15]) addr:0x02039944 local
-@1123 kind:data(byte[10]) addr:0x02039954 local
-@1135 kind:data(byte[5]) addr:0x02039960 local
+@1100 kind:data(any) addr:0x02039898 local
+@1101 kind:data(any) addr:0x020398b0 local
+@1102 kind:data(byte[21]) addr:0x020398c0 local
+@1103 kind:data(byte[10]) addr:0x020398d8 local
+@1104 kind:data(byte[9]) addr:0x020398e4 local
+@1105 kind:data(byte[9]) addr:0x020398f0 local
+@1106 kind:data(byte[9]) addr:0x020398fc local
+@1107 kind:data(byte[9]) addr:0x02039908 local
+@1108 kind:data(byte[6]) addr:0x02039914 local
+@1109 kind:data(any) addr:0x0203991c local
+@1110 kind:data(any) addr:0x0203992c local
+@1111 kind:data(any) addr:0x02039938 local
+@1112 kind:data(byte[15]) addr:0x02039944 local
+@1127 kind:data(byte[10]) addr:0x02039954 local
+@1139 kind:data(byte[5]) addr:0x02039960 local
 gWrapPositionFunc kind:data(any) addr:0x02039968
 gIrqsPerFrame kind:data(any) addr:0x0203996c
 gWrapPositionFuncs kind:data(any) addr:0x02039970

@@ -161,8 +161,9 @@ void SetupCourseEntries(u32 packedValue) {
 
 void CourseScene::InitCourseSetup() {
     gIsAlternateFileSlotsActive = 1;
-    u32 params = mCreationParam;
-    s32 flatIndex = ((u16 *) &params)[1];
+    ObjectArgumentWord params;
+    params.mWord = mCreationParam;
+    s32 flatIndex = params.mFields.mFlatItemIndex;
     if (gIsChildCreatePending == 0) {
         if (flatIndex != gCurrentFlatItemIndex) {
             s32 itemIndex;
@@ -174,7 +175,7 @@ void CourseScene::InitCourseSetup() {
         }
         LoadOrReleaseOverlaysByRowValues(gCourseTables[13].mBytes, 1);
         gUnreadPressToggle = 0;
-        gStartEntrySetup.mEntryIds[1] = ((u8 *) &params)[1];
+        gStartEntrySetup.mEntryIds[1] = params.mFields.mUnk_01;
         gStartEntrySetup.mEntryIds[0] = gStartEntrySetup.mEntryIds[1];
         if (gStartEntrySetup.mEntryIds[0] == 0xff) {
             if (IsRememberedCourseCurrent() != 0) {

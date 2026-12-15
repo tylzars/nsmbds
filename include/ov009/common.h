@@ -169,9 +169,9 @@ public:
     void InitBuffersAndLoadCastleNcg();
 
     /* 00 */ s32 mBufferIndex;
-    /* 04 */ void *mFirstLineBuffer;
-    /* 08 */ void *mSecondLineBuffer;
-    /* 0c */ void *mTileData;
+    /* 04 */ u16 *mFirstLineBuffer;
+    /* 08 */ u16 *mSecondLineBuffer;
+    /* 0c */ u8 *mTileData;
     /* 10 */ s32 mFirstScrollPosition;
     /* 14 */ s32 mSecondScrollPosition;
     /* 18 */ s32 mImageShownFrames;
