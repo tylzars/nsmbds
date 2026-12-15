@@ -59,7 +59,11 @@ extern const u16 gAccelerateToBoundAnimationByKind[3];
 
 extern const u16 gRotateBackAnimationByKind[3];
 
-extern const u16 gMoveAnimationByKind[3];
+struct ValuesByKind {
+    u16 mUnk_00[3];
+};
+
+extern const ValuesByKind gMoveAnimationByKind;
 
 extern const u16 gMoveAnimationReversedByKind[3];
 
@@ -69,7 +73,7 @@ extern const u16 gCarryAnimationByKind[3];
 
 extern const u16 gJumpAnimationByKind[3];
 
-extern const u16 gMoveAnimationSpeedByKind[3];
+extern const ValuesByKind gMoveAnimationSpeedByKind;
 
 extern const s8 gBreakPieceIndices[8];
 

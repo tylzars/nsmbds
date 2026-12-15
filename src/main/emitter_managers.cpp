@@ -331,7 +331,7 @@ u32 KeepOrAddEmitterEntry(u32 handle, u32 emitterIndex, const Vector &position, 
         }
         return entry->mHandle;
     }
-    return AddEmitterEntry(table, emitterIndex, &wrappedPosition.x, optionalHalfwords, optionalWord, optionalHalfword,
+    return AddEmitterEntry(table, emitterIndex, &wrappedPosition, optionalHalfwords, optionalWord, optionalHalfword,
                            keeper);
 }
 
@@ -777,13 +777,13 @@ EmitterKeeper *GetEmitterKeeper(void) {
     return NULL;
 }
 
-s32 CreateEmitterEntry(EmitterEntry *emitterEntry, u32 handle, u32 emitterIndex, s32 *position,
+s32 CreateEmitterEntry(EmitterEntry *emitterEntry, u32 handle, u32 emitterIndex, Vec3 *position,
                        const s16 *optionalHalfwords, const s32 *optionalWord, const s16 *optionalHalfword,
                        EmitterKeeper *emitterKeeper) {
     SPLManager *activeEmitterManager = gActiveEmitterManager;
     Unk0204f4e0R *emitterBlock = activeEmitterManager->mUnk_28[emitterIndex].mUnk_00;
     emitterBlock->mUnk_00.mUnk_b14 = 0;
-    emitterEntry->mEmitter = SPLManager_CreateEmitter(activeEmitterManager, emitterIndex, (Vec3 *) position);
+    emitterEntry->mEmitter = SPLManager_CreateEmitter(activeEmitterManager, emitterIndex, position);
     if (emitterEntry->mEmitter == NULL) {
         return 0;
     }
@@ -881,7 +881,7 @@ EmitterEntry *FindEmitterEntry(EmitterEntryTable *table, u32 handle) {
     return NULL;
 }
 
-s32 AddEmitterEntry(EmitterEntryTable *emitterEntryTable, u32 emitterIndex, s32 *position, const s16 *optionalHalfwords,
+s32 AddEmitterEntry(EmitterEntryTable *emitterEntryTable, u32 emitterIndex, Vec3 *position, const s16 *optionalHalfwords,
                     const s32 *optionalWord, const s16 *optionalHalfword, EmitterKeeper *emitterKeeper) {
     s32 i;
     for (i = 0; i < gEmitterEntryCount; i++) {

@@ -75,7 +75,7 @@ typedef struct ObjectPassList : public LinkList {
 typedef struct ObjectTree {
     ObjectTree(const ProcessS32NoArgFn &handlerFunc);
     BOOL TryRemoveLeafTreeLink(TreeLink *link);
-    BOOL AddTreeLinkAsLastChildOrRoot(ObjectTreeLink *link, TreeLink *parent);
+    BOOL AddTreeLinkAsLastChildOrRoot(ObjectTreeLink *link, ObjectTreeLink *parent);
     ObjectTreeLink *FindNextLinkOfCategory(s32 category, ObjectTreeLink *previous);
     ObjectTreeLink *FindNextLinkOfKind(s32 kind, ObjectTreeLink *previous);
     BOOL RunHandlerOnAllObjects();

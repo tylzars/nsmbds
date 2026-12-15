@@ -18,12 +18,12 @@ struct LinkList;
 struct ObjectTree;
 
 struct TreeLink {
-    TreeLink *ComputeNextLinkAfterSubtree();
+    ObjectTreeLink *ComputeNextLinkAfterSubtree();
     ObjectTreeLink *ComputeNextLinkDepthFirst();
-    /* 00 */ TreeLink *mParent;
-    /* 04 */ TreeLink *mFirstChild;
-    /* 08 */ TreeLink *mPrevSibling;
-    /* 0c */ TreeLink *mNextSibling;
+    /* 00 */ ObjectTreeLink *mParent;
+    /* 04 */ ObjectTreeLink *mFirstChild;
+    /* 08 */ ObjectTreeLink *mPrevSibling;
+    /* 0c */ ObjectTreeLink *mNextSibling;
 };
 
 extern "C" {

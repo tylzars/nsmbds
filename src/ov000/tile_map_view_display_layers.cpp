@@ -705,16 +705,16 @@ void TileMapView::LoadThemeFilesAndResetBg3Sequence(u32 backgroundId) {
 // Width and height 0 clear gScrollCatchUpRequested; else it is set to 1 and a nonzero width or height is a scroll
 // value.
 void TileMapView::SetupRectRecordScroll(s32 slot) {
-    RectRecord *record = (RectRecord *) gSlotEntries[slot];
+    CourseEntry *record = gSlotEntries[slot];
     s32 x;
     s32 y;
 
-    if (record->mWidth == 0 && record->mHeight == 0) {
+    if (record->mUnk_04 == 0 && record->mUnk_06 == 0) {
         gScrollCatchUpRequested[slot] = 0;
         return;
     }
     gScrollCatchUpRequested[slot] = 1;
-    x = record->mWidth << 12;
+    x = record->mUnk_04 << 12;
     if (x != 0) {
         gHorizontalScrolls[slot].mMainScroll = x;
         if (mBg1Layers[slot].mHorizontalMode != BG_LAYER_MODE_NONE) {
@@ -724,7 +724,7 @@ void TileMapView::SetupRectRecordScroll(s32 slot) {
             RefreshBg3ParallaxAndSwapHalves(slot);
         }
     }
-    y = ((RectRecord *) gSlotEntries[slot])->mHeight << 12;
+    y = gSlotEntries[slot]->mUnk_06 << 12;
     if (y == 0) {
         return;
     }

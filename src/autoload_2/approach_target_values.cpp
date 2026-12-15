@@ -121,8 +121,8 @@ void ClearTreeLinks(TreeLink *link) {
     link->mNextSibling = NULL;
 }
 
-BOOL ObjectTree::AddTreeLinkAsLastChildOrRoot(ObjectTreeLink *link, TreeLink *parent) {
-    TreeLink *sibling;
+BOOL ObjectTree::AddTreeLinkAsLastChildOrRoot(ObjectTreeLink *link, ObjectTreeLink *parent) {
+    ObjectTreeLink *sibling;
 
     if (link != NULL) {
         if (parent != NULL) {
@@ -150,7 +150,7 @@ BOOL ObjectTree::AddTreeLinkAsLastChildOrRoot(ObjectTreeLink *link, TreeLink *pa
 }
 
 BOOL ObjectTree::TryRemoveLeafTreeLink(TreeLink *link) {
-    TreeLink *neighborLink;
+    ObjectTreeLink *neighborLink;
 
     if (link != NULL) {
         if (link->mFirstChild != NULL) {
@@ -181,17 +181,17 @@ BOOL ObjectTree::TryRemoveLeafTreeLink(TreeLink *link) {
 }
 
 ObjectTreeLink *TreeLink::ComputeNextLinkDepthFirst() {
-    TreeLink *nextLink;
+    ObjectTreeLink *nextLink;
 
     nextLink = mFirstChild;
     if (nextLink == NULL) {
         nextLink = ComputeNextLinkAfterSubtree();
     }
-    return (ObjectTreeLink *) nextLink;
+    return nextLink;
 }
 
-TreeLink *TreeLink::ComputeNextLinkAfterSubtree() {
-    TreeLink *nextLink;
+ObjectTreeLink *TreeLink::ComputeNextLinkAfterSubtree() {
+    ObjectTreeLink *nextLink;
 
     nextLink = mNextSibling;
     if (nextLink != NULL) {

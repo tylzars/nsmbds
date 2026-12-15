@@ -708,7 +708,7 @@ void KoopaNew::StartCarrySequence(s32 argument) {
     SetKoopaNewCurrentFunc(this, kindFuncs[mKind], 1);
 }
 
-const u16 gMoveAnimationSpeedByKind[3] = {0x800, 0xc00, 0x800};
+const ValuesByKind gMoveAnimationSpeedByKind = {{0x800, 0xc00, 0x800}};
 const u32 gTripleParticleFirstIdByKind[3] = {0, 3, 0xc};
 const ColliderParams gHeadBoxSmall = {0x7000, 0, 0x10000, 0xa000, 4, 0, 0x93, 2, 0, ResolveEnemyOrPlayerContact};
 inline void KoopaNew::GetStartImpactThirdKindFunc(KoopaNewVoidNoArgFn *out) {
@@ -3133,7 +3133,7 @@ static inline KoopaNewCurrentFn GetAdvanceUntilFlagFuncPtr() {
     return &KoopaNew::AdvanceUntilFlag;
 }
 const u32 gEventFramePosWindowByKind[3] = {0x800, 0x1800, 0x800};
-const u16 gMoveAnimationByKind[3] = {1, 1, 1};
+const ValuesByKind gMoveAnimationByKind = {{1, 1, 1}};
 void KoopaNew::SetupKindFuncs() {
     if (mKindNumber == PROCESS_KIND_KOOPA_NEW_FIRST) {
         KoopaNewVectorFn createObjectFunc;
@@ -3668,11 +3668,8 @@ void KoopaNew::StartRotateThenMoveToEdgeAnimation() {
 }
 
 void KoopaNew::StartMoveAnimation() {
-    struct ValuesByKind {
-        u16 mUnk_00[3];
-    };
-    ValuesByKind indicesByKind = *(ValuesByKind *) gMoveAnimationByKind;
-    ValuesByKind paramsByKind = *(ValuesByKind *) gMoveAnimationSpeedByKind;
+    ValuesByKind indicesByKind = gMoveAnimationByKind;
+    ValuesByKind paramsByKind = gMoveAnimationSpeedByKind;
     s32 kind = mKind;
     mBodyModel.StartAnimationBlend(indicesByKind.mUnk_00[kind], 10, 0, paramsByKind.mUnk_00[kind], 0);
 }

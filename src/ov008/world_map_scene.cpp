@@ -1777,7 +1777,7 @@ s32 WorldMapScene::DrawObject() {
             mDrawScale.mY = scaleValue;
         }
         if (mDrawScale.mX != 0) {
-            AddMainOamEntriesAtEntryPos(valueEntryIdx, valueEntries, 0, 0, 0, (s32) &mDrawScale, 0, NULL, 0, 0, 0);
+            AddMainOamEntriesAtEntryPos(valueEntryIdx, valueEntries, 0, 0, 0, &mDrawScale, 0, NULL, 0, 0, 0);
         }
         if (valueEntryIdx == 6) {
             s16 angleOffset = mScaleAngle - 0xe434;
@@ -1792,7 +1792,7 @@ s32 WorldMapScene::DrawObject() {
             s32 pulseScale = MUL_FIXED12_ROUNDED(data_02080304[(mScaleAngle >> 4) * 2], 0x260) + 0x1180;
             mDrawScale.mX = pulseScale;
             mDrawScale.mY = pulseScale;
-            AddMainOamEntriesAtEntryPos(10, &gWorldMapPulseOamEntry, 0, 0, 0, (s32) &mDrawScale, 0, NULL, 0, 0, 0);
+            AddMainOamEntriesAtEntryPos(10, &gWorldMapPulseOamEntry, 0, 0, 0, &mDrawScale, 0, NULL, 0, 0, 0);
         }
     }
     void *storedPowerEntry = gStoredPowerSourceEntries[GetSlotStoredPower(currentSlot)];

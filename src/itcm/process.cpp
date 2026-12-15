@@ -86,7 +86,7 @@ static inline BOOL HasPriorityChanged(const ObjectPriorityLink *objectPriorityLi
 
 s32 Process::AdvanceListMembership() {
     Process *parent;
-    ObjectLinks *childLinks;
+    ObjectTreeLink *childLinks;
     u8 parentFlags;
     ObjectPriorityLink *listB;
     ObjectPriorityLink *listA;
@@ -104,10 +104,10 @@ s32 Process::AdvanceListMembership() {
             }
             gDeleteList.AddToFront(&mLinks.mFirstPriorityLink);
             mLifecycleState = PROCESS_LIFECYCLE_STATE_IN_DELETE_LIST;
-            childLinks = (ObjectLinks *) mLinks.mFirstChild;
+            childLinks = mLinks.mFirstChild;
             while (childLinks != NULL) {
                 childLinks->mOwner->RequestEnd();
-                childLinks = (ObjectLinks *) childLinks->mNextSibling;
+                childLinks = childLinks->mNextSibling;
             }
             break;
 

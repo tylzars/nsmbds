@@ -159,13 +159,13 @@ void GetFirstLayoutEntryPos(CopyableS16Point *outPos, s32 entryIndex) {
 }
 
 void AddMainOamEntriesAtEntryPos(s32 entryIndex, void *sourceEntries, s32 flags, u8 addend, u8 listRecordIndex,
-                                 s32 scale, u16 angle, void *rotationCenter, u8 optionBits, s32 offsetX, s32 offsetY) {
+                                 PlaneVector *scale, u16 angle, void *rotationCenter, u8 optionBits, s32 offsetX,
+                                 s32 offsetY) {
     LayoutEntry *layoutEntries = gLayoutFiles[0]->mEntries;
     s32 x = layoutEntries[entryIndex].mX;
     s32 y = layoutEntries[entryIndex].mY;
     AddMainOamEntriesWithScale((OamSourceEntry *) sourceEntries, x + offsetX, y + offsetY, flags, addend,
-                               listRecordIndex, (PlaneVector *) scale, angle, (RotationCenter *) rotationCenter,
-                               optionBits);
+                               listRecordIndex, scale, angle, (RotationCenter *) rotationCenter, optionBits);
 }
 
 void AddSubOamEntriesAtEntryPos(s32 entryIndex, void *sourceEntries, s32 flags, u8 addend, u8 listRecordIndex,

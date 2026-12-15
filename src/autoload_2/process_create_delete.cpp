@@ -156,7 +156,7 @@ void Process::RequestEnd() {
 
 Process *Process::GetParent() {
     if (mLinks.mParent != NULL) {
-        return ((ObjectTreeLink *) mLinks.mParent)->mOwner;
+        return mLinks.mParent->mOwner;
     }
     return NULL;
 }
@@ -345,8 +345,8 @@ inline ProcessS32NoArgFn Process::TryInitOnCreateFunc() {
 u16 gPendingKindNumber;
 BOOL Process::IsAnyChildCreating() {
     TreeLink *headLinks = &mLinks;
-    TreeLink *endLinks = headLinks->ComputeNextLinkAfterSubtree();
-    ObjectTreeLink *childLinks = (ObjectTreeLink *) headLinks->mFirstChild;
+    ObjectTreeLink *endLinks = headLinks->ComputeNextLinkAfterSubtree();
+    ObjectTreeLink *childLinks = headLinks->mFirstChild;
     u32 isCreating;
     while (childLinks != NULL && childLinks != endLinks) {
         isCreating = childLinks->mOwner->mLifecycleState == 0;

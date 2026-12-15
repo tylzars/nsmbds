@@ -7,7 +7,9 @@
 
 class Vector;
 
-void DrawAtSnappedPos(void *bar, Vector *pos, u16 angle);
+class PartQuadBar;
+
+void DrawAtSnappedPos(PartQuadBar *bar, Vector *pos, u16 angle);
 
 class Process;
 

@@ -155,7 +155,7 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
         ReactiveObject *chain0Owner = chain0Contact->mOwner;
         if (chain0Owner != NULL) {
             HeightBump *bump = mBumps;
-            HeightBump *bumpEnd = (HeightBump *) mColumnHeights;
+            HeightBump *bumpEnd = &mBumps[1];
             do {
                 if (!HasHeightBumpNopHandler(bump)) {
                     s32 bumpWorldX = bump->mCenterX + mPos.x;

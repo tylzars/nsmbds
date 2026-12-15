@@ -900,7 +900,7 @@ void WinMarks::DrawMarks(PlayerPanel *panel) {
                 markScale.mX = mMarkScale.mX;
                 markScale.mY = mMarkScale.mY;
             }
-            AddMainOamEntriesAtEntryPos(*markImageIndexPtr, layout->mMarkRecord, 0, 0, 0, (s64) (&markScale), 0, NULL,
+            AddMainOamEntriesAtEntryPos(*markImageIndexPtr, layout->mMarkRecord, 0, 0, 0, (PlaneVector *) &markScale, 0, NULL,
                                         0, 0, 0);
         }
     }

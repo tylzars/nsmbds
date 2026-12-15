@@ -1156,8 +1156,8 @@ void Chorotank::AdvanceBodyFire(s32 bodyIndex) {
                                          gSignByDirection[(s64) mBodySides[bodyIndex]] * 0xd000;
                         shotPosition.y = mPos.y + mShotNodeOffsets[bodyIndex].y;
                         shotPosition.z = 0;
-                        WorldObject *smallShot = (WorldObject *) TryCreateSmallShotBelowCount(
-                            &shotPosition, mBodySides[bodyIndex] << 4 | 0x10000001, 0);
+                        WorldObject *smallShot =
+                            TryCreateSmallShotBelowCount(&shotPosition, mBodySides[bodyIndex] << 4 | 0x10000001, 0);
                         smallShot->mVelocity.x = gChorotankSmallShotVelocityX[mBodySides[bodyIndex]];
                         StartShakeOnMatchingSlots(4, mContainingRectId);
                         CreateBodyShotEmitters(bodyIndex);
@@ -1198,7 +1198,7 @@ void Chorotank::AdvanceBodySweepFire(s32 bodyIndex) {
                     position.x = mPos.x + mShotNodeOffsets[bodyIndex].x - 0xd000;
                     position.z = 0;
                     position.y = mPos.y + mShotNodeOffsets[bodyIndex].y;
-                    WorldObject *smallShot = (WorldObject *) TryCreateSmallShotBelowCount(&position, 0x20000011, 0);
+                    WorldObject *smallShot = TryCreateSmallShotBelowCount(&position, 0x20000011, 0);
                     smallShot->mVelocity.x = -0x2800;
                     mSweepShotTimers[bodyIndex] = 6;
                     CreateBodyShotEmitters(bodyIndex);
@@ -1209,7 +1209,7 @@ void Chorotank::AdvanceBodySweepFire(s32 bodyIndex) {
                     position.x = mPos.x + mShotNodeOffsets[bodyIndex].x + 0xd000;
                     position.z = 0;
                     position.y = mPos.y + mShotNodeOffsets[bodyIndex].y;
-                    WorldObject *smallShot = (WorldObject *) TryCreateSmallShotBelowCount(&position, 0x20000001, 0);
+                    WorldObject *smallShot = TryCreateSmallShotBelowCount(&position, 0x20000001, 0);
                     smallShot->mVelocity.x = 0x2000;
                     mSweepShotTimers[bodyIndex] = 6;
                     CreateBodyShotEmitters(bodyIndex);
@@ -1529,7 +1529,7 @@ void Chorotank::AdvanceChoropuThrowBomb() {
         mChoropuModel.StartAnimation(6, 0x40000000, 0x800, 0);
         mChoropuModel.mFrameIndexCounter.mFramePosition = 0;
         if (mCarriedBombheiId == 0) {
-            Bombhei *newBombhei = (Bombhei *) CreateBombheiByKind(&mPos, 0);
+            Bombhei *newBombhei = CreateBombheiByKind(&mPos, 0);
             if (newBombhei != NULL) {
                 newBombhei->mCarrierObjectId = mId;
                 newBombhei->mIsCarried = 1;

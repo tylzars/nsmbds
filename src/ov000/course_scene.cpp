@@ -158,7 +158,7 @@ void CourseScene::DrawCounters() {
     s32 pulseHeight = (s32) (((s64) data_02080304[(mPulseAngle >> 4) * 2] * 0x260 + 0x800) >> 12) + 0x1180;
     mPulseScale.mX = pulseHeight;
     mPulseScale.mY = pulseHeight;
-    AddMainOamEntriesAtEntryPos(5, &gCounterDigitEntryList12, 0, 0, 0, (s32) &mPulseScale, 0, NULL, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(5, &gCounterDigitEntryList12, 0, 0, 0, &mPulseScale, 0, NULL, 0, 0, 0);
 }
 
 void CourseScene::RefreshCounterDigits() {

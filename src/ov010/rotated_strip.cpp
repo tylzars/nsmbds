@@ -68,8 +68,7 @@ static inline void WriteDiffuseAmbientAndSpecular() {
     reg_G3_SPE_EMI = 0;
 }
 
-void DrawAtSnappedPos(void *bar, Vector *pos, u16 angle) {
-    PartQuadBar *drawer = (PartQuadBar *) bar;
+void DrawAtSnappedPos(PartQuadBar *drawer, Vector *pos, u16 angle) {
     Vector snappedPos;
     snappedPos.x = pos->x;
     snappedPos.y = pos->y;
