@@ -516,7 +516,7 @@ u32 gEntryOffsetsFileIds[76] = {
     0x264, 0x2a0,      0x2ae,      0x28e, 0x26b, 0x29b, 0x28b, 0x289,      0x27b,      0x29d,      0x279,
     0x29d, 0x270,      0x270,      0x270, 0x270, 0x270, 0x270, 0x25f,      0x26f,      0xc2010274,
 };
-Unk020cad48 *gNeverAssignedBuffer;
+void *gNeverAssignedBuffer;
 inline TileMapViewVoidNoArgFn TileMapView::HandlerForGroup4(s32 use) {
     return use == HANDLER_CYCLE_BG3_FOUR_TILE_IMAGES    ? &TileMapView::CycleBg3FourTileImages
            : use == HANDLER_ADVANCE_BG3_IMAGE_SEQUENCE2 ? &TileMapView::AdvanceBg3ImageSequence

@@ -100,8 +100,6 @@ extern u8 gIsWindowFadePending;
 extern volatile s32 gShownWindowEdgeTableIndex;
 extern volatile s32 gBuiltWindowEdgeTableIndex;
 
-typedef struct Unk020859a4 Unk020859a4;
-
 extern s32 gSubBgScrollHorizontal;
 
 typedef struct TitleSequence TitleSequence;

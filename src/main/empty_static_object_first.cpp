@@ -1,9 +1,9 @@
-class UnkStruct_02026148 {
+class EmptyStaticObjectFirst {
 public:
-    UnkStruct_02026148();
+    EmptyStaticObjectFirst();
 };
 
-inline UnkStruct_02026148::UnkStruct_02026148() {
+inline EmptyStaticObjectFirst::EmptyStaticObjectFirst() {
 }
 
-static UnkStruct_02026148 __sinit_02026148;
+static EmptyStaticObjectFirst sEmptyStaticObjectFirst;

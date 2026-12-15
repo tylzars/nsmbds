@@ -162,9 +162,7 @@ extern u16 *gBg2ScreenEntryTable;
 extern u16 *gPaletteCycleTable;
 extern u8 *gQuadGridCellValues;
 
-typedef struct Unk020cad48 Unk020cad48;
-
-extern Unk020cad48 *gNeverAssignedBuffer;
+extern void *gNeverAssignedBuffer;
 extern u8 *gFirstPaletteTable;
 extern u8 gDeathStartedForScroll[2];
 extern u8 gScrollEdgeKind[2];
