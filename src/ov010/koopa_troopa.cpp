@@ -48,32 +48,32 @@
 #include "main/sound_ids.h"
 
 enum {
-    HANDLER_ADVANCE_VERTICAL_SPEED_CYCLE,
-    HANDLER_ADVANCE_HORIZONTAL_SPEED_CYCLE,
-    HANDLER_ADVANCE_UNTIL_COUNTER_ENDS,
-    HANDLER_ADVANCE_GROUND_MOVE,
-    HANDLER_ADVANCE_REVERSE_THEN_PREV_FUNC,
-    HANDLER_ADVANCE_JUMP_ON_LANDING,
-    HANDLER_ADVANCE_VERTICAL_SPEED_CYCLE2,
-    HANDLER_ADVANCE_UNTIL_COUNTER_ENDS2,
-    HANDLER_ADVANCE_UNTIL_COUNTER_ENDS3,
-    HANDLER_ADVANCE_JUMP_ON_LANDING2,
-    HANDLER_ADVANCE_RESET_DIRECTION_Y_ENTRY,
-    HANDLER_ADVANCE_HORIZONTAL_SPEED_CYCLE2,
-    HANDLER_ADVANCE_UNTIL_COUNTER_ENDS4,
-    HANDLER_ADVANCE_GROUND_MOVE2,
-    HANDLER_ADVANCE_FLIP_DIRECTION_ENTRY,
-    HANDLER_ADVANCE_GROUND_MOVE3,
-    HANDLER_ADVANCE_REVERSE_THEN_PREV_FUNC2,
-    HANDLER_ADVANCE_HORIZONTAL_SPEED_CYCLE3,
-    HANDLER_ADVANCE_UNTIL_COUNTER_ENDS5,
-    HANDLER_ADVANCE_VERTICAL_SPEED_CYCLE3,
-    HANDLER_ADVANCE_UNTIL_COUNTER_ENDS6,
-    HANDLER_ADVANCE_GROUND_MOVE4,
-    HANDLER_ADVANCE_GROUND_MOVE5,
-    HANDLER_ADVANCE_FLIP_DIRECTION_ENTRY2,
-    HANDLER_ADVANCE_JUMP_ON_LANDING3,
-    HANDLER_ADVANCE_JUMP_ON_LANDING4,
+    HANDLER_VERTICAL_SPEED_CYCLE_BLUE_SHELL_STOMP,
+    HANDLER_HORIZONTAL_SPEED_CYCLE_DRAW,
+    HANDLER_UNTIL_COUNTER_ENDS_PLAYER_ON_RESTING,
+    HANDLER_GROUND_MOVE_ENEMY_CONTACT,
+    HANDLER_REVERSE_THEN_PREV_FUNC_ENEMY_CONTACT,
+    HANDLER_JUMP_ON_LANDING_REFLECT,
+    HANDLER_VERTICAL_SPEED_CYCLE_ON_CREATE,
+    HANDLER_UNTIL_COUNTER_ENDS_PLAYER_STOMP,
+    HANDLER_UNTIL_COUNTER_ENDS_GROUND_POUND_DIVE,
+    HANDLER_JUMP_ON_LANDING_ENEMY_CONTACT,
+    HANDLER_RESET_DIRECTION_Y_ENTRY,
+    HANDLER_HORIZONTAL_SPEED_CYCLE_PLAYER_STOMP,
+    HANDLER_UNTIL_COUNTER_ENDS_BLUE_SHELL_STOMP,
+    HANDLER_GROUND_MOVE_BLUE_SHELL_SIDE,
+    HANDLER_FLIP_DIRECTION_ENTRY_BLUE_SHELL_SIDE,
+    HANDLER_GROUND_MOVE_FROM_RESET_DIRECTION_Y_ENTRY,
+    HANDLER_REVERSE_THEN_PREV_FUNC_REFLECT,
+    HANDLER_HORIZONTAL_SPEED_CYCLE_ON_CREATE,
+    HANDLER_UNTIL_COUNTER_ENDS_HAZARD,
+    HANDLER_VERTICAL_SPEED_CYCLE_PLAYER_STOMP,
+    HANDLER_UNTIL_COUNTER_ENDS_BLUE_SHELL_ON_RESTING,
+    HANDLER_GROUND_MOVE_PLAYER_STOMP,
+    HANDLER_GROUND_MOVE_BLUE_SHELL_STOMP,
+    HANDLER_FLIP_DIRECTION_ENTRY_REFLECT,
+    HANDLER_JUMP_ON_LANDING_BLUE_SHELL_SIDE,
+    HANDLER_JUMP_ON_LANDING_ON_CREATE,
 };
 
 static inline BOOL IsPowerValueEqual(s32 value, s32 expected) {
@@ -321,7 +321,7 @@ BOOL KoopaTroopa::AdvanceGroundMove() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (gSeqVariables[2] > 0) {
-            SetCurrentFunc(HandlerFor(HANDLER_ADVANCE_RESET_DIRECTION_Y_ENTRY));
+            SetCurrentFunc(HandlerFor(HANDLER_RESET_DIRECTION_Y_ENTRY));
             return TRUE;
         }
         AdvanceVelocityY();
@@ -538,7 +538,7 @@ BOOL KoopaTroopa::AdvanceResetDirectionYEntry() {
             mIsGrounded = 0;
         }
         if (mEntryTable.AdvanceEntryTable() != 0) {
-            SetCurrentFunc(HandlerFor(HANDLER_ADVANCE_GROUND_MOVE3));
+            SetCurrentFunc(HandlerFor(HANDLER_GROUND_MOVE_FROM_RESET_DIRECTION_Y_ENTRY));
         }
     }
     return TRUE;
@@ -652,7 +652,7 @@ s32 KoopaTroopa::TryInitOnCreate() {
             } else {
                 mDirectionY = GetNearestVerticalSignBit(this, &mPos);
             }
-            SetCurrentFunc(HandlerFor(HANDLER_ADVANCE_VERTICAL_SPEED_CYCLE2));
+            SetCurrentFunc(HandlerFor(HANDLER_VERTICAL_SPEED_CYCLE_ON_CREATE));
         } else {
             if (directionCode != 0) {
                 mFacing = directionCode - 1;
@@ -660,10 +660,10 @@ s32 KoopaTroopa::TryInitOnCreate() {
                 mFacing = GetNearestHorizontalSignBit(this, &mPos);
             }
             if (flightKind == 1) {
-                SetCurrentFunc(HandlerFor(HANDLER_ADVANCE_HORIZONTAL_SPEED_CYCLE3));
+                SetCurrentFunc(HandlerFor(HANDLER_HORIZONTAL_SPEED_CYCLE_ON_CREATE));
             } else {
                 mStateNumber = 2;
-                SetCurrentFunc(HandlerFor(HANDLER_ADVANCE_JUMP_ON_LANDING4));
+                SetCurrentFunc(HandlerFor(HANDLER_JUMP_ON_LANDING_ON_CREATE));
             }
         }
     }
@@ -671,31 +671,31 @@ s32 KoopaTroopa::TryInitOnCreate() {
 }
 
 inline KoopaTroopaFn KoopaTroopa::HandlerFor(s32 use) {
-    return use == HANDLER_ADVANCE_JUMP_ON_LANDING4 ? &KoopaTroopa::AdvanceJumpOnLanding
-           : use == HANDLER_ADVANCE_JUMP_ON_LANDING3 ? &KoopaTroopa::AdvanceJumpOnLanding
-           : use == HANDLER_ADVANCE_FLIP_DIRECTION_ENTRY2 ? &KoopaTroopa::AdvanceFlipDirectionEntry
-           : use == HANDLER_ADVANCE_GROUND_MOVE5 ? &KoopaTroopa::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE4 ? &KoopaTroopa::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_UNTIL_COUNTER_ENDS6 ? &KoopaTroopa::AdvanceUntilCounterEnds
-           : use == HANDLER_ADVANCE_VERTICAL_SPEED_CYCLE3 ? &KoopaTroopa::AdvanceVerticalSpeedCycle
-           : use == HANDLER_ADVANCE_UNTIL_COUNTER_ENDS5 ? &KoopaTroopa::AdvanceUntilCounterEnds
-           : use == HANDLER_ADVANCE_HORIZONTAL_SPEED_CYCLE3 ? &KoopaTroopa::AdvanceHorizontalSpeedCycle
-           : use == HANDLER_ADVANCE_REVERSE_THEN_PREV_FUNC2 ? &KoopaTroopa::AdvanceReverseThenPrevFunc
-           : use == HANDLER_ADVANCE_GROUND_MOVE3 ? &KoopaTroopa::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_FLIP_DIRECTION_ENTRY ? &KoopaTroopa::AdvanceFlipDirectionEntry
-           : use == HANDLER_ADVANCE_GROUND_MOVE2 ? &KoopaTroopa::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_UNTIL_COUNTER_ENDS4 ? &KoopaTroopa::AdvanceUntilCounterEnds
-           : use == HANDLER_ADVANCE_HORIZONTAL_SPEED_CYCLE2 ? &KoopaTroopa::AdvanceHorizontalSpeedCycle
-           : use == HANDLER_ADVANCE_RESET_DIRECTION_Y_ENTRY ? &KoopaTroopa::AdvanceResetDirectionYEntry
-           : use == HANDLER_ADVANCE_JUMP_ON_LANDING2 ? &KoopaTroopa::AdvanceJumpOnLanding
-           : use == HANDLER_ADVANCE_UNTIL_COUNTER_ENDS3 ? &KoopaTroopa::AdvanceUntilCounterEnds
-           : use == HANDLER_ADVANCE_UNTIL_COUNTER_ENDS2 ? &KoopaTroopa::AdvanceUntilCounterEnds
-           : use == HANDLER_ADVANCE_VERTICAL_SPEED_CYCLE2 ? &KoopaTroopa::AdvanceVerticalSpeedCycle
-           : use == HANDLER_ADVANCE_JUMP_ON_LANDING ? &KoopaTroopa::AdvanceJumpOnLanding
-           : use == HANDLER_ADVANCE_REVERSE_THEN_PREV_FUNC ? &KoopaTroopa::AdvanceReverseThenPrevFunc
-           : use == HANDLER_ADVANCE_GROUND_MOVE ? &KoopaTroopa::AdvanceGroundMove
-           : use == HANDLER_ADVANCE_UNTIL_COUNTER_ENDS ? &KoopaTroopa::AdvanceUntilCounterEnds
-           : use == HANDLER_ADVANCE_VERTICAL_SPEED_CYCLE ? &KoopaTroopa::AdvanceVerticalSpeedCycle
+    return use == HANDLER_JUMP_ON_LANDING_ON_CREATE ? &KoopaTroopa::AdvanceJumpOnLanding
+           : use == HANDLER_JUMP_ON_LANDING_BLUE_SHELL_SIDE ? &KoopaTroopa::AdvanceJumpOnLanding
+           : use == HANDLER_FLIP_DIRECTION_ENTRY_REFLECT ? &KoopaTroopa::AdvanceFlipDirectionEntry
+           : use == HANDLER_GROUND_MOVE_BLUE_SHELL_STOMP ? &KoopaTroopa::AdvanceGroundMove
+           : use == HANDLER_GROUND_MOVE_PLAYER_STOMP ? &KoopaTroopa::AdvanceGroundMove
+           : use == HANDLER_UNTIL_COUNTER_ENDS_BLUE_SHELL_ON_RESTING ? &KoopaTroopa::AdvanceUntilCounterEnds
+           : use == HANDLER_VERTICAL_SPEED_CYCLE_PLAYER_STOMP ? &KoopaTroopa::AdvanceVerticalSpeedCycle
+           : use == HANDLER_UNTIL_COUNTER_ENDS_HAZARD ? &KoopaTroopa::AdvanceUntilCounterEnds
+           : use == HANDLER_HORIZONTAL_SPEED_CYCLE_ON_CREATE ? &KoopaTroopa::AdvanceHorizontalSpeedCycle
+           : use == HANDLER_REVERSE_THEN_PREV_FUNC_REFLECT ? &KoopaTroopa::AdvanceReverseThenPrevFunc
+           : use == HANDLER_GROUND_MOVE_FROM_RESET_DIRECTION_Y_ENTRY ? &KoopaTroopa::AdvanceGroundMove
+           : use == HANDLER_FLIP_DIRECTION_ENTRY_BLUE_SHELL_SIDE ? &KoopaTroopa::AdvanceFlipDirectionEntry
+           : use == HANDLER_GROUND_MOVE_BLUE_SHELL_SIDE ? &KoopaTroopa::AdvanceGroundMove
+           : use == HANDLER_UNTIL_COUNTER_ENDS_BLUE_SHELL_STOMP ? &KoopaTroopa::AdvanceUntilCounterEnds
+           : use == HANDLER_HORIZONTAL_SPEED_CYCLE_PLAYER_STOMP ? &KoopaTroopa::AdvanceHorizontalSpeedCycle
+           : use == HANDLER_RESET_DIRECTION_Y_ENTRY ? &KoopaTroopa::AdvanceResetDirectionYEntry
+           : use == HANDLER_JUMP_ON_LANDING_ENEMY_CONTACT ? &KoopaTroopa::AdvanceJumpOnLanding
+           : use == HANDLER_UNTIL_COUNTER_ENDS_GROUND_POUND_DIVE ? &KoopaTroopa::AdvanceUntilCounterEnds
+           : use == HANDLER_UNTIL_COUNTER_ENDS_PLAYER_STOMP ? &KoopaTroopa::AdvanceUntilCounterEnds
+           : use == HANDLER_VERTICAL_SPEED_CYCLE_ON_CREATE ? &KoopaTroopa::AdvanceVerticalSpeedCycle
+           : use == HANDLER_JUMP_ON_LANDING_REFLECT ? &KoopaTroopa::AdvanceJumpOnLanding
+           : use == HANDLER_REVERSE_THEN_PREV_FUNC_ENEMY_CONTACT ? &KoopaTroopa::AdvanceReverseThenPrevFunc
+           : use == HANDLER_GROUND_MOVE_ENEMY_CONTACT ? &KoopaTroopa::AdvanceGroundMove
+           : use == HANDLER_UNTIL_COUNTER_ENDS_PLAYER_ON_RESTING ? &KoopaTroopa::AdvanceUntilCounterEnds
+           : use == HANDLER_VERTICAL_SPEED_CYCLE_BLUE_SHELL_STOMP ? &KoopaTroopa::AdvanceVerticalSpeedCycle
            : &KoopaTroopa::AdvanceHorizontalSpeedCycle;
 }
 BOOL KoopaTroopa::AdvanceNormalState() {
@@ -724,24 +724,24 @@ BOOL KoopaTroopa::AdvanceNormalState() {
 
 void KoopaTroopa::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
     s32 halfOverlapColumn = mCollider.mHalfOverlapColumns[4];
-    if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_ADVANCE_GROUND_MOVE)) != 0) {
+    if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_GROUND_MOVE_ENEMY_CONTACT)) != 0) {
         if ((mFacing == FACING_LEFT && halfOverlapColumn > 0) || (mFacing == FACING_RIGHT && halfOverlapColumn < 0)) {
             SetCurrentFunc(&KoopaTroopa::AdvanceFlipDirectionEntry);
         }
         return;
     }
-    if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_ADVANCE_JUMP_ON_LANDING2)) == 0) {
+    if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_JUMP_ON_LANDING_ENEMY_CONTACT)) == 0) {
         return;
     }
     if ((mFacing == FACING_LEFT && halfOverlapColumn > 0) || (mFacing == FACING_RIGHT && halfOverlapColumn < 0)) {
-        SetCurrentFunc(HandlerFor(HANDLER_ADVANCE_REVERSE_THEN_PREV_FUNC));
+        SetCurrentFunc(HandlerFor(HANDLER_REVERSE_THEN_PREV_FUNC_ENEMY_CONTACT));
     }
 }
 
 void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
     u8 contactSide = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
     if (GetBlueShellSlideKind(other) == 1) {
-        if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_ADVANCE_UNTIL_COUNTER_ENDS6)) != 0) {
+        if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_UNTIL_COUNTER_ENDS_BLUE_SHELL_ON_RESTING)) != 0) {
             mContactSide = contactSide;
             mOwnerSlot = other->mOwnerSlot;
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_BLUE_SHELL_SLIDE;
@@ -752,10 +752,10 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
             if (IsKoopaTroopaFuncEqual(&mCurrentFunc,
                                        &KoopaTroopa::AdvanceHorizontalSpeedCycle) != 0 ||
                 IsKoopaTroopaFuncEqual(&mCurrentFunc,
-                                       HandlerFor(HANDLER_ADVANCE_VERTICAL_SPEED_CYCLE)) != 0 ||
+                                       HandlerFor(HANDLER_VERTICAL_SPEED_CYCLE_BLUE_SHELL_STOMP)) != 0 ||
                 IsKoopaTroopaFuncEqual(&mCurrentFunc, &KoopaTroopa::AdvanceJumpOnLanding) !=
                     0) {
-                SetCurrentFunc(HandlerFor(HANDLER_ADVANCE_GROUND_MOVE5));
+                SetCurrentFunc(HandlerFor(HANDLER_GROUND_MOVE_BLUE_SHELL_STOMP));
                 return;
             }
             if ((mCreationParam & 3) > 1) {
@@ -763,7 +763,7 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
                 mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
                 return;
             }
-            SetCurrentFunc(HandlerFor(HANDLER_ADVANCE_UNTIL_COUNTER_ENDS4));
+            SetCurrentFunc(HandlerFor(HANDLER_UNTIL_COUNTER_ENDS_BLUE_SHELL_STOMP));
             return;
         }
         if ((contactSide == 0 && other->mMoveSpeed > 0) || (contactSide != 0 && other->mMoveSpeed < 0)) {
@@ -772,17 +772,17 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
         if (mFacing == contactSide) {
             return;
         }
-        if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_ADVANCE_GROUND_MOVE2)) != 0) {
-            SetCurrentFunc(HandlerFor(HANDLER_ADVANCE_FLIP_DIRECTION_ENTRY));
+        if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_GROUND_MOVE_BLUE_SHELL_SIDE)) != 0) {
+            SetCurrentFunc(HandlerFor(HANDLER_FLIP_DIRECTION_ENTRY_BLUE_SHELL_SIDE));
             return;
         }
-        if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_ADVANCE_JUMP_ON_LANDING3)) == 0) {
+        if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_JUMP_ON_LANDING_BLUE_SHELL_SIDE)) == 0) {
             return;
         }
         SetCurrentFunc(&KoopaTroopa::AdvanceReverseThenPrevFunc);
         return;
     }
-    if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_ADVANCE_UNTIL_COUNTER_ENDS)) != 0) {
+    if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_UNTIL_COUNTER_ENDS_PLAYER_ON_RESTING)) != 0) {
         if (TryStartBeingCarriedBy((SlotPlayer *) other) != 0) {
             return;
         }
@@ -796,11 +796,11 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
         }
         mVelocity.y = 0;
         if (IsKoopaTroopaFuncEqual(&mCurrentFunc,
-                                   HandlerFor(HANDLER_ADVANCE_HORIZONTAL_SPEED_CYCLE2)) != 0 ||
-            IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_ADVANCE_VERTICAL_SPEED_CYCLE3)) !=
+                                   HandlerFor(HANDLER_HORIZONTAL_SPEED_CYCLE_PLAYER_STOMP)) != 0 ||
+            IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_VERTICAL_SPEED_CYCLE_PLAYER_STOMP)) !=
                 0 ||
             IsKoopaTroopaFuncEqual(&mCurrentFunc, &KoopaTroopa::AdvanceJumpOnLanding) != 0) {
-            SetCurrentFunc(HandlerFor(HANDLER_ADVANCE_GROUND_MOVE4));
+            SetCurrentFunc(HandlerFor(HANDLER_GROUND_MOVE_PLAYER_STOMP));
             return;
         }
         if ((mCreationParam & 3) > 1) {
@@ -808,7 +808,7 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
             return;
         }
-        SetCurrentFunc(HandlerFor(HANDLER_ADVANCE_UNTIL_COUNTER_ENDS2));
+        SetCurrentFunc(HandlerFor(HANDLER_UNTIL_COUNTER_ENDS_PLAYER_STOMP));
     } else {
         TryReflectOffObjectAfterV25(other);
     }
@@ -835,12 +835,12 @@ BOOL KoopaTroopa::TryReflectOffObject(ReactiveObject *other) {
     if (mStateNumber == 3 || mStateNumber == 4) {
         return FALSE;
     }
-    if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_ADVANCE_FLIP_DIRECTION_ENTRY2)) != 0) {
+    if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_FLIP_DIRECTION_ENTRY_REFLECT)) != 0) {
         SetCurrentFunc(&KoopaTroopa::AdvanceGroundMove);
         return TRUE;
     }
-    if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_ADVANCE_REVERSE_THEN_PREV_FUNC2)) != 0) {
-        SetCurrentFunc(HandlerFor(HANDLER_ADVANCE_JUMP_ON_LANDING));
+    if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_REVERSE_THEN_PREV_FUNC_REFLECT)) != 0) {
+        SetCurrentFunc(HandlerFor(HANDLER_JUMP_ON_LANDING_REFLECT));
         return TRUE;
     }
     mFacing = side;
@@ -863,7 +863,7 @@ s32 KoopaTroopa::DrawObject() {
     s32 direction;
     if (mReflectTimer != 0) {
         direction = mOtherSide;
-    } else if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_ADVANCE_HORIZONTAL_SPEED_CYCLE)) != 0) {
+    } else if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_HORIZONTAL_SPEED_CYCLE_DRAW)) != 0) {
         direction = mDrawDirection;
     } else {
         direction = mFacing;
@@ -912,7 +912,7 @@ s32 KoopaTroopa::ReactToHazard() {
     mVelocity.y = 0x3800;
     mVelocity.z = 0;
     mCurrentFuncStep = 0;
-    return SetCurrentFunc(HandlerFor(HANDLER_ADVANCE_UNTIL_COUNTER_ENDS5));
+    return SetCurrentFunc(HandlerFor(HANDLER_UNTIL_COUNTER_ENDS_HAZARD));
 }
 
 void KoopaTroopa::NotifyEndRequested() {}
@@ -1032,7 +1032,7 @@ void KoopaTroopa::ReactToGroundPoundDive() {
         CreateEmitterAt(0xb7, &position);
         CreateEmitterAt(0xb8, &position);
         CreateEmitterAt(0xb9, &position);
-        SetCurrentFunc(HandlerFor(HANDLER_ADVANCE_UNTIL_COUNTER_ENDS3));
+        SetCurrentFunc(HandlerFor(HANDLER_UNTIL_COUNTER_ENDS_GROUND_POUND_DIVE));
         mUnk_3df = 1;
         StartSlideFromStriker((ReactiveObject *) object);
         mTargetVelocity.x = gStrikerSlideVelocityXByFacing[side];

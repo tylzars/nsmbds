@@ -460,8 +460,8 @@ public:
     void RenderBusyCanvases();
     void ResetTextSources();
     void ClearArgumentTexts(s32 argumentIndex);
-    static TextRendererFn HandlerForGroup1(s32 use);
-    static TextRendererFn HandlerForGroup2(s32 use);
+    static TextRendererFn HandlerForThirdFourthArgumentOrColor(s32 use);
+    static TextRendererFn HandlerForNicknameNumberFirstSecondArgument(s32 use);
 };
 
 class TextSystem {
