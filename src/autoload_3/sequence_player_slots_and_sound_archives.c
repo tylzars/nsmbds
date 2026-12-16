@@ -1,6 +1,5 @@
 #include "types.h"
 #include "sequence_archive_slot_control.h"
-#include "sound_archive_load_2.h"
 #include "sound_archive_load.h"
 
 Unk0208fc08 data_0208fc18;

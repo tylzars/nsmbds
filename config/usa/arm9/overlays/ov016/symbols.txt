@@ -79,23 +79,23 @@ gSandWormThirdPartNodeOffset kind:data(any) addr:0x02133780
 gSandWormColliderParams kind:data(any) addr:0x0213378c
 __sinit_sand_worm.cpp kind:function(arm,size=0x238) addr:0x021337a8 local
 .p__sinit_sand_worm.cpp kind:data(word) addr:0x021339e0 local
-@5219 kind:data(any) addr:0x02133a00 local
-@5224 kind:data(any) addr:0x02133a08 local
-@5239 kind:data(any) addr:0x02133a10 local
-@5194 kind:data(any) addr:0x02133a18 local
-@5189 kind:data(any) addr:0x02133a20 local
-@5184 kind:data(any) addr:0x02133a28 local
-@5179 kind:data(any) addr:0x02133a30 local
-@5229 kind:data(any) addr:0x02133a38 local
-@5159 kind:data(any) addr:0x02133a40 local
-@5199 kind:data(any) addr:0x02133a48 local
-@5234 kind:data(any) addr:0x02133a50 local
-@5169 kind:data(any) addr:0x02133a58 local
-@5164 kind:data(any) addr:0x02133a60 local
-@5209 kind:data(any) addr:0x02133a68 local
-@5174 kind:data(any) addr:0x02133a70 local
-@5204 kind:data(any) addr:0x02133a78 local
-@5214 kind:data(any) addr:0x02133a80 local
+@5414 kind:data(any) addr:0x02133a00 local
+@5419 kind:data(any) addr:0x02133a08 local
+@5434 kind:data(any) addr:0x02133a10 local
+@5389 kind:data(any) addr:0x02133a18 local
+@5384 kind:data(any) addr:0x02133a20 local
+@5379 kind:data(any) addr:0x02133a28 local
+@5374 kind:data(any) addr:0x02133a30 local
+@5424 kind:data(any) addr:0x02133a38 local
+@5354 kind:data(any) addr:0x02133a40 local
+@5394 kind:data(any) addr:0x02133a48 local
+@5429 kind:data(any) addr:0x02133a50 local
+@5364 kind:data(any) addr:0x02133a58 local
+@5359 kind:data(any) addr:0x02133a60 local
+@5404 kind:data(any) addr:0x02133a68 local
+@5369 kind:data(any) addr:0x02133a70 local
+@5399 kind:data(any) addr:0x02133a78 local
+@5409 kind:data(any) addr:0x02133a80 local
 gSandWormRecord kind:data(any) addr:0x02133a88
 _ZTV8SandWorm kind:data(word[71]) addr:0x02133a94
 gSandWormSquashFuncEntry kind:bss addr:0x02133bc0

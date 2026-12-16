@@ -7,7 +7,7 @@
 #include "main/file_slot_loading.h"
 #include "ov077/common.h"
 #include "heap_block_free_and_resize.h"
-#include "model_material_set_2.h"
+#include "model_material_set.h"
 #include "fixed_arctangent.h"
 #include "angle.h"
 #include "timing.h"

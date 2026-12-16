@@ -3,7 +3,7 @@
 #include "code_01ffc378.h"
 #include "code_01ffbbe0.h"
 #include "autoload_2/process_create_delete.h"
-#include "model_draw_state_3.h"
+#include "model_draw_state.h"
 
 class Vector;
 

@@ -7,7 +7,7 @@
 #include "main/slot_players.h"
 #include "main/file_slot.h"
 #include "ov000/common.h"
-#include "model_draw_state_4.h"
+#include "model_draw_state.h"
 
 const LightMaterialRow gLightMaterialTable[6] = {
     {0, -0x1000, -0x1000, 0x7fff, 0x7fff, 0x18c6, 0x212a},

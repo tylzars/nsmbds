@@ -3,7 +3,7 @@
 #include "code_02059220.h"
 #include "linked_list_ops.h"
 #include "code_02066e98.h"
-#include "model_draw_state_3.h"
+#include "model_draw_state.h"
 #include "autoload_3/model_render_state.h"
 
 void NNS_G3dDraw(NNSG3dRenderObj *renderObj) {

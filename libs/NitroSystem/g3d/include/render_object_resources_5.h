@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "render_object_resources_2.h"
-#include "particle_system_2.h"
+#include "particle_system.h"
 
 #ifdef __cplusplus
 extern "C" {

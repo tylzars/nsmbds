@@ -42,7 +42,7 @@
 #include "ov010/animated_model_object.h"
 #include "ov010/bulge_curve_strip.h"
 #include "main/model_render.h"
-#include "particle_system_2.h"
+#include "particle_system.h"
 #include "animation_lookup.h"
 #include "render_object_resources_5.h"
 #include "ov052/slot_value_digit_oam_entries.h"

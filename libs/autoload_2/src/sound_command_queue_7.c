@@ -4,7 +4,7 @@
 #include "dma_copy_fill_wait_5.h"
 
 #include "autoload_3/sound_command_queue_and_shared_work_buffer.h"
-#include "arm_fifo_messaging_2.h"
+#include "arm_fifo_messaging.h"
 #include "sound_command_queue_4.h"
 
 void SND_PushCommand(SNDCommand *command) {

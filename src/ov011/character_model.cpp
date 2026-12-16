@@ -11,7 +11,6 @@
 #include "code_0204baf0.h"
 #include "render_object_animation_objects.h"
 #include "code_02059220.h"
-#include "model_material_set_2.h"
 #include "animation_object_calc.h"
 #include "geometry_buffer_op_write.h"
 #include "code_01ffbbe0.h"

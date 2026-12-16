@@ -1,6 +1,6 @@
 #include "microphone_start_stop_and_sleep_callbacks.h"
 #include "dma_copy_fill_wait.h"
-#include "arm_fifo_messaging_2.h"
+#include "arm_fifo_messaging.h"
 #include "microphone_sampling_2.h"
 #include "power_management_commands.h"
 #include "fifo_callback_and_command_translation.h"
@@ -11,7 +11,6 @@
 
 #include "autoload_3/microphone_state.h"
 #include "autoload_3/power_manager_state.h"
-#include "arm_fifo_messaging.h"
 
 // Puts info first in the list PM_GoSleepMode runs before the sleep sequence.
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info) {

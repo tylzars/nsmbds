@@ -1,7 +1,6 @@
 #include "stream_main_and_output_effects.h"
 #include "cpu_copy_clear_16.h"
 #include "sound_fader.h"
-#include "sound_fader_2.h"
 #include "code_02065cb0.h"
 #include "dma_copy_fill_wait_5.h"
 #include "sound_archive_item_loading.h"

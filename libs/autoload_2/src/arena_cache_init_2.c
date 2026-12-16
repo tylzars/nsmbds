@@ -13,7 +13,7 @@
 #include "model_texture_bind_2.h"
 #include "cartridge_slot_access.h"
 #include "power_management_commands.h"
-#include "lock_word_and_bus_ownership_7.h"
+#include "lock_word_and_bus_ownership_4.h"
 
 void OS_InitArena(void) {
     if (OSi_Initialized != 0) {

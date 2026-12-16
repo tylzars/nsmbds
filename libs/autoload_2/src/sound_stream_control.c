@@ -5,8 +5,6 @@
 #include "sound_fader_init.h"
 #include "sound_fader.h"
 #include "thread_sync_and_console_info_6.h"
-#include "linked_list_ops_2.h"
-#include "sound_fader_2.h"
 #include "thread_scheduler_2.h"
 #include "code_02066e98.h"
 #include "microphone_start_stop_and_sleep_callbacks.h"

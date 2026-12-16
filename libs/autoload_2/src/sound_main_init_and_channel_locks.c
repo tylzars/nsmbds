@@ -3,10 +3,10 @@
 #include "sound_command_queue_6.h"
 #include "sound_command_queue_7.h"
 #include "sound_command_queue_9.h"
-#include "linked_list_ops_2.h"
+#include "linked_list_ops.h"
 #include "sound_player_control.h"
 #include "sound_sleep.h"
-#include "sound_archive_load_2.h"
+#include "sound_archive_load.h"
 #include "sound_command_queue_5.h"
 #include "microphone_start_stop_and_sleep_callbacks.h"
 

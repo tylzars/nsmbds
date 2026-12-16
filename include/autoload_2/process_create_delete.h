@@ -3,7 +3,7 @@
 #include "types.h"
 #include "autoload_2/object_lists.h"
 #include "itcm/irq_wake.h"
-#include "overlay_rom_loader_3.h"
+#include "overlay_rom_loader.h"
 
 struct ObjectLinks;
 

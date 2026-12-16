@@ -32,7 +32,7 @@
 #include "main/view_bounds_checks.h"
 #include "main/emitter_managers.h"
 #include "model_set_and_texture_getters.h"
-#include "model_material_set_2.h"
+#include "model_material_set.h"
 #include "main/sound_ids.h"
 #include "func_step.h"
 

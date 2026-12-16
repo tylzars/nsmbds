@@ -1,7 +1,7 @@
 #include "geometry_engine_setup.h"
 #include "fixed_vector_math_4.h"
 #include "registers.h"
-#include "model_draw_state_3.h"
+#include "model_draw_state.h"
 #include "fixed_vector_math.h"
 
 // Builds an orthographic projection matrix from the six edge values, scaled by scaleW. With draw nonzero it sets the

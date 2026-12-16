@@ -16,7 +16,7 @@
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
 #include "file_references_touch_and_rotation_matrices.h"
-#include "model_material_set_2.h"
+#include "model_material_set.h"
 #include "ov098/common.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/slot_player.h"

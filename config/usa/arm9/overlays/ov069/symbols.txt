@@ -54,17 +54,17 @@ gGoremFixedHeadBoundsOffsetsY kind:data(any) addr:0x0217821c
 gGoremColliderParams kind:data(any) addr:0x02178230
 __sinit_gorem.cpp kind:function(arm,size=0x170) addr:0x0217824c local
 .p__sinit_gorem.cpp kind:data(word) addr:0x021783bc local
-@3494 kind:data(any) addr:0x021783e0 local
-@3492 kind:data(any) addr:0x021783e8 local
-@3514 kind:data(any) addr:0x021783f0 local
-@3513 kind:data(any) addr:0x021783f8 local
-@3512 kind:data(any) addr:0x02178400 local
-@3506 kind:data(any) addr:0x02178408 local
-@3504 kind:data(any) addr:0x02178410 local
-@3502 kind:data(any) addr:0x02178418 local
-@3500 kind:data(any) addr:0x02178420 local
-@3498 kind:data(any) addr:0x02178428 local
-@3496 kind:data(any) addr:0x02178430 local
+@3694 kind:data(any) addr:0x021783e0 local
+@3692 kind:data(any) addr:0x021783e8 local
+@3714 kind:data(any) addr:0x021783f0 local
+@3713 kind:data(any) addr:0x021783f8 local
+@3712 kind:data(any) addr:0x02178400 local
+@3706 kind:data(any) addr:0x02178408 local
+@3704 kind:data(any) addr:0x02178410 local
+@3702 kind:data(any) addr:0x02178418 local
+@3700 kind:data(any) addr:0x02178420 local
+@3698 kind:data(any) addr:0x02178428 local
+@3696 kind:data(any) addr:0x02178430 local
 gGoremRecord kind:data(any) addr:0x02178438 ambiguous
 gGoremAngleLineRecord kind:data(any) addr:0x02178444
 _ZTV5Gorem kind:data(word[71]) addr:0x0217845c

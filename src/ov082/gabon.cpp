@@ -14,7 +14,7 @@
 #include "code_01ffef50.h"
 #include "file_references_touch_and_rotation_matrices.h"
 #include "autoload_2/approach_target_values.h"
-#include "model_material_set_2.h"
+#include "model_material_set.h"
 #include "ov082/common.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/display_and_geometry_init.h"

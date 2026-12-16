@@ -4,11 +4,10 @@
 #include "linked_list_ops.h"
 #include "sound_fader.h"
 #include "wave_data_and_bank_access.h"
-#include "linked_list_ops_2.h"
 #include "thread_sync_and_console_info_7.h"
 #include "code_02065cb0.h"
 #include "dma_copy_fill_wait_5.h"
-#include "sound_archive_load_2.h"
+#include "sound_archive_load.h"
 
 #include "autoload_3/sound_archive_state.h"
 #include "autoload_3/sound_command_list.h"

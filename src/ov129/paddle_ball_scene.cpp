@@ -20,7 +20,7 @@
 #include "ov127/common.h"
 #include "ov130/model_render_default_scale.h"
 #include "main/model_render.h"
-#include "particle_system_2.h"
+#include "particle_system.h"
 #include "main/frame_counter.h"
 #include "animation_lookup.h"
 #include "render_object_resources_5.h"

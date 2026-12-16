@@ -30,8 +30,8 @@ gBobVelocityLimitsKindNonzero kind:data(any) addr:0x021766d0
 gBigPukupukuColliderParams kind:data(any) addr:0x021766d8
 __sinit_big_pukupuku.cpp kind:function(arm,size=0x50) addr:0x021766f4 local
 .p__sinit_big_pukupuku.cpp kind:data(word) addr:0x02176744 local
-@3329 kind:data(any) addr:0x02176760 local
-@3331 kind:data(any) addr:0x02176768 local
+@3648 kind:data(any) addr:0x02176760 local
+@3650 kind:data(any) addr:0x02176768 local
 gBigPukupukuRecord kind:data(any) addr:0x02176770 ambiguous
 _ZTV11BigPukupuku kind:data(word[71]) addr:0x0217677c
 gBigPukupukuTexPlttBase kind:bss(size=0x2) addr:0x021768a0

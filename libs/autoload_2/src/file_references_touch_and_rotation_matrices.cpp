@@ -8,7 +8,7 @@
 #include "dma_copy_fill_wait_5.h"
 #include "autoload_3/touch_history_and_file_callback.h"
 #include "registers.h"
-#include "particle_system_2.h"
+#include "particle_system.h"
 #include "code_01ffbc3c.h"
 #include "autoload_2/sine_table.h"
 

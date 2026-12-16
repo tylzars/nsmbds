@@ -13,7 +13,7 @@
 #include "code_02063ff8.h"
 #include "file_references_touch_and_rotation_matrices.h"
 #include "sound_player_control.h"
-#include "sound_archive_load_2.h"
+#include "sound_archive_load.h"
 #include "sequence_archive_slot_control.h"
 #include "stream_main_and_output_effects.h"
 #include "card_enable_and_lock.h"

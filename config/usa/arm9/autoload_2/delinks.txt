@@ -124,39 +124,14 @@ libs/autoload_2/src/sequence_archive_slot_control.c:
 // provisional: file name and boundaries
 libs/autoload_2/src/particle_system.c:
     complete
-    .text       start:0x0204e924 end:0x0205339c
+    .text       start:0x0204e924 end:0x02055adc
+    .rodata     start:0x02080294 end:0x0208029c
     .data       start:0x02085324 end:0x02085338
 
 // provisional: file name and boundaries
-libs/spl/src/particle_system_2.c:
+libs/autoload_2/src/linked_list_ops.c:
     complete
-    .text       start:0x0205339c end:0x020533dc
-
-// provisional: file name and boundaries
-libs/autoload_2/src/particle_system_3.c:
-    complete
-    .text       start:0x020533dc end:0x02055710
-    .rodata     start:0x02080294 end:0x0208029c
-
-// provisional: file name and boundaries
-libs/spl/src/particle_system_4.c:
-    complete
-    .text       start:0x02055710 end:0x0205582c
-
-// provisional: file name and boundaries
-libs/autoload_2/src/particle_system_5.c:
-    complete
-    .text       start:0x0205582c end:0x02055adc
-
-// provisional: file name and boundaries
-libs/NitroSystem/fnd/src/linked_list_ops.c:
-    complete
-    .text       start:0x02055adc end:0x02055b08
-
-// provisional: file name and boundaries
-libs/autoload_2/src/linked_list_ops_2.c:
-    complete
-    .text       start:0x02055b08 end:0x02055ca0
+    .text       start:0x02055adc end:0x02055ca0
 
 // provisional: file name and boundaries
 libs/NitroSystem/fnd/src/linked_list_init.c:
@@ -169,29 +144,9 @@ libs/autoload_2/src/heap_list_common_head.c:
     .text       start:0x02055ce4 end:0x02055e74
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/heap_expanded_allocator.c:
+libs/autoload_2/src/heap_expanded_allocator.c:
     complete
-    .text       start:0x02055e74 end:0x02055e84
-
-// provisional: file name and boundaries
-libs/autoload_2/src/heap_expanded_allocator_2.c:
-    complete
-    .text       start:0x02055e84 end:0x02055f08
-
-// provisional: file name and boundaries
-libs/NitroSystem/fnd/src/heap_expanded_allocator_3.c:
-    complete
-    .text       start:0x02055f08 end:0x02055f30
-
-// provisional: file name and boundaries
-libs/autoload_2/src/heap_expanded_allocator_4.c:
-    complete
-    .text       start:0x02055f30 end:0x020565e0
-
-// provisional: file name and boundaries
-libs/NitroSystem/fnd/src/heap_expanded_allocator_5.c:
-    complete
-    .text       start:0x020565e0 end:0x02056694
+    .text       start:0x02055e74 end:0x02056694
 
 // provisional: file name and boundaries
 libs/autoload_2/src/frame_heap_head_block_resize.c:
@@ -199,19 +154,9 @@ libs/autoload_2/src/frame_heap_head_block_resize.c:
     .text       start:0x02056694 end:0x02056714
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/heap_frame_allocator.c:
+libs/autoload_2/src/heap_frame_allocator.c:
     complete
-    .text       start:0x02056714 end:0x020567a4
-
-// provisional: file name and boundaries
-libs/autoload_2/src/heap_frame_allocator_2.c:
-    complete
-    .text       start:0x020567a4 end:0x020568f8
-
-// provisional: file name and boundaries
-libs/NitroSystem/fnd/src/heap_frame_allocator_3.c:
-    complete
-    .text       start:0x020568f8 end:0x02056940
+    .text       start:0x02056714 end:0x02056940
 
 // provisional: file name and boundaries
 libs/autoload_2/src/frame_heap_alloc_and_archive_files.c:
@@ -271,34 +216,9 @@ libs/autoload_2/src/render_object_animation_objects.c:
     .data       start:0x020853dc end:0x02085450
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/model_draw_state.c:
+libs/autoload_2/src/model_draw_state.c:
     complete
-    .text       start:0x02057ec0 end:0x02057f10
-
-// provisional: file name and boundaries
-libs/autoload_2/src/model_draw_state_2.c:
-    complete
-    .text       start:0x02057f10 end:0x0205803c
-
-// provisional: file name and boundaries
-libs/NitroSystem/g3d/src/model_draw_state_3.c:
-    complete
-    .text       start:0x0205803c end:0x020580c4
-
-// provisional: file name and boundaries
-libs/autoload_2/src/model_draw_state_4.c:
-    complete
-    .text       start:0x020580c4 end:0x0205835c
-
-// provisional: file name and boundaries
-libs/NitroSystem/g3d/src/model_draw_state_5.c:
-    complete
-    .text       start:0x0205835c end:0x020583cc
-
-// provisional: file name and boundaries
-libs/autoload_2/src/model_draw_state_6.c:
-    complete
-    .text       start:0x020583cc end:0x02058424
+    .text       start:0x02057ec0 end:0x02058424
     .data       start:0x02085450 end:0x02085478
 
 // provisional: file name and boundaries
@@ -328,14 +248,9 @@ libs/autoload_2/src/billboard_y_position_scale_and_function_table.c:
     .data       start:0x02085560 end:0x020855f8
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/model_material_set.c:
+libs/autoload_2/src/model_material_set.c:
     complete
-    .text       start:0x0205a050 end:0x0205a094
-
-// provisional: file name and boundaries
-libs/autoload_2/src/model_material_set_2.c:
-    complete
-    .text       start:0x0205a094 end:0x0205a340
+    .text       start:0x0205a050 end:0x0205a340
 
 // provisional: file name and boundaries
 libs/NitroSystem/g3d/src/model_set_and_texture_getters.c:
@@ -348,65 +263,20 @@ libs/autoload_2/src/animation_lookup.c:
     .text       start:0x0205a390 end:0x0205a654
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/texture_pattern_anim_lookup.c:
+libs/autoload_2/src/texture_pattern_anim_lookup.c:
     complete
-    .text       start:0x0205a654 end:0x0205a670
-
-// provisional: file name and boundaries
-libs/autoload_2/src/texture_pattern_anim_lookup_2.c:
-    complete
-    .text       start:0x0205a670 end:0x0205a6ec
-
-// provisional: file name and boundaries
-libs/NitroSystem/g3d/src/texture_pattern_anim_lookup_3.c:
-    complete
-    .text       start:0x0205a6ec end:0x0205a70c
+    .text       start:0x0205a654 end:0x0205a70c
 
 // provisional: file name and boundaries
 libs/autoload_2/src/animation_object_calc.c:
     complete
-    .text       start:0x0205a70c end:0x0205b2e4
+    .text       start:0x0205a70c end:0x0205becc
     .rodata     start:0x0208029c end:0x02080304
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/animation_object_calc_2.c:
+libs/autoload_2/src/vram_alloc_joint_srt.c:
     complete
-    .text       start:0x0205b2e4 end:0x0205b34c
-
-// provisional: file name and boundaries
-libs/autoload_2/src/animation_object_calc_3.c:
-    complete
-    .text       start:0x0205b34c end:0x0205b558
-
-// provisional: file name and boundaries
-libs/NitroSystem/g3d/src/animation_object_calc_4.c:
-    complete
-    .text       start:0x0205b558 end:0x0205b64c
-
-// provisional: file name and boundaries
-libs/autoload_2/src/animation_object_calc_5.c:
-    complete
-    .text       start:0x0205b64c end:0x0205b9cc
-
-// provisional: file name and boundaries
-libs/NitroSystem/g3d/src/animation_object_calc_6.c:
-    complete
-    .text       start:0x0205b9cc end:0x0205bbd4
-
-// provisional: file name and boundaries
-libs/autoload_2/src/animation_object_calc_7.c:
-    complete
-    .text       start:0x0205bbd4 end:0x0205becc
-
-// provisional: file name and boundaries
-libs/NitroSystem/gfd/src/vram_alloc_joint_srt.c:
-    complete
-    .text       start:0x0205becc end:0x0205bf08
-
-// provisional: file name and boundaries
-libs/autoload_2/src/vram_alloc_joint_srt_2.c:
-    complete
-    .text       start:0x0205bf08 end:0x0205d1a4
+    .text       start:0x0205becc end:0x0205d1a4
     .data       start:0x020855f8 end:0x02085638
 
 // provisional: file name and boundaries
@@ -439,14 +309,9 @@ libs/autoload_2/src/sound_capture_effect.c:
     .autobss_3  start:0x02093550 end:0x02093744
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/sound_archive_load.c:
+libs/autoload_2/src/sound_archive_load.c:
     complete
-    .text       start:0x0205e9f8 end:0x0205ea1c
-
-// provisional: file name and boundaries
-libs/autoload_2/src/sound_archive_load_2.c:
-    complete
-    .text       start:0x0205ea1c end:0x0205f7fc
+    .text       start:0x0205e9f8 end:0x0205f7fc
 
 // provisional: file name and boundaries
 libs/autoload_2/src/sound_archive_item_loading.c:
@@ -465,14 +330,9 @@ libs/autoload_2/src/stream_main_and_output_effects.c:
     .data       start:0x02085638 end:0x02085710
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/sound_fader.c:
+libs/autoload_2/src/sound_fader.c:
     complete
-    .text       start:0x02060c40 end:0x02060cb0
-
-// provisional: file name and boundaries
-libs/autoload_2/src/sound_fader_2.c:
-    complete
-    .text       start:0x02060cb0 end:0x02060d10
+    .text       start:0x02060c40 end:0x02060d10
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/sound_fader_init.c:
@@ -584,37 +444,12 @@ libs/autoload_2/src/lock_word_and_bus_ownership_3.s:
 // provisional: file name and boundaries
 libs/autoload_2/src/lock_word_and_bus_ownership_4.c:
     complete
-    .text       start:0x02064080 end:0x02064088
+    .text       start:0x02064080 end:0x020643d4
 
 // provisional: file name and boundaries
-libs/NitroSDK/os/src/lock_word_and_bus_ownership_5.c:
+libs/autoload_2/src/formatted_text_to_buffer.c:
     complete
-    .text       start:0x02064088 end:0x020640b8
-
-// provisional: file name and boundaries
-libs/autoload_2/src/lock_word_and_bus_ownership_6.c:
-    complete
-    .text       start:0x020640b8 end:0x020640f0
-
-// provisional: file name and boundaries
-libs/autoload_2/src/lock_word_and_bus_ownership_7.c:
-    complete
-    .text       start:0x020640f0 end:0x020643d4
-
-// provisional: file name and boundaries
-libs/NitroSDK/os/src/formatted_text_to_buffer.c:
-    complete
-    .text       start:0x020643d4 end:0x02064cb4
-
-// provisional: file name and boundaries
-libs/autoload_2/src/formatted_text_to_buffer_2.c:
-    complete
-    .text       start:0x02064cb4 end:0x02064ce4
-
-// provisional: file name and boundaries
-libs/NitroSDK/os/src/formatted_text_to_buffer_3.c:
-    complete
-    .text       start:0x02064ce4 end:0x02064dd8
+    .text       start:0x020643d4 end:0x02064dd8
 
 // provisional: file name and boundaries
 libs/autoload_2/src/thread_scheduler_2.c:
@@ -861,12 +696,7 @@ libs/NitroSDK/snd/src/wave_data_and_bank_access.c:
 // provisional: file name and boundaries
 libs/autoload_2/src/arm_fifo_messaging.c:
     complete
-    .text       start:0x020689f0 end:0x020689fc
-
-// provisional: file name and boundaries
-libs/NitroSDK/pxi/src/arm_fifo_messaging_2.c:
-    complete
-    .text       start:0x020689fc end:0x02068ad8
+    .text       start:0x020689f0 end:0x02068ad8
 
 // provisional: file name and boundaries
 libs/autoload_2/src/fifo_callback_and_command_translation.c:
@@ -874,19 +704,9 @@ libs/autoload_2/src/fifo_callback_and_command_translation.c:
     .text       start:0x02068ad8 end:0x02068dcc
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/file_command_handlers.c:
+libs/autoload_2/src/file_command_handlers.c:
     complete
-    .text       start:0x02068dcc end:0x02068e30
-
-// provisional: file name and boundaries
-libs/autoload_2/src/file_command_handlers_2.c:
-    complete
-    .text       start:0x02068e30 end:0x02068e38
-
-// provisional: file name and boundaries
-libs/autoload_2/src/file_command_handlers_3.c:
-    complete
-    .text       start:0x02068e38 end:0x020696d0
+    .text       start:0x02068dcc end:0x020696d0
     .data       start:0x0208571c end:0x02085720
 
 // provisional: file name and boundaries
@@ -937,18 +757,8 @@ libs/NitroSDK/fs/src/file_handle_setup.c:
 // provisional: file name and boundaries
 libs/autoload_2/src/overlay_rom_loader.c:
     complete
-    .text       start:0x0206a7a8 end:0x0206b180
+    .text       start:0x0206a7a8 end:0x0206b208
     .data       start:0x02085720 end:0x0208572c
-
-// provisional: file name and boundaries
-libs/autoload_2/src/overlay_rom_loader_2.c:
-    complete
-    .text       start:0x0206b180 end:0x0206b1a8
-
-// provisional: file name and boundaries
-libs/NitroSDK/fs/src/overlay_rom_loader_3.c:
-    complete
-    .text       start:0x0206b1a8 end:0x0206b208
 
 // provisional: file name and boundaries
 libs/autoload_2/src/digest_hmac_overlay_hash.c:

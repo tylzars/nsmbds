@@ -24,7 +24,6 @@
 #include "itcm/irq_wake.h"
 #include "main/file_slot.h"
 #include "main/model_render.h"
-#include "particle_system_2.h"
 #include "animation_lookup.h"
 #include "render_object_resources_5.h"
 #include "ov000/reactive_object.h"

@@ -36,7 +36,7 @@
 #include "main/frame_counter.h"
 #include "model_set_and_texture_getters.h"
 #include "heap_block_free_and_resize.h"
-#include "model_material_set_2.h"
+#include "model_material_set.h"
 #include "angle.h"
 #include "func_step.h"
 

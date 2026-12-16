@@ -11,7 +11,6 @@
 #include "main/screen_transition.h"
 #include "file_archive_access_7.h"
 #include "overlay_rom_loader.h"
-#include "overlay_rom_loader_3.h"
 #include "background_pointer_getters.h"
 #include "interrupt_control.h"
 #include "file_references_touch_and_rotation_matrices.h"

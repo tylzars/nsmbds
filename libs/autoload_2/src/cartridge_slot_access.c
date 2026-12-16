@@ -8,7 +8,6 @@
 #include "code_02065cb0.h"
 #include "code_02063ff8.h"
 #include "arm_fifo_messaging.h"
-#include "arm_fifo_messaging_2.h"
 #include "dma_copy_fill_wait_6.h"
 
 #include "main/cpu_set_and_wait_loop.h"

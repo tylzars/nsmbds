@@ -8,7 +8,7 @@
 #include "autoload_3/cartridge_common_state.h"
 #include "card_enable_and_lock.h"
 #include "card_backup_identify_and_requests.h"
-#include "arm_fifo_messaging_2.h"
+#include "arm_fifo_messaging.h"
 #include "card_removal_handling.h"
 #include "code_01ffd798.h"
 

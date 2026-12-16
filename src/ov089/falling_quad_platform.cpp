@@ -29,7 +29,7 @@
 #include "background_pointer_getters.h"
 #include "ov089/w_cannon.h"
 #include "ov089/seesaw.h"
-#include "particle_system_2.h"
+#include "particle_system.h"
 #include "main/frame_counter.h"
 #include "animation_lookup.h"
 #include "render_object_resources_5.h"

@@ -4,7 +4,6 @@
 #include "particle_system.h"
 #include "main/second_startup_screen.h"
 #include "main/wireless_connection_stages.h"
-#include "particle_system_2.h"
 #include "render_object_resources_5.h"
 struct SPLManager;
 struct ParticleInstance;

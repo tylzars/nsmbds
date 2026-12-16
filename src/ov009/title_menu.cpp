@@ -60,7 +60,7 @@
 #include "cpu_copy_clear_16.h"
 #include "wireless_system_commands.h"
 #include "heap_block_free_and_resize.h"
-#include "particle_system_5.h"
+#include "particle_system.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
 #include "code_02066e98.h"

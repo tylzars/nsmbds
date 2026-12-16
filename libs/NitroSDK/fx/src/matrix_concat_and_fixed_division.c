@@ -1,6 +1,6 @@
 #include "matrix_concat_and_fixed_division.h"
 #include "registers.h"
-#include "model_draw_state_3.h"
+#include "model_draw_state.h"
 
 // Waits for the square root unit and returns the result rounded to 20.12.
 s32 FX_GetSqrtResult(void) {

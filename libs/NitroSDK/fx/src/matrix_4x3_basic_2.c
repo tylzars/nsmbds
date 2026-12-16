@@ -1,7 +1,7 @@
 #include "matrix_4x3_basic_2.h"
 #include "code_02066e98.h"
 #include "matrix_3x3_basic_3.h"
-#include "particle_system_2.h"
+#include "particle_system.h"
 #include "fixed_vector_math.h"
 
 void MTX_ScaleApply43(const MtxFx43 *src, MtxFx43 *dst, s32 scaleX, s32 scaleY, s32 scaleZ) {

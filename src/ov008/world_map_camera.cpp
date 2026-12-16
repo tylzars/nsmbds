@@ -30,7 +30,7 @@
 #include "matrix_4x3_basic_2.h"
 #include "geometry_engine_setup.h"
 #include "linked_list_ops.h"
-#include "model_draw_state_4.h"
+#include "model_draw_state.h"
 #include "vram_load_2d_graphics.h"
 #include "geometry_flush_and_node_opcodes.h"
 #include "ov000/camera_process.h"

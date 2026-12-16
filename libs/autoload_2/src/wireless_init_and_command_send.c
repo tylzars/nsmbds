@@ -12,7 +12,6 @@
 #include "autoload_3/wireless_manager_state.h"
 #include "types.h"
 #include "autoload_3/wireless_message_buffers.h"
-#include "arm_fifo_messaging_2.h"
 #include "arm_fifo_messaging.h"
 
 u32 tgid_bak = 0x10000;

@@ -29,7 +29,7 @@
 #include "ov000/reactive_object.h"
 #include "ov000/tile_contact_find.h"
 #include "main/model_render.h"
-#include "particle_system_2.h"
+#include "particle_system.h"
 #include "main/frame_counter.h"
 #include "animation_lookup.h"
 #include "render_object_resources_5.h"

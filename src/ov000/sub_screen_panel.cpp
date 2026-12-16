@@ -50,7 +50,7 @@
 #include "fixed_point_graphics_setup.h"
 #include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
-#include "particle_system_5.h"
+#include "particle_system.h"
 #include "vram_bank_display_setup_4.h"
 #include "code_02066e98.h"
 #include "linked_list_ops.h"

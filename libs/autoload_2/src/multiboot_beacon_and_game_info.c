@@ -7,7 +7,7 @@
 #include "wireless_link_control.h"
 #include "file_handle_setup.h"
 #include "file_archive_access_7.h"
-#include "arm_fifo_messaging_2.h"
+#include "arm_fifo_messaging.h"
 #include "code_02066e98.h"
 #include "file_archive_access_6.h"
 #include "wireless_init_and_command_send.h"

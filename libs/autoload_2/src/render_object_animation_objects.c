@@ -1,13 +1,9 @@
 #include "render_object_animation_objects.h"
 #include "code_02066e98.h"
 #include "render_object_resources.h"
-#include "animation_object_calc_7.h"
-#include "animation_object_calc_5.h"
-#include "animation_object_calc_3.h"
-#include "model_draw_state_4.h"
-#include "model_draw_state_6.h"
-#include "animation_blend_and_joint_calc.h"
+#include "animation_object_calc.h"
 #include "model_draw_state.h"
+#include "animation_blend_and_joint_calc.h"
 
 typedef void (*Unk02057e20Fn)(NNSG3dAnmObj *, const NNSG3dResAnmHeader *, const NNSG3dResMdl *);
 NNSG3dFuncAnmBlendMat NNS_G3dFuncBlendMatDefault = NNSi_G3dAnmBlendMat;

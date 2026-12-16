@@ -6,7 +6,7 @@
 #include "registers.h"
 #include "fixed_point_graphics_setup.h"
 #include "vram_load_2d_graphics.h"
-#include "arm_fifo_messaging_2.h"
+#include "arm_fifo_messaging.h"
 #include "background_pointer_getters.h"
 #include "main/connection_callback_queue.h"
 #include "main/remembered_game_state.h"
@@ -17,7 +17,7 @@
 #include "main/line_rider.h"
 #include "main/plane_vector.h"
 #include "file_archive_access.h"
-#include "particle_system_5.h"
+#include "particle_system.h"
 #include "main/slot_players.h"
 #include "main/sound_ids.h"
 

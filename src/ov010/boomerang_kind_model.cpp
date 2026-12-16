@@ -26,7 +26,7 @@
 #include "autoload_3/scratch_matrix.h"
 #include "main/file_slot_loading.h"
 #include "model_set_and_texture_getters.h"
-#include "model_material_set_2.h"
+#include "model_material_set.h"
 
 static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;

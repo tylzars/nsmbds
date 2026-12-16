@@ -7,7 +7,7 @@
 #include "ov010/path_progress_tracker.h"
 #include "main/second_startup_screen.h"
 #include "main/model_render.h"
-#include "particle_system_2.h"
+#include "particle_system.h"
 #include "main/frame_counter.h"
 #include "animation_lookup.h"
 #include "render_object_resources_5.h"

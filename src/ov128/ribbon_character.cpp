@@ -28,7 +28,7 @@
 #include "ov127/fall_marker.h"
 #include "fixed_vector_math_2.h"
 #include "model_set_and_texture_getters.h"
-#include "model_draw_state_4.h"
+#include "model_draw_state.h"
 #include "code_02059220.h"
 #include "animation_object_calc.h"
 #include "fixed_vector_math_3.h"

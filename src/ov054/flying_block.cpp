@@ -39,7 +39,7 @@
 #include "model_set_and_texture_getters.h"
 #include "heap_block_free_and_resize.h"
 #include "code_02059220.h"
-#include "model_material_set_2.h"
+#include "model_material_set.h"
 #include "ov000/world_object.h"
 #include "timing.h"
 #include "main/sound_ids.h"

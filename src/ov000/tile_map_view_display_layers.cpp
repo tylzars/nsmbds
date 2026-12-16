@@ -34,7 +34,7 @@
 #include "dma_copy_fill_wait.h"
 #include "cpu_copy_clear_16.h"
 #include "heap_block_free_and_resize.h"
-#include "particle_system_5.h"
+#include "particle_system.h"
 #include "code_02066e98.h"
 #include "dma_busy_and_transfer_wait.h"
 #include "ov000/world_object.h"

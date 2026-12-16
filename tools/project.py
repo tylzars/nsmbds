@@ -73,6 +73,11 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # Sources under these paths (folders or single files; the longest matching prefix wins) compile with another
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
+    "libs/autoload_2/src/lock_word_and_bus_ownership_4.c": "1.2/base",
+    "libs/autoload_2/src/overlay_rom_loader.c": "1.2/base",
+    "libs/autoload_2/src/file_command_handlers.c": "1.2/base",
+    "libs/autoload_2/src/formatted_text_to_buffer.c": "1.2/base",
+    "libs/autoload_2/src/arm_fifo_messaging.c": "1.2/base",
     "libs/autoload_2/src/clock_chip_access_2.c": "1.2/base",
     "libs/autoload_2/src/wireless_system_commands.c": "1.2/base",
     "libs/autoload_2/src/wireless_link_control.c": "1.2/base",
@@ -81,12 +86,9 @@ PATH_COMPILERS = {
     "libs/autoload_2/src/vram_load_2d_graphics.c": "1.2/base",
     "libs/autoload_2/src/touch_panel_sampling.c": "1.2/base",
     "libs/autoload_2/src/power_management_commands.c": "1.2/base",
-    "libs/autoload_2/src/overlay_rom_loader.c": "1.2/base",
     "libs/autoload_2/src/model_texture_bind_2.c": "1.2/base",
     "libs/autoload_2/src/microphone_sampling_2.c": "1.2/base",
-    "libs/autoload_2/src/lock_word_and_bus_ownership_7.c": "1.2/base",
     "libs/autoload_2/src/geometry_render_state_2.c": "1.2/base",
-    "libs/autoload_2/src/file_command_handlers_3.c": "1.2/base",
     "libs/autoload_2/src/digest_hmac_overlay_hash.c": "1.2/base",
     "libs/autoload_2/src/card_removal_handling.c": "1.2/base",
     "libs/autoload_2/src/card_enable_and_lock.c": "1.2/base",

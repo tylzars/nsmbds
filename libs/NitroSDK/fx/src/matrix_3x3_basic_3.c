@@ -1,5 +1,5 @@
 #include "matrix_3x3_basic_3.h"
-#include "particle_system_2.h"
+#include "particle_system.h"
 
 void MTX_ScaleApply33(const MtxFx33 *src, MtxFx33 *dst, s32 scaleX, s32 scaleY, s32 scaleZ) {
     dst->mRows[0].x = MUL_Q12_TRUNC(scaleX, src->mRows[0].x);

@@ -24,7 +24,7 @@
 #include "main/display_and_geometry_init.h"
 #include "ov000/tile_contact_find.h"
 #include "geometry_engine_setup.h"
-#include "model_draw_state_4.h"
+#include "model_draw_state.h"
 #include "geometry_flush_and_node_opcodes.h"
 #include "ov000/camera_process.h"
 

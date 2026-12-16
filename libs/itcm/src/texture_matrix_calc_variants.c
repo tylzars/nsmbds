@@ -1,7 +1,7 @@
 #include "texture_matrix_calc_variants.h"
 #include "matrix_concat_and_fixed_division.h"
 #include "fixed_vector_math.h"
-#include "model_draw_state_3.h"
+#include "model_draw_state.h"
 
 void texmtxCalc_flag_(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
     s32 d;

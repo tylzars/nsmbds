@@ -52,7 +52,6 @@
 #include "background_pointer_getters.h"
 #include "geometry_clear_fog_and_matrix_stack.h"
 #include "heap_block_free_and_resize.h"
-#include "particle_system_5.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
 #include "code_02066e98.h"

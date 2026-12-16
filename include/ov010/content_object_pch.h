@@ -24,7 +24,6 @@
 #include "model_material_set.h"
 #include "model_set_and_texture_getters.h"
 #include "heap_block_free_and_resize.h"
-#include "model_material_set_2.h"
 #include "ov123/child_block_parent.h"
 
 static inline BOOL IsCurrentFuncSame(SlotPlayer *slotPlayer, SlotPlayerFn expectedFunc) {

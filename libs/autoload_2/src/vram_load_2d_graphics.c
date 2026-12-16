@@ -9,7 +9,7 @@
 #include "dma_copy_fill_wait_4.h"
 #include "background_pointer_getters.h"
 #include "registers.h"
-#include "model_draw_state_3.h"
+#include "model_draw_state.h"
 #include "fixed_vector_math_3.h"
 #include "fixed_vector_math.h"
 

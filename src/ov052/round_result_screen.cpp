@@ -24,7 +24,7 @@
 #include "fixed_point_graphics_setup.h"
 #include "background_pointer_getters.h"
 #include "wireless_system_commands.h"
-#include "particle_system_5.h"
+#include "particle_system.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
 #include "code_02066e98.h"

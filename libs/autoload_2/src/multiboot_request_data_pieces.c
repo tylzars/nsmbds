@@ -8,9 +8,9 @@
 #include "code_02065cb0.h"
 #include "dma_copy_fill_wait_5.h"
 #include "autoload_3/multiboot_request_buffer.h"
-#include "arm_fifo_messaging_2.h"
+#include "arm_fifo_messaging.h"
 #include "code_02064050.h"
-#include "lock_word_and_bus_ownership_7.h"
+#include "lock_word_and_bus_ownership_4.h"
 #include "code_02063fec.h"
 #include "main/cpu_set_and_wait_loop.h"
 

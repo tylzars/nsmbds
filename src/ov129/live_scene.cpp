@@ -21,7 +21,7 @@
 #include "background_pointer_getters.h"
 #include "geometry_clear_fog_and_matrix_stack.h"
 #include "vram_load_2d_graphics.h"
-#include "model_draw_state_4.h"
+#include "model_draw_state.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
 #include "code_02067258.h"

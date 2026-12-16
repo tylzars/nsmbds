@@ -40,7 +40,7 @@
 #include "main/file_slot_loading.h"
 #include "registers.h"
 #include "heap_block_free_and_resize.h"
-#include "model_material_set_2.h"
+#include "model_material_set.h"
 #include "angle.h"
 #include "ov010/frame_cycles.h"
 #include "func_step.h"

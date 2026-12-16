@@ -1,5 +1,5 @@
 #include "microphone_sampling_2.h"
-#include "arm_fifo_messaging_2.h"
+#include "arm_fifo_messaging.h"
 #include "touch_panel_sampling.h"
 #include "autoload_3/microphone_state.h"
 

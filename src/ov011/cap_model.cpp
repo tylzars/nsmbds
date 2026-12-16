@@ -9,7 +9,6 @@
 #include "model_material_set.h"
 #include "model_set_and_texture_getters.h"
 #include "code_02059220.h"
-#include "model_material_set_2.h"
 #include "linked_list_ops.h"
 
 const u32 gCapModelFileIdByCharacter[2] = {0xc51c06cf, 0xc52106d0};

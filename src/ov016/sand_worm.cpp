@@ -44,7 +44,6 @@
 #include "ov010/common.h"
 #include "ov015/boss_packun.h"
 #include "ov015/koopa_key_loader.h"
-#include "particle_system_2.h"
 #include "main/frame_counter.h"
 #include "animation_lookup.h"
 #include "render_object_resources_5.h"
@@ -57,7 +56,7 @@
 #include "matrix_4x3_basic_2.h"
 #include "model_set_and_texture_getters.h"
 #include "heap_block_free_and_resize.h"
-#include "model_material_set_2.h"
+#include "model_material_set.h"
 #include "main/sound_ids.h"
 #include "func_step.h"
 

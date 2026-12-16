@@ -25,7 +25,7 @@
 #include "ov008/staffroll_and_end.h"
 #include "main/screen_transition.h"
 #include "main/model_render.h"
-#include "particle_system_2.h"
+#include "particle_system.h"
 #include "animation_lookup.h"
 #include "render_object_resources_5.h"
 #include "ov008/common.h"

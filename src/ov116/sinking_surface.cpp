@@ -20,7 +20,7 @@
 #include "main/display_and_geometry_init.h"
 #include "file_references_touch_and_rotation_matrices.h"
 #include "code_02066e98.h"
-#include "model_material_set_2.h"
+#include "model_material_set.h"
 #include "geometry_flush_and_node_opcodes.h"
 #include "background_pointer_getters.h"
 #include "ov116/common.h"

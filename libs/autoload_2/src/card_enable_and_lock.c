@@ -4,7 +4,7 @@
 #include "thread_scheduler_2.h"
 #include "dma_copy_fill_wait_5.h"
 #include "autoload_3/cartridge_common_state.h"
-#include "lock_word_and_bus_ownership_6.h"
+#include "lock_word_and_bus_ownership_4.h"
 
 void CARD_CheckEnabled(void) {
     if (CARD_IsEnabled() != 0) {

@@ -3,7 +3,7 @@
 #include "geometry_buffer_op_write.h"
 #include "geometry_flush_and_node_opcodes.h"
 #include "node_opcodes_and_joint_send.h"
-#include "model_draw_state_2.h"
+#include "model_draw_state.h"
 #include "code_02058bb4.h"
 #include "code_02066e98.h"
 #include "code_02059220.h"
@@ -20,12 +20,9 @@
 #include "render_object_resources_5.h"
 #include "autoload_3/model_render_scale_cache_and_state_records.h"
 #include "autoload_3/geometry_buffer_state.h"
-#include "model_draw_state_3.h"
-#include "model_material_set_2.h"
 #include "linked_list_ops.h"
 #include "geometry_clear_fog_and_matrix_stack.h"
 #include "background_pointer_getters.h"
-#include "model_draw_state_4.h"
 
 s32 gPrjMapTexImageParamCommand[2] = {0x2a, 0};
 s32 gEnvMapTexImageParamCommand[2] = {0x2a, 0};

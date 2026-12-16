@@ -38,7 +38,7 @@
 #include "main/display_and_geometry_init.h"
 #include "model_set_and_texture_getters.h"
 #include "heap_block_free_and_resize.h"
-#include "model_material_set_2.h"
+#include "model_material_set.h"
 #include "timing.h"
 #include "main/sound_ids.h"
 

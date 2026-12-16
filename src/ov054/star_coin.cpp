@@ -42,7 +42,6 @@
 #include "ov010/common.h"
 #include "ov010/frame_cycles.h"
 #include "main/model_render.h"
-#include "particle_system_2.h"
 #include "main/frame_counter.h"
 #include "animation_lookup.h"
 #include "render_object_resources_5.h"

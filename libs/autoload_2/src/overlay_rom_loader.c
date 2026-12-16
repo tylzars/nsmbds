@@ -1,14 +1,13 @@
 #include "overlay_rom_loader.h"
+#include "code_02066e98.h"
+#include "code_02065cb0.h"
+#include "autoload_3/file_system_rom_state.h"
+#include "sound_archive_stream.h"
 #include "file_archive_access_7.h"
 #include "file_handle_setup.h"
 #include "file_archive_access_6.h"
-#include "overlay_rom_loader_3.h"
-#include "overlay_rom_loader_2.h"
 #include "wireless_system_commands.h"
-#include "code_02066e98.h"
-#include "autoload_3/file_system_rom_state.h"
 #include "dma_copy_fill_wait.h"
-#include "code_02065cb0.h"
 #include "dma_copy_fill_wait_5.h"
 #include "main/file_loading.h"
 #include "digest_hmac_overlay_hash.h"
@@ -19,6 +18,35 @@
 #include "file_archive_access_3.h"
 #include "archive_load_and_table_reading.h"
 #include "code_02063ff8.h"
+
+s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info) {
+    if (info->mCompressedSizeAndFlags.bytes[3] & 1) {
+        return info->mCompressedSizeAndFlags.f.mCompressed;
+    }
+    return info->mRamSize;
+}
+
+// Invalidates the caches over the overlay and zeroes its uninitialized part.
+void FS_ClearOverlayImage(FSOverlayInfo *info) {
+    u8 *image;
+    s32 imageSize;
+    s32 totalSize;
+
+    imageSize = info->mRamSize;
+    totalSize = imageSize + info->mBssSize;
+    image = info->mRamAddress;
+    IC_InvalidateRange(image, totalSize);
+    DC_InvalidateRange(image, totalSize);
+    MI_CpuFill8(image + imageSize, 0, totalSize - imageSize);
+}
+
+void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info) {
+    FSFileID id;
+
+    id.mArc = &fsi_arc_rom;
+    id.mFileId = info->mFileId;
+    *fileID = id;
+}
 
 u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive *archive, u8 *base0, u32 size0,
                             u8 *base1, u32 size1) {

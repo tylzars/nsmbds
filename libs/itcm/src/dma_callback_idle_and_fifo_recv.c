@@ -2,7 +2,7 @@
 #include "interrupt_control.h"
 #include "interrupt_control_2.h"
 #include "interrupt_control_4.h"
-#include "arm_fifo_messaging_2.h"
+#include "arm_fifo_messaging.h"
 #include "registers.h"
 
 static inline s32 func_01ffa7ec_inline1(u32 *p) {

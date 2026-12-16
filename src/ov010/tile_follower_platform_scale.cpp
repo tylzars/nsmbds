@@ -46,7 +46,7 @@
 #include "ov012/s_flag.h"
 #include "ov012/tile_follower_platform.h"
 #include "ov010/tile_follower.h"
-#include "particle_system_2.h"
+#include "particle_system.h"
 #include "main/frame_counter.h"
 #include "animation_lookup.h"
 #include "heap_block_free_and_resize.h"

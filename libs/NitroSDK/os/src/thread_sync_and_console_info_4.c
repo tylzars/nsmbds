@@ -2,7 +2,7 @@
 #include "dma_copy_fill_wait_5.h"
 #include "code_02063ff8.h"
 #include "wireless_system_commands.h"
-#include "lock_word_and_bus_ownership_7.h"
+#include "lock_word_and_bus_ownership_4.h"
 #include "code_02064050.h"
 
 // Repeats, each pass between OS_DisableInterrupts and OS_RestoreInterrupts, until OS_UnlockCartridge has been called
