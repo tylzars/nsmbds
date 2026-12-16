@@ -12,7 +12,7 @@
 #include "ov127/matrix_entry.h"
 #include "ov127/common.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "cpu_copy_clear_16.h"
 #include "code_02056c7c.h"
 #include "code_02060e68.h"

@@ -17,7 +17,7 @@ typedef struct Unk027e00c8 {
 extern void (*NNS_G3dFuncSbcMatTable[])(NNSG3dRS *a, void *b, NNSG3dResMatData *c, u32 d);
 #include "autoload_3/model_render_state.h"
 #include "autoload_3/geometry_buffer_state.h"
-#include "geometry_render_state_3.h"
+#include "geometry_render_state_2.h"
 #include "code_020671ac.h"
 #include "animation_object_calc.h"
 

@@ -16,7 +16,7 @@
 #include "interrupt_control.h"
 #include "dma_copy_fill_wait_5.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "code_02066e98.h"
 #include "main/connection_callback_queue.h"
 #include "autoload_2/vector_arithmetic.h"

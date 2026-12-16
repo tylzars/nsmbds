@@ -38,7 +38,7 @@
 #include "registers.h"
 #include "code_02061d7c.h"
 #include "code_020625d8.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "cpu_copy_clear_16.h"
 #include "model_draw_state_4.h"
 #include "code_02067258.h"

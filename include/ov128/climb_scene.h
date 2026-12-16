@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov127/mic_sampling.h"
 #include "ov128/common.h"
-#include "card_removal_handling_2.h"
+#include "card_removal_handling.h"
 
 struct KindTableRecord;
 

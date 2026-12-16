@@ -27,7 +27,7 @@
 #include "registers.h"
 #include "fixed_point_graphics_setup.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "cpu_copy_clear_16.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"

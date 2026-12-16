@@ -353,10 +353,10 @@ alias gMicReadPtr gMicState 0x34
 
 inner gCourseIntroEntriesByNodeKind 0x60
 inner gSubBg2ScrData 0x2b8
-inner ov018:@4573 8
+inner ov018:@4646 8
 alias _ZN30WigglerTexturePatternAnimationC1Ev _ZN19AnimationHolderBaseC1Ev 0
 alias _ZN30WigglerTexturePatternAnimationD1Ev _ZN19AnimationHolderBaseD1Ev 0
-inner kindFuncs$3300 0x258
+inner kindFuncs$3373 0x258
 
 alias _ZN13AnimationFileC1Ej _Z26InitAnimationFileAndReturnPvj 0
 alias _ZN13AnimationFileD1Ev _Z37SetAnimationFileIdGlobalAndReturnFileP20ReferenceCountedFile 0

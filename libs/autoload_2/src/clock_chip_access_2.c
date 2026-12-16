@@ -1,4 +1,4 @@
-#include "power_management_commands_10.h"
+#include "power_management_commands.h"
 
 extern Unk0206d6dc rtcWork;
 

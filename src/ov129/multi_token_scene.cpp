@@ -25,7 +25,7 @@
 #include "ov129/live_scene.h"
 #include "registers.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "cpu_copy_clear_16.h"
 #include "timing.h"
 #include "ov127/correct_figure_frame_entries.h"

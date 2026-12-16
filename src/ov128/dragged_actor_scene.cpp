@@ -49,7 +49,7 @@
 #include "main/file_loading.h"
 #include "main/archive_slots.h"
 #include "ov127/matrix_entry.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "fixed_vector_math_3.h"
 #include "timing.h"
 

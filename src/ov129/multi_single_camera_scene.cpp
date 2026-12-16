@@ -18,11 +18,10 @@
 #include "fixed_point_graphics_setup.h"
 #include "code_02061d7c.h"
 #include "code_020625d8.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "model_draw_state_4.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
-#include "vram_load_2d_graphics_3.h"
 #include "code_02067258.h"
 
 const u8 gEightSoundIdOffsets[8] = {0, 0x40, 0x80, 0xc0, 0xc0, 0, 0, 0};

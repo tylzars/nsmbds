@@ -19,7 +19,7 @@
 #include "main/sound_requests.h"
 #include "main/line_rider.h"
 #include "main/plane_vector.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
 #include "main/screen_transition_process.h"

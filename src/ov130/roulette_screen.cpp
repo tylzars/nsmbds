@@ -12,7 +12,7 @@
 #include "main/kind_overlays.h"
 #include "main/sub_oam_entries.h"
 #include "main/display_and_geometry_init.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "ov130/sound_engine.h"
 #include "ov130/object_archive_loading.h"
 #include "ov130/mgvs_sound_ids.h"

@@ -11,7 +11,7 @@
 #include "types.h"
 #include "autoload_2/vector.h"
 #include "main/display_and_geometry_init.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "thread_sync_and_console_info_6.h"
 #include "code_0204430c.h"
 #include "code_02044cc8.h"

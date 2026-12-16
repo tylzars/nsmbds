@@ -64,7 +64,7 @@
 #include "registers.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "fixed_point_graphics_setup.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
 #include "code_02067258.h"

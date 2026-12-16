@@ -5,7 +5,7 @@
 #include "code_02066e98.h"
 #include "file_archive_access_2.h"
 #include "file_archive_access_6.h"
-#include "wireless_link_control_4.h"
+#include "wireless_link_control.h"
 #include "multiboot_parent_state_machine_3.h"
 #include "code_0207a674.h"
 #include "code_0207a13c.h"

@@ -46,7 +46,7 @@
 #include "ov129/live_scene.h"
 #include "registers.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "cpu_copy_clear_16.h"
 // MultiDropBinScene.mDrops[].mPosX: the drop reverses its mVelocityX at these side limits.
 #define MULTI_DROP_BIN_DROP_MIN_POS_X 0x8000

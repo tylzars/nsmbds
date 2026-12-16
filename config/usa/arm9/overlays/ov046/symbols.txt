@@ -42,11 +42,11 @@ gBakubakuSecondColliderParams kind:data(any) addr:0x0214841c
 gBakubakuMainColliderParams kind:data(any) addr:0x02148438
 __sinit_bakubaku.cpp kind:function(arm,size=0xb0) addr:0x02148454 local
 .p__sinit_bakubaku.cpp kind:data(word) addr:0x02148504 local
-@3589 kind:data(any) addr:0x02148520 local
-@4034 kind:data(any) addr:0x02148528 local
-@3595 kind:data(any) addr:0x02148530 local
-@3593 kind:data(any) addr:0x02148538 local
-@3591 kind:data(any) addr:0x02148540 local
+@3662 kind:data(any) addr:0x02148520 local
+@4107 kind:data(any) addr:0x02148528 local
+@3668 kind:data(any) addr:0x02148530 local
+@3666 kind:data(any) addr:0x02148538 local
+@3664 kind:data(any) addr:0x02148540 local
 gBakubakuRecord kind:data(any) addr:0x02148548
 gBakubakuEatenFuncEntry kind:bss addr:0x02148680
 gBakubakuTowardNearestFuncEntry kind:bss addr:0x02148688

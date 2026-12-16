@@ -38,7 +38,7 @@
 #include "main/view_bounds_checks.h"
 #include "main/common.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "code_020625d8.h"
 #include "cpu_copy_clear_16.h"
 #include "code_02067258.h"

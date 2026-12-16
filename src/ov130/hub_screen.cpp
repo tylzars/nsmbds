@@ -25,7 +25,7 @@
 #include "main/common.h"
 #include "vram_bank_display_setup_4.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "file_archive_access.h"
 #include "main/connection_callback_queue.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"

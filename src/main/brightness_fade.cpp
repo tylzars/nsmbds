@@ -12,7 +12,7 @@
 #include "code_01ff9010.h"
 #include "fixed_point_graphics_setup.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "autoload_2/approach_target_values.h"
 #include "geometry_render_state_2.h"
 #include "registers.h"

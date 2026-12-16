@@ -24,7 +24,7 @@ _ZN11NoLevelFade11StartFadeInEii kind:function(arm,size=0x10) addr:0x020cd084
 _ZN11NoLevelFade13NopUpdateFadeEv kind:function(arm,size=0x4) addr:0x020cd094
 _ZN11NoLevelFadeC1Ev kind:function(arm,size=0x3c) addr:0x020cd098
 gStartupScreenRecord kind:data(any) addr:0x020cd0e0 ambiguous
-@1982 kind:data(byte[11]) addr:0x020cd138 local
+@2097 kind:data(byte[11]) addr:0x020cd138 local
 gMainBg0CharData kind:data(byte[1518]) addr:0x020cd144
 gMainBgPalette kind:data(word[128]) addr:0x020cd734
 gMainBg0ScrData kind:data(byte[494]) addr:0x020cd934

@@ -4,15 +4,14 @@
 #include "code_02068ad8.h"
 #include "dma_copy_fill_wait_6.h"
 #include "clock_chip_access_5.h"
-#include "wireless_system_commands_2.h"
-#include "wireless_link_control_4.h"
+#include "wireless_system_commands.h"
+#include "wireless_link_control.h"
 #include "code_02065cb0.h"
 
 #include "autoload_3/cartridge_pulled_out_state.h"
 #include "autoload_3/wireless_manager_state.h"
 #include "types.h"
 #include "autoload_3/wireless_message_buffers.h"
-#include "wireless_system_commands.h"
 #include "arm_fifo_messaging_2.h"
 #include "arm_fifo_messaging.h"
 

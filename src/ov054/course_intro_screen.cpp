@@ -35,7 +35,7 @@
 #include "main/archive_slots.h"
 #include "main/view_bounds_checks.h"
 #include "registers.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "code_0204430c.h"
 #include "code_02044cc8.h"
 #include "code_02056c7c.h"

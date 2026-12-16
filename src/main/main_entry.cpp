@@ -13,7 +13,7 @@
 #include "main/remembered_game_state.h"
 #include "main/screen_transition.h"
 #include "main/connection_callback_queue.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "wireless_system_commands.h"
 #include "file_archive_access.h"
 

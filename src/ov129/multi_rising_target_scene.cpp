@@ -49,7 +49,7 @@
 #include "ov129/live_scene.h"
 #include "registers.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "code_02067258.h"
 #include "fixed12.h"
 #include "timing.h"

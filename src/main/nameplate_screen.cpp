@@ -23,7 +23,7 @@
 #include "main/set_next_and_loaded_object_id.h"
 #include "fixed_point_graphics_setup.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
 #include "code_02066e98.h"

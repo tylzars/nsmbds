@@ -6,10 +6,10 @@
 #include "dma_copy_fill_wait_5.h"
 
 #include "autoload_3/cartridge_common_state.h"
-#include "card_enable_and_lock_3.h"
+#include "card_enable_and_lock.h"
 #include "code_0206e074.h"
 #include "arm_fifo_messaging_2.h"
-#include "card_removal_handling_2.h"
+#include "card_removal_handling.h"
 #include "code_01ffd798.h"
 
 #include "main/cpu_set_and_wait_loop.h"

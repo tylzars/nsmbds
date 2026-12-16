@@ -1,4 +1,4 @@
-#include "wireless_link_control_9.h"
+#include "wireless_link_control.h"
 #include "wireless_key_data_sharing.h"
 #include "code_02046080.h"
 #include "code_020472a8.h"

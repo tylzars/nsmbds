@@ -36,7 +36,7 @@
 #include "main/archive_slots.h"
 #include "registers.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "code_02067258.h"
 #include "ov129/board_banner_entries.h"
 #include "ov129/board_eliminated_row_entries.h"

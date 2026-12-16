@@ -8,7 +8,7 @@
 extern u8 gWordBase[];
 #include "autoload_3/vram_bank_masks.h"
 #include "autoload_3/thread_and_vram_state.h"
-#include "geometry_render_state_3.h"
+#include "geometry_render_state_2.h"
 #include "dma_copy_fill_wait_4.h"
 
 void GX_BeginLoadTex(void) {

@@ -387,7 +387,7 @@ _Z26AddMainOamEntriesWithScaleP14OamSourceEntryiiihhP11PlaneVectortP14RotationCe
 BuildAndUploadOam kind:function(arm,size=0x1e8) addr:0x0200da60
 _Z26RefreshZoomAndFourMatricesv kind:function(arm,size=0x14c) addr:0x0200dc48
 ResetOamBuffers kind:function(arm,size=0x128) addr:0x0200dd94
-__arraydtor$1279 kind:function(arm,size=0x24) addr:0x0200debc local
+__arraydtor$1321 kind:function(arm,size=0x24) addr:0x0200debc local
 _Z32LoadOrReleaseOverlaysByRowValuesPhi kind:function(arm,size=0x160) addr:0x0200dee0
 _Z21SetupKindOverlayHooksv kind:function(arm,size=0x6c) addr:0x0200e040
 _Z26ReleaseOverlaysForHighKindi kind:function(arm,size=0x4c) addr:0x0200e0ac
@@ -1044,7 +1044,7 @@ _Z26SetFlatItemIndexAndEntryIdhi kind:function(arm,size=0x60) addr:0x0201e864
 _Z35SetFlatItemIndexAndEntryIdFromEntryP11CourseEntry kind:function(arm,size=0x80) addr:0x0201e8c4
 _Z29ResolveEntryAtPositionForSlotiii kind:function(arm,size=0x2ec) addr:0x0201e944
 _Z32SetFlatItemIndexAndEntryIdFromIdj kind:function(arm,size=0x34) addr:0x0201ec30
-__arraydtor$2239 kind:function(arm,size=0x24) addr:0x0201ec64 local
+__arraydtor$2312 kind:function(arm,size=0x24) addr:0x0201ec64 local
 _Z17SetStuckWatchModej kind:function(arm,size=0x84) addr:0x0201ec88
 _Z23IsFlatItemTableEntrySetj kind:function(arm,size=0x2c) addr:0x0201ed0c
 _Z27GetStuckWatchModeOfFlatItemj kind:function(arm,size=0x18) addr:0x0201ed38
@@ -1487,13 +1487,13 @@ gBg1CharDataCompressed kind:data(any) addr:0x02039218
 gIsSubScreenUpdateEnabled kind:data(any) addr:0x02039678
 gValueExchangeScreenRecord kind:data(any) addr:0x0203967c
 _ZTV19ValueExchangeScreen kind:data(any) addr:0x02039684
-@1525 kind:data(any) addr:0x020396d4 local
-@1523 kind:data(any) addr:0x020396dc local
-@1489 kind:data(any) addr:0x020396e4 local
-@1475 kind:data(any) addr:0x020396ec local
-@1473 kind:data(any) addr:0x020396f4 local
-@1540 kind:data(any) addr:0x020396fc local
-@1562 kind:data(any) addr:0x02039704 local
+@1567 kind:data(any) addr:0x020396d4 local
+@1565 kind:data(any) addr:0x020396dc local
+@1531 kind:data(any) addr:0x020396e4 local
+@1517 kind:data(any) addr:0x020396ec local
+@1515 kind:data(any) addr:0x020396f4 local
+@1582 kind:data(any) addr:0x020396fc local
+@1604 kind:data(any) addr:0x02039704 local
 gFirstMarkerEntry kind:data(any) addr:0x0203970c
 gSecondMarkerFirstEntry kind:data(any) addr:0x02039714
 gTargetEntry kind:data(any) addr:0x0203971c
@@ -1515,21 +1515,21 @@ gAfterIrqWaitHook kind:data(any) addr:0x02039824
 gMainInitFunctions kind:data(any) addr:0x02039828
 gMainFunctions kind:data(any) addr:0x02039830
 gHaltScreenBgPalette kind:data(word[24]) addr:0x02039838
-@1102 kind:data(any) addr:0x02039898 local
-@1103 kind:data(any) addr:0x020398b0 local
-@1104 kind:data(byte[21]) addr:0x020398c0 local
-@1105 kind:data(byte[10]) addr:0x020398d8 local
-@1106 kind:data(byte[9]) addr:0x020398e4 local
-@1107 kind:data(byte[9]) addr:0x020398f0 local
-@1108 kind:data(byte[9]) addr:0x020398fc local
-@1109 kind:data(byte[9]) addr:0x02039908 local
-@1110 kind:data(byte[6]) addr:0x02039914 local
-@1111 kind:data(any) addr:0x0203991c local
-@1112 kind:data(any) addr:0x0203992c local
-@1113 kind:data(any) addr:0x02039938 local
-@1114 kind:data(byte[15]) addr:0x02039944 local
-@1129 kind:data(byte[10]) addr:0x02039954 local
-@1141 kind:data(byte[5]) addr:0x02039960 local
+@1144 kind:data(any) addr:0x02039898 local
+@1145 kind:data(any) addr:0x020398b0 local
+@1146 kind:data(byte[21]) addr:0x020398c0 local
+@1147 kind:data(byte[10]) addr:0x020398d8 local
+@1148 kind:data(byte[9]) addr:0x020398e4 local
+@1149 kind:data(byte[9]) addr:0x020398f0 local
+@1150 kind:data(byte[9]) addr:0x020398fc local
+@1151 kind:data(byte[9]) addr:0x02039908 local
+@1152 kind:data(byte[6]) addr:0x02039914 local
+@1153 kind:data(any) addr:0x0203991c local
+@1154 kind:data(any) addr:0x0203992c local
+@1155 kind:data(any) addr:0x02039938 local
+@1156 kind:data(byte[15]) addr:0x02039944 local
+@1171 kind:data(byte[10]) addr:0x02039954 local
+@1183 kind:data(byte[5]) addr:0x02039960 local
 gWrapPositionFunc kind:data(any) addr:0x02039968
 gIrqsPerFrame kind:data(any) addr:0x0203996c
 gWrapPositionFuncs kind:data(any) addr:0x02039970
@@ -1638,9 +1638,9 @@ gMessageCommonNarcPath kind:data(any) addr:0x0203a67c
 gVsBalloonFightNarcPath kind:data(byte[22]) addr:0x0203a690
 gVsWreckingCrewNarcPath kind:data(byte[22]) addr:0x0203a6a8
 gArchiveSlots kind:data(any) addr:0x0203a6c0
-@996 kind:data(byte[5]) addr:0x0203ab40 local
-@1136 kind:data(byte[9]) addr:0x0203ab48 local
-@1173 kind:data(word) addr:0x0203ab54 local
+@1022 kind:data(byte[5]) addr:0x0203ab40 local
+@1162 kind:data(byte[9]) addr:0x0203ab48 local
+@1199 kind:data(word) addr:0x0203ab54 local
 _ZTV8FileSlot kind:data(word[4]) addr:0x0203ab58
 gMatrixFlipBits kind:data(word) addr:0x0203ab68
 gEndFadeRequestBlocked kind:data(byte[1]) addr:0x0203ab6c
@@ -1666,7 +1666,7 @@ _ZTV13ValueExchange kind:data(any) addr:0x0203ae80
 _ZTV17ReservedFourBytes kind:data(any) addr:0x0203ae90
 _ZTV12ReservedByte kind:data(word[4]) addr:0x0203aea0
 gSoundSeqArcTable kind:data(word[902]) addr:0x0203aeb0
-@1503 kind:data(byte[11]) addr:0x0203bcc8 local
+@1576 kind:data(byte[11]) addr:0x0203bcc8 local
 gRegionCode kind:data(byte) addr:0x0203bcd4
 _ZTV24EndOnFailedCreateProcess kind:data(word[20]) addr:0x0203bcd8
 gIsRequestedObjectCreated kind:data(any) addr:0x0203bd28
@@ -1685,19 +1685,19 @@ gLinkLevel1Tiles0 kind:data(any) addr:0x0203bedc
 gLinkLevel0Tiles0 kind:data(any) addr:0x0203bf1c
 gLinkLevel3Tiles1 kind:data(word[16]) addr:0x0203bf5c
 gConnectionObjPalette kind:data(word[8]) addr:0x0203bf9c
-@2346 kind:data(any) addr:0x0203bfbc local
-@2571 kind:data(any) addr:0x0203bfc4 local
-@2581 kind:data(any) addr:0x0203bfcc local
-@2344 kind:data(any) addr:0x0203bfd4 local
-@2570 kind:data(any) addr:0x0203bfdc local
-@2579 kind:data(any) addr:0x0203bfe4 local
-@2580 kind:data(any) addr:0x0203bfec local
-@2311 kind:data(any) addr:0x0203bff4 local
-@2572 kind:data(any) addr:0x0203bffc local
-@2345 kind:data(any) addr:0x0203c004 local
-@2309 kind:data(any) addr:0x0203c00c local
-@2307 kind:data(any) addr:0x0203c014 local
-@2573 kind:data(any) addr:0x0203c01c local
+@2423 kind:data(any) addr:0x0203bfbc local
+@2648 kind:data(any) addr:0x0203bfc4 local
+@2658 kind:data(any) addr:0x0203bfcc local
+@2421 kind:data(any) addr:0x0203bfd4 local
+@2647 kind:data(any) addr:0x0203bfdc local
+@2656 kind:data(any) addr:0x0203bfe4 local
+@2657 kind:data(any) addr:0x0203bfec local
+@2388 kind:data(any) addr:0x0203bff4 local
+@2649 kind:data(any) addr:0x0203bffc local
+@2422 kind:data(any) addr:0x0203c004 local
+@2386 kind:data(any) addr:0x0203c00c local
+@2384 kind:data(any) addr:0x0203c014 local
+@2650 kind:data(any) addr:0x0203c01c local
 _ZTV11EntryParser kind:data(any) addr:0x0203c024
 _ZTV16TextRenderCanvas kind:data(any) addr:0x0203c034
 gOptionTileRecords kind:data(any) addr:0x0203c044
@@ -1709,9 +1709,9 @@ _ZTV12ArgumentText kind:data(any) addr:0x0203c0e4
 _ZTV10TextBuffer kind:data(any) addr:0x0203c10c
 _ZTV12NicknameText kind:data(any) addr:0x0203c134
 _ZTV10CanvasText kind:data(any) addr:0x0203c15c
-handlerTable$2305 kind:data(any) addr:0x0203c184 local
+handlerTable$2382 kind:data(any) addr:0x0203c184 local
 gLineTileRecords kind:data(any) addr:0x0203c1e4
-handlerTable$2529 kind:data(word[28]) addr:0x0203c244 local
+handlerTable$2606 kind:data(word[28]) addr:0x0203c244 local
 @844 kind:data(any) addr:0x0203c2b4 local
 @812 kind:data(any) addr:0x0203c2bc local
 @900 kind:data(any) addr:0x0203c2c4 local

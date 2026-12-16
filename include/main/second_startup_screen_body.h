@@ -11,7 +11,7 @@
 
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/remembered_game_state.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 
 s32 SecondStartupScreen::TryInitOnCreate() {
     u16 paletteEntry;

@@ -25,7 +25,7 @@
 #include "main/end_fade_process.h"
 #include "vram_bank_display_setup_4.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "file_archive_access.h"
 #include "ov130/window_fade.h"
 #include "ov130/entry_code_menu.h"

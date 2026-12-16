@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "card_removal_handling_2.h"
+#include "card_removal_handling.h"
 
 #ifdef __cplusplus
 extern "C" {

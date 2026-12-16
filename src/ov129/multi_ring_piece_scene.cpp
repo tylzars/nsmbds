@@ -33,7 +33,7 @@
 #include "main/minigames_text_screen.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "code_02067258.h"
 #include "main/connection_callback_queue.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"

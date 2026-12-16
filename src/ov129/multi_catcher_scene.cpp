@@ -17,7 +17,7 @@
 #include "main/display_and_geometry_init.h"
 #include "main/nameplate_screen.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "code_02067258.h"
 #include "ov129/catcher_marker_entries.h"
 #include "ov129/catcher_entries.h"
@@ -43,7 +43,6 @@
 #include "itcm/irq_wake.h"
 #include "main/file_slot.h"
 #include "main/connection_callback_queue.h"
-#include "vram_load_2d_graphics_3.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/minigames_text_screen.h"
 // MultiThrownShot.mPosX, mPosY: where a shot waits for the player to grab it.

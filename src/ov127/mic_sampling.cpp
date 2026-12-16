@@ -5,7 +5,7 @@
 #include "main/frame_counter.h"
 #include "ov127/common.h"
 #include "code_02065cb0.h"
-#include "power_management_commands_8.h"
+#include "power_management_commands.h"
 
 MicState gMicState;
 

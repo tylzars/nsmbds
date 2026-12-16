@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov128/common.h"
-#include "card_removal_handling_2.h"
+#include "card_removal_handling.h"
 
 #define PAIR_STATE_SETUP_CARDS_AND_ENTER_DEAL 0
 

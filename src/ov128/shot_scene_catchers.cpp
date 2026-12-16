@@ -35,9 +35,8 @@
 #include "ov128/two_camera_scene.h"
 #include "registers.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "cpu_copy_clear_16.h"
-#include "vram_load_2d_graphics_3.h"
 #include "code_02067258.h"
 #include "fixed12.h"
 

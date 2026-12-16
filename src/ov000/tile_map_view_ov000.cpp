@@ -49,7 +49,7 @@
 #include "code_02065cb0.h"
 #include "code_02044cc8.h"
 #include "vram_bank_display_setup.h"
-#include "vram_load_2d_graphics_3.h"
+#include "vram_load_2d_graphics.h"
 #include "code_02066e98.h"
 #include "code_01ff83fc.h"
 #include "fixed_vector_math_3.h"

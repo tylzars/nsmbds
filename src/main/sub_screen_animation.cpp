@@ -5,7 +5,7 @@
 #include "main/s16_point_xy.h"
 #include "registers.h"
 #include "fixed_point_graphics_setup.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "arm_fifo_messaging_2.h"
 #include "code_02061d7c.h"
 #include "main/connection_callback_queue.h"

@@ -16,10 +16,9 @@
 #include "autoload_3/thread_and_vram_state.h"
 #include "thread_scheduler.h"
 #include "dma_copy_fill_wait.h"
-#include "card_enable_and_lock_3.h"
-#include "card_enable_and_lock_4.h"
+#include "card_enable_and_lock.h"
 #include "card_rom_backup_access.h"
-#include "card_removal_handling_2.h"
+#include "card_removal_handling.h"
 #include "code_01ffd798.h"
 
 #include "main/nop_with_argument.h"

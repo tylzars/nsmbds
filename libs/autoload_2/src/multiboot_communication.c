@@ -1,9 +1,7 @@
 #include "multiboot_communication.h"
-#include "wireless_link_control_9.h"
-#include "wireless_beacon_wep_settings_2.h"
+#include "wireless_link_control.h"
+#include "wireless_beacon_wep_settings.h"
 #include "cpu_copy_clear_16.h"
-#include "wireless_link_control_4.h"
-#include "wireless_link_control_6.h"
 #include "code_020797ec.h"
 #include "code_0207a13c.h"
 #include "code_02065cb0.h"
@@ -12,7 +10,6 @@
 
 extern Unk02078f50 *p_mbi_param;
 #include "autoload_3/wireless_buffer_state.h"
-#include "wireless_link_control_10.h"
 #include "dma_copy_fill_wait_6.h"
 #include "multiboot_communication_2.h"
 

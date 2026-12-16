@@ -2,7 +2,6 @@
 #include "code_02066e98.h"
 #include "cpu_copy_clear_16.h"
 #include "registers.h"
-#include "geometry_render_state_3.h"
 #include "geometry_render_state_2.h"
 #include "code_02062434.h"
 

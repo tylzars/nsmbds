@@ -7,15 +7,14 @@
 #include "main/file_loading.h"
 #include "file_archive_access_7.h"
 #include "file_handle_setup.h"
-#include "overlay_rom_loader_8.h"
-#include "vram_load_2d_graphics_4.h"
+#include "overlay_rom_loader_3.h"
+#include "vram_load_2d_graphics.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "file_archive_access.h"
 #include "code_02059220.h"
-#include "vram_load_2d_graphics_3.h"
 #include "code_02066e98.h"
-#include "overlay_rom_loader_7.h"
+#include "overlay_rom_loader_2.h"
 
 const s32 gStartupArchiveSlotList[3] = {0x8, 0xa, 0x2f};
 const s32 gUnloadableArchiveSlotList[4] = {0x1b, 0x18, 0xb, 0x2f};

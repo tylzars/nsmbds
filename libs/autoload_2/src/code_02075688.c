@@ -1,6 +1,6 @@
 #include "autoload_3/wireless_buffer_state.h"
 #include "code_02075688.h"
-#include "wireless_link_control_5.h"
+#include "wireless_link_control.h"
 #include "file_archive_access_7.h"
 #include "file_handle_setup.h"
 #include "file_archive_access_5.h"

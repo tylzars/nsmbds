@@ -54,7 +54,7 @@
 #include "matrix_4x3_basic_2.h"
 #include "code_02061d7c.h"
 #include "code_020625d8.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "cpu_copy_clear_16.h"
 #include "linked_list_ops.h"
 #include "model_material_set.h"

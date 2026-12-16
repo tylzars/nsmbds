@@ -25,7 +25,7 @@
 #include "code_02044cc8.h"
 #include "fixed_vector_math_4.h"
 #include "fixed_vector_math_2.h"
-#include "power_management_commands_3.h"
+#include "power_management_commands.h"
 #include "code_01ffc8a8.h"
 #include "main/connection_callback_queue.h"
 #include "ov130/common.h"

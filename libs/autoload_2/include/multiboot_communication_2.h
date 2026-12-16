@@ -1,6 +1,6 @@
 #pragma once
 
-#include "wireless_link_control_5.h"
+#include "wireless_link_control.h"
 
 #ifdef __cplusplus
 extern "C" {

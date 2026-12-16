@@ -1770,27 +1770,27 @@ gFakeScanState kind:data(byte[2]) addr:0x020851fc
 gParticipantCount kind:data(byte[2]) addr:0x02085200
 gFakeChildState kind:data(any) addr:0x02085204
 gParentStateFieldPtrTable kind:data(word[6]) addr:0x02085208
-@4511 kind:data(any) addr:0x02085220 local
+@4554 kind:data(any) addr:0x02085220 local
 gNextProcessId kind:data(any) addr:0x02085224
-@1418 kind:data(any) addr:0x02085228 local
-@1432 kind:data(any) addr:0x02085230 local
-@1416 kind:data(any) addr:0x02085238 local
-@1444 kind:data(any) addr:0x02085240 local
-@1434 kind:data(any) addr:0x02085248 local
-@1436 kind:data(any) addr:0x02085250 local
+@1422 kind:data(any) addr:0x02085228 local
+@1436 kind:data(any) addr:0x02085230 local
+@1420 kind:data(any) addr:0x02085238 local
+@1448 kind:data(any) addr:0x02085240 local
+@1438 kind:data(any) addr:0x02085248 local
+@1440 kind:data(any) addr:0x02085250 local
 _ZTV7Process kind:data(word[20]) addr:0x02085258
 gLoopProcNumber kind:data(any) addr:0x020852a8
 gLoopProcNameDraw kind:data(byte[5]) addr:0x020852ac
 gLoopProcNameNull kind:data(byte[5]) addr:0x020852b4
 gLoopProcNameDelete kind:data(byte[7]) addr:0x020852bc
 gLoopProcNameCreate kind:data(byte[7]) addr:0x020852c4
-@1568 kind:data(any) addr:0x020852cc local
-@1556 kind:data(any) addr:0x020852d4 local
-@1560 kind:data(any) addr:0x020852dc local
-@1572 kind:data(any) addr:0x020852e4 local
+@1572 kind:data(any) addr:0x020852cc local
+@1560 kind:data(any) addr:0x020852d4 local
+@1564 kind:data(any) addr:0x020852dc local
+@1576 kind:data(any) addr:0x020852e4 local
 gLoopProcNameConnect kind:data(byte[8]) addr:0x020852ec
 gLoopProcNameExecute kind:data(byte[8]) addr:0x020852f4
-@1564 kind:data(any) addr:0x020852fc local
+@1568 kind:data(any) addr:0x020852fc local
 gSoundDataPathPtr kind:data(any) addr:0x02085304
 gSecondSeqTempoRatio kind:data(any) addr:0x02085308
 gCurrentSeqTempoRatio kind:data(any) addr:0x0208530c

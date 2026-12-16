@@ -12,10 +12,10 @@
 #include "main/screen_transition.h"
 #include "main/file_slot.h"
 #include "main/slot_players.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "formatted_text_to_buffer.h"
 #include "vram_load_3d_graphics.h"
-#include "card_removal_handling_2.h"
+#include "card_removal_handling.h"
 
 const char gRegisterNames[] = "CPS"
                               "R00"

@@ -37,7 +37,7 @@
 #include "ov128/value_table_scene_state_machine.h"
 #include "ov128/amount_slot.h"
 #include "registers.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "code_02067258.h"
 #include "timing.h"
 

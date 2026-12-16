@@ -1,6 +1,6 @@
 #include "lock_word_and_bus_ownership_6.h"
 #include "wireless_system_commands.h"
-#include "lock_word_and_bus_ownership_8.h"
+#include "lock_word_and_bus_ownership_7.h"
 #include "lock_word_and_bus_ownership_5.h"
 
 s32 OS_LockCard(u16 lockID) {

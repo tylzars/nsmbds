@@ -1,10 +1,8 @@
 #include "code_02068ad8.h"
 #include "autoload_2/file_system_command_handlers_and_digest_key.h"
-#include "file_command_handlers_5.h"
+#include "file_command_handlers_3.h"
 #include "file_command_handlers_2.h"
 #include "sound_archive_stream.h"
-#include "file_command_handlers_4.h"
-#include "file_command_handlers_3.h"
 
 s32 (*fsi_default_command[9])(FSFile *a) = {
     FSi_ReadFileCommand,     FSi_WriteFileCommand,      FSi_SeekDirCommand,

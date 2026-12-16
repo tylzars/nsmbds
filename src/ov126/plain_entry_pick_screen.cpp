@@ -21,7 +21,7 @@
 #include "main/minigames_text_screen.h"
 #include "main/save_blocks.h"
 #include "main/second_startup_screen.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "fixed_point_graphics_setup.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"

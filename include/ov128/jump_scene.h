@@ -4,7 +4,7 @@
 #include "ov127/character.h"
 #include "ov128/common.h"
 #include "sound_command_requests.h"
-#include "card_removal_handling_2.h"
+#include "card_removal_handling.h"
 
 struct KindTableRecord;
 

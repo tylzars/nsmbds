@@ -15,7 +15,7 @@
 #include "autoload_3/vertical_alarm_state.h"
 #include "autoload_3/reset_and_vram_lock_state.h"
 #include "vram_load_3d_graphics.h"
-#include "card_enable_and_lock_2.h"
+#include "card_enable_and_lock.h"
 #include "arm_fifo_messaging_2.h"
 #include "arm_fifo_messaging.h"
 #include "code_020663e4.h"

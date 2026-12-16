@@ -17,7 +17,7 @@
 #include "main/file_loading.h"
 #include "main/textured_strip.h"
 #include "main/minigames_text_screen.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "code_02067258.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_2/vector_arithmetic.h"
@@ -33,7 +33,6 @@
 #include "ov127/matrix_entry.h"
 #include "code_02061d7c.h"
 #include "linked_list_ops.h"
-#include "vram_load_2d_graphics_3.h"
 // MultiChain.mSegmentPos[1]: the anchor position is clamped to these values.
 #define MULTI_CHAIN_ANCHOR_MAX_POS_X 950272
 // MultiChain.mSegmentPos[1]: the anchor position is clamped to these values.

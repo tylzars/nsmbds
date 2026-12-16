@@ -7,7 +7,7 @@
 #include "code_02059220.h"
 #include "code_0206054c.h"
 #include "vram_bank_display_setup_4.h"
-#include "geometry_render_state_3.h"
+#include "geometry_render_state_2.h"
 #include "vram_load_2d_graphics.h"
 #include "code_01ff9010.h"
 

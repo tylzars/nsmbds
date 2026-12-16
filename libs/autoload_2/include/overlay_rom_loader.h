@@ -28,3 +28,81 @@ void FS_AttachOverlayTable(u32 selector, u32 data, u32 size);
 #ifdef __cplusplus
 }
 #endif
+
+typedef struct FSOverlayInfo FSOverlayInfo;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+u32 FS_UnloadOverlay(u32 selector, u32 index);
+u32 FS_LoadOverlay(u32 selector, u32 index);
+u32 FS_UnloadOverlayImage(FSOverlayInfo *info);
+
+#ifdef __cplusplus
+}
+#endif
+
+typedef struct FSOverlayInfo FSOverlayInfo;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unk0206ac14 {
+    /* 00 */ struct Unk0206ac14 *mUnk_00;
+    /* 04 */ void (*mUnk_04)(u32);
+    /* 08 */ u32 mUnk_08;
+} Unk0206ac14;
+
+typedef struct Unk0206ae18 {
+    /* 00 */ u8 mUnk_00[0x14];
+} Unk0206ae18;
+
+extern Unk0206ae18 OverlaySignatures[];
+
+void FS_EndOverlay(FSOverlayInfo *info);
+void FS_StartOverlay(FSOverlayInfo *info);
+u32 FSi_CompareDigest(const Unk0206ae18 *expected, const u8 *data, u32 size);
+
+#ifdef __cplusplus
+}
+#endif
+
+typedef struct FSOverlayInfo FSOverlayInfo;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+u32 FS_LoadOverlayImage(FSOverlayInfo *info);
+
+#ifdef __cplusplus
+}
+#endif
+
+typedef struct FSOverlayInfo FSOverlayInfo;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index);
+
+#ifdef __cplusplus
+}
+#endif
+
+typedef struct FSArchive FSArchive;
+typedef struct FSOverlayInfo FSOverlayInfo;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive *archive, u8 *base0, u32 size0,
+                            u8 *base1, u32 size1);
+
+#ifdef __cplusplus
+}
+#endif

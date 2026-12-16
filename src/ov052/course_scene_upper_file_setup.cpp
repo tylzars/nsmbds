@@ -59,7 +59,7 @@
 #include "ov010/transient.h"
 #include "ov010/projectile.h"
 #include "registers.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "ov000/camera_process.h"
 #include "main/main_oam_entries.h"
 

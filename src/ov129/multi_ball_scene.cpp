@@ -47,7 +47,7 @@
 #include "registers.h"
 #include "code_02061d7c.h"
 #include "code_020625d8.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "code_02067258.h"
 #include "ov129/multi_scene_state_machine.h"
 #include "main/minigames_text_screen.h"

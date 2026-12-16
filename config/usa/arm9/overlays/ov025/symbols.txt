@@ -162,11 +162,11 @@ gCoinTrailPukupukuRecord kind:data(any) addr:0x0214180c
 _ZTV8Pukupuku kind:data(word[71]) addr:0x02141818
 _ZTV17CoinTrailPukupuku kind:data(word[71]) addr:0x02141934 weak
 gObjWakameRecord kind:data(any) addr:0x02141a50
-@3652 kind:data(any) addr:0x02141b78 local
-@3765 kind:data(any) addr:0x02141b80 local
-@3761 kind:data(any) addr:0x02141b88 local
-@3610 kind:data(any) addr:0x02141b90 local
-@3685 kind:data(any) addr:0x02141b98 local
+@3725 kind:data(any) addr:0x02141b78 local
+@3838 kind:data(any) addr:0x02141b80 local
+@3834 kind:data(any) addr:0x02141b88 local
+@3683 kind:data(any) addr:0x02141b90 local
+@3758 kind:data(any) addr:0x02141b98 local
 gKindRecord144 kind:data(any) addr:0x02141ba0
 gGessoRecord kind:data(any) addr:0x02141bac
 gKindRecord143 kind:data(any) addr:0x02141bb8

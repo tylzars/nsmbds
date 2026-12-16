@@ -4,15 +4,13 @@
 #include "reset_interrupts_halt_5.h"
 #include "dma_copy_fill_wait_5.h"
 #include "wireless_system_commands.h"
-#include "wireless_link_control_9.h"
-#include "wireless_link_control_3.h"
+#include "wireless_link_control.h"
 #include "file_handle_setup.h"
 #include "file_archive_access_7.h"
 #include "arm_fifo_messaging_2.h"
 #include "code_02066e98.h"
 #include "file_archive_access_6.h"
 #include "code_0206f9e4.h"
-#include "wireless_link_control_10.h"
 #include "code_0207a13c.h"
 #include "code_0207a674.h"
 #include "code_02075688.h"
@@ -23,7 +21,6 @@ extern Unk02077340G *mbrsp;
 extern Unk02098048 *p_mbi_param;
 #include "autoload_3/wireless_buffer_state.h"
 #include "code_02075688.h"
-#include "wireless_link_control_4.h"
 #include "multiboot_communication_2.h"
 
 extern s32 WM_SetGameInfo(void (*callback)(void *), void *userGameInfo, u32 userGameInfoSize, u32 ggid, u16 tgid,

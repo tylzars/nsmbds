@@ -33,7 +33,7 @@
 #include "main/file_loading.h"
 #include "registers.h"
 #include "vram_bank_display_setup_4.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "main/connection_callback_queue.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/brightness_fade.h"

@@ -1,5 +1,5 @@
 #include "clock_chip_access_5.h"
-#include "power_management_commands_10.h"
+#include "power_management_commands.h"
 #include "code_02068ad8.h"
 #include "dma_copy_fill_wait_5.h"
 

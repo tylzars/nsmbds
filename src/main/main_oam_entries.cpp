@@ -15,7 +15,7 @@
 #include "autoload_3/end_fade_hook.h"
 #include "main/connection_callback_queue.h"
 #include "main/archive_slots.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "code_02066e98.h"
 #include "code_01ffaa50.h"
 #include "fixed_vector_math_3.h"

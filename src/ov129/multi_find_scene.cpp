@@ -26,7 +26,7 @@
 #include "model_draw_state_4.h"
 #include "model_draw_state_3.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "code_020625d8.h"
 #include "cpu_copy_clear_16.h"
 #include "code_02067258.h"
@@ -64,7 +64,6 @@
 #include "ov130/common.h"
 #include "interrupt_control.h"
 #include "code_02060e68.h"
-#include "vram_load_2d_graphics_3.h"
 #include "code_02066e98.h"
 #include "dma_copy_fill_wait_5.h"
 

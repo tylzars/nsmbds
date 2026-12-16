@@ -19,7 +19,7 @@
 #include "main/set_next_and_loaded_object_id.h"
 #include "vram_bank_display_setup_4.h"
 #include "code_02061d7c.h"
-#include "vram_load_2d_graphics_4.h"
+#include "vram_load_2d_graphics.h"
 #include "code_02066e98.h"
 #include "autoload_2/vector.h"
 #include "main/random_init_from_ticks.h"

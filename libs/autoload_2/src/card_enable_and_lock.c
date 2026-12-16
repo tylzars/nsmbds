@@ -1,6 +1,39 @@
 #include "card_enable_and_lock.h"
 #include "code_0206e074.h"
+#include "main/halt_with_registers.h"
+#include "thread_scheduler_2.h"
+#include "dma_copy_fill_wait_5.h"
+#include "autoload_3/cartridge_common_state.h"
 #include "lock_word_and_bus_ownership_6.h"
+
+void CARD_CheckEnabled(void) {
+    if (CARD_IsEnabled() != 0) {
+        return;
+    }
+    HaltWithRegisters();
+}
+
+void CARD_Enable(u32 enable) {
+    CARDi_EnableFlag = enable;
+}
+
+s32 CARDi_WaitAsync(void) {
+    CARDiCommon *const p = &gAccessState;
+    u32 a;
+
+    a = OS_DisableInterrupts();
+
+    while (p->mFlag & 4) {
+        OS_SleepThread(&p->mBusyQ);
+    }
+    OS_RestoreInterrupts(a);
+    return p->mCmd->mUnk_00 == 0;
+}
+
+void CARD_LockRom(u16 lockId) {
+    CARDi_LockResource(lockId, 1);
+    OS_LockCard(lockId);
+}
 
 void CARD_UnlockRom(u16 lockId) {
     OS_UnlockCard(lockId);

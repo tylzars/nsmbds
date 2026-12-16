@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov128/common.h"
-#include "card_removal_handling_2.h"
+#include "card_removal_handling.h"
 #include "code_02048890.h"
 #include "code_02097ed8.h"
 #include "code_02047f30.h"

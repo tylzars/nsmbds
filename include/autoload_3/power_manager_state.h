@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "power_management_commands_8.h"
+#include "power_management_commands.h"
 
 typedef struct PMSleepCallbackInfo PMSleepCallbackInfo;
 typedef struct PMiWork PMiWork;
