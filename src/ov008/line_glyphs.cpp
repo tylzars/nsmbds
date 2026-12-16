@@ -16,10 +16,10 @@
 #include "ov008/world_select_camera.h"
 #include "registers.h"
 #include "code_02061d7c.h"
-#include "code_02063894.h"
-#include "code_02055adc.h"
-#include "code_0206320c.h"
-#include "code_01ffcedc.h"
+#include "vram_load_2d_graphics_4.h"
+#include "linked_list_ops.h"
+#include "vram_load_2d_graphics_3.h"
+#include "fixed_arctangent.h"
 #include "main/sound_ids.h"
 
 u8 gLineEntry107TextBytes[4] = {0x12, 0x11, 3, 0x69};

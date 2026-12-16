@@ -26,7 +26,7 @@
 #include "main/file_slot_loading.h"
 #include "main/view_bounds_checks.h"
 #include "code_0205a340.h"
-#include "code_0205a094.h"
+#include "model_material_set_2.h"
 #include "func_step.h"
 
 static inline Vec3 *GetVectorAsVec3(Vector *vector) {

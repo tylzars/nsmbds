@@ -1,16 +1,16 @@
 #include "code_0207cecc.h"
-#include "code_02065a28.h"
-#include "code_0207e74c.h"
-#include "code_02064dd8.h"
-#include "code_0207d184.h"
+#include "thread_sync_and_console_info_7.h"
+#include "swi_runtime_support_3.h"
+#include "thread_scheduler_2.h"
+#include "print_memory_multibyte_write.h"
 
 #include "autoload_3/runtime_locks_and_stdio_buffers.h"
 #include "autoload_3/exit_handler_state.h"
 
 #include "autoload_3/thread_and_vram_state.h"
 #include "code_0207d1b8.h"
-#include "code_0207e53c.h"
-#include "code_0207f730.h"
+#include "swi_runtime_support.h"
+#include "swi_runtime_support_4.h"
 FILE gStdioFiles[3] = {{0,
                           0,
                           1,

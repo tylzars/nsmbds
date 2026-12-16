@@ -43,7 +43,7 @@
 #include "main/emitter_managers.h"
 #include "main/sound_requests.h"
 #include "code_01ffc3d8.h"
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 #include "code_01ffef50.h"
 #include "main/frame_counter.h"
 #include "code_02066e98.h"

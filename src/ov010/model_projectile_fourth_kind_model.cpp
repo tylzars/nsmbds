@@ -32,7 +32,7 @@
 #include "main/view_bounds_checks.h"
 #include "main/emitter_managers.h"
 #include "code_0205a340.h"
-#include "code_0205a094.h"
+#include "model_material_set_2.h"
 #include "main/sound_ids.h"
 #include "func_step.h"
 

@@ -6,10 +6,10 @@
 #include "main/file_slot_loading.h"
 #include "main/frame_counter.h"
 #include "main/slot_players.h"
-#include "code_02057b94.h"
-#include "code_0205a050.h"
+#include "render_object_resources_5.h"
+#include "model_material_set.h"
 #include "code_0205a340.h"
-#include "code_02055adc.h"
+#include "linked_list_ops.h"
 
 s32 LoadFilesAndSetMatTexParams(void) {
     NNSG3dResMat *materialTable = NULL;

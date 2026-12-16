@@ -1,17 +1,17 @@
 #include "code_0206c648.h"
-#include "code_01ff8378.h"
-#include "code_020689fc.h"
-#include "code_0206c4e8.h"
-#include "code_0206caec.h"
+#include "dma_copy_fill_wait.h"
+#include "arm_fifo_messaging_2.h"
+#include "microphone_sampling_3.h"
+#include "power_management_commands.h"
 #include "code_02068ad8.h"
-#include "code_01ffa438.h"
-#include "code_0206f53c.h"
-#include "code_02060510.h"
-#include "code_0206c170.h"
+#include "dma_copy_fill_wait_5.h"
+#include "wireless_system_commands.h"
+#include "sound_archive_stream.h"
+#include "touch_panel_sampling_5.h"
 
 #include "autoload_3/microphone_state.h"
 #include "autoload_3/power_manager_state.h"
-#include "code_020689f0.h"
+#include "arm_fifo_messaging.h"
 
 // Puts info first in the list PM_GoSleepMode runs before the sleep sequence.
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info) {

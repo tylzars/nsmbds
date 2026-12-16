@@ -1,10 +1,10 @@
 #include "code_02046080.h"
 #include "code_02066e98.h"
 #include "code_0206f9e4.h"
-#include "code_02046644.h"
-#include "code_02070944.h"
+#include "file_archive_access.h"
+#include "wireless_link_control_9.h"
 #include "code_0208b7c4.h"
-#include "code_01ffa9a0.h"
+#include "tick_counter.h"
 #include "code_0204430c.h"
 #include "code_0207a674.h"
 

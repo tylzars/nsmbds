@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov130/model_render_default_scale.h"
 #include "main/file_slot.h"
-#include "code_0205803c.h"
+#include "model_draw_state_3.h"
 #include "ov130/animation_file.h"
 #include "ov127/common.h"
 

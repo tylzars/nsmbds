@@ -3,7 +3,7 @@
 #include "types.h"
 
 #include "itcm/irq_wake.h"
-#include "code_01ffc9dc.h"
+#include "fixed_vector_math_4.h"
 
 class Heap;
 

@@ -2,7 +2,7 @@
 
 #include "autoload_3/system_init_and_exception_handler_state.h"
 #include "autoload_3/tick_counter_state.h"
-#include "code_02065778.h"
+#include "thread_sync_and_console_info_5.h"
 #include "code_0206621c.h"
 
 void OSi_SetTimerReserved(u32 timerNum) {

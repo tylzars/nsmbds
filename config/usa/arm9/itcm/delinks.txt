@@ -2,12 +2,12 @@
     .bss        start:0x01ffffa0 end:0x01ffffa0 kind:bss align:32
 
 // provisional: file name and boundaries
-libs/NitroSDK/cp/src/code_01ff8000.c:
+libs/NitroSDK/cp/src/coprocessor_context_save.c:
     complete
     .text       start:0x01ff8000 end:0x01ff80e0
 
 // provisional: file name and boundaries
-libs/NitroSDK/os/src/code_01ff80e0.c:
+libs/NitroSDK/os/src/interrupt_control.c:
     complete
     .text       start:0x01ff80e0 end:0x01ff8160
 
@@ -17,37 +17,37 @@ libs/itcm/src/code_01ff8160.c:
     .text       start:0x01ff8160 end:0x01ff8164
 
 // provisional: file name and boundaries
-libs/itcm/src/asm_01ff8164.s:
+libs/itcm/src/thread_sync_and_console_info.s:
     complete
     .text       start:0x01ff8164 end:0x01ff81a8
 
 // provisional: file name and boundaries
-libs/itcm/src/asm_01ff81dc.s:
+libs/itcm/src/thread_sync_and_console_info_2.s:
     complete
     .text       start:0x01ff81dc end:0x01ff8228
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ff825c.c:
+libs/itcm/src/interrupt_control_4.c:
     complete
     .text       start:0x01ff825c end:0x01ff8318
 
 // provisional: file name and boundaries
-libs/NitroSDK/os/src/code_01ff8318.c:
+libs/NitroSDK/os/src/interrupt_control_5.c:
     complete
     .text       start:0x01ff8318 end:0x01ff8348
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ff8348.c:
+libs/itcm/src/interrupt_control_6.c:
     complete
     .text       start:0x01ff8348 end:0x01ff8368
 
 // provisional: file name and boundaries
-libs/NitroSDK/os/src/code_01ff8368.c:
+libs/NitroSDK/os/src/interrupt_control_7.c:
     complete
     .text       start:0x01ff8368 end:0x01ff8378
 
 // provisional: file name and boundaries
-libs/NitroSDK/mi/src/code_01ff8378.c:
+libs/NitroSDK/mi/src/dma_copy_fill_wait.c:
     complete
     .text       start:0x01ff8378 end:0x01ff83fc
 
@@ -57,12 +57,12 @@ libs/itcm/src/code_01ff83fc.c:
     .text       start:0x01ff83fc end:0x01ff8494
 
 // provisional: file name and boundaries
-libs/NitroSDK/mi/src/code_01ff8494.c:
+libs/NitroSDK/mi/src/dma_copy_fill_wait_2.c:
     complete
     .text       start:0x01ff8494 end:0x01ff8548
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ff8548.c:
+libs/itcm/src/thread_scheduler.c:
     complete
     .text       start:0x01ff8548 end:0x01ff8720
 
@@ -72,7 +72,7 @@ libs/itcm/src/code_01ff8720.c:
     .text       start:0x01ff8720 end:0x01ff8be0
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ff8be0.c:
+libs/itcm/src/render_object_resources.c:
     complete
     .text       start:0x01ff8be0 end:0x01ff8e24
 
@@ -102,47 +102,47 @@ libs/itcm/src/code_01ff9cd8.c:
     .text       start:0x01ff9cd8 end:0x01ffa244
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ffa244.c:
+libs/itcm/src/dma_copy_fill_wait_3.c:
     complete
     .text       start:0x01ffa244 end:0x01ffa358
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ffa438.c:
+libs/itcm/src/dma_copy_fill_wait_5.c:
     complete
     .text       start:0x01ffa438 end:0x01ffa5c4
 
 // provisional: file name and boundaries
-libs/itcm/src/asm_01ffa5c4.s:
+libs/itcm/src/reset_interrupts_halt.s:
     complete
     .text       start:0x01ffa5c4 end:0x01ffa614
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ffa614.c:
+libs/itcm/src/interrupt_control_8.c:
     complete
     .text       start:0x01ffa614 end:0x01ffa6a0
 
 // provisional: file name and boundaries
-libs/itcm/src/asm_01ffa6a0.s:
+libs/itcm/src/reset_interrupts_halt_2.s:
     complete
     .text       start:0x01ffa6a0 end:0x01ffa6b8
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ffa6b8.c:
+libs/itcm/src/thread_sync_and_console_info_3.c:
     complete
     .text       start:0x01ffa6b8 end:0x01ffa6c0
 
 // provisional: file name and boundaries
-libs/itcm/src/asm_01ffa6c0.s:
+libs/itcm/src/reset_interrupts_halt_3.s:
     complete
     .text       start:0x01ffa6c0 end:0x01ffa6f0
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ffa6f0.c:
+libs/itcm/src/interrupt_control_9.c:
     complete
     .text       start:0x01ffa6f0 end:0x01ffa780
 
 // provisional: file name and boundaries
-libs/itcm/src/asm_01ffa780.s:
+libs/itcm/src/reset_interrupts_halt_4.s:
     complete
     .text       start:0x01ffa780 end:0x01ffa78c
 
@@ -152,12 +152,12 @@ libs/itcm/src/code_01ffa78c.c:
     .text       start:0x01ffa78c end:0x01ffa910
 
 // provisional: file name and boundaries
-libs/NitroSDK/snd/src/code_01ffa910.c:
+libs/NitroSDK/snd/src/sound_command_queue.c:
     complete
     .text       start:0x01ffa910 end:0x01ffa9a0
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ffa9a0.c:
+libs/itcm/src/tick_counter.c:
     complete
     .text       start:0x01ffa9a0 end:0x01ffaa50
 
@@ -172,22 +172,22 @@ libs/itcm/src/asm_01ffb6e4.s:
     .text       start:0x01ffb6e4 end:0x01ffb74c
 
 // provisional: file name and boundaries
-libs/itcm/src/asm_01ffb74c.s:
+libs/itcm/src/matrix_3x3_basic.s:
     complete
     .text       start:0x01ffb74c end:0x01ffb784
 
 // provisional: file name and boundaries
-libs/itcm/src/asm_01ffb784.s:
+libs/itcm/src/matrix_3x3_basic_2.s:
     complete
     .text       start:0x01ffb784 end:0x01ffb79c
 
 // provisional: file name and boundaries
-libs/itcm/src/asm_01ffbbe0.s:
+libs/itcm/src/matrix_4x3_basic.s:
     complete
     .text       start:0x01ffbbe0 end:0x01ffbcac
 
 // provisional: file name and boundaries
-libs/itcm/src/asm_01ffc378.s:
+libs/itcm/src/matrix_4x4_basic.s:
     complete
     .text       start:0x01ffc378 end:0x01ffc3d8
 
@@ -197,7 +197,7 @@ libs/itcm/src/code_01ffc7b8.c:
     .text       start:0x01ffc7b8 end:0x01ffc808
 
 // provisional: file name and boundaries
-libs/NitroSDK/fx/src/code_01ffc808.c:
+libs/NitroSDK/fx/src/fixed_vector_math.c:
     complete
     .text       start:0x01ffc808 end:0x01ffc8a8
 
@@ -207,37 +207,37 @@ libs/itcm/src/code_01ffc8a8.c:
     .text       start:0x01ffc8a8 end:0x01ffc918
 
 // provisional: file name and boundaries
-libs/NitroSDK/fx/src/code_01ffc918.c:
+libs/NitroSDK/fx/src/fixed_vector_math_2.c:
     complete
     .text       start:0x01ffc918 end:0x01ffc968
 
 // provisional: file name and boundaries
-libs/NitroSDK/fx/src/code_01ffb79c.c:
+libs/NitroSDK/fx/src/matrix_3x3_basic_3.c:
     complete
     .text       start:0x01ffb79c end:0x01ffbbe0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fx/src/code_01ffbcac.c:
+libs/NitroSDK/fx/src/matrix_4x3_basic_2.c:
     complete
     .text       start:0x01ffbcac end:0x01ffc378
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ffc968.c:
+libs/itcm/src/fixed_vector_math_3.c:
     complete
     .text       start:0x01ffc968 end:0x01ffc9dc
 
 // provisional: file name and boundaries
-libs/NitroSDK/fx/src/code_01ffc9dc.c:
+libs/NitroSDK/fx/src/fixed_vector_math_4.c:
     complete
     .text       start:0x01ffc9dc end:0x01ffcedc
 
 // provisional: file name and boundaries
-libs/NitroSDK/os/src/code_01ff81a8.c:
+libs/NitroSDK/os/src/interrupt_control_2.c:
     complete
     .text       start:0x01ff81a8 end:0x01ff81dc
 
 // provisional: file name and boundaries
-libs/NitroSDK/mi/src/code_01ffa358.c:
+libs/NitroSDK/mi/src/dma_copy_fill_wait_4.c:
     complete
     .text       start:0x01ffa358 end:0x01ffa438
 
@@ -247,12 +247,12 @@ libs/NitroSDK/fx/src/code_01ffc3d8.c:
     .text       start:0x01ffc3d8 end:0x01ffc7b8
 
 // provisional: file name and boundaries
-libs/NitroSDK/os/src/code_01ff8228.c:
+libs/NitroSDK/os/src/interrupt_control_3.c:
     complete
     .text       start:0x01ff8228 end:0x01ff825c
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ffcedc.c:
+libs/itcm/src/fixed_arctangent.c:
     complete
     .text       start:0x01ffcedc end:0x01ffd0b0
 

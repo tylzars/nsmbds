@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/save_blocks.h"
-#include "code_02064dd8.h"
+#include "thread_scheduler_2.h"
 
 class ScreenTransitionHolder;
 

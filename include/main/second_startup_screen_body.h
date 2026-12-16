@@ -5,13 +5,13 @@
 #include "ov001/startup_screen.h"
 #include "types.h"
 #include "main/system_init_and_sleep.h"
-#include "code_02060d78.h"
+#include "vram_bank_display_setup.h"
 
 #pragma dont_inline on
 
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/remembered_game_state.h"
-#include "code_02063894.h"
+#include "vram_load_2d_graphics_4.h"
 
 s32 SecondStartupScreen::TryInitOnCreate() {
     u16 paletteEntry;

@@ -17,8 +17,8 @@
 #include "itcm/irq_wake.h"
 #include "main/view_bounds_checks.h"
 #include "main/line_rider.h"
-#include "code_01ffc968.h"
-#include "code_01ffcedc.h"
+#include "fixed_vector_math_3.h"
+#include "fixed_arctangent.h"
 #include "ov000/world_object.h"
 
 LineAttachment::LineAttachment() {

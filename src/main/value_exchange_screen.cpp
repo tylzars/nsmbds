@@ -19,9 +19,9 @@
 #include "main/sound_requests.h"
 #include "main/line_rider.h"
 #include "main/plane_vector.h"
-#include "code_02063894.h"
-#include "code_02060d78.h"
-#include "code_02060f04.h"
+#include "vram_load_2d_graphics_4.h"
+#include "vram_bank_display_setup.h"
+#include "vram_bank_display_setup_4.h"
 #include "main/screen_transition_process.h"
 #include "timing.h"
 

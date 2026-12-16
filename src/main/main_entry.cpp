@@ -13,9 +13,9 @@
 #include "main/remembered_game_state.h"
 #include "main/screen_transition.h"
 #include "main/connection_callback_queue.h"
-#include "code_02063894.h"
-#include "code_0206f53c.h"
-#include "code_02046644.h"
+#include "vram_load_2d_graphics_4.h"
+#include "wireless_system_commands.h"
+#include "file_archive_access.h"
 
 #pragma explicit_zero_data on
 #pragma define_section ZERO_TEXT ".text"                                                                               \

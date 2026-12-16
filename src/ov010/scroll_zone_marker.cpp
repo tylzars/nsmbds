@@ -4,10 +4,10 @@
 #include "ov000/reactive_object.h"
 #include "main/model_render.h"
 #include "types.h"
-#include "code_0205339c.h"
+#include "particle_system_2.h"
 #include "main/frame_counter.h"
-#include "code_0205a390.h"
-#include "code_02057b94.h"
+#include "animation_lookup.h"
+#include "render_object_resources_5.h"
 #include "main/plane_vector.h"
 #include "autoload_2/object_lists.h"
 #include "autoload_2/approach_target_values.h"
@@ -43,7 +43,7 @@
 #include "ov010/scroll_edge_marker.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "ov010/common.h"
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 
 ProcessKindRecord gScrollZoneMarkerRecord = {{CreateScrollZoneMarker, 0x11a, 0x11e}, 0};
 

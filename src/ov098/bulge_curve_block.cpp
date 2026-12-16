@@ -15,7 +15,7 @@
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
 #include "code_0204430c.h"
-#include "code_0205a094.h"
+#include "model_material_set_2.h"
 #include "ov098/common.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/slot_player.h"

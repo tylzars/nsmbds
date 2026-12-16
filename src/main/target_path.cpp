@@ -9,7 +9,7 @@
 #include "main/file_slot.h"
 #include "main/slot_input.h"
 #include "autoload_2/vector_arithmetic.h"
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 

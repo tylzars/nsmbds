@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/file_ids.h"
-#include "code_02060510.h"
+#include "sound_archive_stream.h"
 
 struct FSOverlayInfo;
 

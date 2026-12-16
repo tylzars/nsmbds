@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02070734.h"
+#include "wireless_link_control_5.h"
 
 struct WMDataSharingInfo;
 

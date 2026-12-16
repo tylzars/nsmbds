@@ -15,7 +15,7 @@
 #include "main/sub_oam_entries.h"
 #include "main/smoothed_value.h"
 #include "code_01ff9010.h"
-#include "code_01ffc9dc.h"
+#include "fixed_vector_math_4.h"
 #include "code_02061d7c.h"
 #include "code_0204430c.h"
 #include "autoload_3/scratch_matrix.h"

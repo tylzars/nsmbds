@@ -1,6 +1,6 @@
 #include "code_02056694.h"
 #include "code_02066e98.h"
-#include "code_02056714.h"
+#include "heap_frame_allocator.h"
 
 
 u32 ResizeFrameHeapHeadBlock(NNSFndHeapHandle a, void *b, u32 c) {

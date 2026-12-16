@@ -16,10 +16,10 @@
 #include "ov008/save_slot_scene.h"
 #include "ov008/common.h"
 #include "ov008/world_select_camera.h"
-#include "code_02062ac8.h"
-#include "code_020580c4.h"
+#include "geometry_engine_setup.h"
+#include "model_draw_state_4.h"
 #include "code_01ff9010.h"
-#include "code_01ffcedc.h"
+#include "fixed_arctangent.h"
 #include "ov000/camera_process.h"
 
 const s32 gGlyphThirdSoundIds[7] = {0x15b, 0x15e, 0x16a, 0x163, 0x167, 0x177, 0x178};

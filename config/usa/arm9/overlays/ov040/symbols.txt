@@ -75,26 +75,26 @@ __sinit_koopa_jr_demo.cpp kind:function(arm,size=0x110) addr:0x02146544 local
 __sinit_koopa_key.cpp kind:function(arm,size=0x68) addr:0x02146654 local
 .p__sinit_koopa_jr_demo.cpp kind:data(word) addr:0x021466bc local
 .p__sinit_koopa_key.cpp kind:data(word) addr:0x021466c0 local
-@4289 kind:data(any) addr:0x021466e0 local
-@4288 kind:data(any) addr:0x021466e8 local
-@4287 kind:data(any) addr:0x021466f0 local
-@4286 kind:data(any) addr:0x021466f8 local
-@4285 kind:data(any) addr:0x02146700 local
-@4284 kind:data(any) addr:0x02146708 local
-@4283 kind:data(any) addr:0x02146710 local
-@4282 kind:data(any) addr:0x02146718 local
+@4368 kind:data(any) addr:0x021466e0 local
+@4367 kind:data(any) addr:0x021466e8 local
+@4366 kind:data(any) addr:0x021466f0 local
+@4365 kind:data(any) addr:0x021466f8 local
+@4364 kind:data(any) addr:0x02146700 local
+@4363 kind:data(any) addr:0x02146708 local
+@4362 kind:data(any) addr:0x02146710 local
+@4361 kind:data(any) addr:0x02146718 local
 gKindRecord114 kind:data(any) addr:0x02146720
 _ZTV11KoopaJrDemo kind:data(word[71]) addr:0x0214672c
-@4144 kind:data(any) addr:0x02146848 local
-@4154 kind:data(any) addr:0x02146850 local
-@4140 kind:data(any) addr:0x02146858 local
-@4136 kind:data(any) addr:0x02146860 local
-@4150 kind:data(any) addr:0x02146868 local
+@4183 kind:data(any) addr:0x02146848 local
+@4193 kind:data(any) addr:0x02146850 local
+@4179 kind:data(any) addr:0x02146858 local
+@4175 kind:data(any) addr:0x02146860 local
+@4189 kind:data(any) addr:0x02146868 local
 gPeachAndSignRecord kind:data(any) addr:0x02146870
-@4228 kind:data(any) addr:0x02146990 local
-@3963 kind:data(any) addr:0x02146998 local
-@3961 kind:data(any) addr:0x021469a0 local
-@3965 kind:data(any) addr:0x021469a8 local
+@4307 kind:data(any) addr:0x02146990 local
+@4042 kind:data(any) addr:0x02146998 local
+@4040 kind:data(any) addr:0x021469a0 local
+@4044 kind:data(any) addr:0x021469a8 local
 gKoopaKeyRecord kind:data(any) addr:0x021469b0
 _ZTV8KoopaKey kind:data(word[71]) addr:0x021469bc
 gPositionMarkerRecord kind:data(any) addr:0x02146ad8

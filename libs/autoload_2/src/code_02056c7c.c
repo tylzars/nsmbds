@@ -1,11 +1,11 @@
 #include "code_02056c7c.h"
-#include "code_02057678.h"
-#include "code_02056c38.h"
+#include "font_file_parse.h"
+#include "archive_memory_load.h"
 
 #include "main/halt_with_registers.h"
 
 #include "autoload_3/texture_and_palette_vram_manager_state.h"
-#include "code_02055adc.h"
+#include "linked_list_ops.h"
 extern u32 (*gAllocTextureVramKeyFunc)(u32, u32);
 extern u32 (*gAllocPaletteVramKeyFunc)(u32, u32, u32);
 

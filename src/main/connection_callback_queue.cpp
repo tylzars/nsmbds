@@ -1,6 +1,6 @@
 #include "main/connection_callback_queue.h"
 #include "main/second_startup_screen.h"
-#include "code_02065c28.h"
+#include "thread_sync_and_console_info_8.h"
 #include "main/text_reader_and_canvas.h"
 #include "main/sound_requests.h"
 #include "types.h"
@@ -10,13 +10,13 @@
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/wireless_connection_stages.h"
 #include "main/byte_exchange.h"
-#include "code_02066804.h"
+#include "reset_interrupts_halt_5.h"
 #include "code_0204430c.h"
 #include "code_02044cc8.h"
 #include "code_020472a8.h"
 #include "code_0204baf0.h"
 #include "code_02066e98.h"
-#include "code_01ffa9a0.h"
+#include "tick_counter.h"
 
 extern "C" char gIplNewMarioNcgPath[28] = "/ipl/d_2d_new_mario_ncg.bin";
 extern "C" char gIplNewMarioNclPath[28] = "/ipl/d_2d_new_mario_ncl.bin";

@@ -1,5 +1,5 @@
 #include "code_0207e614.h"
-#include "code_0207e74c.h"
+#include "swi_runtime_support_3.h"
 
 u32 RestoreFrameRegistersFromStack(Unk0207e614 *a, Unk0207e614F *b) {
     u32 n;

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02063b4c.h"
+#include "vram_load_3d_graphics.h"
 
 extern u16 gTexturePaletteBaseTable[];
 extern Unk02084418 gTextureBlockTable[16];

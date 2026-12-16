@@ -3,7 +3,7 @@
 #include "types.h"
 
 typedef struct WirelessMessage WirelessMessage;
-#include "code_02074b6c.h"
+#include "multiboot_parent_state_machine_2.h"
 
 typedef struct FSFile FSFile;
 

@@ -21,10 +21,10 @@
 #include "main/emitter_managers.h"
 #include "ov000/tile_map_view_display_layers.h"
 #include "ov010/transient.h"
-#include "code_0205a050.h"
+#include "model_material_set.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
-#include "code_0205a094.h"
+#include "model_material_set_2.h"
 #include "ov123/child_block_parent.h"
 
 static inline BOOL IsCurrentFuncSame(SlotPlayer *slotPlayer, SlotPlayerFn expectedFunc) {

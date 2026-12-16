@@ -1,5 +1,5 @@
 #include "code_0207e5c4.h"
-#include "code_0207e74c.h"
+#include "swi_runtime_support_3.h"
 
 u8 *SkipExceptionRecordHeader(u8 *a) {
     u32 b;

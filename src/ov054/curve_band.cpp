@@ -35,8 +35,8 @@
 #include "code_02061d7c.h"
 #include "code_02066e98.h"
 #include "code_01ff9010.h"
-#include "code_01ffc968.h"
-#include "code_01ffcedc.h"
+#include "fixed_vector_math_3.h"
+#include "fixed_arctangent.h"
 
 const s32 gPartTextureOffsets[3] = {0, -65536, -65536};
 

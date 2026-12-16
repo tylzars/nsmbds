@@ -1,14 +1,13 @@
 #include "autoload_3/model_render_state.h"
 #include "code_01ffaa50.h"
-#include "code_01ffb79c.h"
-#include "code_01ffc9dc.h"
-#include "code_0205835c.h"
-#include "code_0205b2e4.h"
-#include "code_0205a70c.h"
+#include "matrix_3x3_basic_3.h"
+#include "fixed_vector_math_4.h"
+#include "model_draw_state_5.h"
+#include "animation_object_calc_2.h"
+#include "animation_object_calc.h"
 #include "code_02066e98.h"
-#include "code_02055adc.h"
-#include "code_01ffc968.h"
-#include "code_0205ae44.h"
+#include "linked_list_ops.h"
+#include "fixed_vector_math_3.h"
 
 
 static inline void func_01ffb2f4_inline(MtxFx33 *a) {

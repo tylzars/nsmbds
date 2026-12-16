@@ -16,7 +16,7 @@
 #include "ov128/value_table_scene_state_machine.h"
 #include "ov128/amount_slot.h"
 #include "registers.h"
-#include "code_02063894.h"
+#include "vram_load_2d_graphics_4.h"
 #include "code_02067258.h"
 #include "fixed12.h"
 #include "ov127/image_entry_lists.h"

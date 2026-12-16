@@ -1,6 +1,6 @@
 #include "code_02068374.h"
 #include "code_02065cb0.h"
-#include "code_01ffa910.h"
+#include "sound_command_queue.h"
 
 // Clears the status words, the tick counters and sets every variable to -1, then writes the area back to memory.
 void SNDi_InitSharedWork(SNDSharedWork *work) {

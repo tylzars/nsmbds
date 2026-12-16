@@ -34,7 +34,7 @@
 #include "ov010/model_projectile.h"
 #include "ov010/transient.h"
 #include "ov054/course_intro_screen.h"
-#include "code_0205a050.h"
+#include "model_material_set.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "angle.h"

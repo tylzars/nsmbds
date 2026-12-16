@@ -1,5 +1,5 @@
 #include "autoload_3/thread_and_vram_state.h"
-#include "code_02064dd8.h"
+#include "thread_scheduler_2.h"
 
 u32 sSubBGExtPltt;
 u32 OSi_IsThreadInitialized;

@@ -1,6 +1,6 @@
 #include "code_020674bc.h"
-#include "code_02066a50.h"
-#include "code_01ff8378.h"
+#include "wram_bank_select.h"
+#include "dma_copy_fill_wait.h"
 
 void MI_Init(void) {
     MI_SetWramBank(3);

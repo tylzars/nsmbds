@@ -3,10 +3,10 @@
 #include "autoload_3/course_and_remembered_game_state.h"
 #include "main/display_and_geometry_init.h"
 #include "types.h"
-#include "code_01ff80e0.h"
+#include "interrupt_control.h"
 #include "code_02060e68.h"
-#include "code_01ffa438.h"
-#include "code_01ffc968.h"
+#include "dma_copy_fill_wait_5.h"
+#include "fixed_vector_math_3.h"
 #include "timing.h"
 
 static inline BOOL IsFadeInNotBusy(u8 levelFlags) {

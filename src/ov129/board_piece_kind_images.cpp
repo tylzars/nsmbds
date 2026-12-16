@@ -20,11 +20,11 @@
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
 #include "main/model_render.h"
-#include "code_0205339c.h"
+#include "particle_system_2.h"
 #include "main/frame_counter.h"
-#include "code_0205a390.h"
-#include "code_02057b94.h"
-#include "code_02057ec0.h"
+#include "animation_lookup.h"
+#include "render_object_resources_5.h"
+#include "model_draw_state.h"
 
 OamSourceEntry gPieceKind0Frame0Image[1] = {{0x81f880e8, 0xffff0010}};
 OamSourceEntry gPieceKind1Frame0Image[1] = {{0x81f880e8, 0xffff1010}};

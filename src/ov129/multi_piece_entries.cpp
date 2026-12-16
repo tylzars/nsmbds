@@ -20,11 +20,11 @@
 #include "itcm/irq_wake.h"
 #include "ov130/model_render_default_scale.h"
 #include "main/model_render.h"
-#include "code_0205339c.h"
+#include "particle_system_2.h"
 #include "main/frame_counter.h"
-#include "code_0205a390.h"
-#include "code_02057b94.h"
-#include "code_02057ec0.h"
+#include "animation_lookup.h"
+#include "render_object_resources_5.h"
+#include "model_draw_state.h"
 #include "ov130/mgvs_sound_ids.h"
 
 OamSourceEntry *gMultiPieceEntriesPointer = gMultiPieceEntries;

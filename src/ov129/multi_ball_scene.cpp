@@ -1,6 +1,6 @@
 #include "ov129/multi_missile_scene.h"
 #include "main/course_table.h"
-#include "code_0204f4e0.h"
+#include "particle_system.h"
 #include "ov129/multi_missile_scene_entries.h"
 #include "types.h"
 #include "ov129/common.h"
@@ -29,11 +29,11 @@
 #include "code_0204baf0.h"
 #include "ov130/model_render_default_scale.h"
 #include "main/model_render.h"
-#include "code_0205339c.h"
+#include "particle_system_2.h"
 #include "main/frame_counter.h"
-#include "code_0205a390.h"
-#include "code_02057b94.h"
-#include "code_02057ec0.h"
+#include "animation_lookup.h"
+#include "render_object_resources_5.h"
+#include "model_draw_state.h"
 #include "ov130/mgvs_sound_ids.h"
 #include "main/textured_strip.h"
 #include "autoload_3/scratch_matrix.h"
@@ -47,16 +47,16 @@
 #include "registers.h"
 #include "code_02061d7c.h"
 #include "code_020625d8.h"
-#include "code_02063894.h"
+#include "vram_load_2d_graphics_4.h"
 #include "code_02067258.h"
 #include "ov129/multi_scene_state_machine.h"
 #include "main/minigames_text_screen.h"
 #include "ov127/matrix_entry.h"
-#include "code_020580c4.h"
+#include "model_draw_state_4.h"
 #include "main/kind_overlays.h"
 #include "main/sub_oam_entries.h"
 #include "autoload_2/sine_table.h"
-#include "code_02066e64.h"
+#include "cpu_copy_clear_16.h"
 // MultiBallScene.mDrifters[].mVelocityX: speed limit of the fast drifters; the right-moving one stops accelerating at
 // it and the left-moving one tests against its negative.
 #define MULTI_DRIFTER_FAST_MAX_VELOCITY_X 0x400
@@ -71,7 +71,7 @@
 #define MULTI_BALL_SCENE_MAIN_ON_BOTTOM_MIN_Y 0xe8000
 // Camera.mFovAngle of both cameras.
 #define MULTI_BALL_SCENE_CAMERA_FOV_ANGLE 0x200
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 #include "fixed12.h"
 
 enum {

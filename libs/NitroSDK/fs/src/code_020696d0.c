@@ -1,9 +1,9 @@
 #include "code_020696d0.h"
-#include "code_02064dd8.h"
-#include "code_01ff8548.h"
-#include "code_01ffa438.h"
-#include "code_02068dcc.h"
-#include "code_02069ca0.h"
+#include "thread_scheduler_2.h"
+#include "thread_scheduler.h"
+#include "dma_copy_fill_wait_5.h"
+#include "file_command_handlers.h"
+#include "file_archive_access_3.h"
 #include "code_02068ad8.h"
 
 // Sets the archive memory image, table offsets and read and write callbacks (the memory copy ones when none is given).

@@ -1,4 +1,4 @@
-#include "code_0205803c.h"
+#include "model_draw_state_3.h"
 
 #pragma explicit_zero_data on
 NNSG3dGlb NNS_G3dGlb = {0};

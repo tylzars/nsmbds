@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_020657f0.h"
-#include "code_0205d4b0.h"
+#include "thread_sync_and_console_info_6.h"
+#include "sound_player_control.h"
 
 extern OSMessageQueue sMesgQ;
 extern OSMessage gCaptureMessageSlots[8];

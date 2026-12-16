@@ -1,0 +1,112 @@
+#include "lock_word_and_bus_ownership_8.h"
+#include "registers.h"
+#include "code_02066e98.h"
+#include "dma_copy_fill_wait_5.h"
+
+#include "autoload_3/vram_bank_masks.h"
+#include "autoload_3/thread_and_vram_state.h"
+#include "wireless_system_commands.h"
+#include "lock_word_and_bus_ownership_7.h"
+#include "code_020671bc.h"
+
+#include "main/cpu_set_and_wait_loop.h"
+
+void OS_InitLock(void) {
+    OSLockWord *p;
+
+    if (gLockInitialized != 0) {
+        return;
+    }
+    gLockInitialized = 1;
+    ((OSSystemWork *) 0x027ffc00)->mLockInit.mLockFlag = 0;
+    OS_LockByWord(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
+    p = &((OSSystemWork *) 0x027ffc00)->mLockInit;
+    if (p->mExtension != 0) {
+        do {
+            SVC_WaitByLoop(0x400);
+        } while (p->mExtension != 0);
+    }
+    ((OSSystemWork *) 0x027ffc00)->mLockIdFlagMain[0] = -1;
+    ((OSSystemWork *) 0x027ffc00)->mLockIdFlagMain[1] = -0x10000;
+    MIi_CpuClear32(0, (u32 *)(&((OSSystemWork *) 0x027ffc00)->mLockVramC), 0x28);
+    reg_MI_EXMEMCNT |= 0x800;
+    reg_MI_EXMEMCNT |= 0x80;
+    OS_UnlockByWord(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
+    OS_LockByWord(0x7f, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
+}
+
+s32 OSi_DoLockByWord(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
+    s32 r = OSi_DoTryLockByWord(a, b, c, d);
+
+    if (r > 0) {
+        do {
+            SVC_WaitByLoop(0x400);
+            r = OSi_DoTryLockByWord(a, b, c, d);
+        } while (r > 0);
+    }
+    return r;
+}
+
+s32 OS_LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void)) {
+    return OSi_DoLockByWord(lockID, lockp, ctrlFuncp, 0);
+}
+
+s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {
+    u32 savedIrqState;
+
+    if (lockID != lockp->mOwnerID) {
+        return -2;
+    }
+    if (disableFiq != 0) {
+        savedIrqState = OS_DisableInterrupts_IrqAndFiq();
+    } else {
+        savedIrqState = OS_DisableInterrupts();
+    }
+    lockp->mOwnerID = 0;
+    if (ctrlFuncp != 0) {
+        ctrlFuncp();
+    }
+    lockp->mLockFlag = 0;
+    if (disableFiq != 0) {
+        OS_RestoreInterrupts_IrqAndFiq(savedIrqState);
+    } else {
+        OS_RestoreInterrupts(savedIrqState);
+    }
+    return 0;
+}
+
+s32 OS_UnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void)) {
+    return OSi_DoUnlockByWord(lockID, lockp, ctrlFuncp, 0);
+}
+
+s32 OSi_DoTryLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {
+    u32 e;
+    s32 r;
+
+    if (disableFiq != 0) {
+        e = OS_DisableInterrupts_IrqAndFiq();
+    } else {
+        e = OS_DisableInterrupts();
+    }
+    r = MI_SwapWord(lockID, lockp);
+    if (r == 0) {
+        if (ctrlFuncp != 0) {
+            ctrlFuncp();
+        }
+        lockp->mOwnerID = lockID;
+    }
+    if (disableFiq != 0) {
+        OS_RestoreInterrupts_IrqAndFiq(e);
+    } else {
+        OS_RestoreInterrupts(e);
+    }
+    return r;
+}
+
+s32 OS_UnlockCartridge(u16 lockID) {
+    return OSi_DoUnlockByWord(lockID, &((OSSystemWork *) 0x027ffc00)->mLockCartridge, OSi_FreeCartridgeBus, 1);
+}
+
+s32 OS_TryLockCartridge(u16 lockID) {
+    return OSi_DoTryLockByWord(lockID, &((OSSystemWork *) 0x027ffc00)->mLockCartridge, OSi_AllocateCartridgeBus, 1);
+}

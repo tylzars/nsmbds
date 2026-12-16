@@ -23,7 +23,7 @@
 #include "autoload_3/scratch_matrix.h"
 #include "main/file_slot_loading.h"
 #include "main/view_bounds_checks.h"
-#include "code_01ffbcac.h"
+#include "matrix_4x3_basic_2.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "timing.h"

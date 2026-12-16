@@ -1,5 +1,5 @@
 #include "code_020442dc.h"
-#include "code_02066960.h"
+#include "model_texture_bind_3.h"
 #include "code_0207cddc.h"
 
 void SetRandomSeed(void *state, u32 seed) {

@@ -1,10 +1,10 @@
 #include "code_01ff9010.h"
-#include "code_02055adc.h"
-#include "code_0205b2e4.h"
+#include "linked_list_ops.h"
+#include "animation_object_calc_2.h"
 #include "code_02066e98.h"
-#include "code_01ff8548.h"
-#include "code_01ffa244.h"
-#include "code_0205803c.h"
+#include "thread_scheduler.h"
+#include "dma_copy_fill_wait_3.h"
+#include "model_draw_state_3.h"
 #include "code_01ff8f20.h"
 
 typedef struct Unk027e00c8 {
@@ -17,9 +17,9 @@ typedef struct Unk027e00c8 {
 extern void (*NNS_G3dFuncSbcMatTable[])(NNSG3dRS *a, void *b, NNSG3dResMatData *c, u32 d);
 #include "autoload_3/model_render_state.h"
 #include "autoload_3/geometry_buffer_state.h"
-#include "code_02062530.h"
+#include "geometry_render_state_3.h"
 #include "code_020671ac.h"
-#include "code_0205ae44.h"
+#include "animation_object_calc.h"
 
 void MI_SendGXCommandAsyncFast(u32 a, void *b, u32 c, void (*d)(u32), u32 e);
 struct MtxFx33;

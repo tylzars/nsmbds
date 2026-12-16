@@ -34,7 +34,7 @@
 #include "ov010/tile_follower_platform_scale.h"
 #include "ov010/rotated_strip.h"
 #include "ov010/coin.h"
-#include "code_02066e64.h"
+#include "cpu_copy_clear_16.h"
 #include "main/main_oam_entries.h"
 #include "ov000/reactive_object.h"
 #include "autoload_3/transition_view_and_toon_state.h"

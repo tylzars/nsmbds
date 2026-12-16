@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/screen_oam.h"
-#include "code_0206b1a8.h"
+#include "overlay_rom_loader_8.h"
 
 struct OamSourceEntry;
 struct NNSG3dResFileHeader;

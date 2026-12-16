@@ -11,7 +11,7 @@
 #include "main/frame_counter.h"
 #include "code_0204430c.h"
 #include "code_0204de10.h"
-#include "code_0204e924.h"
+#include "particle_system.h"
 #include "main/screen_transition_process.h"
 #include "timing.h"
 

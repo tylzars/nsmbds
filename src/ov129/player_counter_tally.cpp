@@ -14,7 +14,7 @@
 #include "ov127/matrix_entry.h"
 #include "ov129/live_scene.h"
 #include "ov129/common.h"
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 #include "timing.h"
 #include "ov127/can_give_up_entries.h"
 

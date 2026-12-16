@@ -1,6 +1,6 @@
 #include "code_01ffc8a8.h"
 #include "code_01ffc7b8.h"
-#include "code_01ffc808.h"
+#include "fixed_vector_math.h"
 #include "registers.h"
 
 s32 ComputeInverseSqrt(s32 a) {

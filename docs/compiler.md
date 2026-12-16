@@ -28,93 +28,93 @@
 
 | File | base | sp3 | Build |
 |---|---|---|---|
-| libs/autoload_2/src/code_02060d78.c | 1/2 | 0/2 | 1.2/base (GX_SetGraphicsMode only on base) |
-| libs/autoload_2/src/code_02060f04.c | 38/38 | 28/38 | 1.2/base |
+| libs/autoload_2/src/vram_bank_display_setup.c | 1/2 | 0/2 | 1.2/base (GX_SetGraphicsMode only on base) |
+| libs/autoload_2/src/vram_bank_display_setup_4.c | 38/38 | 28/38 | 1.2/base |
 | libs/autoload_2/src/code_0206f9e4.c to code_02072230.c (10 wireless files) | 36/41 | 6/41 | 1.2/base |
-| libs/autoload_2/src/code_0206929c.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/file_command_handlers_5.c | 1 | 0 | 1.2/base |
 | libs/itcm/src/code_01ff8720.c | 3/8 | 3/8 | 1.2/sp3 (open functions return `ldmfd {pc}`; closer on sp3) |
-| libs/autoload_2/src/code_02065f2c.c | 1 | 0 | 1.2/base (eight `ldmfd {lr}; bx lr` returns) |
-| libs/autoload_2/src/code_02061ac4.c | 1/1 | 0/1 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
-| libs/autoload_2/src/code_02062530.c | 1/1 | 0/1 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
-| libs/autoload_2/src/code_020668a4.c | 2/2 | 1/2 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
-| libs/autoload_2/src/code_02068edc.c | 1/1 | 0/1 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
-| libs/autoload_2/src/code_0206ccf0.c | 1/1 | 0/1 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
-| libs/autoload_2/src/code_0206d788.c | 1/1 | 0/1 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
-| libs/autoload_2/src/code_0206dfdc.c | 2/2 | 1/2 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
-| libs/autoload_2/src/code_0206f558.c | 2/2 | 1/2 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
-| libs/autoload_2/src/code_02075178.c | 1/1 | 0/1 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
-| libs/autoload_2/src/code_02078f50.c | 1/1 | 0/1 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
-| libs/autoload_2/src/code_020798c4.c | 1/1 | 0/1 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
-| libs/autoload_2/src/code_02069af8.c | 3 | 0 | 1.2/base |
-| libs/autoload_2/src/code_0206a230.c | 1 | 0 | 1.2/base |
-| libs/autoload_2/src/code_0206a618.c | 1 | 0 | 1.2/base |
-| libs/autoload_2/src/code_0206a7a8.c | 9 | 4 | 1.2/base |
-| libs/autoload_2/src/code_0206ac14.c | 1 | 0 | 1.2/base |
-| libs/autoload_2/src/code_0206af5c.c | 1 | 0 | 1.2/base |
-| libs/autoload_2/src/code_0206b410.c | 2 | 1 | 1.2/base |
-| libs/autoload_2/src/code_0206b7b8.c | 4 | 3 | 1.2/base |
-| libs/autoload_2/src/code_0206be58.c | 3 | 1 | 1.2/base |
-| libs/autoload_2/src/code_0206c170.c | 2 | 1 | 1.2/base |
+| libs/autoload_2/src/arena_cache_init_5.c | 1 | 0 | 1.2/base (eight `ldmfd {lr}; bx lr` returns) |
+| libs/autoload_2/src/vram_bank_display_setup_5.c | 1/1 | 0/1 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
+| libs/autoload_2/src/geometry_render_state_2.c | 1/1 | 0/1 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
+| libs/autoload_2/src/model_texture_bind_2.c | 2/2 | 1/2 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
+| libs/autoload_2/src/file_command_handlers_4.c | 1/1 | 0/1 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
+| libs/autoload_2/src/power_management_commands_3.c | 1/1 | 0/1 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
+| libs/autoload_2/src/clock_chip_access_3.c | 1/1 | 0/1 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
+| libs/autoload_2/src/card_enable_and_lock_3.c | 2/2 | 1/2 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
+| libs/autoload_2/src/wireless_system_commands_2.c | 2/2 | 1/2 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
+| libs/autoload_2/src/multiboot_parent_state_machine_3.c | 1/1 | 0/1 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
+| libs/autoload_2/src/multiboot_communication.c | 1/1 | 0/1 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
+| libs/autoload_2/src/multiboot_communication_2.c | 1/1 | 0/1 | 1.2/base (`ldmfd {lr}; bx lr` returns) |
+| libs/autoload_2/src/file_archive_access_2.c | 3 | 0 | 1.2/base |
+| libs/autoload_2/src/file_archive_access_4.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/file_archive_access_8.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/overlay_rom_loader.c | 9 | 4 | 1.2/base |
+| libs/autoload_2/src/overlay_rom_loader_3.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/overlay_rom_loader_5.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/digest_hmac_overlay_hash_2.c | 2 | 1 | 1.2/base |
+| libs/autoload_2/src/digest_hmac_overlay_hash_4.c | 4 | 3 | 1.2/base |
+| libs/autoload_2/src/touch_panel_sampling_3.c | 3 | 1 | 1.2/base |
+| libs/autoload_2/src/touch_panel_sampling_5.c | 2 | 1 | 1.2/base |
 | libs/autoload_2/src/code_0206c648.c | 10 | 5 | 1.2/base |
-| libs/autoload_2/src/code_0206cc00.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/power_management_commands_2.c | 1 | 0 | 1.2/base |
 | libs/autoload_2/src/code_0207a674.c | 55 | 13 | 1.2/base |
 | libs/autoload_2/src/code_02077340.c | 37 | 18 | 1.2/base |
 | libs/autoload_2/src/code_020797ec.c | 1 | 0 | 1.2/base |
 | libs/autoload_2/src/code_0207a13c.c | 11 | 5 | 1.2/base |
 | libs/autoload_2/src/code_02072498.c | 5 | 0 | 1.2/base |
-| libs/autoload_2/src/code_02072fc4.c | 56 | 30 | 1.2/base |
-| libs/autoload_2/src/code_02062f5c.c | 1 | 0 | 1.2/base |
-| libs/autoload_2/src/code_0206320c.c | 15 | 0 | 1.2/base |
-| libs/autoload_2/src/code_02063b4c.c | 6 | 0 | 1.2/base |
-| libs/autoload_2/src/code_02063ed8.c | 3 | 2 | 1.2/base |
-| libs/autoload_2/src/code_02064120.c | 8 | 4 | 1.2/base |
-| libs/autoload_2/src/code_02064dd8.c | 20 | 8 | 1.2/base |
-| libs/autoload_2/src/code_02065778.c | 1 | 0 | 1.2/base |
-| libs/autoload_2/src/code_02065a28.c | 6 | 2 | 1.2/base |
-| libs/autoload_2/src/code_02065d40.c | 2 | 0 | 1.2/base |
-| libs/autoload_2/src/code_02065e40.c | 1 | 0 | 1.2/base |
-| libs/autoload_2/src/code_02074b6c.c | 4 | 0 | 1.2/base |
+| libs/autoload_2/src/multiboot_parent_state_machine.c | 56 | 30 | 1.2/base |
+| libs/autoload_2/src/vram_load_2d_graphics.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/vram_load_2d_graphics_3.c | 15 | 0 | 1.2/base |
+| libs/autoload_2/src/vram_load_3d_graphics.c | 6 | 0 | 1.2/base |
+| libs/autoload_2/src/interrupt_control.c | 3 | 2 | 1.2/base |
+| libs/autoload_2/src/lock_word_and_bus_ownership_6.c | 8 | 4 | 1.2/base |
+| libs/autoload_2/src/thread_scheduler_2.c | 20 | 8 | 1.2/base |
+| libs/autoload_2/src/thread_sync_and_console_info_5.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/thread_sync_and_console_info_8.c | 6 | 2 | 1.2/base |
+| libs/autoload_2/src/arena_cache_init_2.c | 2 | 0 | 1.2/base |
+| libs/autoload_2/src/arena_cache_init_4.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/multiboot_parent_state_machine_2.c | 4 | 0 | 1.2/base |
 | libs/autoload_2/src/code_02075688.c | 23 | 2 | 1.2/base |
 | libs/itcm/src/code_01ffd0b0.c | 7 | 12 | 1.2/sp3 |
 | libs/itcm/src/code_01ffdbb8.c | 0 | 1 | 1.2/sp3 |
 | libs/itcm/src/code_01ffe660.c | 0 | 1 | 1.2/sp3 |
 | libs/itcm/src/code_01ffef50.c | 0 | 2 | 1.2/sp3 |
-| libs/autoload_2/src/code_0206d05c.c | 1 | 0 | 1.2/base |
-| libs/autoload_2/src/code_0206d128.c | 1 | 0 | 1.2/base |
-| libs/autoload_2/src/code_0206d1cc.c | 6 | 0 | 1.2/base |
-| libs/autoload_2/src/code_0206d674.c | 3 | 2 | 1.2/base |
-| libs/autoload_2/src/code_0206dd08.c | 3 | 0 | 1.2/base |
-| libs/autoload_2/src/code_0206dea4.c | 4 | 2 | 1.2/base |
+| libs/autoload_2/src/power_management_commands_5.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/power_management_commands_7.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/power_management_commands_9.c | 6 | 0 | 1.2/base |
+| libs/autoload_2/src/power_management_commands_11.c | 3 | 2 | 1.2/base |
+| libs/autoload_2/src/clock_chip_access_4.c | 3 | 0 | 1.2/base |
+| libs/autoload_2/src/card_enable_and_lock.c | 4 | 2 | 1.2/base |
 | libs/autoload_2/src/code_0206e074.c | 8 | 4 | 1.2/base |
 | libs/autoload_2/src/code_0206f010.c | 4 | 0 | 1.2/base |
-| libs/autoload_2/src/code_0206f3bc.c | 7 | 2 | 1.2/base |
+| libs/autoload_2/src/card_removal_handling_2.c | 7 | 2 | 1.2/base |
 | libs/itcm/src/code_01fff93c.c | 0/4 | 3/4 | 1.2/sp3 |
-| libs/autoload_2/src/code_0207c918.c | 6 | 0 | 1.2/base |
+| libs/autoload_2/src/cartridge_slot_access.c | 6 | 0 | 1.2/base |
 | libs/autoload_2/src/code_0207cddc.c | 1 | 0 | 1.2/base |
 | libs/autoload_2/src/code_020729fc.c | 1 | 0 | 1.2/base |
-| libs/autoload_2/src/code_02066084.c | 2 | 0 | 1.2/base |
+| libs/autoload_2/src/arena_cache_init_7.c | 2 | 0 | 1.2/base |
 | libs/autoload_2/src/code_020663e4.c | 3 | 2 | 1.2/base |
 | libs/autoload_2/src/code_020664bc.c | 6 | 0 | 1.2/base |
-| libs/autoload_2/src/code_02066a60.c | 6 | 0 | 1.2/base |
+| libs/autoload_2/src/dma_copy_fill_wait_6.c | 6 | 0 | 1.2/base |
 | libs/autoload_2/src/code_02067258.c | 1 | 0 | 1.2/base |
 | libs/autoload_2/src/code_020679ac.c | 1 | 0 | 1.2/base |
 | libs/autoload_2/src/code_02067a54.c | 1 | 0 | 1.2/base |
-| libs/autoload_2/src/code_02067b0c.c | 3 | 2 | 1.2/base |
-| libs/autoload_2/src/code_02067bc8.c | 1 | 0 | 1.2/base |
-| libs/autoload_2/src/code_02067ce0.c | 4 | 0 | 1.2/base |
-| libs/autoload_2/src/code_02067e84.c | 1 | 0 | 1.2/base |
-| libs/autoload_2/src/code_02068128.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/sound_init_and_mutex.c | 3 | 2 | 1.2/base |
+| libs/autoload_2/src/sound_command_queue_3.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/sound_command_queue_5.c | 4 | 0 | 1.2/base |
+| libs/autoload_2/src/sound_command_queue_7.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/sound_command_queue_9.c | 1 | 0 | 1.2/base |
 | libs/autoload_2/src/code_02068474.c | 4 | 1 | 1.2/base |
 | libs/autoload_2/src/code_02068ad8.c | 3 | 0 | 1.2/base |
-| libs/itcm/src/code_01ff8be0.c | 0/4 | 4/4 | 1.2/sp3 |
+| libs/itcm/src/render_object_resources.c | 0/4 | 4/4 | 1.2/sp3 |
 | libs/itcm/src/code_01ff9010.c | 1/8 | 5/8 | 1.2/sp3 |
 | libs/itcm/src/code_01ffaa50.c | 0 | 2 | 1.2/sp3 |
 | libs/itcm/src/code_01ff9cd8.c | 0/8 | 6/8 | 1.2/sp3 |
-| libs/itcm/src/code_01ffa244.c | 1/1 | 0/1 | 1.2/base (MI_SendGXCommandAsync only on base) |
-| libs/itcm/src/code_01ffa438.c | 2/3 | 0/3 | 1.2/base (StartDmaTransfer, MIi_FIFOCallback only on base) |
-| libs/itcm/src/code_01ffa6f0.c | 2/5 | 1/5 | 1.2/base (OS_SetIrqFunction only on base) |
+| libs/itcm/src/dma_copy_fill_wait_3.c | 1/1 | 0/1 | 1.2/base (MI_SendGXCommandAsync only on base) |
+| libs/itcm/src/dma_copy_fill_wait_5.c | 2/3 | 0/3 | 1.2/base (StartDmaTransfer, MIi_FIFOCallback only on base) |
+| libs/itcm/src/interrupt_control_9.c | 2/5 | 1/5 | 1.2/base (OS_SetIrqFunction only on base) |
 | libs/itcm/src/code_01ff83fc.c | 2/2 | 1/2 | 1.2/base (WaitAndStartDmaTransfer matches only on base) |
-| libs/itcm/src/code_01ff8548.c | 5/5 | 3/5 | 1.2/base (OSi_RescheduleThread, OS_WakeupThread only on base) |
+| libs/itcm/src/thread_scheduler.c | 5/5 | 3/5 | 1.2/base (OSi_RescheduleThread, OS_WakeupThread only on base) |
 
 ## C++ in autoload_2
 

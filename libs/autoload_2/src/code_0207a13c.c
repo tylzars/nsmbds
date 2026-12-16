@@ -1,17 +1,17 @@
 #include "code_0207a13c.h"
-#include "code_01ffa438.h"
-#include "code_02070944.h"
-#include "code_02072008.h"
-#include "code_0207012c.h"
+#include "dma_copy_fill_wait_5.h"
+#include "wireless_link_control_9.h"
+#include "wireless_beacon_wep_settings_2.h"
+#include "wireless_link_control_3.h"
 #include "code_02066e98.h"
 #include "code_02077340.h"
 
 extern Unk02098048 *p_mbi_param;
 #include "autoload_3/multiboot_task_work.h"
 #include "code_0207a674.h"
-#include "code_02070158.h"
-#include "code_020798c4.h"
-#include "code_02078f50.h"
+#include "wireless_link_control_4.h"
+#include "multiboot_communication_2.h"
+#include "multiboot_communication.h"
 
 #include "main/halt_with_registers.h"
 

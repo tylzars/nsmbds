@@ -11,7 +11,7 @@
 #include "main/wireless_connection_stages.h"
 #include "main/nameplate_screen.h"
 #include "autoload_2/approach_target_values.h"
-#include "code_02055adc.h"
+#include "linked_list_ops.h"
 #include "ov129/board_non_highest_piece_images.h"
 #include "ov129/board_scene.h"
 #include "ov129/board_scene_sequence_images.h"
@@ -32,9 +32,9 @@
 #include "main/file_loading.h"
 #include "registers.h"
 #include "code_02061d7c.h"
-#include "code_02063894.h"
-#include "code_02066e64.h"
-#include "code_0206320c.h"
+#include "vram_load_2d_graphics_4.h"
+#include "cpu_copy_clear_16.h"
+#include "vram_load_2d_graphics_3.h"
 #include "code_02067258.h"
 
 enum {

@@ -1,8 +1,8 @@
 #include "code_01ff8160.h"
-#include "code_01ff825c.h"
-#include "code_01ff8318.h"
-#include "code_01ff8348.h"
-#include "code_01ff8368.h"
+#include "interrupt_control_4.h"
+#include "interrupt_control_5.h"
+#include "interrupt_control_6.h"
+#include "interrupt_control_7.h"
 
 void (*gWordBase[22])(void) = {
     NopInterruptTableEntry, NopInterruptTableEntry, NopInterruptTableEntry, OSi_IrqTimer0, OSi_IrqTimer1, OSi_IrqTimer2,

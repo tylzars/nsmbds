@@ -19,7 +19,7 @@
 #include "main/common.h"
 #include "registers.h"
 #include "main/display_and_geometry_init.h"
-#include "code_01ff8378.h"
+#include "dma_copy_fill_wait.h"
 #include "code_01ff83fc.h"
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"

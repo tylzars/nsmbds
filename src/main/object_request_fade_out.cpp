@@ -10,7 +10,7 @@
 #include "main/sound_requests.h"
 #include "main/slot_players.h"
 #include "code_0204baf0.h"
-#include "code_02060f04.h"
+#include "vram_bank_display_setup_4.h"
 #include "code_02066e98.h"
 #include "main/screen_transition_process.h"
 #include "main/connection_callback_queue.h"

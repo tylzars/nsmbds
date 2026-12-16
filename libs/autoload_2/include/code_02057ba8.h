@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02057a78.h"
-#include "code_02057b94.h"
+#include "render_object_resources_2.h"
+#include "render_object_resources_5.h"
 
 typedef struct NNSG3dResAnmHeader NNSG3dResAnmHeader;
 

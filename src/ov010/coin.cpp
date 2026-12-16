@@ -18,7 +18,7 @@
 #include "ov010/animated_model_object.h"
 #include "ov010/bulge_curve_strip.h"
 #include "ov010/transient.h"
-#include "code_02057b94.h"
+#include "render_object_resources_5.h"
 #include "ov010/slot_player.h"
 #include "main/common.h"
 #include "ov010/path_progress_tracker.h"

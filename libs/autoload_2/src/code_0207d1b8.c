@@ -1,13 +1,13 @@
 #include "code_0207d1b8.h"
 #include "code_0207cecc.h"
-#include "code_02065a28.h"
+#include "thread_sync_and_console_info_7.h"
 
 
 #include "autoload_3/runtime_locks_and_stdio_buffers.h"
 #include "autoload_3/signal_handler_table.h"
 #include "autoload_3/thread_and_vram_state.h"
-#include "code_02064dd8.h"
-#include "code_0207d184.h"
+#include "thread_scheduler_2.h"
+#include "print_memory_multibyte_write.h"
 
 s32 strlen(const u8 *string) {
     s32 n;

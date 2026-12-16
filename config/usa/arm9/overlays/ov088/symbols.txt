@@ -172,9 +172,9 @@ gShiftingLiftRecord kind:data(any) addr:0x021822e0 ambiguous
 @3885 kind:data(any) addr:0x02182430 local
 @3875 kind:data(any) addr:0x02182438 local
 gRiderStartedQuadRecord kind:data(any) addr:0x02182440 ambiguous
-@4448 kind:data(any) addr:0x02182560 local
-@4488 kind:data(any) addr:0x02182568 local
-@4492 kind:data(any) addr:0x02182570 local
+@4527 kind:data(any) addr:0x02182560 local
+@4567 kind:data(any) addr:0x02182568 local
+@4571 kind:data(any) addr:0x02182570 local
 gWNegiRecord kind:data(any) addr:0x02182578 ambiguous
 gMirroredLinePairStateEnterFuncs kind:bss addr:0x021826a0
 gMirroredLinePairStateAdvanceFuncs kind:bss(size=0x30) addr:0x021826d0

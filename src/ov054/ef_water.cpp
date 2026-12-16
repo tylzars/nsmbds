@@ -30,7 +30,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "code_02059220.h"
-#include "code_0205a094.h"
+#include "model_material_set_2.h"
 
 ProcessKindRecord gEfWaterRecord = {{CreateEfWater, 0x12e, 0x112}, LoadEfWaterFiles};
 

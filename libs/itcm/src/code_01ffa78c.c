@@ -1,8 +1,8 @@
-#include "code_01ffa438.h"
-#include "code_01ff80e0.h"
-#include "code_01ff81a8.h"
-#include "code_01ff825c.h"
-#include "code_020689fc.h"
+#include "dma_copy_fill_wait_5.h"
+#include "interrupt_control.h"
+#include "interrupt_control_2.h"
+#include "interrupt_control_4.h"
+#include "arm_fifo_messaging_2.h"
 #include "registers.h"
 
 static inline s32 func_01ffa7ec_inline1(u32 *p) {

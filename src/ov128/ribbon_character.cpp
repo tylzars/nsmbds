@@ -26,12 +26,12 @@
 #include "main/emitter_managers.h"
 #include "main/common.h"
 #include "ov127/fall_marker.h"
-#include "code_01ffc918.h"
+#include "fixed_vector_math_2.h"
 #include "code_0205a340.h"
-#include "code_020580c4.h"
+#include "model_draw_state_4.h"
 #include "code_02059220.h"
-#include "code_0205a70c.h"
-#include "code_01ffc968.h"
+#include "animation_object_calc.h"
+#include "fixed_vector_math_3.h"
 #include "fixed12.h"
 static inline void PlaceOnRowAndWalkToRightLimit(RibbonCharacter *character);
 static inline BOOL IsNotAtStartHandler(RibbonCharacter *character);

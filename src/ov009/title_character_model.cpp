@@ -13,7 +13,7 @@
 #include "ov011/character_model.h"
 #include "ov011/slot_player_facing_power_acceleration.h"
 #include "ov011/cap_model.h"
-#include "code_0205a70c.h"
+#include "animation_object_calc.h"
 
 const s8 gTitleCharacterBodyRows[2][2] = {{1, 0}, {0, 0}};
 const u32 gFileAnimationIndexByAnimation[18] = {0x0, 0x2, 0x1, 0x3, 0x4, 0x5, 0x6, 0x7,  0x8,

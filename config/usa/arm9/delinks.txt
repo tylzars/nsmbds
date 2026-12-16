@@ -8,22 +8,22 @@
     .bss        start:0x02043380 end:0x02043380 kind:bss align:32
 
 // provisional: file name and boundaries
-src/main/asm_02000000.s:
+src/main/system_call_stubs.s:
     complete
     .text       start:0x02000000 end:0x02000800
 
 // provisional: file name and boundaries
-src/main/asm_02000800.s:
+src/main/program_entry.s:
     complete
     .text       start:0x02000800 end:0x02000920
 
 // provisional: file name and boundaries
-src/main/asm_02000920.s:
+src/main/init_cpu_clear32.s:
     complete
     .text       start:0x02000920 end:0x02000934
 
 // provisional: file name and boundaries
-src/main/asm_02000934.s:
+src/main/backward_decompress_and_autoload.s:
     complete
     .text       start:0x02000934 end:0x02000a58
 
@@ -33,7 +33,7 @@ src/main/autoload_callback.cpp:
     .text       start:0x02000a58 end:0x02000a5c
 
 // provisional: file name and boundaries
-src/main/asm_02000a5c.s:
+src/main/cp15_init.s:
     complete
     .text       start:0x02000a5c end:0x02000b44
 
@@ -92,7 +92,7 @@ src/main/sub_screen_animation.cpp:
     .autobss_3  start:0x02085880 end:0x0208589c
 
 // provisional: file name and boundaries
-src/main/asm_02004598.s:
+src/main/halt_stack_snapshot.s:
     complete
     .text       start:0x02004598 end:0x020045cc
 
@@ -209,7 +209,7 @@ src/main/view_bounds_checks.cpp:
     .text       start:0x0200aca0 end:0x0200b358
 
 // provisional: file name and boundaries
-src/main/asm_0200b358.s:
+src/main/fill_word_pairs.s:
     complete
     .text       start:0x0200b358 end:0x0200b39c
 
@@ -492,7 +492,7 @@ src/main/end_fade_process.cpp:
     .autobss_3  start:0x0208b614 end:0x0208b668
 
 // provisional: file name and boundaries
-src/main/data_02026ce0.s:
+src/main/archive_memory_blocks.s:
     complete
     .rodata     start:0x02026ce0 end:0x02039170
 

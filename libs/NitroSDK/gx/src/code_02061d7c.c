@@ -1,7 +1,7 @@
 #include "code_02061d7c.h"
 #include "registers.h"
-#include "code_02060eb0.h"
-#include "code_02063b4c.h"
+#include "vram_bank_display_setup_3.h"
+#include "vram_load_3d_graphics.h"
 #include "code_02066e98.h"
 
 // Sends the load 4x3 matrix command and the 12 words of mtx to the geometry FIFO.

@@ -35,15 +35,14 @@
 #include "main/archive_slots.h"
 #include "main/view_bounds_checks.h"
 #include "registers.h"
-#include "code_02063894.h"
+#include "vram_load_2d_graphics_4.h"
 #include "code_0204430c.h"
 #include "code_02044cc8.h"
 #include "code_02056c7c.h"
-#include "code_02060d78.h"
-#include "code_02060f04.h"
-#include "code_02061ac4.h"
+#include "vram_bank_display_setup.h"
+#include "vram_bank_display_setup_4.h"
 #include "code_02066e98.h"
-#include "code_01ffa9a0.h"
+#include "tick_counter.h"
 
 ProcessKind gCourseIntroScreenKind = {CreateCourseIntroScreen, 0xd, 0x14};
 OamSourceEntry *gDigitEntries[10] = {&gDigit0Entry, &gDigit1Entry, &gDigit2Entry, &gDigit3Entry, &gDigit4Entry,

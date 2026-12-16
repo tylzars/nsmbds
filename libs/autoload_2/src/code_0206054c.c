@@ -1,15 +1,15 @@
 #include "code_0206054c.h"
-#include "code_02066e64.h"
-#include "code_02060c40.h"
-#include "code_02060cb0.h"
+#include "cpu_copy_clear_16.h"
+#include "sound_fader.h"
+#include "sound_fader_2.h"
 #include "code_02065cb0.h"
-#include "code_01ffa438.h"
+#include "dma_copy_fill_wait_5.h"
 #include "code_0205f7fc.h"
 #include "autoload_2/texture_vram_bank_and_sound_volume_tables.h"
 
 #include "autoload_3/sound_stream_player_slots.h"
-#include "code_0205d4b0.h"
-#include "code_02067510.h"
+#include "sound_player_control.h"
+#include "sound_command_requests.h"
 #include "code_02066e98.h"
 CallbackInfo sCallbackInfo = {-1};
 

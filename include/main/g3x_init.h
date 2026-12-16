@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0205803c.h"
+#include "model_draw_state_3.h"
 struct MtxFx44;
 
 extern const MtxFx43 gNoRotationMatrix;

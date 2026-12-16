@@ -1,7 +1,7 @@
 #include "main/screen_oam.h"
 #include "main/file_loading.h"
 #include "code_02066e98.h"
-#include "code_02063894.h"
+#include "vram_load_2d_graphics_4.h"
 #include "code_0204430c.h"
 #include "registers.h"
 #include "types.h"

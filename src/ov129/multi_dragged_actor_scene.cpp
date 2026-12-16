@@ -13,11 +13,11 @@
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
 #include "main/model_render.h"
-#include "code_0205339c.h"
+#include "particle_system_2.h"
 #include "main/frame_counter.h"
-#include "code_0205a390.h"
-#include "code_02057b94.h"
-#include "code_02057ec0.h"
+#include "animation_lookup.h"
+#include "render_object_resources_5.h"
+#include "model_draw_state.h"
 #include "ov129/multi_dragged_actor_scene.h"
 #include "ov129/life_icon_entries.h"
 #include "ov129/participant_kind_entries.h"
@@ -45,7 +45,7 @@
 #include "main/connection_callback_queue.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/file_loading.h"
-#include "code_02063894.h"
+#include "vram_load_2d_graphics_4.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "ov129/multi_roamer_trap_scene.h"
 #include "ov129/reflecting_image_entries.h"
@@ -59,8 +59,8 @@
 #include "ov129/multi_ribbon.h"
 #include "main/s16_point_xy.h"
 #include "code_02061d7c.h"
-#include "code_0206320c.h"
-#include "code_02066e64.h"
+#include "vram_load_2d_graphics_3.h"
+#include "cpu_copy_clear_16.h"
 #include "code_02066e98.h"
 #include "code_02067258.h"
 #include "main/touch_record.h"
@@ -82,7 +82,7 @@
 #define MULTI_DRAGGED_ACTOR_MIN_POS_Y 0x8000
 // MultiDraggedActor.mPos: clamped to these limits in AdvanceMoveToTouch.
 #define MULTI_DRAGGED_ACTOR_MAX_POS_Y 0xa8000
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 #include "fixed12.h"
 
 static inline const s16 *GetSineTableEntryPtr(s32 i) {

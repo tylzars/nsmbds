@@ -18,7 +18,7 @@
 #include "code_02061d7c.h"
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 
 Process *CreateSaggingRope(void) {
     return new SaggingRope();

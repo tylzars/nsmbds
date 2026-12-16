@@ -1,11 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "code_0204e924.h"
+#include "particle_system.h"
 #include "main/second_startup_screen.h"
 #include "main/wireless_connection_stages.h"
-#include "code_0205339c.h"
-#include "code_02057b94.h"
+#include "particle_system_2.h"
+#include "render_object_resources_5.h"
 struct SPLManager;
 struct ParticleInstance;
 

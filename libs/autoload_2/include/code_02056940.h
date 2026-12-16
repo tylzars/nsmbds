@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02055e74.h"
-#include "code_02060510.h"
+#include "heap_expanded_allocator.h"
+#include "sound_archive_stream.h"
 
 typedef struct NNSiFndFrmHeapHead NNSiFndFrmHeapHead;
 

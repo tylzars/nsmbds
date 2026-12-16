@@ -3,8 +3,8 @@
 #include "types.h"
 #include "ov127/character.h"
 #include "ov128/common.h"
-#include "code_02067510.h"
-#include "code_0206f3bc.h"
+#include "sound_command_requests.h"
+#include "card_removal_handling_2.h"
 
 struct KindTableRecord;
 

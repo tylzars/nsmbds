@@ -1,7 +1,7 @@
 #include "code_020729fc.h"
 #include "code_02066e98.h"
 #include "code_02072498.h"
-#include "code_02072fc4.h"
+#include "multiboot_parent_state_machine.h"
 
 s32 WBT_CallPacketRecvHook(Unk02072498 *transfer, s32 entryIndex, u8 *cursor, s32 packetSize) {
     s32 n;

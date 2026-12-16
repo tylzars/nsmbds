@@ -16,12 +16,12 @@
 #include "main/display_and_geometry_init.h"
 #include "main/line_rider.h"
 #include "ov127/dealer.h"
-#include "code_01ffb79c.h"
-#include "code_01ffbcac.h"
+#include "matrix_3x3_basic_3.h"
+#include "matrix_4x3_basic_2.h"
 #include "code_0205a340.h"
-#include "code_020580c4.h"
+#include "model_draw_state_4.h"
 #include "code_02059220.h"
-#include "code_0205a70c.h"
+#include "animation_object_calc.h"
 
 FallingPart::FallingPart() {}
 

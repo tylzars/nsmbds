@@ -1,6 +1,6 @@
 #include "autoload_3/file_system_rom_state.h"
-#include "code_02060510.h"
-#include "code_0206a7a8.h"
+#include "sound_archive_stream.h"
+#include "overlay_rom_loader.h"
 
 u32 is_init;
 u32 fsi_card_lock_id;

@@ -1,9 +1,9 @@
 #include "code_020625d8.h"
 #include "code_02066e98.h"
-#include "code_02066e64.h"
+#include "cpu_copy_clear_16.h"
 #include "registers.h"
-#include "code_02062530.h"
-#include "code_020624c8.h"
+#include "geometry_render_state_3.h"
+#include "geometry_render_state_2.h"
 #include "code_02062434.h"
 
 // Resets the geometry engine and its registers to the start state: clears the FIFO and the matrix stacks, sets the

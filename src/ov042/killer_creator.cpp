@@ -29,10 +29,10 @@
 #include "ov000/reactive_object.h"
 #include "ov000/tile_contact_find.h"
 #include "main/model_render.h"
-#include "code_0205339c.h"
+#include "particle_system_2.h"
 #include "main/frame_counter.h"
-#include "code_0205a390.h"
-#include "code_02057b94.h"
+#include "animation_lookup.h"
+#include "render_object_resources_5.h"
 #include "timing.h"
 #include "main/sound_ids.h"
 

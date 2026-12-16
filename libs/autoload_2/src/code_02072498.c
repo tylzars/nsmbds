@@ -1,5 +1,5 @@
 #include "code_02072498.h"
-#include "code_02072fc4.h"
+#include "multiboot_parent_state_machine.h"
 
 s32 ReplyToBlockCountRequest(Unk02072498 *a, s32 b, u8 *c, s32 d) {
     u16 m;

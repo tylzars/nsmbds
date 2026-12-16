@@ -32,12 +32,11 @@
 #include "autoload_2/process_create_delete.h"
 #include "main/file_loading.h"
 #include "main/text_rendering.h"
-#include "code_02060d30.h"
+#include "fixed_point_graphics_setup.h"
 #include "code_02061d7c.h"
-#include "code_02063894.h"
-#include "code_02060d78.h"
-#include "code_02060f04.h"
-#include "code_02061ac4.h"
+#include "vram_load_2d_graphics_4.h"
+#include "vram_bank_display_setup.h"
+#include "vram_bank_display_setup_4.h"
 #include "main/oam_source_entry_tables.h"
 
 static inline BOOL IsConnectionStateNonzeroNotShutDown(void) {

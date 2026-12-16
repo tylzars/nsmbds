@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov130/model_render_default_scale.h"
 #include "ov128/common.h"
-#include "code_0206f3bc.h"
+#include "card_removal_handling_2.h"
 
 struct KindTableRecord;
 

@@ -1,13 +1,13 @@
 #include "code_0205d1b0.h"
-#include "code_02067510.h"
-#include "code_02067df4.h"
-#include "code_02067e84.h"
-#include "code_02068128.h"
-#include "code_02055b08.h"
-#include "code_0205d4b0.h"
-#include "code_0205d1a4.h"
-#include "code_0205ea1c.h"
-#include "code_02067ce0.h"
+#include "sound_command_requests.h"
+#include "sound_command_queue_6.h"
+#include "sound_command_queue_7.h"
+#include "sound_command_queue_9.h"
+#include "linked_list_ops_2.h"
+#include "sound_player_control.h"
+#include "sound_sleep.h"
+#include "sound_archive_load_2.h"
+#include "sound_command_queue_5.h"
 #include "code_0206c648.h"
 
 #include "autoload_3/geometry_buffer_state.h"
@@ -15,7 +15,7 @@
 #include "autoload_3/sound_sequence_players_and_locks.h"
 #include "autoload_3/sound_players.h"
 #include "code_0206054c.h"
-#include "code_02067b0c.h"
+#include "sound_init_and_mutex.h"
 
 void PlayerHeapDisposeCallback(Unk0205d6e4B *a) {
     NNSSndSeqPlayer *n;

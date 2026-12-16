@@ -24,7 +24,7 @@
 #include "ov000/reactive_object.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/file_slot_loading.h"
-#include "code_0205a050.h"
+#include "model_material_set.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "angle.h"

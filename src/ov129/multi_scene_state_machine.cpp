@@ -12,9 +12,9 @@
 #include "main/minigames_text_screen.h"
 #include "main/common.h"
 #include "registers.h"
-#include "code_02060d30.h"
-#include "code_02063894.h"
-#include "code_02060f04.h"
+#include "fixed_point_graphics_setup.h"
+#include "vram_load_2d_graphics_4.h"
+#include "vram_bank_display_setup_4.h"
 #include "timing.h"
 
 s32 gFirstKindX = 0x80;

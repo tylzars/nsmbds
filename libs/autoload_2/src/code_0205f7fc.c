@@ -1,20 +1,20 @@
 #include "code_0205f7fc.h"
-#include "code_02060510.h"
+#include "sound_archive_stream.h"
 #include "code_02066e98.h"
-#include "code_02055adc.h"
-#include "code_02060c40.h"
+#include "linked_list_ops.h"
+#include "sound_fader.h"
 #include "code_020685a8.h"
-#include "code_02055b08.h"
-#include "code_02065a28.h"
+#include "linked_list_ops_2.h"
+#include "thread_sync_and_console_info_7.h"
 #include "code_02065cb0.h"
-#include "code_01ffa438.h"
-#include "code_0205ea1c.h"
+#include "dma_copy_fill_wait_5.h"
+#include "sound_archive_load_2.h"
 
 #include "autoload_3/sound_archive_state.h"
 #include "autoload_3/sound_command_list.h"
 #include "autoload_3/sound_stream_player_slots.h"
 #include "autoload_3/sound_stream_player_mutex.h"
-#include "code_0205d4b0.h"
+#include "sound_player_control.h"
 
 struct NNSSndHeap;
 typedef struct NNSSndSeqPlayer NNSSndSeqPlayer;

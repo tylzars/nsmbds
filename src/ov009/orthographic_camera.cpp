@@ -23,8 +23,8 @@
 #include "autoload_2/process_create_delete.h"
 #include "main/display_and_geometry_init.h"
 #include "ov000/tile_contact_find.h"
-#include "code_02062ac8.h"
-#include "code_020580c4.h"
+#include "geometry_engine_setup.h"
+#include "model_draw_state_4.h"
 #include "code_01ff9010.h"
 #include "ov000/camera_process.h"
 

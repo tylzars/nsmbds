@@ -13,7 +13,7 @@
 #include "ov009/shell_green_b.h"
 #include "ov009/title_character.h"
 #include "registers.h"
-#include "code_01ffbcac.h"
+#include "matrix_4x3_basic_2.h"
 #include "code_02061d7c.h"
 #include "code_0204430c.h"
 #include "code_01ff9010.h"

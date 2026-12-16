@@ -8,7 +8,7 @@
 #include "main/emitter_managers.h"
 #include "types.h"
 #include "code_02044cc8.h"
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 #include "ov011/slot_player_state.h"
 #include "main/sound_ids.h"
 #include "func_step.h"

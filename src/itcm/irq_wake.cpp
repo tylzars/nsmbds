@@ -1,5 +1,5 @@
 #include "itcm/irq_wake.h"
-#include "code_01ff825c.h"
+#include "interrupt_control_4.h"
 #include "autoload_2/approach_target_values.h"
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
@@ -15,7 +15,7 @@
 #include "ov009/common.h"
 #include "autoload_3/irq_wait_and_sub_bg_scroll_state.h"
 #include "main/common.h"
-#include "code_01ff8548.h"
+#include "thread_scheduler.h"
 
 void IrqWakeThreads(void) {
     u32 *words;

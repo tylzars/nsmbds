@@ -113,12 +113,12 @@ __sinit_firebar_1.cpp kind:function(arm,size=0x24) addr:0x0213f3ec local
 gKaronRecord kind:data(any) addr:0x0213f450
 gLargeKaronRecord kind:data(any) addr:0x0213f45c
 _ZTV10LargeKaron kind:data(word[71]) addr:0x0213f584 weak
-@3373 kind:data(any) addr:0x0213f6a0 local
-@3375 kind:data(any) addr:0x0213f6a8 local
-@3385 kind:data(any) addr:0x0213f6b0 local
-@3371 kind:data(any) addr:0x0213f6b8 local
-@3379 kind:data(any) addr:0x0213f6c0 local
-@3377 kind:data(any) addr:0x0213f6c8 local
+@3412 kind:data(any) addr:0x0213f6a0 local
+@3414 kind:data(any) addr:0x0213f6a8 local
+@3424 kind:data(any) addr:0x0213f6b0 local
+@3410 kind:data(any) addr:0x0213f6b8 local
+@3418 kind:data(any) addr:0x0213f6c0 local
+@3416 kind:data(any) addr:0x0213f6c8 local
 gDossunRecord kind:data(any) addr:0x0213f6d0
 gDossunBigRecord kind:data(any) addr:0x0213f6dc
 _ZTV6Dossun kind:data(word[71]) addr:0x0213f6e8

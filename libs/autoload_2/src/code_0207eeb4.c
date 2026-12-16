@@ -1,6 +1,6 @@
 #include "code_0207eeb4.h"
-#include "code_0207e74c.h"
-#include "code_0207f730.h"
+#include "swi_runtime_support_3.h"
+#include "swi_runtime_support_4.h"
 #include "code_0207fcd4.h"
 
 static inline u8 *func_0207eeb4_inline(u8 *p, u32 *v) {

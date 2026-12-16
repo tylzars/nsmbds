@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_01ff8378.h"
+#include "dma_copy_fill_wait.h"
 #include "main/halt_with_registers.h"
 
 extern "C" {

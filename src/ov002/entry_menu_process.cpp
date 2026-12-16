@@ -7,7 +7,7 @@
 #include "main/textured_strip.h"
 #include "main/minigames_text_screen.h"
 #include "main/file_slot_loading.h"
-#include "code_02063894.h"
+#include "vram_load_2d_graphics_4.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/touch_state.h"
 #include "autoload_3/course_and_remembered_game_state.h"

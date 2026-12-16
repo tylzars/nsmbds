@@ -1,13 +1,13 @@
 #include "main/text_rendering.h"
 #include "main/file_loading.h"
 #include "code_02066e98.h"
-#include "code_02066e64.h"
+#include "cpu_copy_clear_16.h"
 #include "code_0204430c.h"
 #include "main/connection_callback_queue.h"
 #include "registers.h"
 #include "main/wireless_connection_stages.h"
 #include "main/common.h"
-#include "code_02055adc.h"
+#include "linked_list_ops.h"
 
 s16 gRenderedTextIndex = -1;
 u8 gGlyphWidthTable[388] = {

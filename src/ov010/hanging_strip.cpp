@@ -8,10 +8,10 @@
 #include "ov000/reactive_object.h"
 #include "main/model_render.h"
 #include "types.h"
-#include "code_0205339c.h"
+#include "particle_system_2.h"
 #include "main/frame_counter.h"
-#include "code_0205a390.h"
-#include "code_02057b94.h"
+#include "animation_lookup.h"
+#include "render_object_resources_5.h"
 #include "main/plane_vector.h"
 #include "autoload_2/object_lists.h"
 #include "autoload_2/approach_target_values.h"
@@ -37,7 +37,7 @@
 #include "code_02061d7c.h"
 #include "code_02066e98.h"
 #include "code_01ff9010.h"
-#include "code_01ffcedc.h"
+#include "fixed_arctangent.h"
 
 void HangingStrip::UpdateLengthScale() {
     s32 scale;

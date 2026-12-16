@@ -48,8 +48,7 @@
 #include "main/main_oam_entries.h"
 #include "main/emitter_managers.h"
 #include "main/textured_strip.h"
-#include "code_0204f4e0.h"
-#include "code_0204e924.h"
+#include "particle_system.h"
 
 // mSequenceKind: which draw sequence AdvanceDrawIndex plays; each value is set by the Advance handler of the same
 // name (AdvanceFacingMove sets both facing values).

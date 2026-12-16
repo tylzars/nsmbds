@@ -1,6 +1,6 @@
 #include "autoload_3/sound_player_state_and_kind_records.h"
-#include "code_0205e9f8.h"
-#include "code_0205ea1c.h"
+#include "sound_archive_load.h"
+#include "sound_archive_load_2.h"
 
 s32 gSeqArcSlotCursor;
 s32 gCurrentSeqPlayerIndex;

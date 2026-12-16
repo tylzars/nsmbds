@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02067510.h"
+#include "sound_command_requests.h"
 
 extern SNDCommand *sFreeList;
 extern u32 sFinishedTag;

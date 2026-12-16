@@ -17,8 +17,7 @@
 #include "main/byte_exchange.h"
 #include "main/emitter_managers.h"
 #include "main/textured_strip.h"
-#include "code_0204f4e0.h"
-#include "code_0204e924.h"
+#include "particle_system.h"
 
 const u8 gOverlayIdRowOrder[16] = {15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
 

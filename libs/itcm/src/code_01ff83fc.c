@@ -1,7 +1,7 @@
 #include "code_01ff83fc.h"
-#include "code_01ff8494.h"
-#include "code_01ffa358.h"
-#include "code_01ffa438.h"
+#include "dma_copy_fill_wait_2.h"
+#include "dma_copy_fill_wait_4.h"
+#include "dma_copy_fill_wait_5.h"
 
 void WaitAndStartDmaTransfer(u32 a, const void *b, void *c, u32 d) {
     MIi_CheckAnotherAutoDMA(a, 0x10000000);

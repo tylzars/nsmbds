@@ -1,14 +1,14 @@
 #include "code_02056940.h"
-#include "code_02056c38.h"
-#include "code_02069ca0.h"
+#include "archive_memory_load.h"
+#include "file_archive_access_3.h"
 #include "code_020696d0.h"
-#include "code_0206a300.h"
+#include "file_archive_access_7.h"
 #include "code_02066e98.h"
-#include "code_02069af8.h"
+#include "file_archive_access_2.h"
 #include "code_0207d1b8.h"
-#include "code_02056714.h"
-#include "code_02055adc.h"
-#include "code_02055ce4.h"
+#include "heap_frame_allocator.h"
+#include "linked_list_ops.h"
+#include "heap_list_common_head.h"
 
 u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const u8 *name, void *header) {
     Unk02056aecA *d;

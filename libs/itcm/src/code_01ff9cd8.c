@@ -1,5 +1,5 @@
 #include "code_01ff9cd8.h"
-#include "code_01ff8be0.h"
+#include "render_object_resources.h"
 #include "code_01ff8f20.h"
 #include "code_01ff9010.h"
 
@@ -24,7 +24,7 @@ typedef struct Unk01ffa0fcLocal {
 
 extern void (*NNS_G3dFuncSbcShpTable[])(UnkStruct_01ff9cd8 *a, u32 b, u8 *c, u32 d);
 #include "autoload_3/model_render_scale_cache_and_state_records.h"
-#include "code_02055adc.h"
+#include "linked_list_ops.h"
 #include "autoload_3/model_render_state.h"
 extern void (*calcTexMtx_[])(void *a, NNSG3dMatAnmResult *b);
 

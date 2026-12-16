@@ -47,13 +47,13 @@
 #include "ov000/tile_map_view_ov000.h"
 #include "main/smoothed_value.h"
 #include "ov000/tile_map_view_display_layers.h"
-#include "code_02060d30.h"
+#include "fixed_point_graphics_setup.h"
 #include "code_02061d7c.h"
-#include "code_02063894.h"
-#include "code_0205582c.h"
-#include "code_02060f04.h"
+#include "vram_load_2d_graphics_4.h"
+#include "particle_system_5.h"
+#include "vram_bank_display_setup_4.h"
 #include "code_02066e98.h"
-#include "code_02055adc.h"
+#include "linked_list_ops.h"
 #include "main/sound_ids.h"
 
 // Values of gBoxStates (the handler numbers of AdvanceBoxState) that the states of the box animation after a power

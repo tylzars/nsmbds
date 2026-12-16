@@ -7,7 +7,7 @@
 #include "ov129/pen_markers.h"
 #include "ov129/live_pool.h"
 #include "code_02072498.h"
-#include "code_0206f3bc.h"
+#include "card_removal_handling_2.h"
 
 struct OamSourceEntry;
 extern OamSourceEntry *gMultiParticleEntries[];

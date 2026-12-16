@@ -15,7 +15,7 @@
 #include "main/display_and_geometry_init.h"
 #include "main/view_bounds_checks.h"
 #include "ov000/sub_screen.h"
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 #include "timing.h"
 
 PathFollower::PathFollower() {}

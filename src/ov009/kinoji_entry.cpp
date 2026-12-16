@@ -13,7 +13,7 @@
 #include "fixed12.h"
 #include "ov009/peach.h"
 #include "ov009/title_character.h"
-#include "code_01ffc918.h"
+#include "fixed_vector_math_2.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "angle.h"

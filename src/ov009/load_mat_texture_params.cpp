@@ -1,14 +1,14 @@
 #include "ov009/load_mat_texture_params.h"
 #include "types.h"
-#include "code_02055adc.h"
-#include "code_0205a050.h"
+#include "linked_list_ops.h"
+#include "model_material_set.h"
 #include "ov011/character_model.h"
 #include "ov011/slot_player_facing_power_acceleration.h"
 #include "ov011/cap_model.h"
 #include "main/file_slot_loading.h"
 #include "main/frame_counter.h"
 #include "main/slot_players.h"
-#include "code_02057b94.h"
+#include "render_object_resources_5.h"
 #include "code_0205a340.h"
 
 BOOL LoadMatTextureParams(void) {

@@ -33,7 +33,7 @@
 #include "autoload_3/transition_view_and_toon_state.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 #include "timing.h"
 #include "func_step.h"
 

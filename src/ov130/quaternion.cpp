@@ -23,13 +23,13 @@
 #include "main/text_reader_and_canvas.h"
 #include "main/common.h"
 #include "code_02044cc8.h"
-#include "code_01ffc9dc.h"
-#include "code_01ffc918.h"
-#include "code_0206cf30.h"
+#include "fixed_vector_math_4.h"
+#include "fixed_vector_math_2.h"
+#include "power_management_commands_3.h"
 #include "code_01ffc8a8.h"
 #include "main/connection_callback_queue.h"
 #include "ov130/common.h"
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 
 static inline s32 MultiplyFixed12Rounded(s32 multiplicand, s32 multiplier) {
     return (multiplicand * (s64) multiplier + 0x800) >> 12;

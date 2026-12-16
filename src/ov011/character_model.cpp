@@ -7,16 +7,16 @@
 #include "main/slot_players.h"
 #include "main/textured_strip.h"
 #include "ov011/common.h"
-#include "code_0205a050.h"
+#include "model_material_set.h"
 #include "code_0204baf0.h"
 #include "code_02057ba8.h"
 #include "code_02059220.h"
-#include "code_0205a094.h"
-#include "code_0205a70c.h"
+#include "model_material_set_2.h"
+#include "animation_object_calc.h"
 #include "code_01ff8f20.h"
 #include "code_01ffbbe0.h"
-#include "code_01ffc968.h"
-#include "code_02055adc.h"
+#include "fixed_vector_math_3.h"
+#include "linked_list_ops.h"
 
 inline void *ModelRender::operator new(unsigned long size) {
     return ForwardAllocFromCurrentHeap(size);

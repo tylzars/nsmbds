@@ -25,7 +25,7 @@
 #include "main/file_slot_loading.h"
 #include "main/kind_overlays.h"
 #include "main/display_and_geometry_init.h"
-#include "code_01ffcedc.h"
+#include "fixed_arctangent.h"
 #include "autoload_3/scratch_matrix.h"
 
 inline WanwanChainFn WanwanChain::GetFollowTrailFunc() {

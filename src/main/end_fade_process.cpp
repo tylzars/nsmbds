@@ -10,7 +10,7 @@
 #include "main/wireless_connection_stages.h"
 #include "main/text_rendering.h"
 #include "main/g3x_init.h"
-#include "code_02060d78.h"
+#include "vram_bank_display_setup.h"
 #include "code_020625d8.h"
 #include "registers.h"
 #include "autoload_3/end_fade_hook.h"

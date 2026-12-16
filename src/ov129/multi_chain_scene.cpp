@@ -17,7 +17,7 @@
 #include "main/file_loading.h"
 #include "main/textured_strip.h"
 #include "main/minigames_text_screen.h"
-#include "code_02063894.h"
+#include "vram_load_2d_graphics_4.h"
 #include "code_02067258.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_2/vector_arithmetic.h"
@@ -32,8 +32,8 @@
 #include "main/display_and_geometry_init.h"
 #include "ov127/matrix_entry.h"
 #include "code_02061d7c.h"
-#include "code_02055adc.h"
-#include "code_0206320c.h"
+#include "linked_list_ops.h"
+#include "vram_load_2d_graphics_3.h"
 // MultiChain.mSegmentPos[1]: the anchor position is clamped to these values.
 #define MULTI_CHAIN_ANCHOR_MAX_POS_X 950272
 // MultiChain.mSegmentPos[1]: the anchor position is clamped to these values.
@@ -42,7 +42,7 @@
 #define MULTI_CHAIN_ANCHOR_MAX_POS_Y 688128
 // MultiChain.mSegmentPos[1]: the anchor position is clamped to these values.
 #define MULTI_CHAIN_ANCHOR_MIN_POS_Y 98304
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 #include "fixed12.h"
 #include "ov127/chain_oam_entries_by_image_index.h"
 #include "ov127/flyer_entries_for_index.h"

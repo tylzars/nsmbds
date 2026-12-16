@@ -3,12 +3,12 @@
 #include "code_020625d8.h"
 #include "autoload_3/transition_view_and_toon_state.h"
 #include "autoload_3/sound_engine_flags.h"
-#include "code_01ffbcac.h"
+#include "matrix_4x3_basic_2.h"
 #include "code_02059220.h"
 #include "code_0206054c.h"
-#include "code_02060f04.h"
-#include "code_02062530.h"
-#include "code_02062f5c.h"
+#include "vram_bank_display_setup_4.h"
+#include "geometry_render_state_3.h"
+#include "vram_load_2d_graphics.h"
 #include "code_01ff9010.h"
 
 void SetCaptureOutputEffect(u32 effectType) {

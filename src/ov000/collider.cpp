@@ -24,7 +24,7 @@
 #include "ov011/common.h"
 #include "itcm/tile_contact_itcm.h"
 #include "main/view_bounds_checks.h"
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 
 BOOL(*gOverlapFuncTable[3])
 (Collider *, Collider *) = {TrySetPairOverlap, TrySetPairOverlapWrapped, TrySetPairOverlapWrapped};

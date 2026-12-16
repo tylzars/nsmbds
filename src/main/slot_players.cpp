@@ -26,7 +26,7 @@
 #include "main/display_and_geometry_init.h"
 #include "main/file_slot_loading.h"
 #include "main/sound_requests.h"
-#include "code_0205a050.h"
+#include "model_material_set.h"
 #include "code_0205a340.h"
 #include "autoload_3/course_tables_rect_entries.h"
 #include "main/remembered_game_state.h"

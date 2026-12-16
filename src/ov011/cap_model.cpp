@@ -6,11 +6,11 @@
 #include "main/model_render.h"
 #include "main/slot_players.h"
 #include "ov011/common.h"
-#include "code_0205a050.h"
+#include "model_material_set.h"
 #include "code_0205a340.h"
 #include "code_02059220.h"
-#include "code_0205a094.h"
-#include "code_02055adc.h"
+#include "model_material_set_2.h"
+#include "linked_list_ops.h"
 
 const u32 gCapModelFileIdByCharacter[2] = {0xc51c06cf, 0xc52106d0};
 const CapKindRow gCapKindRows[9] = {

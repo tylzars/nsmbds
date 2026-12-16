@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0205d4b0.h"
+#include "sound_player_control.h"
 
 extern u32 sCaptureLock;
 extern u32 sAlarmLock;

@@ -2,7 +2,7 @@
 #include "main/save_blocks.h"
 #include "main/display_and_geometry_init.h"
 #include "types.h"
-#include "code_01ffa9a0.h"
+#include "tick_counter.h"
 
 void InitRandomFromTicks(void) {
     u32 seed = OS_GetTick() << 16;

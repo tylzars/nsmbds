@@ -1,15 +1,15 @@
 #include "code_02068ad8.h"
 #include "registers.h"
-#include "code_01ff80e0.h"
-#include "code_01ff81a8.h"
-#include "code_02064dd8.h"
-#include "code_01ffa438.h"
+#include "interrupt_control.h"
+#include "interrupt_control_2.h"
+#include "thread_scheduler_2.h"
+#include "dma_copy_fill_wait_5.h"
 
 #include "autoload_3/sound_shared_work.h"
 #include "autoload_3/file_archive_list_and_fifo_flag.h"
-#include "code_02068dcc.h"
-#include "code_0206f53c.h"
-#include "code_02060510.h"
+#include "file_command_handlers.h"
+#include "wireless_system_commands.h"
+#include "sound_archive_stream.h"
 #include "autoload_2/file_system_command_handlers_and_digest_key.h"
 
 static inline s32 IsFileSync_inline(FSFile *a) {

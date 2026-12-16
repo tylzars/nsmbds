@@ -9,7 +9,7 @@
 #include "main/wireless_connection_stages.h"
 #include "main/save_blocks.h"
 #include "code_0204baf0.h"
-#include "code_0204e924.h"
+#include "particle_system.h"
 
 extern "C" u16 gExchangeHandlerMask = 1;
 

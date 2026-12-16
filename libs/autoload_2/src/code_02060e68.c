@@ -1,7 +1,7 @@
 #include "code_02060e68.h"
 #include "registers.h"
 #include "autoload_3/vram_bank_masks.h"
-#include "code_02060eb0.h"
+#include "vram_bank_display_setup_3.h"
 
 u32 GX_GetSizeOfTexPltt(void) {
     return GX_GetSizeOfX_(gVramBankMasks.mUnk_0a);

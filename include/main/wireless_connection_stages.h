@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "code_02064dd8.h"
-#include "code_020657f0.h"
+#include "thread_scheduler_2.h"
+#include "thread_sync_and_console_info_6.h"
 #include "code_02046080.h"
-#include "code_02046644.h"
+#include "file_archive_access.h"
 #include "code_020442dc.h"
 
 class RandomState;

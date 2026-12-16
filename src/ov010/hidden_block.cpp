@@ -35,11 +35,11 @@
 #include "ov010/quad_grid.h"
 #include "registers.h"
 #include "code_02061d7c.h"
-#include "code_02055adc.h"
+#include "linked_list_ops.h"
 #include "code_0205a340.h"
 #include "code_02062a8c.h"
 #include "code_01ff9010.h"
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 #include "timing.h"
 #include "func_step.h"
 

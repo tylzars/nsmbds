@@ -19,8 +19,7 @@
 #include "ov008/world_select_ring.h"
 #include "main/emitter_managers.h"
 #include "main/textured_strip.h"
-#include "code_0204f4e0.h"
-#include "code_0204e924.h"
+#include "particle_system.h"
 #include "main/sub_screen_animation.h"
 #include "main/file_slot.h"
 #include "main/plane_vector.h"
@@ -32,9 +31,8 @@
 #include "ov008/world_map.h"
 #include "registers.h"
 #include "code_02056c7c.h"
-#include "code_02060d78.h"
-#include "code_02060f04.h"
-#include "code_02061ac4.h"
+#include "vram_bank_display_setup.h"
+#include "vram_bank_display_setup_4.h"
 #include "ov000/camera_process.h"
 
 static inline Vec3 *GetVectorAsVec3(Vector *vector) {

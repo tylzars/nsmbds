@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02057ec0.h"
+#include "model_draw_state.h"
 
 class Vector;
 

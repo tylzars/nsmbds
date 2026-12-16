@@ -1,7 +1,7 @@
 #include "autoload_3/wireless_buffer_state.h"
 #include "code_02077340.h"
-#include "code_02078f50.h"
-#include "code_02074b6c.h"
+#include "multiboot_communication.h"
+#include "multiboot_parent_state_machine_2.h"
 
 u16 gDmaNo;
 Unk0209804c *mbc;

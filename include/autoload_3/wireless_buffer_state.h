@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02074b6c.h"
-#include "code_02078f50.h"
+#include "multiboot_parent_state_machine_2.h"
+#include "multiboot_communication.h"
 
 extern u16 gDmaNo;
 extern void *wmBuf;

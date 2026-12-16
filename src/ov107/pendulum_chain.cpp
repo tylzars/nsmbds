@@ -16,7 +16,7 @@
 #include "itcm/irq_wake.h"
 #include "main/sound_requests.h"
 #include "code_02044cc8.h"
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 #include "main/sound_ids.h"
 
 Process *CreatePendulumChain() {

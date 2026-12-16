@@ -1,4 +1,4 @@
-#include "code_01ffa438.h"
+#include "dma_copy_fill_wait_5.h"
 
 #pragma explicit_zero_data on
 s32 sCurEffectInfo = 0;

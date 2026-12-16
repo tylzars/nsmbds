@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02064dd8.h"
+#include "thread_scheduler_2.h"
 
 extern OSThread OSi_LauncherThread;
 extern u8 OSi_IdleThreadStack[200];

@@ -1,5 +1,5 @@
 #include "autoload_3/power_manager_state.h"
-#include "code_02060510.h"
+#include "sound_archive_stream.h"
 
 PMiWork PMi_Work;
 volatile s32 PMi_SleepEndFlag;

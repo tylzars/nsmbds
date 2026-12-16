@@ -1,9 +1,9 @@
 #include "code_0207cddc.h"
-#include "code_0206b768.h"
-#include "code_0206b410.h"
+#include "digest_hmac_overlay_hash_3.h"
+#include "digest_hmac_overlay_hash_2.h"
 #include "code_02066e98.h"
 #include "code_02065cb0.h"
-#include "code_0206b208.h"
+#include "digest_hmac_overlay_hash.h"
 
 s32 IsScanGameInfoMatch(Unk0207ce20 *a) {
     volatile u16 t[4];

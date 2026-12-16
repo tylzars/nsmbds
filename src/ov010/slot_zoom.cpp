@@ -29,7 +29,7 @@
 #include "main/sub_oam_entries.h"
 #include "main/line_rider.h"
 #include "ov011/common.h"
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 #include "ov000/world_object.h"
 
 s16 gZoomFactorLimits[4] = {0x1400, 0x1400, 0x1400, 0x1400};

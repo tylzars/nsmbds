@@ -36,7 +36,7 @@
 #include "main/frame_counter.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
-#include "code_0205a094.h"
+#include "model_material_set_2.h"
 #include "angle.h"
 #include "func_step.h"
 

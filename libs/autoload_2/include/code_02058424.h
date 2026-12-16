@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02057b94.h"
+#include "render_object_resources_5.h"
 
 typedef struct NNSG3dResMat NNSG3dResMat;
 

@@ -1,6 +1,6 @@
 #pragma once
 #include "types.h"
-#include "code_0205d4b0.h"
+#include "sound_player_control.h"
 
 struct NNSSndArc;
 

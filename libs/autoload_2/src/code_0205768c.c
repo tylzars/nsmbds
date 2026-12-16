@@ -1,10 +1,10 @@
 #include "code_0205768c.h"
-#include "code_0205a390.h"
-#include "code_02063b4c.h"
-#include "code_02057b94.h"
+#include "animation_lookup.h"
+#include "vram_load_3d_graphics.h"
+#include "render_object_resources_5.h"
 #include "code_0205a340.h"
-#include "code_02055adc.h"
-#include "code_01ffc968.h"
+#include "linked_list_ops.h"
+#include "fixed_vector_math_3.h"
 
 void NNS_G3dPlttLoad(NNSG3dResTex *pTex, BOOL execBeginEnd) {
     if (execBeginEnd) {

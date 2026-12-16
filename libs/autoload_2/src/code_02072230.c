@@ -1,7 +1,7 @@
 #include "code_02072230.h"
-#include "code_02072fc4.h"
+#include "multiboot_parent_state_machine.h"
 #include "code_02066e98.h"
-#include "code_02072fc4.h"
+#include "multiboot_parent_state_machine.h"
 #include "code_02072498.h"
 
 s32 WBTi_SwitchNextCommand(Unk02072230 *transfer, void *buffer, s32 unused) {

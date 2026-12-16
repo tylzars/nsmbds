@@ -7,7 +7,7 @@
 #include "ov054/common.h"
 #include "registers.h"
 #include "code_01ffc8a8.h"
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 
 BOOL LoadRopeNsbtx(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_ROPE_NSBTX, 0);

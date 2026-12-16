@@ -8,7 +8,7 @@
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
 #include "main/file_slot.h"
-#include "code_01ffc968.h"
+#include "fixed_vector_math_3.h"
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "fixed12.h"

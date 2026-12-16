@@ -77,10 +77,10 @@ __sinit_goal_flag.cpp kind:function(arm,size=0x90) addr:0x02131fa8 local
 __sinit_yajirusi.cpp kind:function(arm,size=0x24) addr:0x02132038 local
 .p__sinit_goal_flag.cpp kind:data(word) addr:0x0213205c local
 .p__sinit_yajirusi.cpp kind:data(word) addr:0x02132060 local
-@4173 kind:data(any) addr:0x02132080 local
-@4026 kind:data(any) addr:0x02132088 local
-@4017 kind:data(any) addr:0x02132090 local
-@4024 kind:data(any) addr:0x02132098 local
+@4252 kind:data(any) addr:0x02132080 local
+@4105 kind:data(any) addr:0x02132088 local
+@4096 kind:data(any) addr:0x02132090 local
+@4103 kind:data(any) addr:0x02132098 local
 gGoalFlagRecord kind:data(any) addr:0x021320a0
 gGoalFlagBoundsRecord kind:data(any) addr:0x021320ac
 _ZTV8GoalFlag kind:data(word[71]) addr:0x021320c8

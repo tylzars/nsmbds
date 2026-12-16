@@ -33,7 +33,7 @@
 #include "main/display_and_geometry_init.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "main/file_slot_loading.h"
-#include "code_0205a050.h"
+#include "model_material_set.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"

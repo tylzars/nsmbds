@@ -1,8 +1,8 @@
 #include "code_02071efc.h"
 #include "code_0206f9e4.h"
-#include "code_02071248.h"
-#include "code_020711a0.h"
-#include "code_0206f558.h"
+#include "wireless_key_data_sharing_2.h"
+#include "wireless_key_data_sharing.h"
+#include "wireless_system_commands_2.h"
 
 // Allows or refuses new children (command 33). Needs state 7 or 9.
 int WM_SetEntry(WirelessMessageCallback callback, BOOL enabled) {

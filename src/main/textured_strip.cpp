@@ -5,12 +5,12 @@
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_3/transition_view_and_toon_state.h"
 #include "main/view_bounds_checks.h"
-#include "code_01ffbcac.h"
+#include "matrix_4x3_basic_2.h"
 #include "code_02061d7c.h"
 #include "code_0204430c.h"
 #include "code_01ff9010.h"
-#include "code_02055adc.h"
-#include "code_0205a050.h"
+#include "linked_list_ops.h"
+#include "model_material_set.h"
 #include "code_01ffb720.h"
 
 void DrawTexturedStrip(Vector *translationSource) {

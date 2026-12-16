@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02060510.h"
-#include "code_02060c40.h"
+#include "sound_archive_stream.h"
+#include "sound_fader.h"
 
 #ifdef __cplusplus
 extern "C" {

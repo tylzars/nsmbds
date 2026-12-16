@@ -35,7 +35,7 @@
 #include "ov010/model_projectile.h"
 #include "ov010/transient.h"
 #include "code_02044cc8.h"
-#include "code_0205a094.h"
+#include "model_material_set_2.h"
 #include "main/sound_ids.h"
 #include "func_step.h"
 

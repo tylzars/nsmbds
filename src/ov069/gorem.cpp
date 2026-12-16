@@ -13,8 +13,7 @@
 #include "main/sub_oam_entries.h"
 #include "main/emitter_managers.h"
 #include "main/textured_strip.h"
-#include "code_0204f4e0.h"
-#include "code_0204e924.h"
+#include "particle_system.h"
 #include "ov069/common.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
@@ -39,7 +38,7 @@
 #include "main/display_and_geometry_init.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
-#include "code_0205a094.h"
+#include "model_material_set_2.h"
 #include "timing.h"
 #include "main/sound_ids.h"
 
