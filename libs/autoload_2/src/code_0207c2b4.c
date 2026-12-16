@@ -39,7 +39,7 @@ void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info) {
             return;
         }
         OS_RestoreInterrupts(info->mUnk_04);
-        WaitByLoop(1);
+        SVC_WaitByLoop(1);
     }
 }
 
@@ -52,7 +52,7 @@ void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info) {
 
 void CTRDGi_SendtoPxi(u32 a) {
     while (PXI_SendWordByFifo(13, a, 0) != 0) {
-        WaitByLoop(1);
+        SVC_WaitByLoop(1);
     }
 }
 

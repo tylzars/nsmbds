@@ -78,7 +78,7 @@ void CTRDGi_InitModuleInfo(void) {
     DC_FlushAll();
     CTRDGi_SendtoPxi((u32) (&gCartridgeHeaderCopy) - 0x2000000 >> 5 << 6 | 1);
     while (CTRDGi_Work[0] != 1) {
-        WaitByLoop(1);
+        SVC_WaitByLoop(1);
     }
 
     reg_OS_IME;
@@ -120,7 +120,7 @@ void CTRDGi_InitCommon(void) {
     u32 z;
 
     z = 0;
-    CpuSet(&z, CTRDGi_Work, 0x05000001);
+    SVC_CpuSet(&z, CTRDGi_Work, 0x05000001);
     CTRDGi_Work[1] = OS_GetLockID();
 }
 

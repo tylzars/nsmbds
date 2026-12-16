@@ -159,13 +159,13 @@ void exit(s32 status) {
 
 void ExitTail(s32 status) {
     if (OS_TryLockMutex(&gLockMutexes[0]) == 0) {
-        gLockOwnerThreadIds[0] = gThreadInfo.mUnk_04->mId;
+        gLockOwnerThreadIds[0] = OSi_ThreadInfo.mUnk_04->mId;
         gLockHoldCounts[0] = 1;
-    } else if (gLockOwnerThreadIds[0] == gThreadInfo.mUnk_04->mId) {
+    } else if (gLockOwnerThreadIds[0] == OSi_ThreadInfo.mUnk_04->mId) {
         gLockHoldCounts[0] = gLockHoldCounts[0] + 1;
     } else {
         OS_LockMutex(&gLockMutexes[0]);
-        gLockOwnerThreadIds[0] = gThreadInfo.mUnk_04->mId;
+        gLockOwnerThreadIds[0] = OSi_ThreadInfo.mUnk_04->mId;
         gLockHoldCounts[0] = 1;
     }
     while (gExitFunctionCount > 0) {

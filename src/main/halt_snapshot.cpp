@@ -19,7 +19,7 @@ void SendPxiWordWithRetry(s32 data, s32 waitArgument) {
     tagFourteen = 14;
     zeroValue = 0;
     do {
-        WaitByLoop(waitArgument);
+        SVC_WaitByLoop(waitArgument);
     } while (PXI_SendWordByFifo(tagFourteen, data, zeroValue) != 0);
 }
 

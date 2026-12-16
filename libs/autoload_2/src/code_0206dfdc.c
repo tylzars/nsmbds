@@ -9,7 +9,7 @@ void CARD_Enable(u32 enable) {
 }
 
 s32 CARDi_WaitAsync(void) {
-    CARDiCommon *const p = &cardi_common;
+    CARDiCommon *const p = &gAccessState;
     u32 a;
 
     a = OS_DisableInterrupts();

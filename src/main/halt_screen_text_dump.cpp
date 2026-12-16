@@ -181,7 +181,7 @@ void PrintHaltScreenInfo(void) {
         PrintStringToMapWithBits(&mapTextBits, haltScreenMainMap + 0x260, gHaltScreenMessage);
     }
     statusValue = OS_GetProcMode();
-    thread = gThreadInfo.mUnk_04;
+    thread = OSi_ThreadInfo.mUnk_04;
     PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x40, "ID:%u mode:%02x", thread->mId, statusValue);
     PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x60, "S:%08x-%08x", thread->mStackTop,
                                 thread->mStackBottom);
@@ -191,7 +191,7 @@ void PrintHaltScreenInfo(void) {
         return;
     }
     s32 stackStatus = 0;
-    thread = gThreadInfo.mUnk_08;
+    thread = OSi_ThreadInfo.mUnk_08;
     while (thread != NULL) {
         stackStatus = OS_GetStackStatus(thread);
         if (stackStatus != 0) {

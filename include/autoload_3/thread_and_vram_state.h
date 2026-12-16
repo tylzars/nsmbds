@@ -25,5 +25,5 @@ extern u32 gBgExtPaletteLoadBase;
 extern u32 gBgExtPaletteLoadBaseOffset;
 extern u32 sOBJExtPltt;
 extern u32 gObjExtPaletteLoadBase;
-extern OSThreadInfo gThreadInfo;
+extern OSThreadInfo OSi_ThreadInfo;
 extern OSThread OSi_IdleThread;

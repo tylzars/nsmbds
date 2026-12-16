@@ -3,5 +3,5 @@
 
 u32 CARDi_EnableFlag;
 u8 gRequestBlock[0x60] __attribute__((aligned(32)));
-CARDiCommon cardi_common;
+CARDiCommon gAccessState;
 u8 gTaskThreadStack[0x400];

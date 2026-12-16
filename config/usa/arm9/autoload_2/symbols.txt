@@ -1803,7 +1803,7 @@ gAllocPaletteVramKeyFunc kind:data(any) addr:0x02085340
 NNS_GfdDefaultFuncFreePlttVram kind:data(any) addr:0x02085344
 tex4x4SearchArray_ kind:data(any) addr:0x02085348
 texNrmSearchArray_ kind:data(any) addr:0x02085350
-gFrmTexVramRanges kind:data(word[30]) addr:0x02085364
+vramRegions_ kind:data(word[30]) addr:0x02085364
 NNS_G3dAnmFmtNum kind:data(any) addr:0x020853dc
 NNS_G3dFuncAnmVisNsBvaDefault kind:data(any) addr:0x020853e0
 NNS_G3dFuncAnmJntNsBcaDefault kind:data(any) addr:0x020853e4

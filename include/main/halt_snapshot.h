@@ -5,7 +5,7 @@
 #include "main/halt_with_registers.h"
 
 extern "C" {
-void WaitByLoop(s32 a);
+void SVC_WaitByLoop(s32 a);
 extern "C" OSIntrMode OS_DisableInterrupts(void);
 void OS_Halt(void);
 void HaltWithStackSnapshot(void);

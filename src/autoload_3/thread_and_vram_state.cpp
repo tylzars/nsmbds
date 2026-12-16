@@ -21,5 +21,5 @@ u32 gBgExtPaletteLoadBase;
 u32 gBgExtPaletteLoadBaseOffset;
 u32 sOBJExtPltt;
 u32 gObjExtPaletteLoadBase;
-OSThreadInfo gThreadInfo;
+OSThreadInfo OSi_ThreadInfo;
 OSThread OSi_IdleThread;

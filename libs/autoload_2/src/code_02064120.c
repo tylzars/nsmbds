@@ -23,7 +23,7 @@ void OS_InitLock(void) {
     p = &((OSSystemWork *) 0x027ffc00)->mLockInit;
     if (p->mExtension != 0) {
         do {
-            WaitByLoop(0x400);
+            SVC_WaitByLoop(0x400);
         } while (p->mExtension != 0);
     }
     ((OSSystemWork *) 0x027ffc00)->mLockIdFlagMain[0] = -1;
@@ -40,7 +40,7 @@ s32 OSi_DoLockByWord(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
 
     if (r > 0) {
         do {
-            WaitByLoop(0x400);
+            SVC_WaitByLoop(0x400);
             r = OSi_DoTryLockByWord(a, b, c, d);
         } while (r > 0);
     }

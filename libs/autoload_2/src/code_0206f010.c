@@ -38,7 +38,7 @@ void CARDi_SendtoPxi(u32 data, u32 wait) {
         return;
     }
     do {
-        WaitByLoop(wait);
+        SVC_WaitByLoop(wait);
     } while (PXI_SendWordByFifo(14, data, 0) != 0);
 }
 
@@ -52,8 +52,8 @@ void CARDi_OnFifoRecv(u32 tag, u32 data, s32 err) {
     if (err == 0) {
         return;
     }
-    f = (CARDiCommon *) (&cardi_common);
-    d = &cardi_common;
+    f = (CARDiCommon *) (&gAccessState);
+    d = &gAccessState;
     f->mFlag &= ~0x20;
     e = f->mCurTh;
     OS_WakeupThreadDirect(e);
@@ -61,7 +61,7 @@ void CARDi_OnFifoRecv(u32 tag, u32 data, s32 err) {
 
 void CARDi_TaskThread(void *arg) {
     u32 f = 0;
-    CARDiCommon *d = &cardi_common;
+    CARDiCommon *d = &gAccessState;
     u32 g;
     while (1) {
         g = OS_DisableInterrupts();
@@ -129,7 +129,7 @@ s32 CARDi_Request(CARDiCommon *common, u32 reqType, s32 retryCount) {
 }
 
 s32 CARDi_ReadFromCache(CARDRomStat *romStat) {
-    CARDiCommon *d = &cardi_common;
+    CARDiCommon *d = &gAccessState;
     u32 b = (u32) d->mSrc & -512;
     u32 c;
     u32 e;

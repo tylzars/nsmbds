@@ -4,5 +4,5 @@
 
 typedef struct CARDRomStat CARDRomStat;
 
-extern u32 cardi_rom_base;
+extern u32 gRomBaseOffset;
 extern CARDRomStat rom_stat;

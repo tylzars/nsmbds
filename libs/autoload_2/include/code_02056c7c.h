@@ -19,7 +19,7 @@ typedef struct Unk02056c7cA {
 } Unk02056c7cA;
 
 extern s32 (*NNS_GfdDefaultFuncFreeTexVram)(void);
-extern Unk02056c7cA gFrmTexVramRanges[5];
+extern Unk02056c7cA vramRegions_[5];
 extern s32 (*NNS_GfdDefaultFuncFreePlttVram)(void);
 
 typedef struct NNSGfdFrmPlttVramManager {
