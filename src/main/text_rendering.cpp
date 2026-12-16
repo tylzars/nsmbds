@@ -2,7 +2,7 @@
 #include "main/file_loading.h"
 #include "code_02066e98.h"
 #include "cpu_copy_clear_16.h"
-#include "code_0204430c.h"
+#include "file_references_touch_and_rotation_matrices.h"
 #include "main/connection_callback_queue.h"
 #include "registers.h"
 #include "main/wireless_connection_stages.h"

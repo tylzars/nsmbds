@@ -5,7 +5,7 @@
 #include "main/main_oam_entries.h"
 #include "types.h"
 #include "main/display_and_geometry_init.h"
-#include "code_01ffaa50.h"
+#include "animation_blend_and_joint_calc.h"
 #include "fixed_vector_math_3.h"
 #include "fixed12.h"
 #include "main/plane_vector.h"

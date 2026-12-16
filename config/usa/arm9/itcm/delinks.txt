@@ -12,7 +12,7 @@ libs/NitroSDK/os/src/interrupt_control.c:
     .text       start:0x01ff80e0 end:0x01ff8160
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ff8160.c:
+libs/itcm/src/interrupt_table_entry_nop.c:
     complete
     .text       start:0x01ff8160 end:0x01ff8164
 
@@ -52,7 +52,7 @@ libs/NitroSDK/mi/src/dma_copy_fill_wait.c:
     .text       start:0x01ff8378 end:0x01ff83fc
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ff83fc.c:
+libs/itcm/src/dma_busy_and_transfer_wait.c:
     complete
     .text       start:0x01ff83fc end:0x01ff8494
 
@@ -67,7 +67,7 @@ libs/itcm/src/thread_scheduler.c:
     .text       start:0x01ff8548 end:0x01ff8720
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ff8720.c:
+libs/itcm/src/texture_matrix_calc_variants.c:
     complete
     .text       start:0x01ff8720 end:0x01ff8be0
 
@@ -77,27 +77,27 @@ libs/itcm/src/render_object_resources.c:
     .text       start:0x01ff8be0 end:0x01ff8e24
 
 // provisional: file name and boundaries
-libs/itcm/src/data_01ff8e24.c:
+libs/itcm/src/texture_matrix_calc_table.c:
     complete
     .text       start:0x01ff8e24 end:0x01ff8e44
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ff8e44.c:
+libs/itcm/src/model_draw.c:
     complete
     .text       start:0x01ff8e44 end:0x01ff8f20
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ff8f20.c:
+libs/itcm/src/geometry_buffer_op_write.c:
     complete
     .text       start:0x01ff8f20 end:0x01ff9010
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ff9010.c:
+libs/itcm/src/geometry_flush_and_node_opcodes.c:
     complete
     .text       start:0x01ff9010 end:0x01ff9cd8
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ff9cd8.c:
+libs/itcm/src/node_opcodes_and_joint_send.c:
     complete
     .text       start:0x01ff9cd8 end:0x01ffa244
 
@@ -147,7 +147,7 @@ libs/itcm/src/reset_interrupts_halt_4.s:
     .text       start:0x01ffa780 end:0x01ffa78c
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ffa78c.c:
+libs/itcm/src/dma_callback_idle_and_fifo_recv.c:
     complete
     .text       start:0x01ffa78c end:0x01ffa910
 
@@ -162,12 +162,12 @@ libs/itcm/src/tick_counter.c:
     .text       start:0x01ffa9a0 end:0x01ffaa50
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ffaa50.c:
+libs/itcm/src/animation_blend_and_joint_calc.c:
     complete
     .text       start:0x01ffaa50 end:0x01ffb6e4
 
 // provisional: file name and boundaries
-libs/itcm/src/asm_01ffb6e4.s:
+libs/itcm/src/identity_and_copy_matrices.s:
     complete
     .text       start:0x01ffb6e4 end:0x01ffb74c
 
@@ -192,7 +192,7 @@ libs/itcm/src/matrix_4x4_basic.s:
     .text       start:0x01ffc378 end:0x01ffc3d8
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ffc7b8.c:
+libs/itcm/src/sqrt_async.c:
     complete
     .text       start:0x01ffc7b8 end:0x01ffc808
 
@@ -202,7 +202,7 @@ libs/NitroSDK/fx/src/fixed_vector_math.c:
     .text       start:0x01ffc808 end:0x01ffc8a8
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ffc8a8.c:
+libs/itcm/src/inverse_sqrt.c:
     complete
     .text       start:0x01ffc8a8 end:0x01ffc918
 
@@ -242,7 +242,7 @@ libs/NitroSDK/mi/src/dma_copy_fill_wait_4.c:
     .text       start:0x01ffa358 end:0x01ffa438
 
 // provisional: file name and boundaries
-libs/NitroSDK/fx/src/code_01ffc3d8.c:
+libs/NitroSDK/fx/src/matrix_concat_and_fixed_division.c:
     complete
     .text       start:0x01ffc3d8 end:0x01ffc7b8
 
@@ -272,22 +272,22 @@ src/itcm/process.cpp:
     .text       start:0x01ffd1c8 end:0x01ffd5e4
 
 // provisional: file name and boundaries
-libs/itcm/src/asm_01ffd5e4.s:
+libs/itcm/src/irq_handler_and_thread_switch.s:
     complete
     .text       start:0x01ffd5e4 end:0x01ffd798
 
 // provisional: file name and boundaries
-libs/itcm/src/asm_01ffd798.s:
+libs/itcm/src/boot_jump.s:
     complete
     .text       start:0x01ffd798 end:0x01ffd848
 
 // provisional: file name and boundaries
-libs/itcm/src/asm_01ffd848.s:
+libs/itcm/src/clear_words.s:
     complete
     .text       start:0x01ffd848 end:0x01ffd85c
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ffd85c.cpp:
+libs/itcm/src/card_block_read_and_reset_boot.cpp:
     complete
     .text       start:0x01ffd85c end:0x01ffdbb8
 

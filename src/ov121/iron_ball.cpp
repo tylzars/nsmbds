@@ -21,7 +21,7 @@
 #include "ov121/common.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/smoothed_value.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "angle.h"
 #include "main/sound_ids.h"
 #include "ov010/slot_player.h"

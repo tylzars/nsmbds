@@ -23,7 +23,7 @@
 #include "ov127/matrix_entry.h"
 #include "ov128/value_table_scene.h"
 #include "ov128/two_camera_scene.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "cpu_copy_clear_16.h"
 #include "code_02067258.h"

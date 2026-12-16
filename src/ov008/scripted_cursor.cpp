@@ -28,8 +28,8 @@
 #include "fixed12.h"
 #include "matrix_4x3_basic_2.h"
 #include "model_material_set.h"
-#include "code_0205a340.h"
-#include "code_02044cc8.h"
+#include "model_set_and_texture_getters.h"
+#include "heap_block_free_and_resize.h"
 #include "timing.h"
 #include "main/sound_ids.h"
 

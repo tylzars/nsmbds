@@ -11,12 +11,12 @@
 #include "main/sub_oam_entries.h"
 #include "main/save_blocks.h"
 #include "main/text_reader_and_canvas.h"
-#include "code_02056c7c.h"
+#include "texture_vram_key_and_range_save.h"
 #include "main/file_slot.h"
 #include "main/second_startup_screen.h"
 #include "main/textured_strip.h"
-#include "code_0205a340.h"
-#include "code_02044cc8.h"
+#include "model_set_and_texture_getters.h"
+#include "heap_block_free_and_resize.h"
 
 ProcessKindRecord gSHanaRecord = {{CreateSHana, PROCESS_KIND_S_HANA, 0x12f}, LoadSHanaFiles};
 

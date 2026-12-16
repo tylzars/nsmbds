@@ -34,7 +34,7 @@
 #include "ov128/value_table_scene_state_machine.h"
 #include "ov128/amount_slot.h"
 #include "registers.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "cpu_copy_clear_16.h"
 #include "code_02067258.h"

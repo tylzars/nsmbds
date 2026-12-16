@@ -28,7 +28,7 @@
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/file_loading.h"
 #include "registers.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "code_02067258.h"
 #include "ov128/drop_bin_scene.h"

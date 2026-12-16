@@ -27,12 +27,12 @@
 #include "main/file_slot_loading.h"
 #include "main/sound_requests.h"
 #include "model_material_set.h"
-#include "code_0205a340.h"
+#include "model_set_and_texture_getters.h"
 #include "autoload_3/course_tables_rect_entries.h"
 #include "main/remembered_game_state.h"
 #include "main/course_table.h"
 #include "ov000/course_scene.h"
-#include "code_0204de10.h"
+#include "sequence_archive_slot_control.h"
 
 const u16 gSlotPlayerObjectIds[2] = {0x15, 0x15};
 

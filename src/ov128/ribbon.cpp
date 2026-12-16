@@ -18,7 +18,7 @@
 #include "ov130/mgvs_sound_ids.h"
 #include "registers.h"
 #include "matrix_4x3_basic_2.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "fixed_vector_math_3.h"
 #include "fixed12.h"
 #include "timing.h"

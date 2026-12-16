@@ -37,7 +37,7 @@
 #include "main/sub_screen_animation.h"
 #include "main/file_slot.h"
 #include "main/minigames_text_screen.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "cpu_copy_clear_16.h"
 #include "code_02067258.h"
 #include "main/view_bounds_checks.h"

@@ -6,7 +6,7 @@
 #include "dma_copy_fill_wait_5.h"
 #include "file_command_handlers.h"
 #include "sound_archive_stream.h"
-#include "code_02068ad8.h"
+#include "fifo_callback_and_command_translation.h"
 
 // Packs a name of at most three characters into a word, one byte each, upper case folded to lower; a longer name gives
 // 0.

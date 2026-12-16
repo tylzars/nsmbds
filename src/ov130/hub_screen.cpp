@@ -24,7 +24,7 @@
 #include "main/sub_oam_entries.h"
 #include "main/common.h"
 #include "vram_bank_display_setup_4.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "file_archive_access.h"
 #include "main/connection_callback_queue.h"

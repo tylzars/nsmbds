@@ -42,9 +42,9 @@
 #include "ov000/course_scene.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "ov000/tile_contact_find.h"
-#include "code_020625d8.h"
-#include "code_0205a340.h"
-#include "code_02044cc8.h"
+#include "geometry_clear_fog_and_matrix_stack.h"
+#include "model_set_and_texture_getters.h"
+#include "heap_block_free_and_resize.h"
 #include "main/sound_ids.h"
 
 #define KURIBO_FOG_PULSE_RAISE_FRAMES 6

@@ -1,7 +1,7 @@
 #include "model_draw_state_6.h"
 #include "vram_alloc_joint_srt_2.h"
 #include "vram_alloc_joint_srt.h"
-#include "code_01ff9cd8.h"
+#include "node_opcodes_and_joint_send.h"
 
 void *NNS_G3dGetJointScale_FuncArray[3] = {NNSi_G3dGetJointScaleBasic, NNSi_G3dGetJointScaleMaya,
                           NNSi_G3dGetJointScaleSi3d};

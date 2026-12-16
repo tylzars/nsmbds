@@ -31,7 +31,7 @@
 #include "main/sub_oam_entries.h"
 #include "main/display_and_geometry_init.h"
 #include "ov127/matrix_entry.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "linked_list_ops.h"
 // MultiChain.mSegmentPos[1]: the anchor position is clamped to these values.
 #define MULTI_CHAIN_ANCHOR_MAX_POS_X 950272

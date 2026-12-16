@@ -27,7 +27,7 @@
 #include "itcm/irq_wake.h"
 #include "main/file_slot.h"
 #include "main/line_attachment.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "cpu_copy_clear_16.h"
 #include "ov129/live_scene.h"
 #include "ov129/multi_find_scene.h"

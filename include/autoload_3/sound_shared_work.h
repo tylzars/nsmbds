@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-#include "code_02068374.h"
+#include "sound_alarm_and_shared_work_init.h"
 
 extern SNDSharedWork *SNDi_SharedWork;

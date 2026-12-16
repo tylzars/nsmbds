@@ -16,7 +16,7 @@
 #include "main/sub_oam_entries.h"
 #include "main/display_and_geometry_init.h"
 #include "main/nameplate_screen.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "code_02067258.h"
 #include "ov129/catcher_marker_entries.h"

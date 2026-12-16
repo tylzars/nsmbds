@@ -31,7 +31,7 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "timing.h"
 #include "main/sound_ids.h"
 #include "func_step.h"

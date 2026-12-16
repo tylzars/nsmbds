@@ -18,7 +18,7 @@
 #include "ov008/world_select_camera.h"
 #include "geometry_engine_setup.h"
 #include "model_draw_state_4.h"
-#include "code_01ff9010.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "fixed_arctangent.h"
 #include "ov000/camera_process.h"
 

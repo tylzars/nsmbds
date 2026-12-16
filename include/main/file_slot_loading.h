@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/file_ids.h"
-#include "code_0204430c.h"
+#include "file_references_touch_and_rotation_matrices.h"
 
 struct FSOverlayInfo;
 struct NNSG3dResFileHeader;

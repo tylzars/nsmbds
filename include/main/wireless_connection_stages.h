@@ -3,9 +3,9 @@
 #include "types.h"
 #include "thread_scheduler_2.h"
 #include "thread_sync_and_console_info_6.h"
-#include "code_02046080.h"
+#include "wireless_enable_and_fake_parent.h"
 #include "file_archive_access.h"
-#include "code_020442dc.h"
+#include "random_seed_setup.h"
 
 class RandomState;
 

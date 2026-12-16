@@ -6,7 +6,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "main/file_slot_loading.h"
 #include "ov077/common.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "model_material_set_2.h"
 #include "fixed_arctangent.h"
 #include "angle.h"

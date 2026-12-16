@@ -2,7 +2,7 @@
 #include "main/file_loading.h"
 #include "code_02066e98.h"
 #include "vram_load_2d_graphics.h"
-#include "code_0204430c.h"
+#include "file_references_touch_and_rotation_matrices.h"
 #include "registers.h"
 #include "types.h"
 #include "main/kind_overlays.h"

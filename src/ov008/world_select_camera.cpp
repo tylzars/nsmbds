@@ -11,10 +11,10 @@
 #include "matrix_4x3_basic_2.h"
 #include "geometry_engine_setup.h"
 #include "linked_list_ops.h"
-#include "code_0204430c.h"
+#include "file_references_touch_and_rotation_matrices.h"
 #include "model_draw_state_4.h"
 #include "vram_load_2d_graphics.h"
-#include "code_01ff9010.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "main/input_repeat.h"
 #include "ov000/camera_process.h"
 

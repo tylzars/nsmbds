@@ -1,5 +1,5 @@
 #include "wireless_beacon_wep_settings.h"
-#include "code_0206f9e4.h"
+#include "wireless_init_and_command_send.h"
 #include "code_02065cb0.h"
 #include "cpu_copy_clear_16.h"
 #include "autoload_3/game_info_buffer.h"

@@ -19,7 +19,7 @@
 #include "main/model_render.h"
 #include "main/second_startup_screen.h"
 #include "ov000/reactive_object.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 
 static inline BOOL IsScaleStateValueEqual(s32 value, s32 expected) {
     return value == expected;

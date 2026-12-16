@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02056c7c.h"
+#include "texture_vram_key_and_range_save.h"
 #include "main/sub_oam_entries.h"
 
 struct OamSourceEntry;

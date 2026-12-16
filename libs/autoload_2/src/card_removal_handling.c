@@ -1,11 +1,11 @@
 #include "card_removal_handling.h"
-#include "code_02068ad8.h"
+#include "fifo_callback_and_command_translation.h"
 #include "code_02065cb0.h"
 #include "dma_copy_fill_wait_5.h"
 #include "autoload_3/cartridge_pulled_out_state.h"
 #include "arm_fifo_messaging.h"
 #include "main/halt_with_registers.h"
-#include "code_0206f010.h"
+#include "card_request_and_task_thread.h"
 #include "registers.h"
 #include "power_management_commands.h"
 

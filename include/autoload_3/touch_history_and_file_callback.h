@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0204430c.h"
+#include "file_references_touch_and_rotation_matrices.h"
 
 extern void *(*gFileLoadCallback)(u32);
 extern u32 gUnreadLastFileId;

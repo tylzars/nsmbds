@@ -4,7 +4,7 @@
 #include "render_object_resources_2.h"
 #include "animation_lookup.h"
 #include "particle_system_2.h"
-#include "code_0205a340.h"
+#include "model_set_and_texture_getters.h"
 
 #ifdef __cplusplus
 extern "C" {

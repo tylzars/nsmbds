@@ -11,7 +11,7 @@
 #include "main/text_rendering.h"
 #include "main/g3x_init.h"
 #include "vram_bank_display_setup.h"
-#include "code_020625d8.h"
+#include "geometry_clear_fog_and_matrix_stack.h"
 #include "registers.h"
 #include "autoload_3/end_fade_hook.h"
 #include "autoload_3/sound_engine_flags.h"

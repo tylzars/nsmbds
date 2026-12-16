@@ -39,10 +39,10 @@
 #include "ov010/tile_follower_platform_scale.h"
 #include "ov010/coin.h"
 #include "registers.h"
-#include "code_02061d7c.h"
-#include "code_0205a340.h"
-#include "code_02044cc8.h"
-#include "code_01ff9010.h"
+#include "background_pointer_getters.h"
+#include "model_set_and_texture_getters.h"
+#include "heap_block_free_and_resize.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "angle.h"
 
 const u8 gSingleMiddleParamIndices[2] __attribute__((aligned(4))) = {0x15, 0x17};

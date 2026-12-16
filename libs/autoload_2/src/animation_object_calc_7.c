@@ -6,7 +6,7 @@
 #include "texture_pattern_anim_lookup.h"
 #include "texture_pattern_anim_lookup_3.h"
 #include "linked_list_ops.h"
-#include "code_02057ba8.h"
+#include "render_object_animation_objects.h"
 
 void NNSi_G3dAnmObjInitNsBva(NNSG3dAnmObj *pAnmObj, void *pResAnm, NNSG3dResMdl *pResMdl) {
     u32 i;

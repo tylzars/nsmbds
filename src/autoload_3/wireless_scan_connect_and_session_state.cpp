@@ -1,5 +1,5 @@
 #include "autoload_3/wireless_and_multiboot_state.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "code_0204baf0.h"
 #include "code_0208b7c4.h"
 

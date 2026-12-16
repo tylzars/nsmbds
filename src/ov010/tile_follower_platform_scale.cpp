@@ -49,7 +49,7 @@
 #include "particle_system_2.h"
 #include "main/frame_counter.h"
 #include "animation_lookup.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "angle.h"
 
 BOOL LoadFileAndResetNextZIndex(void) {

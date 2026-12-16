@@ -37,7 +37,7 @@
 #include "ov011/common.h"
 #include "main/file_slot_loading.h"
 #include "ov054/entrance_collider.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "fixed_vector_math_3.h"
 #include "timing.h"
 #include "main/sound_ids.h"

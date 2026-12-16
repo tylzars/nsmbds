@@ -43,7 +43,7 @@ src/main/nop_with_argument.cpp:
     .text       start:0x02000b44 end:0x02000b48
 
 // provisional: file name and boundaries
-libs/NitroSDK/init/src/code_02000b48.c:
+libs/NitroSDK/init/src/build_info.c:
     complete
     .text       start:0x02000b48 end:0x02001000
 

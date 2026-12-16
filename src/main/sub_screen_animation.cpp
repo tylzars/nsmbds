@@ -7,7 +7,7 @@
 #include "fixed_point_graphics_setup.h"
 #include "vram_load_2d_graphics.h"
 #include "arm_fifo_messaging_2.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "main/connection_callback_queue.h"
 #include "main/remembered_game_state.h"
 #include "main/file_loading.h"

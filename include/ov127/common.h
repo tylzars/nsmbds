@@ -3,8 +3,8 @@
 #include "main/sub_oam_entries.h"
 #include "main/plane_vector.h"
 #include "autoload_2/approach_target_values.h"
-#include "code_0204430c.h"
-#include "code_0206c648.h"
+#include "file_references_touch_and_rotation_matrices.h"
+#include "microphone_start_stop_and_sleep_callbacks.h"
 
 struct MtxFx43;
 

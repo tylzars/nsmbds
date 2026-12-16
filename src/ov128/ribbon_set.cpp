@@ -14,9 +14,9 @@
 #include "itcm/irq_wake.h"
 #include "ov128/common.h"
 #include "registers.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "vram_load_3d_graphics.h"
-#include "code_01ff9010.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "fixed_vector_math_3.h"
 
 u16 gRibbonTexPlttColors[16] = {0x1f,   0x3f,   0x45f,  0xc9f,  0x14ff, 0x1d1f, 0x255f, 0x319f,

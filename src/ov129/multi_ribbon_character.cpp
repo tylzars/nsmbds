@@ -11,7 +11,7 @@
 #include "ov129/multi_ribbon.h"
 #include "registers.h"
 #include "fixed_vector_math_2.h"
-#include "code_0205a340.h"
+#include "model_set_and_texture_getters.h"
 #include "code_02059220.h"
 #include "animation_object_calc.h"
 #include "main/kind_overlays.h"

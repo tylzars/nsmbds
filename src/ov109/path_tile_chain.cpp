@@ -36,7 +36,7 @@
 #include "ov000/tile_contact_find.h"
 #include "ov010/common.h"
 #include "itcm/tile_contact_itcm.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "timing.h"
 #include "main/sound_ids.h"
 

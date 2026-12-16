@@ -7,12 +7,12 @@
 #include "file_archive_access_6.h"
 #include "wireless_link_control.h"
 #include "multiboot_parent_state_machine_3.h"
-#include "code_0207a674.h"
-#include "code_0207a13c.h"
-#include "code_02075688.h"
+#include "multiboot_task_thread_and_fake_parent.h"
+#include "multiboot_cache_and_task_info.h"
+#include "multiboot_parent_callback_and_block_info.h"
 
 #include "autoload_3/multiboot_send_and_receive_state.h"
-#include "code_0207a13c.h"
+#include "multiboot_cache_and_task_info.h"
 #include "multiboot_parent_state_machine.h"
 
 #include "main/halt_with_registers.h"

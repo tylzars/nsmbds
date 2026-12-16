@@ -1,6 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_0207a674.h"
+#include "multiboot_task_thread_and_fake_parent.h"
 
 extern Unk0207b190 gScanDefaultBytes;

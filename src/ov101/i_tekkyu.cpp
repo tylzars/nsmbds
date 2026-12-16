@@ -10,7 +10,7 @@
 #include "main/file_slot_loading.h"
 #include "main/text_reader_and_canvas.h"
 #include "main/sub_oam_entries.h"
-#include "code_0204430c.h"
+#include "file_references_touch_and_rotation_matrices.h"
 #include "ov101/burner1x3.h"
 #include "ov101/burner_1_x_6.h"
 #include "ov000/tile_contact_find.h"
@@ -30,7 +30,7 @@
 #include "main/slot_players.h"
 #include "ov000/common.h"
 #include "autoload_3/scratch_matrix.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "func_step.h"
 
 const s16 gITekkyuAngleZPerFrameByOptionBit[2] = {0x80, -0x80};

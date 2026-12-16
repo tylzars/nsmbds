@@ -17,7 +17,7 @@
 #include "main/archive_slots.h"
 #include "vram_load_2d_graphics.h"
 #include "code_02066e98.h"
-#include "code_01ffaa50.h"
+#include "animation_blend_and_joint_calc.h"
 #include "fixed_vector_math_3.h"
 #include "main/slot_players.h"
 #include "main/file_slot.h"

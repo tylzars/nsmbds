@@ -3,7 +3,7 @@
 #include "animation_lookup.h"
 #include "animation_object_calc_6.h"
 #include "animation_object_calc_3.h"
-#include "code_02057ba8.h"
+#include "render_object_animation_objects.h"
 
 
 void GetTexSRTAnm_(const NNSG3dResTexSRTAnm *pTexAnm, u32 idx, u32 frame, NNSG3dMatAnmResult *pResult) {

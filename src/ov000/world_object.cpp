@@ -3,7 +3,7 @@
 #include "fixed12.h"
 #include "types.h"
 #include "main/sound_requests.h"
-#include "code_020625d8.h"
+#include "geometry_clear_fog_and_matrix_stack.h"
 #include "registers.h"
 #include "main/slot_players.h"
 #include "main/file_slot.h"

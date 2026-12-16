@@ -34,8 +34,8 @@
 #include "main/sound_requests.h"
 #include "autoload_3/transition_view_and_toon_state.h"
 #include "ov020/straight_quad_platform_creator.h"
-#include "code_02061d7c.h"
-#include "code_01ff9010.h"
+#include "background_pointer_getters.h"
+#include "geometry_flush_and_node_opcodes.h"
 
 inline ThreePartQuadObject::~ThreePartQuadObject() {}
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}

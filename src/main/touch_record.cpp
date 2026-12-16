@@ -2,7 +2,7 @@
 #include "main/touch_record.h"
 #include "autoload_3/end_fade_hook.h"
 #include "main/connection_callback_queue.h"
-#include "code_0204430c.h"
+#include "file_references_touch_and_rotation_matrices.h"
 
 s32 GetTouchRectIdAtPoint(TouchRect *rects, u32 pointX, u32 pointY) {
     for (;;) {

@@ -16,9 +16,9 @@
 #include "ov010/rotated_strip.h"
 #include "ov010/coin.h"
 #include "registers.h"
-#include "code_02061d7c.h"
-#include "code_02044cc8.h"
-#include "code_01ff9010.h"
+#include "background_pointer_getters.h"
+#include "heap_block_free_and_resize.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "func_step.h"
 
 // Not read. An 8-byte object defined before every other object of this file gives its member-pointer

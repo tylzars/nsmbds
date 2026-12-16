@@ -12,8 +12,8 @@
 #include "ov009/shell_green_b.h"
 #include "ov009/title_character.h"
 #include "fixed12.h"
-#include "code_0205a340.h"
-#include "code_02044cc8.h"
+#include "model_set_and_texture_getters.h"
+#include "heap_block_free_and_resize.h"
 #include "main/sound_ids.h"
 
 const u16 gTitleKoopajrFirstSoundFrames[8] = {0xa, 0x28, 0x50, 0x71, 0x9a, 0xb9, 0xffff, 0x0};

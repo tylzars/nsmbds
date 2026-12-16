@@ -6,9 +6,9 @@
 #include "main/screen_oam.h"
 #include "code_02066e98.h"
 #include "fixed_vector_math_3.h"
-#include "code_01ff9010.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "fixed_point_graphics_setup.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "autoload_2/approach_target_values.h"
 #include "types.h"
@@ -19,7 +19,7 @@
 #include "main/kind_overlays.h"
 #include "main/main_oam_entries.h"
 #include "vram_bank_display_setup_2.h"
-#include "code_0204430c.h"
+#include "file_references_touch_and_rotation_matrices.h"
 #include "vram_bank_display_setup_4.h"
 
 extern "C" u8 gIsG3xEnabled = 1;

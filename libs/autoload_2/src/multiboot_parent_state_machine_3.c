@@ -2,8 +2,8 @@
 #include "multiboot_parent_state_machine_3.h"
 #include "multiboot_parent_state_machine.h"
 #include "code_02066e98.h"
-#include "code_0207a674.h"
-#include "code_02075688.h"
+#include "multiboot_task_thread_and_fake_parent.h"
+#include "multiboot_parent_callback_and_block_info.h"
 
 #include "autoload_3/multiboot_send_and_receive_state.h"
 

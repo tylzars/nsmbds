@@ -18,7 +18,7 @@
 #include "ov127/dealer.h"
 #include "matrix_3x3_basic_3.h"
 #include "matrix_4x3_basic_2.h"
-#include "code_0205a340.h"
+#include "model_set_and_texture_getters.h"
 #include "model_draw_state_4.h"
 #include "code_02059220.h"
 #include "animation_object_calc.h"

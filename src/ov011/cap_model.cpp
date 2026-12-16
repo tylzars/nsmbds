@@ -7,7 +7,7 @@
 #include "main/slot_players.h"
 #include "ov011/common.h"
 #include "model_material_set.h"
-#include "code_0205a340.h"
+#include "model_set_and_texture_getters.h"
 #include "code_02059220.h"
 #include "model_material_set_2.h"
 #include "linked_list_ops.h"

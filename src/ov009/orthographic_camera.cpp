@@ -9,7 +9,7 @@
 #include "main/sub_oam_entries.h"
 #include "main/save_blocks.h"
 #include "main/text_reader_and_canvas.h"
-#include "code_02056c7c.h"
+#include "texture_vram_key_and_range_save.h"
 #include "main/file_slot.h"
 #include "main/second_startup_screen.h"
 #include "main/textured_strip.h"
@@ -25,7 +25,7 @@
 #include "ov000/tile_contact_find.h"
 #include "geometry_engine_setup.h"
 #include "model_draw_state_4.h"
-#include "code_01ff9010.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "ov000/camera_process.h"
 
 static inline Vec3 *GetVectorAsVec3(Vector *vector) {

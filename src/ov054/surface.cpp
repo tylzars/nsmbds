@@ -17,9 +17,9 @@
 #include "ov000/tile_map_view_ov000.h"
 #include "ov000/tile_contact_find.h"
 #include "registers.h"
-#include "code_02061d7c.h"
-#include "code_0205a340.h"
-#include "code_02044cc8.h"
+#include "background_pointer_getters.h"
+#include "model_set_and_texture_getters.h"
+#include "heap_block_free_and_resize.h"
 #include "main/sound_ids.h"
 
 // Values of mStep in AdvanceWave.

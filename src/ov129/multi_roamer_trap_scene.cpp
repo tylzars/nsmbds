@@ -32,7 +32,7 @@
 #include "autoload_2/vector.h"
 #include "main/s16_point_xy.h"
 #include "main/sub_screen_animation.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "cpu_copy_clear_16.h"
 #include "code_02066e98.h"

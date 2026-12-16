@@ -31,7 +31,7 @@
 #include "main/emitter_managers.h"
 #include "main/textured_strip.h"
 #include "particle_system.h"
-#include "code_0205a340.h"
+#include "model_set_and_texture_getters.h"
 #include "main/sound_ids.h"
 #include "func_step.h"
 

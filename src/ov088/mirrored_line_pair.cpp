@@ -17,9 +17,9 @@
 #include "main/file_slot_loading.h"
 #include "main/line_attachment.h"
 #include "main/plane_vector.h"
-#include "code_01ff9010.h"
-#include "code_02061d7c.h"
-#include "code_0204430c.h"
+#include "geometry_flush_and_node_opcodes.h"
+#include "background_pointer_getters.h"
+#include "file_references_touch_and_rotation_matrices.h"
 #include "ov088/common.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
@@ -47,7 +47,7 @@
 #include "ov000/tile_map_view_ov000.h"
 #include "main/view_bounds_checks.h"
 #include "autoload_3/transition_view_and_toon_state.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 
 // Not read. The data order of this file needs this object here; what it held is not known.
 static const s16 sUnreadPair[2] = {1, 2};

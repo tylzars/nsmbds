@@ -37,8 +37,8 @@
 #include "main/display_and_geometry_init.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "main/smoothed_value.h"
-#include "code_02061d7c.h"
-#include "code_01ff9010.h"
+#include "background_pointer_getters.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "ov000/course_scene.h"
 // Not read. The data order of this file needs this object here; what it held is not known.
 static const s16 sUnreadPair2[2] = {1, 2};

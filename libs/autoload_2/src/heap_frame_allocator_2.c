@@ -1,9 +1,9 @@
 #include "heap_frame_allocator_2.h"
 #include "heap_frame_allocator_3.h"
 #include "heap_frame_allocator.h"
-#include "code_02056940.h"
+#include "frame_heap_alloc_and_archive_files.h"
 #include "heap_list_common_head.h"
-#include "code_0207cecc.h"
+#include "exit_abort_and_flush.h"
 
 NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag) {
     u32 d;

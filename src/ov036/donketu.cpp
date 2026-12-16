@@ -25,8 +25,8 @@
 #include "main/emitter_managers.h"
 #include "main/textured_strip.h"
 #include "particle_system.h"
-#include "code_0205a340.h"
-#include "code_02044cc8.h"
+#include "model_set_and_texture_getters.h"
+#include "heap_block_free_and_resize.h"
 #include "angle.h"
 #include "timing.h"
 

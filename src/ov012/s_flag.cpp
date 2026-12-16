@@ -31,8 +31,8 @@
 #include "ov010/tile_follower_platform_scale.h"
 #include "main/second_startup_screen.h"
 #include "main/slot_players.h"
-#include "code_0205a340.h"
-#include "code_02044cc8.h"
+#include "model_set_and_texture_getters.h"
+#include "heap_block_free_and_resize.h"
 #include "main/sound_ids.h"
 #include "func_step.h"
 

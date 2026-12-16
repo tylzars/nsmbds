@@ -8,7 +8,7 @@
 #include "main/slot_players.h"
 #include "render_object_resources_5.h"
 #include "model_material_set.h"
-#include "code_0205a340.h"
+#include "model_set_and_texture_getters.h"
 #include "linked_list_ops.h"
 
 s32 LoadFilesAndSetMatTexParams(void) {

@@ -34,7 +34,7 @@
 #include "render_object_resources_5.h"
 #include "ov013/tile_clear_switch.h"
 #include "ov000/tile_contact_find.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "code_02059220.h"
 #include "angle.h"
 #include "timing.h"

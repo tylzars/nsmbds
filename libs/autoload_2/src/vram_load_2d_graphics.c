@@ -7,7 +7,7 @@
 #include "autoload_3/vram_bank_masks.h"
 #include "autoload_3/thread_and_vram_state.h"
 #include "dma_copy_fill_wait_4.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "registers.h"
 #include "model_draw_state_3.h"
 #include "fixed_vector_math_3.h"

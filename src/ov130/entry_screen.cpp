@@ -22,7 +22,7 @@
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/common.h"
 #include "main/text_rendering.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "file_archive_access.h"
 #include "ov130/roulette_screen.h"
 #include "ov130/picked_entry_screen.h"

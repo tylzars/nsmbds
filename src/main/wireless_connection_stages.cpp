@@ -13,8 +13,8 @@
 #include "main/display_and_geometry_init.h"
 #include "vram_load_2d_graphics.h"
 #include "thread_sync_and_console_info_6.h"
-#include "code_0204430c.h"
-#include "code_02044cc8.h"
+#include "file_references_touch_and_rotation_matrices.h"
+#include "heap_block_free_and_resize.h"
 #include "code_020472a8.h"
 
 void AdvanceConnectionParentEntry(void) {

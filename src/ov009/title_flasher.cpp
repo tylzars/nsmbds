@@ -14,9 +14,9 @@
 #include "ov009/title_character.h"
 #include "registers.h"
 #include "matrix_4x3_basic_2.h"
-#include "code_02061d7c.h"
-#include "code_0204430c.h"
-#include "code_01ff9010.h"
+#include "background_pointer_getters.h"
+#include "file_references_touch_and_rotation_matrices.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "timing.h"
 #include "main/sound_ids.h"
 

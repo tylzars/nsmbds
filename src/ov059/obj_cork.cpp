@@ -6,7 +6,7 @@
 #include "main/file_slot_loading.h"
 #include "main/emitter_managers.h"
 #include "types.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "main/sound_ids.h"
 #include "func_step.h"
 

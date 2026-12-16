@@ -26,8 +26,8 @@
 #include "main/file_slot_loading.h"
 #include "ov000/tile_contact_find.h"
 #include "ov000/tile_map_view_ov000.h"
-#include "code_0205a340.h"
-#include "code_02044cc8.h"
+#include "model_set_and_texture_getters.h"
+#include "heap_block_free_and_resize.h"
 #include "func_step.h"
 
 Process *CreateFirebar1(void) {

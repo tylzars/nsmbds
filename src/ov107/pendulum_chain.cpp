@@ -15,7 +15,7 @@
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
 #include "main/sound_requests.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "fixed_vector_math_3.h"
 #include "main/sound_ids.h"
 

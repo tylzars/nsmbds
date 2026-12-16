@@ -2,11 +2,11 @@
 #include "wireless_link_control.h"
 #include "wireless_beacon_wep_settings.h"
 #include "cpu_copy_clear_16.h"
-#include "code_020797ec.h"
-#include "code_0207a13c.h"
+#include "multiboot_child_port_message.h"
+#include "multiboot_cache_and_task_info.h"
 #include "code_02065cb0.h"
 #include "multiboot_parent_state_machine_2.h"
-#include "code_02077340.h"
+#include "multiboot_beacon_and_game_info.h"
 
 extern Unk02078f50 *p_mbi_param;
 #include "autoload_3/wireless_buffer_state.h"

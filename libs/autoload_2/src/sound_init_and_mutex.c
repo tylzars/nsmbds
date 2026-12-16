@@ -5,7 +5,7 @@
 #include "autoload_3/sound_mutex_state.h"
 #include "thread_scheduler_2.h"
 #include "sound_command_queue_9.h"
-#include "code_02068374.h"
+#include "sound_alarm_and_shared_work_init.h"
 
 void SND_Init(void) {
     if (sSndInitialized != 0) {

@@ -22,7 +22,7 @@
 #include "registers.h"
 #include "autoload_2/process_create_delete.h"
 #include "fixed_point_graphics_setup.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "wireless_system_commands.h"
 #include "particle_system_5.h"
 #include "vram_bank_display_setup.h"

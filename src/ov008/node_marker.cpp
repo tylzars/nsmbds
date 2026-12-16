@@ -12,7 +12,7 @@
 #include "ov008/common.h"
 #include "ov008/world_map_scene.h"
 #include "ov008/world_select_camera.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "code_02066e98.h"
 #include "registers.h"
 

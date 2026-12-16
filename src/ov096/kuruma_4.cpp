@@ -8,9 +8,9 @@
 #include "main/file_slot.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/display_and_geometry_init.h"
-#include "code_01ff9010.h"
-#include "code_02061d7c.h"
-#include "code_0204430c.h"
+#include "geometry_flush_and_node_opcodes.h"
+#include "background_pointer_getters.h"
+#include "file_references_touch_and_rotation_matrices.h"
 #include "main/file_slot_loading.h"
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_3/transition_view_and_toon_state.h"
@@ -21,7 +21,7 @@
 #include "ov010/rotated_strip.h"
 #include "ov010/coin.h"
 #include "ov096/common.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "func_step.h"
 
 ProcessKindRecord gKuruma4Record = {{CreateKuruma4, 0xb7, 0xde}, LoadKuruma4FilesAndResetNextZIndex};

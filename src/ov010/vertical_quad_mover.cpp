@@ -29,8 +29,8 @@
 #include "animation_lookup.h"
 #include "render_object_resources_5.h"
 #include "main/slot_players.h"
-#include "code_02061d7c.h"
-#include "code_01ff9010.h"
+#include "background_pointer_getters.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "func_step.h"
 
 static inline BOOL IsScaleStateValueEqual(s32 value, s32 expected) {

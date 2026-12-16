@@ -28,8 +28,8 @@
 #include "itcm/tile_contact_itcm.h"
 #include "ov000/common.h"
 #include "autoload_3/transition_view_and_toon_state.h"
-#include "code_02061d7c.h"
-#include "code_01ff9010.h"
+#include "background_pointer_getters.h"
+#include "geometry_flush_and_node_opcodes.h"
 
 static inline BOOL IsValueEqual(s32 value, s32 expected) {
     return value == expected;

@@ -39,7 +39,7 @@
 #include "ov010/rotated_strip.h"
 #include "main/file_slot_loading.h"
 #include "registers.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "model_material_set_2.h"
 #include "angle.h"
 #include "ov010/frame_cycles.h"

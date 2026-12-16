@@ -15,7 +15,7 @@
 #include "main/common.h"
 #include "interrupt_control.h"
 #include "dma_copy_fill_wait_5.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "code_02066e98.h"
 #include "main/connection_callback_queue.h"
@@ -30,7 +30,7 @@
 #include "main/archive_slots.h"
 #include "ov130/common.h"
 #include "registers.h"
-#include "code_02060e68.h"
+#include "hblank_interrupt_and_texture_palette_size.h"
 
 inline BrightnessFade::BrightnessFade() {
     mFadeLevel = 0;

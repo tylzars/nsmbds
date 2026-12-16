@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_01ff9010.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "code_02058bb4.h"
 
 typedef struct NNSG3dRSOnGlb {

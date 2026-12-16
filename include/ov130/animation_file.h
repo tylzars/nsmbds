@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_0204430c.h"
-#include "code_02072498.h"
+#include "file_references_touch_and_rotation_matrices.h"
+#include "block_transfer_replies.h"
 
 struct ReferenceCountedFile;
 

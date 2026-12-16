@@ -9,7 +9,7 @@
 #include "main/file_slot_loading.h"
 #include "main/text_reader_and_canvas.h"
 #include "main/sub_oam_entries.h"
-#include "code_0204430c.h"
+#include "file_references_touch_and_rotation_matrices.h"
 #include "ov100/common.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/slot_player.h"
@@ -28,7 +28,7 @@
 #include "ov011/common.h"
 #include "autoload_3/scratch_matrix.h"
 #include "ov100/rect_lift.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "main/file_ids.h"
 #include "func_step.h"
 

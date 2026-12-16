@@ -36,8 +36,8 @@
 #include "autoload_3/course_and_remembered_game_state.h"
 #include "main/kind_overlays.h"
 #include "main/display_and_geometry_init.h"
-#include "code_02061d7c.h"
-#include "code_01ff9010.h"
+#include "background_pointer_getters.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "angle.h"
 
 class PointValueStaticInitStub {

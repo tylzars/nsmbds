@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02072498.h"
+#include "block_transfer_replies.h"
 
 class Process;
 

@@ -28,8 +28,8 @@
 #include "ov054/common.h"
 #include "ov011/file_table_slot_oam_entries.h"
 #include "ov054/counter_digit_gauge_cell_oam_entries.h"
-#include "code_0207ff4c.h"
-#include "code_02080050.h"
+#include "array_cleanup.h"
+#include "array_construct.h"
 #include "ov000/course_scene.h"
 
 static inline BOOL IsSlotPlayerKindDeath(SlotPlayer *slotPlayer) {

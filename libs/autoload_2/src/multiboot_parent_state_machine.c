@@ -2,15 +2,15 @@
 #include "code_02066e98.h"
 #include "cpu_copy_clear_16.h"
 #include "dma_copy_fill_wait_5.h"
-#include "code_02072230.h"
-#include "code_02072498.h"
+#include "block_transfer_next_command.h"
+#include "block_transfer_replies.h"
 
 #include "autoload_3/multiboot_block_transfer_state.h"
 #include "autoload_3/multiboot_send_and_receive_state.h"
-#include "code_020729fc.h"
-#include "code_02075688.h"
+#include "packet_receive_hook_call.h"
+#include "multiboot_parent_callback_and_block_info.h"
 #include "multiboot_parent_state_machine_2.h"
-extern Unk0207495c *mbc;
+#include "autoload_3/wireless_buffer_state.h"
 
 s32 gLastReplyIndex = 1;
 s32 gLastSentChunkIndex = -1;
@@ -21,7 +21,7 @@ u32 gOwnIndex = -1;
 s32 MBi_CommParentSendData(void) {
     u16 f[5];
     u16 i;
-    Unk0207495c *p;
+    Unk0209804c *p;
     s32 r;
 
     MIi_CpuClear16(0, f, 10);
@@ -67,27 +67,27 @@ s32 MBi_CommParentSendData(void) {
 void MBi_calc_sendblock(u32 a) {
     u16 t;
     u16 s;
-    Unk0207495cE *e;
+    Unk0209804c *e;
 
     if (!(gNextSendBlockSetMask & (1 << a))) {
         return;
     }
-    e = (Unk0207495cE *) ((u8 *) mbc + a * 0x5d4);
-    if (e->mUnk_1d52 == 0) {
+    e = (Unk0209804c *) ((u8 *) mbc + a * 0x5d4);
+    if (e->mUnk_1788[0].mUnk_5ca == 0) {
         return;
     }
-    if (e->mUnk_1d4c == 0) {
+    if (e->mUnk_1788[0].mUnk_5c4 == 0) {
         return;
     }
-    s = e->mUnk_1d48;
-    t = e->mUnk_1d4a;
+    s = e->mUnk_1788[0].mUnk_5c0;
+    t = e->mUnk_1788[0].mUnk_5c2;
     if (t <= s) {
         if (s <= t + 2) {
-            e->mUnk_1d48 = s + 1;
+            e->mUnk_1788[0].mUnk_5c0 = s + 1;
             return;
         }
     }
-    e->mUnk_1d48 = t;
+    e->mUnk_1788[0].mUnk_5c0 = t;
 }
 
 u32 MBi_calc_nextsendblock(u32 first, u32 second) {

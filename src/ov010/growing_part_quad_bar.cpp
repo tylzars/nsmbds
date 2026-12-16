@@ -5,9 +5,9 @@
 #include "ov010/tiled_part_quad_bar.h"
 #include "ov010/segment_chain.h"
 #include "types.h"
-#include "code_02061d7c.h"
-#include "code_02044cc8.h"
-#include "code_01ff9010.h"
+#include "background_pointer_getters.h"
+#include "heap_block_free_and_resize.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "main/sound_ids.h"
 #include "func_step.h"
 

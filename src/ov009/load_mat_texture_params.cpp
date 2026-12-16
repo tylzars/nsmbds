@@ -9,7 +9,7 @@
 #include "main/frame_counter.h"
 #include "main/slot_players.h"
 #include "render_object_resources_5.h"
-#include "code_0205a340.h"
+#include "model_set_and_texture_getters.h"
 
 BOOL LoadMatTextureParams(void) {
     NNSG3dResMat *materialBlock;

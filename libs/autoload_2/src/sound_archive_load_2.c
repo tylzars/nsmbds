@@ -17,7 +17,7 @@
 #include "file_archive_access_7.h"
 
 #include "autoload_3/sound_archive_state.h"
-#include "code_020685a8.h"
+#include "wave_data_and_bank_access.h"
 
 static inline u32 func_0205f5a8_inline(u32 *q) {
     return *((volatile u32 *) (&q[16]));

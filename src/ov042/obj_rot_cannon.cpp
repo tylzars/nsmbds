@@ -34,7 +34,7 @@
 #include "main/file_slot_loading.h"
 #include "main/kind_overlays.h"
 #include "main/display_and_geometry_init.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "ov000/world_object.h"
 #include "ov000/course_scene.h"
 #include "main/sound_ids.h"

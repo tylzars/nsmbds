@@ -1,7 +1,7 @@
 #include "particle_system.h"
 #include "fixed_vector_math_4.h"
 #include "matrix_4x3_basic_2.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "registers.h"
 #include "g3_state.h"
 #include "particle_system_2.h"
@@ -14,14 +14,14 @@
 #include "code_01ffbbe0.h"
 #include "code_01ffbc3c.h"
 #include "vram_load_3d_graphics.h"
-#include "code_0204de10.h"
+#include "sequence_archive_slot_control.h"
 #include "autoload_2/value_helpers_player_volume_and_loop_names.h"
 #include "sound_player_control.h"
 #include "sound_archive_load_2.h"
 #include "autoload_3/sound_player_state_and_kind_records.h"
-#include "code_0205f7fc.h"
-#include "code_0205d1b0.h"
-#include "code_0206054c.h"
+#include "sound_archive_item_loading.h"
+#include "sound_main_init_and_channel_locks.h"
+#include "stream_main_and_output_effects.h"
 
 void SPLDraw_Billboard(SPLManager *mgr, ParticleInstance *ptcl) {
     Vec3 f;
@@ -1223,18 +1223,18 @@ SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParti
     m->mUnk_0e = 0;
     m->mUnk_0f = 0;
     m->mUnk_00 = alloc;
-    m->mUnk_04.mUnk_04 = 0;
-    m->mUnk_10.mUnk_04 = 0;
+    m->mUnk_04.mCount = 0;
+    m->mUnk_10.mCount = 0;
     m->mUnk_1c.mCount = 0;
-    m->mUnk_04.mUnk_00 = 0;
-    m->mUnk_10.mUnk_00 = 0;
+    m->mUnk_04.mFront = 0;
+    m->mUnk_10.mFront = 0;
     m->mUnk_1c.mFront = 0;
     m->mMiscPolygonAttr = 0;
     m->mCurrentCycle = 0;
     p = alloc(maxEmitters * 164);
     MI_CpuFill8(p, 0, maxEmitters * 164);
     for (i = 0; i < maxEmitters; i++) {
-        SPLList_PushFront((ParticleList *)&m->mUnk_10, p);
+        SPLList_PushFront(&m->mUnk_10, p);
         p = p + 164;
     }
     q = alloc(maxParticles * 68);
@@ -1411,7 +1411,7 @@ void SPLManager_Update(SPLManager *mgr) {
     ParticleEmitter *m;
     Unk0204f4e0R *r;
 
-    n = mgr->mUnk_04.mUnk_00;
+    n = (ParticleEmitter *) mgr->mUnk_04.mFront;
     if (n != 0) {
         do {
             r = n->mUnk_20->mUnk_00;
@@ -1430,9 +1430,9 @@ void SPLManager_Update(SPLManager *mgr) {
             if ((r->mUnk_00.mUnk_b14 != 0 && r->mUnk_40 != 0 && n->mUnk_24_e != 0 && n->mUnk_4c > r->mUnk_40)
                 || n->mUnk_24_a != 0) {
                 if (n->mUnk_0c == 0 && n->mUnk_18 == 0) {
-                    SPLList_PushFront((ParticleList *) &mgr->mUnk_10,
+                    SPLList_PushFront(&mgr->mUnk_10,
                                       (SPLList_Erase(
-                                          (ParticleList *) &mgr->mUnk_04, (ParticleInstance *) n)));
+                                          &mgr->mUnk_04, (ParticleInstance *) n)));
                 }
             }
             n = m;
@@ -1450,7 +1450,7 @@ void SPLManager_Draw(SPLManager *mgr, MtxFx43 *viewMatrix) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     mgr->mRenderStateViewMatrix = viewMatrix;
     if (mgr->mUnk_0e == 0) {
-        n = mgr->mUnk_04.mUnk_00;
+        n = (ParticleEmitter *) mgr->mUnk_04.mFront;
         if (n == 0) {
             return;
         }
@@ -1462,7 +1462,7 @@ void SPLManager_Draw(SPLManager *mgr, MtxFx43 *viewMatrix) {
             n = n->mUnk_00;
         } while (n != 0);
     } else {
-        n = mgr->mUnk_04.mUnk_08;
+        n = (ParticleEmitter *) mgr->mUnk_04.mBack;
         if (n == 0) {
             return;
         }
@@ -1479,10 +1479,10 @@ void SPLManager_Draw(SPLManager *mgr, MtxFx43 *viewMatrix) {
 ParticleEmitter *SPLManager_CreateEmitter(SPLManager *mgr, s32 resourceId, Vec3 *pos) {
     ParticleEmitter *n = 0;
 
-    if (mgr->mUnk_10.mUnk_00 != 0) {
-        n = (ParticleEmitter *) SPLList_PopFront((ParticleList *) &mgr->mUnk_10);
+    if (mgr->mUnk_10.mFront != 0) {
+        n = (ParticleEmitter *) SPLList_PopFront(&mgr->mUnk_10);
         SPLEmitter_Init(n, mgr->mResources + resourceId, pos);
-        SPLList_PushFront((ParticleList *) &mgr->mUnk_04, (ParticleInstance *) n);
+        SPLList_PushFront(&mgr->mUnk_04, (ParticleInstance *) n);
         if (n->mUnk_20->mUnk_00->mUnk_00.mUnk_b14 != 0) {
             n = 0;
         }
@@ -1494,13 +1494,13 @@ ParticleEmitter *SPLManager_CreateEmitterWithCallback(SPLManager *mgr, s32 resou
                                                       void (*initCallback)(ParticleEmitter *, void *)) {
     ParticleEmitter *n = 0;
 
-    if (mgr->mUnk_10.mUnk_00 != 0) {
-        n = (ParticleEmitter *) SPLList_PopFront((ParticleList *) &mgr->mUnk_10);
+    if (mgr->mUnk_10.mFront != 0) {
+        n = (ParticleEmitter *) SPLList_PopFront(&mgr->mUnk_10);
         SPLEmitter_Init(n, mgr->mResources + resourceId, pos);
         if (initCallback != 0) {
             initCallback(n, param);
         }
-        SPLList_PushFront((ParticleList *) &mgr->mUnk_04, (ParticleInstance *) n);
+        SPLList_PushFront(&mgr->mUnk_04, (ParticleInstance *) n);
         if (n->mUnk_20->mUnk_00->mUnk_00.mUnk_b14 != 0) {
             n = 0;
         }

@@ -29,7 +29,7 @@
 #include "main/display_and_geometry_init.h"
 #include "main/file_slot_loading.h"
 #include "ov000/tile_contact_find.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "timing.h"
 #include "main/sound_ids.h"
 #include "func_step.h"

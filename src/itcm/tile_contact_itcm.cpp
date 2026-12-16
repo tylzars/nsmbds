@@ -20,7 +20,7 @@
 #include "registers.h"
 #include "main/display_and_geometry_init.h"
 #include "dma_copy_fill_wait.h"
-#include "code_01ff83fc.h"
+#include "dma_busy_and_transfer_wait.h"
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "ov000/collider.h"

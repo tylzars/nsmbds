@@ -1,7 +1,7 @@
 #include "autoload_3/model_render_state.h"
 #include "vram_alloc_joint_srt_2.h"
-#include "code_01ff8f20.h"
-#include "code_01ffc3d8.h"
+#include "geometry_buffer_op_write.h"
+#include "matrix_concat_and_fixed_division.h"
 #include "fixed_vector_math.h"
 #include "code_02066e98.h"
 

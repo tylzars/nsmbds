@@ -3,7 +3,7 @@
 #include "autoload_3/course_tables_rect_entries.h"
 #include "main/file_slot_loading.h"
 #include "main/sound_requests.h"
-#include "code_0205a340.h"
+#include "model_set_and_texture_getters.h"
 #include "main/sound_ids.h"
 
 const u32 gTobiraSecondSoundIds[4] = {0xd, 0xd, 0xf, 0x1a4};

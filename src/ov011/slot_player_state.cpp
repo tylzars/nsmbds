@@ -37,7 +37,7 @@
 #include "main/screen_transition_process.h"
 #include "ov000/world_object.h"
 #include "main/sound_ids.h"
-#include "code_0204de10.h"
+#include "sequence_archive_slot_control.h"
 
 const TexturePatternRow *gTexturePatternRowsByCharacter[2] = {gTexturePatternRowsByCharacter0,
                                                               gTexturePatternRowsByCharacter1};

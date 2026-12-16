@@ -6,15 +6,15 @@
 #include "main/file_slot_loading.h"
 #include "file_archive_access_7.h"
 #include "file_handle_setup.h"
-#include "code_020674bc.h"
+#include "decompression_context_and_init.h"
 #include "wireless_system_commands.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "file_archive_access.h"
 #include "code_02066e98.h"
 #include "file_archive_access_2.h"
 #include "file_archive_access_4.h"
 #include "overlay_rom_loader.h"
-#include "code_0207d1b8.h"
+#include "flush_memcmp_raise_and_string_copy.h"
 
 s8 gLookupLoadedArchiveSlot = -1;
 char gVsTamaireArchiveName[] = "m20";

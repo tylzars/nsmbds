@@ -12,7 +12,7 @@
 #include "main/sound_requests.h"
 #include "main/text_reader_and_canvas.h"
 #include "main/system_init_and_sleep.h"
-#include "code_02056c7c.h"
+#include "texture_vram_key_and_range_save.h"
 #include "main/file_slot.h"
 #include "main/sub_oam_entries.h"
 #include "registers.h"

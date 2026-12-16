@@ -20,20 +20,6 @@ typedef struct WBTBlockInfoList {
     /* 32 */ u16 mUnk_32;
 } WBTBlockInfoList;
 
-typedef struct Unk0207495cE {
-    /* 0000 */ u8 mUnk_00[0x1d48];
-    /* 1d48 */ u16 mUnk_1d48;
-    /* 1d4a */ u16 mUnk_1d4a;
-    /* 1d4c */ u16 mUnk_1d4c;
-    /* 1d4e */ u8 mUnk_1d4e[4];
-    /* 1d52 */ u8 mUnk_1d52;
-} Unk0207495cE;
-
-typedef struct Unk0207495c {
-    /* 0000 */ u8 mUnk_00[0x14e8];
-    /* 14e8 */ u32 mUnk_14e8[16];
-} Unk0207495c;
-
 void WBTi_NotifyCompletionCallback(Unk02072498 *transfer, s32 event, s32 entryIndex);
 void WBTi_NotifySystemCallback(Unk02072498 *a, s32 b, s32 c, u16 d);
 s32 StoreReceivedChunk(Unk02072498B *a, s32 b, void *c);

@@ -82,7 +82,7 @@
 #include "ov054/tobira.h"
 #include "registers.h"
 #include "matrix_4x3_basic_2.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "fixed_vector_math_3.h"
 #include "animation_object_calc.h"
 

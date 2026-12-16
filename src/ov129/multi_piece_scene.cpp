@@ -41,7 +41,7 @@
 #include "main/nameplate_screen.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "main/line_attachment.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "cpu_copy_clear_16.h"
 #include "ov129/live_scene.h"
 #include "ov129/multi_find_scene.h"

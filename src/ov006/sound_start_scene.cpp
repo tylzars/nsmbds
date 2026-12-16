@@ -7,7 +7,7 @@
 #include "main/screen_transition.h"
 #include "main/sound_requests.h"
 #include "registers.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
 #include "code_02066e98.h"

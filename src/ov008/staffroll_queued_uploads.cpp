@@ -19,7 +19,7 @@
 #include "model_material_set.h"
 #include "main/archive_slots.h"
 #include "vram_load_3d_graphics.h"
-#include "code_0207d1b8.h"
+#include "flush_memcmp_raise_and_string_copy.h"
 
 class UploadQueueStaticInitStub {
 public:

@@ -1,9 +1,9 @@
 #include "model_draw_state_4.h"
-#include "code_01ff8f20.h"
+#include "geometry_buffer_op_write.h"
 #include "model_draw_state_3.h"
 #include "code_01ffbbe0.h"
 #include "code_01ffc378.h"
-#include "code_01ffaa50.h"
+#include "animation_blend_and_joint_calc.h"
 
 BOOL NNSi_G3dAnmBlendVis(NNSG3dVisAnmResult *result, NNSG3dAnmObj *anmObj, u32 nodeId) {
     u32 d;

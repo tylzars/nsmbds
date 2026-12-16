@@ -1,11 +1,11 @@
 #include "sound_command_queue_9.h"
 #include "sound_command_queue_7.h"
-#include "code_02068374.h"
+#include "sound_alarm_and_shared_work_init.h"
 #include "dma_copy_fill_wait_5.h"
 
 #include "autoload_3/sound_command_queue_and_shared_work_buffer.h"
 #include "autoload_3/sound_shared_work.h"
-#include "code_02068474.h"
+#include "finished_command_and_player_status.h"
 #include "sound_command_queue_4.h"
 #include "sound_command_queue_8.h"
 

@@ -71,7 +71,7 @@
 #include "ov054/common.h"
 #include "registers.h"
 #include "matrix_4x3_basic_2.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "fixed_vector_math_3.h"
 
 const u8 gKnockBackAnimationIds[4] = {0x13, 0x2d, 0x3b, 0x3c};

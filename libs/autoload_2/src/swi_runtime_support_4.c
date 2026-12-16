@@ -1,6 +1,6 @@
 #include "swi_runtime_support_4.h"
-#include "code_0207e5f4.h"
-#include "code_0207e5c4.h"
+#include "exception_table_find.h"
+#include "exception_record_header_skip.h"
 #include "swi_runtime_support_3.h"
 
 extern void CTRDG_EraseAgbFlashChip(void);

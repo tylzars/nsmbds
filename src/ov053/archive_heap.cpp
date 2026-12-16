@@ -1,6 +1,6 @@
 #include "ov053/archive_heap.h"
 #include "ov053/common.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 
 u8 gArchiveHeapBlock[0x2a800];
 

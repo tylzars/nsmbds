@@ -18,11 +18,11 @@
 #include "main/text_reader_and_canvas.h"
 #include "main/sub_oam_entries.h"
 #include "main/display_and_geometry_init.h"
-#include "code_0204430c.h"
+#include "file_references_touch_and_rotation_matrices.h"
 #include "code_02066e98.h"
 #include "model_material_set_2.h"
-#include "code_01ff9010.h"
-#include "code_02061d7c.h"
+#include "geometry_flush_and_node_opcodes.h"
+#include "background_pointer_getters.h"
 #include "ov116/common.h"
 #include "ov116/sinking_surface.h"
 #include "ov010/slot_player.h"
@@ -48,7 +48,7 @@
 #include "code_01ffef50.h"
 #include "autoload_3/transition_view_and_toon_state.h"
 #include "main/line_attachment.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 
 Process *CreateSinkingSurface(void) {
     return new SinkingSurface;

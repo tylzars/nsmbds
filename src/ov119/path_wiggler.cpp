@@ -25,8 +25,8 @@
 #include "ov000/tile_map_view_ov000.h"
 #include "ov000/tile_contact_find.h"
 #include "itcm/tile_contact_itcm.h"
-#include "code_0205a340.h"
-#include "code_02044cc8.h"
+#include "model_set_and_texture_getters.h"
+#include "heap_block_free_and_resize.h"
 #include "fixed12.h"
 #include "ov000/collider.h"
 #include "ov011/slot_player_state.h"
@@ -41,7 +41,7 @@
 #include "main/file_ids.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/view_bounds_checks.h"
-#include "code_0204430c.h"
+#include "file_references_touch_and_rotation_matrices.h"
 
 // mWaveKind and mKindHistory: the index into the wave tables, named by wave amplitude.
 #define PATH_WIGGLER_WAVE_KIND_SMALL 0

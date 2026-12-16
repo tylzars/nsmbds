@@ -4,7 +4,7 @@
 #include "main/display_and_geometry_init.h"
 #include "types.h"
 #include "interrupt_control.h"
-#include "code_02060e68.h"
+#include "hblank_interrupt_and_texture_palette_size.h"
 #include "dma_copy_fill_wait_5.h"
 #include "fixed_vector_math_3.h"
 #include "timing.h"

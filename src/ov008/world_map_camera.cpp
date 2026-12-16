@@ -32,7 +32,7 @@
 #include "linked_list_ops.h"
 #include "model_draw_state_4.h"
 #include "vram_load_2d_graphics.h"
-#include "code_01ff9010.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "ov000/camera_process.h"
 #include "main/sound_ids.h"
 

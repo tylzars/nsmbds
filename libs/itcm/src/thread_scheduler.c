@@ -1,5 +1,5 @@
 #include "thread_scheduler.h"
-#include "code_01ff8160.h"
+#include "interrupt_table_entry_nop.h"
 #include "dma_copy_fill_wait_5.h"
 #include "autoload_3/thread_and_vram_state.h"
 #include "thread_scheduler_2.h"

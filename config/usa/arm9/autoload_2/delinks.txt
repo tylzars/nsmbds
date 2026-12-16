@@ -53,12 +53,12 @@ src/autoload_2/vector.cpp:
     .text       start:0x02043fe0 end:0x020442dc
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_020442dc.cpp:
+libs/autoload_2/src/random_seed_setup.cpp:
     complete
     .text       start:0x020442dc end:0x0204430c
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0204430c.cpp:
+libs/autoload_2/src/file_references_touch_and_rotation_matrices.cpp:
     complete
     .text       start:0x0204430c end:0x02044cc8
     .rodata     start:0x02080224 end:0x0208025c
@@ -67,7 +67,7 @@ libs/autoload_2/src/code_0204430c.cpp:
     .autobss_3  start:0x0208b690 end:0x0208b6e8
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02044cc8.cpp:
+libs/autoload_2/src/heap_block_free_and_resize.cpp:
     complete
     .text       start:0x02044cc8 end:0x02045760
     .maininit   start:0x02026074 end:0x020260bc
@@ -84,7 +84,7 @@ src/autoload_2/vector_arithmetic.cpp:
     .autobss_3  start:0x0208b758 end:0x0208b770
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02046080.cpp:
+libs/autoload_2/src/wireless_enable_and_fake_parent.cpp:
     complete
     .text       start:0x02046080 end:0x02046644
     .maininit   start:0x02026100 end:0x02026148
@@ -116,7 +116,7 @@ src/autoload_2/object_lists.cpp:
     .autobss_3  start:0x0208fb08 end:0x0208fb98
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0204de10.c:
+libs/autoload_2/src/sequence_archive_slot_control.c:
     complete
     .text       start:0x0204de10 end:0x0204e924
     .data       start:0x02085304 end:0x02085324
@@ -194,7 +194,7 @@ libs/NitroSystem/fnd/src/heap_expanded_allocator_5.c:
     .text       start:0x020565e0 end:0x02056694
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02056694.c:
+libs/autoload_2/src/frame_heap_head_block_resize.c:
     complete
     .text       start:0x02056694 end:0x02056714
 
@@ -214,7 +214,7 @@ libs/NitroSystem/fnd/src/heap_frame_allocator_3.c:
     .text       start:0x020568f8 end:0x02056940
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02056940.c:
+libs/autoload_2/src/frame_heap_alloc_and_archive_files.c:
     complete
     .text       start:0x02056940 end:0x02056c38
 
@@ -224,7 +224,7 @@ libs/NitroSystem/fnd/src/archive_memory_load.c:
     .text       start:0x02056c38 end:0x02056c7c
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02056c7c.c:
+libs/autoload_2/src/texture_vram_key_and_range_save.c:
     complete
     .text       start:0x02056c7c end:0x02057678
     .data       start:0x02085338 end:0x020853dc
@@ -235,7 +235,7 @@ libs/NitroSystem/g2d/src/font_file_parse.c:
     .text       start:0x02057678 end:0x0205768c
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0205768c.c:
+libs/autoload_2/src/model_bind_and_palette_load.c:
     complete
     .text       start:0x0205768c end:0x02057a78
 
@@ -255,7 +255,7 @@ libs/NitroSystem/g3d/src/render_object_resources_4.c:
     .text       start:0x02057b60 end:0x02057b8c
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02057b8c.c:
+libs/autoload_2/src/render_object_init_function.c:
     complete
     .text       start:0x02057b8c end:0x02057b94
 
@@ -265,7 +265,7 @@ libs/NitroSystem/g3d/src/render_object_resources_5.c:
     .text       start:0x02057b94 end:0x02057ba8
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02057ba8.c:
+libs/autoload_2/src/render_object_animation_objects.c:
     complete
     .text       start:0x02057ba8 end:0x02057ec0
     .data       start:0x020853dc end:0x02085450
@@ -302,28 +302,28 @@ libs/autoload_2/src/model_draw_state_6.c:
     .data       start:0x02085450 end:0x02085478
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02058424.c:
+libs/autoload_2/src/draw_opcodes_and_render_init.c:
     complete
     .text       start:0x02058424 end:0x0205a050
     .data       start:0x02085478 end:0x020854e8
 
 // provisional: file name and boundaries
-libs/autoload_2/src/data_020854e8.c:
+libs/autoload_2/src/billboard_op_tables.c:
     complete
     .data       start:0x020854e8 end:0x02085518
 
 // provisional: file name and boundaries
-libs/autoload_2/src/data_02085518.c:
+libs/autoload_2/src/billboard_position_and_scale.c:
     complete
     .data       start:0x02085518 end:0x02085530
 
 // provisional: file name and boundaries
-libs/autoload_2/src/data_02085530.c:
+libs/autoload_2/src/billboard_y_op_tables.c:
     complete
     .data       start:0x02085530 end:0x02085560
 
 // provisional: file name and boundaries
-libs/autoload_2/src/data_02085560.c:
+libs/autoload_2/src/billboard_y_position_scale_and_function_table.c:
     complete
     .data       start:0x02085560 end:0x020855f8
 
@@ -338,7 +338,7 @@ libs/autoload_2/src/model_material_set_2.c:
     .text       start:0x0205a094 end:0x0205a340
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0205a340.c:
+libs/NitroSystem/g3d/src/model_set_and_texture_getters.c:
     complete
     .text       start:0x0205a340 end:0x0205a390
 
@@ -415,7 +415,7 @@ libs/autoload_2/src/sound_sleep.c:
     .text       start:0x0205d1a4 end:0x0205d1b0
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0205d1b0.c:
+libs/autoload_2/src/sound_main_init_and_channel_locks.c:
     complete
     .text       start:0x0205d1b0 end:0x0205d4b0
     .autobss_3  start:0x02092bbc end:0x02092be0
@@ -449,7 +449,7 @@ libs/autoload_2/src/sound_archive_load_2.c:
     .text       start:0x0205ea1c end:0x0205f7fc
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0205f7fc.c:
+libs/autoload_2/src/sound_archive_item_loading.c:
     complete
     .text       start:0x0205f7fc end:0x02060510
 
@@ -459,7 +459,7 @@ libs/NitroSystem/snd/src/sound_archive_stream.c:
     .text       start:0x02060510 end:0x0206054c
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0206054c.c:
+libs/autoload_2/src/stream_main_and_output_effects.c:
     complete
     .text       start:0x0206054c end:0x02060c40
     .data       start:0x02085638 end:0x02085710
@@ -496,7 +496,7 @@ libs/NitroSDK/gx/src/vram_bank_display_setup_2.c:
     .text       start:0x02060e38 end:0x02060e68
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02060e68.c:
+libs/autoload_2/src/hblank_interrupt_and_texture_palette_size.c:
     complete
     .text       start:0x02060e68 end:0x02060eb0
 
@@ -511,7 +511,7 @@ libs/autoload_2/src/vram_bank_display_setup_4.c:
     .text       start:0x02060f04 end:0x02061d7c
 
 // provisional: file name and boundaries
-libs/NitroSDK/gx/src/code_02061d7c.c:
+libs/NitroSDK/gx/src/background_pointer_getters.c:
     complete
     .text       start:0x02061d7c end:0x02062434
 
@@ -527,12 +527,12 @@ libs/autoload_2/src/geometry_render_state_2.c:
     .data       start:0x02085714 end:0x02085718
 
 // provisional: file name and boundaries
-libs/NitroSDK/gx/src/code_020625d8.c:
+libs/NitroSDK/gx/src/geometry_clear_fog_and_matrix_stack.c:
     complete
     .text       start:0x020625d8 end:0x02062a8c
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02062a8c.c:
+libs/autoload_2/src/matrix_rotation_z.c:
     complete
     .text       start:0x02062a8c end:0x02062ac8
 
@@ -688,7 +688,7 @@ libs/autoload_2/src/exception_context_display_2.s:
     .text       start:0x020662e8 end:0x020663e4
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_020663e4.c:
+libs/autoload_2/src/exception_handler_and_timer_setup.c:
     complete
     .text       start:0x020663e4 end:0x020664ac
 
@@ -698,7 +698,7 @@ libs/NitroSDK/os/src/tick_counter_2.c:
     .text       start:0x020664ac end:0x020664bc
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_020664bc.c:
+libs/autoload_2/src/tick_alarm_and_reset_init.c:
     complete
     .text       start:0x020664bc end:0x02066804
 
@@ -753,7 +753,7 @@ libs/autoload_2/src/cpu_copy_fill_4.s:
     .text       start:0x020671bc end:0x02067258
 
 // provisional: file name and boundaries
-libs/autoload_2/src/asm_02067258.s:
+libs/autoload_2/src/uncompress_to_halfwords.s:
     complete
     .text       start:0x02067258 end:0x02067330
 
@@ -768,7 +768,7 @@ libs/autoload_2/src/lz_stream_decompress.s:
     .text       start:0x020673bc end:0x020674bc
 
 // provisional: file name and boundaries
-libs/NitroSDK/mi/src/code_020674bc.c:
+libs/NitroSDK/mi/src/decompression_context_and_init.c:
     complete
     .text       start:0x020674bc end:0x02067510
 
@@ -778,7 +778,7 @@ libs/NitroSDK/snd/src/sound_command_requests.c:
     .text       start:0x02067510 end:0x020679ac
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_020679ac.c:
+libs/autoload_2/src/player_global_variable_set.c:
     complete
     .text       start:0x020679ac end:0x020679d8
 
@@ -788,7 +788,7 @@ libs/NitroSDK/snd/src/sound_command_requests_2.c:
     .text       start:0x020679d8 end:0x02067a54
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02067a54.c:
+libs/autoload_2/src/sequence_pause.c:
     complete
     .text       start:0x02067a54 end:0x02067a80
 
@@ -844,17 +844,17 @@ libs/autoload_2/src/sound_command_queue_9.c:
     .text       start:0x02068128 end:0x02068374
 
 // provisional: file name and boundaries
-libs/NitroSDK/snd/src/code_02068374.c:
+libs/NitroSDK/snd/src/sound_alarm_and_shared_work_init.c:
     complete
     .text       start:0x02068374 end:0x02068474
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02068474.c:
+libs/autoload_2/src/finished_command_and_player_status.c:
     complete
     .text       start:0x02068474 end:0x020685a8
 
 // provisional: file name and boundaries
-libs/NitroSDK/snd/src/code_020685a8.c:
+libs/NitroSDK/snd/src/wave_data_and_bank_access.c:
     complete
     .text       start:0x020685a8 end:0x020689f0
 
@@ -869,7 +869,7 @@ libs/NitroSDK/pxi/src/arm_fifo_messaging_2.c:
     .text       start:0x020689fc end:0x02068ad8
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02068ad8.c:
+libs/autoload_2/src/fifo_callback_and_command_translation.c:
     complete
     .text       start:0x02068ad8 end:0x02068dcc
 
@@ -890,7 +890,7 @@ libs/autoload_2/src/file_command_handlers_3.c:
     .data       start:0x0208571c end:0x02085720
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020696d0.c:
+libs/NitroSDK/fs/src/archive_load_and_table_reading.c:
     complete
     .text       start:0x020696d0 end:0x02069af8
 
@@ -978,7 +978,7 @@ libs/autoload_2/src/microphone_sampling_2.c:
     .text       start:0x0206c4d8 end:0x0206c648
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0206c648.c:
+libs/autoload_2/src/microphone_start_stop_and_sleep_callbacks.c:
     complete
     .text       start:0x0206c648 end:0x0206caec
 
@@ -995,27 +995,7 @@ libs/autoload_2/src/clock_chip_access.s:
 // provisional: file name and boundaries
 libs/autoload_2/src/clock_chip_access_2.c:
     complete
-    .text       start:0x0206d6f4 end:0x0206d704
-
-// provisional: file name and boundaries
-libs/NitroSDK/rtc/src/clock_chip_access_3.c:
-    complete
-    .text       start:0x0206d704 end:0x0206d788
-
-// provisional: file name and boundaries
-libs/autoload_2/src/clock_chip_access_4.c:
-    complete
-    .text       start:0x0206d788 end:0x0206dd08
-
-// provisional: file name and boundaries
-libs/autoload_2/src/clock_chip_access_5.c:
-    complete
-    .text       start:0x0206dd08 end:0x0206de50
-
-// provisional: file name and boundaries
-libs/NitroSDK/rtc/src/clock_chip_access_6.c:
-    complete
-    .text       start:0x0206de50 end:0x0206dea4
+    .text       start:0x0206d6f4 end:0x0206dea4
 
 // provisional: file name and boundaries
 libs/autoload_2/src/card_enable_and_lock.c:
@@ -1023,7 +1003,7 @@ libs/autoload_2/src/card_enable_and_lock.c:
     .text       start:0x0206dea4 end:0x0206e074
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0206e074.c:
+libs/autoload_2/src/card_backup_identify_and_requests.c:
     complete
     .text       start:0x0206e074 end:0x0206ef70
 
@@ -1033,7 +1013,7 @@ libs/NitroSDK/card/src/card_rom_backup_access.c:
     .text       start:0x0206ef70 end:0x0206f010
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0206f010.c:
+libs/autoload_2/src/card_request_and_task_thread.c:
     complete
     .text       start:0x0206f010 end:0x0206f37c
 
@@ -1050,7 +1030,7 @@ libs/autoload_2/src/wireless_system_commands.c:
     .autobss_3  start:0x02096b48 end:0x02096bdc
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0206f9e4.c:
+libs/autoload_2/src/wireless_init_and_command_send.c:
     complete
     .text       start:0x0206f9e4 end:0x0206ff3c
     .data       start:0x02085730 end:0x02085734
@@ -1067,7 +1047,7 @@ libs/autoload_2/src/wireless_key_data_sharing.c:
     .text       start:0x020711a0 end:0x02071efc
 
 // provisional: file name and boundaries
-libs/NitroSDK/wm/src/code_02071efc.c:
+libs/NitroSDK/wm/src/key_sharing_start_and_entry.c:
     complete
     .text       start:0x02071efc end:0x02071f88
 
@@ -1078,17 +1058,17 @@ libs/autoload_2/src/wireless_beacon_wep_settings.c:
     .autobss_3  start:0x020975e0 end:0x02097660
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02072230.c:
+libs/autoload_2/src/block_transfer_next_command.c:
     complete
     .text       start:0x02072230 end:0x02072498
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02072498.c:
+libs/autoload_2/src/block_transfer_replies.c:
     complete
     .text       start:0x02072498 end:0x020729fc
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_020729fc.c:
+libs/autoload_2/src/packet_receive_hook_call.c:
     complete
     .text       start:0x020729fc end:0x02072fc4
 
@@ -1110,13 +1090,13 @@ libs/autoload_2/src/multiboot_parent_state_machine_3.c:
     .text       start:0x02075178 end:0x02075688
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02075688.c:
+libs/autoload_2/src/multiboot_parent_callback_and_block_info.c:
     complete
     .text       start:0x02075688 end:0x02077340
     .data       start:0x0208574c end:0x02085754
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02077340.c:
+libs/autoload_2/src/multiboot_beacon_and_game_info.c:
     complete
     .text       start:0x02077340 end:0x02078f50
 
@@ -1127,7 +1107,7 @@ libs/autoload_2/src/multiboot_communication.c:
     .data       start:0x02085754 end:0x02085768
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_020797ec.c:
+libs/autoload_2/src/multiboot_child_port_message.c:
     complete
     .text       start:0x020797ec end:0x020798c4
 
@@ -1138,19 +1118,19 @@ libs/autoload_2/src/multiboot_communication_2.c:
     .data       start:0x02085768 end:0x02085780
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207a13c.c:
+libs/autoload_2/src/multiboot_cache_and_task_info.c:
     complete
     .text       start:0x0207a13c end:0x0207a674
     .autobss_3  start:0x02098080 end:0x02098084
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207a674.c:
+libs/autoload_2/src/multiboot_task_thread_and_fake_parent.c:
     complete
     .text       start:0x0207a674 end:0x0207c2b4
     .autobss_3  start:0x02098084 end:0x02098090
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207c2b4.c:
+libs/autoload_2/src/multiboot_request_data_pieces.c:
     complete
     .text       start:0x0207c2b4 end:0x0207c918
     .autobss_3  start:0x02098090 end:0x020980a4
@@ -1167,12 +1147,12 @@ libs/NitroSDK/math/src/bit_count.c:
     .text       start:0x0207cd98 end:0x0207cddc
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207cddc.c:
+libs/autoload_2/src/hash_digest_and_scan_match.c:
     complete
     .text       start:0x0207cddc end:0x0207cecc
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207cecc.c:
+libs/autoload_2/src/exit_abort_and_flush.c:
     complete
     .text       start:0x0207cecc end:0x0207d184
     .data       start:0x02085780 end:0x02085864
@@ -1184,7 +1164,7 @@ libs/msl/src/print_memory_multibyte_write.c:
     .text       start:0x0207d184 end:0x0207d1b8
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207d1b8.c:
+libs/autoload_2/src/flush_memcmp_raise_and_string_copy.c:
     complete
     .text       start:0x0207d1b8 end:0x0207d50c
 
@@ -1204,7 +1184,7 @@ libs/autoload_2/src/float_compare_3.s:
     .text       start:0x0207dc54 end:0x0207ddfc
 
 // provisional: file name and boundaries
-libs/autoload_2/src/asm_0207ddfc.s:
+libs/autoload_2/src/double_compare_unordered.s:
     complete
     .text       start:0x0207ddfc end:0x0207dea0
 
@@ -1219,12 +1199,12 @@ libs/autoload_2/src/float_subtract_int64_muldiv.s:
     .text       start:0x0207df30 end:0x0207e138
 
 // provisional: file name and boundaries
-libs/autoload_2/src/asm_0207e138.s:
+libs/autoload_2/src/signed_unsigned_division.s:
     complete
     .text       start:0x0207e138 end:0x0207e528
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207e528.c:
+libs/autoload_2/src/init_function_run_and_nops.c:
     complete
     .text       start:0x0207e528 end:0x0207e53c
 
@@ -1235,23 +1215,23 @@ libs/autoload_2/src/swi_runtime_support.c:
     .exceptix   start:0x02025924 end:0x02025930
 
 // provisional: file name and boundaries
-libs/autoload_2/src/asm_0207e548.s:
+libs/autoload_2/src/restore_registers_and_rethrow.s:
     complete
     .text       start:0x0207e548 end:0x0207e5c4
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207e5c4.c:
+libs/autoload_2/src/exception_record_header_skip.c:
     complete
     .text       start:0x0207e5c4 end:0x0207e5f4
     .exceptix   start:0x02025930 end:0x0202593c
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207e5f4.c:
+libs/autoload_2/src/exception_table_find.c:
     complete
     .text       start:0x0207e5f4 end:0x0207e614
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207e614.c:
+libs/autoload_2/src/exception_frame_record_parse.c:
     complete
     .text       start:0x0207e614 end:0x0207e714
     .exceptix   start:0x0202593c end:0x02025948
@@ -1269,7 +1249,7 @@ libs/autoload_2/src/swi_runtime_support_3.c:
     .exceptix   start:0x02025948 end:0x020259a8
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207eeb4.c:
+libs/autoload_2/src/callback_stream_run.c:
     complete
     .text       start:0x0207eeb4 end:0x0207f730
     .exception  start:0x02025890 end:0x020258a0
@@ -1283,7 +1263,7 @@ libs/autoload_2/src/swi_runtime_support_4.c:
     .exceptix   start:0x020259b4 end:0x020259e4
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207fcd4.c:
+libs/autoload_2/src/type_string_match_and_global_object_register.c:
     complete
     .text       start:0x0207fcd4 end:0x0207ff00
     .data       start:0x02085864 end:0x02085868
@@ -1291,47 +1271,47 @@ libs/autoload_2/src/code_0207fcd4.c:
     .exceptix   start:0x020259e4 end:0x020259f0
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207ff00.c:
+libs/autoload_2/src/abort_forwarder.c:
     complete
     .text       start:0x0207ff00 end:0x0207ff0c
     .exceptix   start:0x020259f0 end:0x020259fc
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207ff0c.c:
+libs/autoload_2/src/array_delete.c:
     complete
     .text       start:0x0207ff0c end:0x0207ff4c
     .exceptix   start:0x020259fc end:0x02025a08
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207ff4c.cpp:
+libs/autoload_2/src/array_cleanup.cpp:
     complete
     .text       start:0x0207ff4c end:0x0207ffb4
     .exception  start:0x020258a8 end:0x020258bc
     .exceptix   start:0x02025a08 end:0x02025a14
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207ffb4.cpp:
+libs/autoload_2/src/array_elements_reverse_call.cpp:
     complete
     .text       start:0x0207ffb4 end:0x02080050
     .exception  start:0x020258bc end:0x020258e4
     .exceptix   start:0x02025a14 end:0x02025a20
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02080050.cpp:
+libs/autoload_2/src/array_construct.cpp:
     complete
     .text       start:0x02080050 end:0x02080104
     .exception  start:0x020258e4 end:0x020258f8
     .exceptix   start:0x02025a20 end:0x02025a2c
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02080104.cpp:
+libs/autoload_2/src/array_new.cpp:
     complete
     .text       start:0x02080104 end:0x020801c4
     .exception  start:0x020258f8 end:0x02025910
     .exceptix   start:0x02025a2c end:0x02025a38
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_020801c4.cpp:
+libs/autoload_2/src/range_backwards_call.cpp:
     complete
     .text       start:0x020801c4 end:0x02080224
     .exception  start:0x02025910 end:0x02025924

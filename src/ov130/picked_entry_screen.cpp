@@ -33,7 +33,7 @@
 #include "main/file_loading.h"
 #include "registers.h"
 #include "vram_bank_display_setup_4.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "main/display_and_geometry_init.h"
 #include "main/emitter_managers.h"

@@ -27,8 +27,8 @@
 #include "ov054/file_table_slot_image_oam_entries.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/file_slot_loading.h"
-#include "code_0205a340.h"
-#include "code_02044cc8.h"
+#include "model_set_and_texture_getters.h"
+#include "heap_block_free_and_resize.h"
 #include "code_02059220.h"
 #include "model_material_set_2.h"
 

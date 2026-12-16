@@ -4,8 +4,8 @@
 #include "wireless_link_control.h"
 #include "multiboot_parent_state_machine_2.h"
 #include "multiboot_communication.h"
-#include "code_02077340.h"
-#include "code_0207a13c.h"
+#include "multiboot_beacon_and_game_info.h"
+#include "multiboot_cache_and_task_info.h"
 #include "dma_copy_fill_wait_5.h"
 
 extern Unk02078f50 *p_mbi_param;

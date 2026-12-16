@@ -36,7 +36,7 @@
 #include "ov127/dealer.h"
 #include "ov127/fall_marker.h"
 #include "fixed_vector_math_2.h"
-#include "code_0205a340.h"
+#include "model_set_and_texture_getters.h"
 #include "code_02059220.h"
 #include "animation_object_calc.h"
 #include "timing.h"

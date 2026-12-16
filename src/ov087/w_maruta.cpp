@@ -14,7 +14,7 @@
 #include "main/kind_overlays.h"
 #include "main/display_and_geometry_init.h"
 #include "autoload_2/approach_target_values.h"
-#include "code_0204430c.h"
+#include "file_references_touch_and_rotation_matrices.h"
 #include "ov087/waterland_uzu.h"
 #include "ov087/water_current.h"
 #include "main/second_startup_screen.h"
@@ -37,7 +37,7 @@
 #include "main/slot_players.h"
 #include "ov011/common.h"
 #include "autoload_3/scratch_matrix.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 
 Process *CreateWMaruta(void) {
     return new WMaruta;

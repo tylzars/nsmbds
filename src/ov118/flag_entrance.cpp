@@ -31,7 +31,7 @@
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
 #include "ov054/file_table_slot_image_oam_entries.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "func_step.h"
 
 ProcessKindRecord gFlagEntranceRecord = {{CreateFlagEntrance, 0x107, 0x106}, FlagEntrance::LoadFlagEntranceFiles};

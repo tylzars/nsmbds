@@ -36,8 +36,8 @@
 #include "autoload_2/vector_arithmetic.h"
 #include "registers.h"
 #include "fixed_vector_math_2.h"
-#include "code_02061d7c.h"
-#include "code_01ff9010.h"
+#include "background_pointer_getters.h"
+#include "geometry_flush_and_node_opcodes.h"
 
 void BulgeCurveStrip::RefreshControlPoints() {
     s32 i = mEndAngle >> 4;

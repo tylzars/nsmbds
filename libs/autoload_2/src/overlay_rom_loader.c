@@ -17,7 +17,7 @@
 #include "file_archive_access_2.h"
 #include "card_enable_and_lock.h"
 #include "file_archive_access_3.h"
-#include "code_020696d0.h"
+#include "archive_load_and_table_reading.h"
 #include "code_02063ff8.h"
 
 u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive *archive, u8 *base0, u32 size0,
@@ -261,7 +261,7 @@ extern void CARDi_ReadRom(u32 dma, u32 src, u32 dst, u32 len, void (*callback)(v
                           s32 isAsync);
 
 #include "autoload_3/file_system_rom_state.h"
-#include "code_0206e074.h"
+#include "card_backup_identify_and_requests.h"
 #include "main/file_loading.h"
 extern u8 SDK_OVERLAYTABLE_DIGEST[];
 

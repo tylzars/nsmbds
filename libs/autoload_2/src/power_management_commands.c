@@ -3,7 +3,7 @@
 #include "autoload_3/power_manager_state.h"
 #include "wireless_system_commands.h"
 #include "thread_sync_and_console_info_8.h"
-#include "code_02068ad8.h"
+#include "fifo_callback_and_command_translation.h"
 #include "thread_scheduler_2.h"
 #include "arm_fifo_messaging.h"
 #include "arm_fifo_messaging_2.h"

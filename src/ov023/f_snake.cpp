@@ -31,7 +31,7 @@
 #include "main/file_slot_loading.h"
 #include "main/kind_overlays.h"
 #include "main/display_and_geometry_init.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "fixed_arctangent.h"
 #include "timing.h"
 #include "func_step.h"

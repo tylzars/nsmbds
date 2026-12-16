@@ -10,7 +10,7 @@
 #include "main/sub_oam_entries.h"
 #include "types.h"
 #include "main/smoothed_value.h"
-#include "code_0204430c.h"
+#include "file_references_touch_and_rotation_matrices.h"
 #include "code_01ffef50.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov118/common.h"
@@ -32,8 +32,8 @@
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
 #include "main/display_and_geometry_init.h"
-#include "code_01ff9010.h"
-#include "code_02061d7c.h"
+#include "geometry_flush_and_node_opcodes.h"
+#include "background_pointer_getters.h"
 #include "autoload_3/transition_view_and_toon_state.h"
 
 void Dip::NopAdvance() {}

@@ -1,5 +1,5 @@
 #include "wireless_link_control.h"
-#include "code_0206f9e4.h"
+#include "wireless_init_and_command_send.h"
 #include "code_02066e98.h"
 #include "code_02065cb0.h"
 #include "wireless_system_commands.h"

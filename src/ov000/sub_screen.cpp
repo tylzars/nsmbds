@@ -46,7 +46,7 @@
 #include "main/smoothed_value.h"
 #include "ov000/tile_map_view_display_layers.h"
 #include "fixed_point_graphics_setup.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "particle_system_5.h"
 #include "vram_bank_display_setup_4.h"

@@ -1,5 +1,5 @@
 #include "sound_player_control.h"
-#include "code_0205d1b0.h"
+#include "sound_main_init_and_channel_locks.h"
 #include "linked_list_ops.h"
 #include "linked_list_init.h"
 #include "sound_fader_init.h"
@@ -9,7 +9,7 @@
 #include "sound_fader_2.h"
 #include "thread_scheduler_2.h"
 #include "code_02066e98.h"
-#include "code_0206c648.h"
+#include "microphone_start_stop_and_sleep_callbacks.h"
 #include "code_02065cb0.h"
 #include "autoload_3/sound_capture_state.h"
 #include "autoload_3/sound_stream_channels.h"
@@ -17,7 +17,7 @@
 #include "sound_command_requests.h"
 #include "sound_command_queue_7.h"
 #include "sound_command_queue_6.h"
-#include "code_02068474.h"
+#include "finished_command_and_player_status.h"
 
 void NNS_SndStrmFreeChannel(NNSSndStrm *stream) {
     if (stream->mChBitMask != 0) {

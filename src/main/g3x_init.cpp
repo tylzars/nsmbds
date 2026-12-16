@@ -1,15 +1,15 @@
 #include "main/g3x_init.h"
 #include "registers.h"
-#include "code_020625d8.h"
+#include "geometry_clear_fog_and_matrix_stack.h"
 #include "autoload_3/transition_view_and_toon_state.h"
 #include "autoload_3/sound_engine_flags.h"
 #include "matrix_4x3_basic_2.h"
 #include "code_02059220.h"
-#include "code_0206054c.h"
+#include "stream_main_and_output_effects.h"
 #include "vram_bank_display_setup_4.h"
 #include "geometry_render_state_2.h"
 #include "vram_load_2d_graphics.h"
-#include "code_01ff9010.h"
+#include "geometry_flush_and_node_opcodes.h"
 
 void SetCaptureOutputEffect(u32 effectType) {
     if (gIsSoundEngineReady == 0) {

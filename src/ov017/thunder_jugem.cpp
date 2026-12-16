@@ -37,9 +37,9 @@
 #include "ov015/koopa_key_loader.h"
 #include "ov042/togezo.h"
 #include "registers.h"
-#include "code_020625d8.h"
-#include "code_0205a340.h"
-#include "code_02044cc8.h"
+#include "geometry_clear_fog_and_matrix_stack.h"
+#include "model_set_and_texture_getters.h"
+#include "heap_block_free_and_resize.h"
 #include "main/sound_ids.h"
 
 #define THUNDER_JUGEM_HURT_FRAMES 0x20

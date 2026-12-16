@@ -1,7 +1,7 @@
 #include "wireless_system_commands.h"
 #include "code_02066e98.h"
 #include "cpu_copy_clear_16.h"
-#include "code_0206f9e4.h"
+#include "wireless_init_and_command_send.h"
 #include "code_02065cb0.h"
 #include "card_removal_handling.h"
 #include "wireless_link_control.h"

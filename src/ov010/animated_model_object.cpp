@@ -41,7 +41,7 @@
 #include "ov010/bulge_curve_strip.h"
 #include "ov010/transient.h"
 #include "ov010/common.h"
-#include "code_0204430c.h"
+#include "file_references_touch_and_rotation_matrices.h"
 #include "code_02059220.h"
 #include "main/display_and_geometry_init.h"
 

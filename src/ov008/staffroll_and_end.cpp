@@ -24,8 +24,8 @@
 #include "ov008/staffroll_scene.h"
 #include "ov008/line_glyphs.h"
 #include "main/second_startup_screen.h"
-#include "code_0205a340.h"
-#include "code_02044cc8.h"
+#include "model_set_and_texture_getters.h"
+#include "heap_block_free_and_resize.h"
 #include "timing.h"
 #include "main/sound_ids.h"
 

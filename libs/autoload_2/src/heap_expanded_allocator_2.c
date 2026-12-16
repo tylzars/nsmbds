@@ -1,5 +1,5 @@
 #include "heap_expanded_allocator_2.h"
-#include "code_0207cecc.h"
+#include "exit_abort_and_flush.h"
 
 u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle heap, s32 alignment) {
     u32 d;

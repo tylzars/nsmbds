@@ -28,10 +28,10 @@
 #include "main/sub_oam_entries.h"
 #include "main/course_table.h"
 #include "vram_bank_display_setup_2.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "interrupt_control.h"
 #include "interrupt_table_init.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "dma_copy_fill_wait_5.h"
 #include "main/input_repeat.h"
 

@@ -26,7 +26,7 @@
 #include "main/file_slot_loading.h"
 #include "ov012/s_flag.h"
 #include "ov012/tile_follower_platform.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "angle.h"
 #include "func_step.h"
 

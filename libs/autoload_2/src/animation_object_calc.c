@@ -3,7 +3,7 @@
 #include "code_020671ac.h"
 #include "linked_list_ops.h"
 #include "animation_object_calc_2.h"
-#include "code_01ffaa50.h"
+#include "animation_blend_and_joint_calc.h"
 #include "model_material_set.h"
 #include "fixed_vector_math_4.h"
 

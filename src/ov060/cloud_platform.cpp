@@ -21,10 +21,10 @@
 #include "ov010/hanging_strip.h"
 #include "ov011/slot_player_state.h"
 #include "registers.h"
-#include "code_02061d7c.h"
-#include "code_02044cc8.h"
+#include "background_pointer_getters.h"
+#include "heap_block_free_and_resize.h"
 #include "code_02066e98.h"
-#include "code_01ff9010.h"
+#include "geometry_flush_and_node_opcodes.h"
 
 Process *CreateCloudPlatform(void) {
     return new CloudPlatform;

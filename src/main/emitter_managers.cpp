@@ -11,7 +11,7 @@
 #include "particle_system.h"
 #include "ov000/reactive_object.h"
 #include "code_0204baf0.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "main/file_ids.h"
 
 const u32 gFirstResourceFileIds[3] = {FILE_PARTICLE_SPL_SPA, FILE_PARTICLE_SPL_COURSESEL_SPA,

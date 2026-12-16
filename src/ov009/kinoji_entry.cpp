@@ -14,8 +14,8 @@
 #include "ov009/peach.h"
 #include "ov009/title_character.h"
 #include "fixed_vector_math_2.h"
-#include "code_0205a340.h"
-#include "code_02044cc8.h"
+#include "model_set_and_texture_getters.h"
+#include "heap_block_free_and_resize.h"
 #include "angle.h"
 
 // Frames each random motion kind runs at least before the next starts; the first two kinds also wait for landing.

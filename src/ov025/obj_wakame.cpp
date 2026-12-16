@@ -23,8 +23,8 @@
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "main/file_slot_loading.h"
-#include "code_0205a340.h"
-#include "code_02044cc8.h"
+#include "model_set_and_texture_getters.h"
+#include "heap_block_free_and_resize.h"
 
 ProcessKindRecord gObjWakameRecord = {{CreateObjWakame, 0x12d, 0x111}, LoadObjWakameFiles};
 

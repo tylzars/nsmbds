@@ -43,12 +43,6 @@ extern "C" {
 
 struct ParticleEmitter;
 
-typedef struct Unk0204f4e0L {
-    /* 00 */ struct ParticleEmitter *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct ParticleEmitter *mUnk_08;
-} Unk0204f4e0L;
-
 typedef struct Unk0204f4e0H {
     /* 00 */ u32 mUnk_0a : 4;
     /* 00 */ u32 mUnk_t : 2;
@@ -256,8 +250,8 @@ typedef struct ParticleEmitter {
 
 typedef struct SPLManager {
     /* 00 */ void *(*mUnk_00)(u32);
-    /* 04 */ Unk0204f4e0L mUnk_04;
-    /* 10 */ Unk0204f4e0L mUnk_10;
+    /* 04 */ ParticleList mUnk_04;
+    /* 10 */ ParticleList mUnk_10;
     /* 1c */ ParticleList mUnk_1c;
     /* 28 */ ParticleResource *mResources;
     /* 2c */ ParticleTexture *mTextures;

@@ -46,8 +46,8 @@
 #include "ov010/slot_player_value_tables.h"
 #include "autoload_3/transition_view_and_toon_state.h"
 #include "ov010/tile_follower.h"
-#include "code_02061d7c.h"
-#include "code_01ff9010.h"
+#include "background_pointer_getters.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "func_step.h"
 
 ProcessKindRecord gTileFollowerPlatformRecord = {{CreateTileFollowerPlatform, 0xb6, 0xdd}, LoadFileAndResetNextZIndex};

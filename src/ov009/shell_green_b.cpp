@@ -11,7 +11,7 @@
 #include "ov009/title_koopajr.h"
 #include "ov009/title_character.h"
 #include "fixed12.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "angle.h"
 #include "timing.h"
 #include "main/sound_ids.h"

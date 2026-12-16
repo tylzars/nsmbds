@@ -56,8 +56,8 @@
 #include "registers.h"
 #include "matrix_3x3_basic_3.h"
 #include "matrix_4x3_basic_2.h"
-#include "code_020625d8.h"
-#include "code_02044cc8.h"
+#include "geometry_clear_fog_and_matrix_stack.h"
+#include "heap_block_free_and_resize.h"
 #include "main/sound_ids.h"
 
 #define CHOROTANK_FOG_STATE_NONE 0

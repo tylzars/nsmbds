@@ -1,6 +1,6 @@
 #include "wireless_link_control.h"
 #include "wireless_key_data_sharing.h"
-#include "code_02046080.h"
+#include "wireless_enable_and_fake_parent.h"
 #include "code_020472a8.h"
 #include "autoload_3/multiboot_wireless_work_buffers.h"
 #include "code_0204ae54.h"

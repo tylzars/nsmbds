@@ -1,6 +1,6 @@
 #include "ov097/height_bump_surface.h"
-#include "code_01ff9010.h"
-#include "code_02061d7c.h"
+#include "geometry_flush_and_node_opcodes.h"
+#include "background_pointer_getters.h"
 #include "registers.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/display_and_geometry_init.h"
@@ -38,7 +38,7 @@
 #include "main/main_oam_entries.h"
 #include "ov000/reactive_object.h"
 #include "autoload_3/transition_view_and_toon_state.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "timing.h"
 
 inline StraightLine::StraightLine() {}

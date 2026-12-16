@@ -13,7 +13,7 @@
 #include "main/line_attachment.h"
 #include "ov129/live_scene.h"
 #include "registers.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "cpu_copy_clear_16.h"
 #include "code_02067258.h"

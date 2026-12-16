@@ -25,7 +25,7 @@
 #include "ov011/common.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/file_slot_loading.h"
-#include "code_0205a340.h"
+#include "model_set_and_texture_getters.h"
 #include "model_material_set_2.h"
 
 static inline Vec3 *GetVectorAsVec3(Vector *vector) {

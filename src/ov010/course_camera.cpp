@@ -41,8 +41,8 @@
 #include "main/smoothed_value.h"
 #include "matrix_4x3_basic_2.h"
 #include "geometry_engine_setup.h"
-#include "code_0204430c.h"
-#include "code_01ff9010.h"
+#include "file_references_touch_and_rotation_matrices.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "fixed_vector_math_3.h"
 #include "ov000/course_scene.h"
 

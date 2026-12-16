@@ -33,7 +33,7 @@
 #include "main/display_and_geometry_init.h"
 #include "main/textured_strip.h"
 #include "particle_system.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "angle.h"
 #include "main/sound_ids.h"

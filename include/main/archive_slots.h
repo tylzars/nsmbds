@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/file_ids.h"
 #include "sound_archive_stream.h"
-#include "code_02056940.h"
+#include "frame_heap_alloc_and_archive_files.h"
 
 struct MIUncompContextLZ;
 class Heap;

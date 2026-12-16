@@ -11,7 +11,7 @@
 #include "itcm/irq_wake.h"
 #include "fixed_arctangent.h"
 #include "code_01ffef50.h"
-#include "code_0204430c.h"
+#include "file_references_touch_and_rotation_matrices.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/sub_screen_animation.h"
 #include "main/file_slot.h"

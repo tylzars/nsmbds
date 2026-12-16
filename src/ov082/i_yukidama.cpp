@@ -11,7 +11,7 @@
 #include "main/emitter_managers.h"
 #include "code_01ffe660.h"
 #include "code_01ffef50.h"
-#include "code_0204430c.h"
+#include "file_references_touch_and_rotation_matrices.h"
 #include "autoload_2/approach_target_values.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "main/plane_vector.h"
@@ -34,7 +34,7 @@
 #include "ov011/common.h"
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_3/slot_and_material_texture_state.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "main/sound_ids.h"
 #include "func_step.h"
 

@@ -1,5 +1,5 @@
 #include "ov097/suna_surface.h"
-#include "code_01ff9010.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/display_and_geometry_init.h"
 #include "main/kind_overlays.h"
@@ -9,7 +9,7 @@
 #include "main/textured_strip.h"
 #include "ov097/common.h"
 #include "autoload_2/process_create_delete.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 
 const PointRecord gPointsNegativeY[12] = {{0x0, 0x0, 0x0},          {0x20000, 0x0, -0x10000}, {0x40000, 0x0, -0x30000},
                                           {0x50000, 0x0, -0x50000}, {0x58000, 0x0, -0x58000}, {0x60000, 0x0, -0x60000},

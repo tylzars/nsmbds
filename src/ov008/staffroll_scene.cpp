@@ -30,7 +30,7 @@
 #include "fixed12.h"
 #include "ov008/world_map.h"
 #include "registers.h"
-#include "code_02056c7c.h"
+#include "texture_vram_key_and_range_save.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
 #include "ov000/camera_process.h"

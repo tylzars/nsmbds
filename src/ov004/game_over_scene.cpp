@@ -16,7 +16,7 @@
 #include "main/screen_transition_shape_model.h"
 #include "main/sub_oam_entries.h"
 #include "registers.h"
-#include "code_02056c7c.h"
+#include "texture_vram_key_and_range_save.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
 

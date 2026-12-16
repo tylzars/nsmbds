@@ -5,7 +5,7 @@
 #include "types.h"
 #include "main/file_slot_loading.h"
 #include "main/text_reader_and_canvas.h"
-#include "code_02056c7c.h"
+#include "texture_vram_key_and_range_save.h"
 #include "main/file_slot.h"
 #include "main/sub_oam_entries.h"
 #include "main/remembered_game_state.h"

@@ -33,7 +33,7 @@
 #include "ov000/world_object.h"
 #include "ov052/slot_value_digit_oam_entries.h"
 #include "timing.h"
-#include "code_0204de10.h"
+#include "sequence_archive_slot_control.h"
 #include "main/sound_ids.h"
 
 // mState: which banner handler set is running (the handler tables below are indexed by it).

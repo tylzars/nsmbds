@@ -38,7 +38,7 @@
 #include "ov010/common.h"
 #include "itcm/tile_contact_itcm.h"
 #include "ov040/peach_and_sign.h"
-#include "code_02044cc8.h"
+#include "heap_block_free_and_resize.h"
 #include "ov000/course_scene.h"
 #include "timing.h"
 #include "main/sound_ids.h"

@@ -4,7 +4,7 @@
 #include "animation_object_calc_4.h"
 #include "animation_lookup.h"
 #include "linked_list_ops.h"
-#include "code_02057ba8.h"
+#include "render_object_animation_objects.h"
 
 void NNSi_G3dAnmObjInitNsBma(NNSG3dAnmObj *pAnmObj, Unk0205b4acB *pResAnm, NNSG3dResMdl *pResMdl) {
     u8 *p;

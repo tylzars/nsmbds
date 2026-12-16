@@ -20,9 +20,9 @@
 #include "ov010/rotated_strip.h"
 #include "ov010/coin.h"
 #include "registers.h"
-#include "code_02061d7c.h"
-#include "code_0205a340.h"
-#include "code_01ff9010.h"
+#include "background_pointer_getters.h"
+#include "model_set_and_texture_getters.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "fixed_vector_math_3.h"
 
 const TextureSource gTextureSourceTable[142] = {

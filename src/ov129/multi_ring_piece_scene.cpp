@@ -32,7 +32,7 @@
 #include "main/file_slot.h"
 #include "main/minigames_text_screen.h"
 #include "autoload_2/vector_arithmetic.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "code_02067258.h"
 #include "main/connection_callback_queue.h"

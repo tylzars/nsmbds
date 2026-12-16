@@ -32,9 +32,9 @@
 #include "ov010/coin.h"
 #include "ov054/common.h"
 #include "registers.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "code_02066e98.h"
-#include "code_01ff9010.h"
+#include "geometry_flush_and_node_opcodes.h"
 #include "fixed_vector_math_3.h"
 #include "fixed_arctangent.h"
 

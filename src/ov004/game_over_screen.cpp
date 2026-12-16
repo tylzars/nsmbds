@@ -2,7 +2,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "main/text_reader_and_canvas.h"
 #include "types.h"
-#include "code_02056c7c.h"
+#include "texture_vram_key_and_range_save.h"
 #include "main/file_slot.h"
 #include "main/sub_oam_entries.h"
 #include "ov054/file_table_slot6_oam_entries.h"

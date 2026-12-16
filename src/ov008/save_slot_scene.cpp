@@ -9,7 +9,7 @@
 #include "ov008/common.h"
 #include "ov008/world_select_camera.h"
 #include "registers.h"
-#include "code_02061d7c.h"
+#include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"

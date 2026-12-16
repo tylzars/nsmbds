@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02077340.h"
-#include "code_0207a674.h"
+#include "multiboot_beacon_and_game_info.h"
+#include "multiboot_task_thread_and_fake_parent.h"
 
 typedef struct SegmentBuffer SegmentBuffer;
 
