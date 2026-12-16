@@ -274,7 +274,7 @@ void StoreEmitterWordForSecondManager(ParticleEmitter *particleEmitter, void *so
 }
 
 void StoreEmitterWord(ParticleEmitter *particleEmitter, void *sourceWord) {
-    particleEmitter->mSpawnRadius = *(s32 *) sourceWord;
+    particleEmitter->mEmitRadius = *(s32 *) sourceWord;
 }
 
 ParticleEmitter *CreateEmitterAtWithWord(u32 resourceId, Vector *position, void *callbackData) {
@@ -309,9 +309,9 @@ u32 KeepOrAddEmitterEntry(u32 handle, u32 emitterIndex, const Vector &position, 
     if (entry != NULL) {
         entry->mIsKept = 1;
         emitter = entry->mEmitter;
-        emitter->mPosition.x = wrappedPosition.x + emitter->mResource->mUnk_00->mUnk_04.x;
-        emitter->mPosition.y = wrappedPosition.y + emitter->mResource->mUnk_00->mUnk_04.y;
-        emitter->mPosition.z = wrappedPosition.z + emitter->mResource->mUnk_00->mUnk_04.z;
+        emitter->mPosition.x = wrappedPosition.x + emitter->mResource->mEmitterSettings->mPositionOffset.x;
+        emitter->mPosition.y = wrappedPosition.y + emitter->mResource->mEmitterSettings->mPositionOffset.y;
+        emitter->mPosition.z = wrappedPosition.z + emitter->mResource->mEmitterSettings->mPositionOffset.z;
         if (optionalHalfwords != NULL) {
             emitter->mAxis.x = optionalHalfwords[0];
             emitter->mAxis.y = optionalHalfwords[1];
@@ -779,13 +779,13 @@ s32 CreateEmitterEntry(EmitterEntry *emitterEntry, u32 handle, u32 emitterIndex,
                        const s16 *optionalHalfwords, const s32 *optionalWord, const s16 *optionalHalfword,
                        EmitterKeeper *emitterKeeper) {
     SPLManager *activeEmitterManager = gActiveEmitterManager;
-    Unk0204f4e0R *emitterBlock = activeEmitterManager->mResources[emitterIndex].mUnk_00;
-    emitterBlock->mUnk_00.mUnk_b14 = 0;
+    Unk0204f4e0R *emitterBlock = activeEmitterManager->mResources[emitterIndex].mEmitterSettings;
+    emitterBlock->mFlags.mEndsAtDuration = 0;
     emitterEntry->mEmitter = SPLManager_CreateEmitter(activeEmitterManager, emitterIndex, position);
     if (emitterEntry->mEmitter == NULL) {
         return 0;
     }
-    emitterBlock->mUnk_40 = 0;
+    emitterBlock->mEmitDuration = 0;
     if (optionalHalfwords != NULL) {
         ParticleEmitter *emitter = emitterEntry->mEmitter;
         emitter->mAxis.x = optionalHalfwords[0];
