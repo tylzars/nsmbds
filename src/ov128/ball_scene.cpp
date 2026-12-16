@@ -745,15 +745,15 @@ s32 BallScene::AdvanceOnExecute() {
                             KeepOrAddEmitterEntry(0, 5, Vector(emitterPos), NULL, NULL, NULL, NULL);
                         ParticleEmitter *emitter = GetEmitterByHandleUnchecked(firstEmitterEntry);
                         if (emitter != NULL) {
-                            emitter->mUnk_5c = -32222;
-                            emitter->mUnk_68 = 0x2e14;
-                            emitter->mUnk_6c = 0x29cf;
-                            emitter->mUnk_70 = 0xc5f;
+                            emitter->mSpawnRadius = -32222;
+                            emitter->mRadialSpeed = 0x2e14;
+                            emitter->mAxisSpeed = 0x29cf;
+                            emitter->mStartSize = 0xc5f;
                         }
                         emitter = GetEmitterByHandleUnchecked(secondEmitterEntry);
                         if (emitter != NULL) {
-                            emitter->mUnk_68 = 0x4b17;
-                            emitter->mUnk_70 = 0x3999;
+                            emitter->mRadialSpeed = 0x4b17;
+                            emitter->mStartSize = 0x3999;
                         }
                         StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_OVER, mPos.mX);
                         mEndFrames++;
@@ -1409,15 +1409,15 @@ void BallScene::ResolveContacts() {
             u32 secondEmitterEntry = KeepOrAddEmitterEntry(0, 5, Vector(emitterPos), NULL, NULL, NULL, NULL);
             ParticleEmitter *emitter = GetEmitterByHandleUnchecked(firstEmitterEntry);
             if (emitter != NULL) {
-                emitter->mUnk_5c = (s16) ((mRadius - 0x4000) * 11 / 60 + 0x3000);
-                emitter->mUnk_68 = (s16) ((mRadius - 0x4000) * 36 / 10 / 60 + 0x1333);
-                emitter->mUnk_6c = (s16) ((mRadius - 0x4000) * 26 / 10 / 60 + 0x1666);
-                emitter->mUnk_70 = (s16) (((mRadius - 0x4000) << 3) / 10 / 60 + 0x666);
+                emitter->mSpawnRadius = (s16) ((mRadius - 0x4000) * 11 / 60 + 0x3000);
+                emitter->mRadialSpeed = (s16) ((mRadius - 0x4000) * 36 / 10 / 60 + 0x1333);
+                emitter->mAxisSpeed = (s16) ((mRadius - 0x4000) * 26 / 10 / 60 + 0x1666);
+                emitter->mStartSize = (s16) (((mRadius - 0x4000) << 3) / 10 / 60 + 0x666);
             }
             emitter = GetEmitterByHandleUnchecked(secondEmitterEntry);
             if (emitter != NULL) {
-                emitter->mUnk_68 = (s16) ((mRadius - 0x4000) * 62 / 10 / 60 + 0x1ccc);
-                emitter->mUnk_70 = (s16) ((mRadius - 0x4000) * 45 / 10 / 60 + 0x1800);
+                emitter->mRadialSpeed = (s16) ((mRadius - 0x4000) * 62 / 10 / 60 + 0x1ccc);
+                emitter->mStartSize = (s16) ((mRadius - 0x4000) * 45 / 10 / 60 + 0x1800);
             }
             if (mState == BALL_SCENE_STATE_FRAMES_REMAINING) {
                 StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_CRASH, contactPoint.mX);

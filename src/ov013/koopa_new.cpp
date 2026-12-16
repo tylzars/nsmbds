@@ -3791,7 +3791,7 @@ void KoopaNew::GetEmitterParticlePositions(Vector *positions, u32 handle, u32 ma
     if (record == NULL) {
         return;
     }
-    node = record->mFirstParticle;
+    node = record->mParticles.mFront;
     count = 0;
     if (node == NULL) {
         return;

@@ -18,12 +18,12 @@ _Z14CreateBasabasav kind:function(arm,size=0x5c) addr:0x0213cc28
 gBasabasaTargetVelocityXByFacing kind:data(any) addr:0x0213cc84
 gBasabasaDefaultScaleColliderParams kind:data(any) addr:0x0213cc8c
 gBasabasaDoubleScaleColliderParams kind:data(any) addr:0x0213cca8
-@3452 kind:data(any) addr:0x0213cce0 local
-@3378 kind:data(any) addr:0x0213cce8 local
-@3413 kind:data(any) addr:0x0213ccf0 local
-@3352 kind:data(any) addr:0x0213ccf8 local
-@3449 kind:data(any) addr:0x0213cd00 local
-@3335 kind:data(any) addr:0x0213cd08 local
-@3323 kind:data(any) addr:0x0213cd10 local
+@3466 kind:data(any) addr:0x0213cce0 local
+@3392 kind:data(any) addr:0x0213cce8 local
+@3427 kind:data(any) addr:0x0213ccf0 local
+@3366 kind:data(any) addr:0x0213ccf8 local
+@3463 kind:data(any) addr:0x0213cd00 local
+@3349 kind:data(any) addr:0x0213cd08 local
+@3337 kind:data(any) addr:0x0213cd10 local
 gBasabasaRecord kind:data(any) addr:0x0213cd18
 _ZTV8Basabasa kind:data(word[69]) addr:0x0213cd24

@@ -57,7 +57,8 @@ typedef struct Unk0204f4e0H {
     /* 00 */ u32 mUnk_b9 : 1;
     /* 00 */ u32 mUnk_b10 : 1;
     /* 00 */ u32 mUnk_b11 : 1;
-    /* 00 */ u32 mUnk_0c : 2;
+    /* 00 */ u32 mUnk_b12 : 1;
+    /* 00 */ u32 mUnk_b13 : 1;
     /* 00 */ u32 mUnk_b14 : 1;
     /* 00 */ u32 mUnk_b15 : 1;
     /* 00 */ u32 mUnk_b16 : 1;
@@ -73,7 +74,8 @@ typedef struct Unk0204f4e0H {
     /* 00 */ u32 mUnk_b27 : 1;
     /* 00 */ u32 mUnk_b28 : 1;
     /* 00 */ u32 mUnk_b29 : 1;
-    /* 00 */ u32 mUnk_r : 2;
+    /* 00 */ u32 mUnk_b30 : 1;
+    /* 00 */ u32 mUnk_b31 : 1;
 } Unk0204f4e0H;
 
 typedef struct Unk0204f4e0S {
@@ -100,20 +102,30 @@ typedef struct Unk0204f4e0R {
     /* 30 */ s32 mUnk_30;
     /* 34 */ s16 mUnk_34;
     /* 36 */ u16 mUnk_36;
-    /* 38 */ u8 mUnk_38[4];
+    /* 38 */ s16 mUnk_38;
+    /* 3a */ s16 mUnk_3a;
     /* 3c */ u16 mUnk_3c;
-    /* 3e */ u8 mUnk_3e[2];
+    /* 3e */ u8 mUnk_3e;
+    /* 3f */ u8 mUnk_3f;
     /* 40 */ u16 mUnk_40;
     /* 42 */ u16 mUnk_42;
-    /* 44 */ u8 mUnk_44[4];
+    /* 44 */ u8 mUnk_44;
+    /* 45 */ u8 mUnk_45;
+    /* 46 */ u8 mUnk_46;
+    /* 47 */ u8 mUnk_47;
     /* 48 */ u8 mUnk_48;
     /* 49 */ u8 mUnk_49;
     /* 4a */ u8 mUnk_4a;
     /* 4b */ u8 mUnk_4b;
-    /* 4c */ Unk0204f4e0S mUnk_4c;
+    union {
+        /* 4c */ Unk0204f4e0S mUnk_4c;
+        /* 4c */ u8 mUnk_4c_byte;
+    };
     /* 50 */ u32 mUnk_50_a : 1;
     /* 50 */ u32 mUnk_50_b : 1;
-    /* 50 */ u32 mUnk_50_c : 30;
+    /* 50 */ u32 mUnk_50_c : 3;
+    /* 50 */ u32 mUnk_50_5 : 1;
+    /* 50 */ u32 mUnk_50_d : 26;
     /* 54 */ s16 mUnk_54;
     /* 56 */ s16 mUnk_56;
     /* 58 */ u8 mUnk_58[4];
@@ -121,14 +133,25 @@ typedef struct Unk0204f4e0R {
 } Unk0204f4e0R;
 
 typedef struct Unk0204f4e0A {
-    /* 00 */ u16 mUnk_0a : 7;
-    /* 00 */ u16 mUnk_0b : 2;
-    /* 00 */ u16 mUnk_0c : 2;
-    /* 00 */ u16 mUnk_0d : 1;
-    /* 00 */ u16 mUnk_0e : 4;
-    /* 02 */ u8 mUnk_02[2];
+    /* 00 */ u16 mUnk_00_0 : 1;
+    /* 00 */ u16 mUnk_00_1 : 1;
+    /* 00 */ u16 mUnk_00_2 : 1;
+    /* 00 */ u16 mUnk_00_3 : 2;
+    /* 00 */ u16 mUnk_00_5 : 1;
+    /* 00 */ u16 mUnk_00_6 : 1;
+    /* 00 */ u16 mUnk_00_7 : 2;
+    /* 00 */ u16 mUnk_00_9 : 2;
+    /* 00 */ u16 mUnk_00_11 : 1;
+    /* 00 */ u16 mUnk_00_12 : 4;
+    /* 02 */ s16 mUnk_02;
     /* 04 */ s16 mUnk_04;
-    /* 06 */ u8 mUnk_06[9];
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ u8 mUnk_08;
+    /* 09 */ u8 mUnk_09;
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ u8 mUnk_0c;
+    /* 0d */ u8 mUnk_0d;
+    /* 0e */ u8 mUnk_0e;
     /* 0f */ u8 mUnk_0f;
     /* 10 */ u32 mUnk_10_a : 2;
     /* 10 */ u32 mUnk_10_b : 2;
@@ -136,16 +159,23 @@ typedef struct Unk0204f4e0A {
     /* 10 */ u32 mUnk_10_d : 1;
     /* 10 */ u32 mUnk_10_e : 1;
     /* 10 */ u32 mUnk_10_f : 25;
+    /* 14 */ s16 mUnk_14;
 } Unk0204f4e0A;
+
+typedef struct Unk02055298 Unk02055298;
+typedef struct Unk020550e4 Unk020550e4;
+typedef struct Unk0205500c Unk0205500c;
+typedef struct Unk02054fb4 Unk02054fb4;
+typedef struct Unk0204ff64G Unk0204ff64G;
 
 typedef struct ParticleResource {
     /* 00 */ Unk0204f4e0R *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ void *mUnk_10;
+    /* 04 */ Unk02055298 *mUnk_04;
+    /* 08 */ Unk020550e4 *mUnk_08;
+    /* 0c */ Unk0205500c *mUnk_0c;
+    /* 10 */ Unk02054fb4 *mUnk_10;
     /* 14 */ Unk0204f4e0A *mUnk_14;
-    /* 18 */ void *mUnk_18;
+    /* 18 */ Unk0204ff64G *mUnk_18;
     /* 1c */ u16 mUnk_1c;
 } ParticleResource;
 
@@ -187,48 +217,38 @@ typedef struct ParticleFileHeader {
 } ParticleFileHeader;
 
 typedef struct ParticleEmitter {
-    /* 00 */ struct ParticleEmitter *mUnk_00;
-    /* 04 */ struct ParticleEmitter *mUnk_04;
-    /* 08 */ ParticleInstance *mFirstParticle;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 mUnk_10[4];
-    /* 14 */ ParticleInstance *mFirstChildParticle;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c[4];
+    /* 00 */ struct ParticleEmitter *mNext;
+    /* 04 */ struct ParticleEmitter *mPrev;
+    /* 08 */ ParticleList mParticles;
+    /* 14 */ ParticleList mChildParticles;
     /* 20 */ ParticleResource *mResource;
     union {
         /* 24 */ u32 mUnk_24;
         struct {
-            /* 24 */ u32 mUnk_24_a : 1;
-            /* 24 */ u32 mUnk_24_b : 1;
-            /* 24 */ u32 mUnk_24_c : 1;
-            /* 24 */ u32 mUnk_24_d : 1;
-            /* 24 */ u32 mUnk_24_e : 1;
+            /* 24 */ u32 mIsEnded : 1;
+            /* 24 */ u32 mEmitBlocked : 1;
+            /* 24 */ u32 mSkipUpdate : 1;
+            /* 24 */ u32 mSkipDraw : 1;
+            /* 24 */ u32 mDelayElapsed : 1;
             /* 24 */ u32 mUnk_24_f : 27;
         };
     };
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ u16 mUnk_4c;
-    /* 4e */ s16 mUnk_4e;
-    /* 50 */ Vec3s16 mUnk_50;
-    /* 56 */ u16 mUnk_56;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u16 mUnk_74;
-    /* 76 */ u16 mUnk_76;
+    /* 28 */ Vec3 mPosition;
+    /* 34 */ Vec3 mOffsetStep;
+    /* 40 */ Vec3 mBaseVelocity;
+    /* 4c */ u16 mAge;
+    /* 4e */ s16 mEmitRemainder;
+    /* 50 */ Vec3s16 mAxis;
+    /* 56 */ u16 mStartAngle;
+    /* 58 */ s32 mEmitRate;
+    /* 5c */ s32 mSpawnRadius;
+    /* 60 */ s32 mSpawnRadiusY;
+    /* 64 */ s32 mSpawnRadiusZ;
+    /* 68 */ s32 mRadialSpeed;
+    /* 6c */ s32 mAxisSpeed;
+    /* 70 */ s32 mStartSize;
+    /* 74 */ u16 mStartLife;
+    /* 76 */ u16 mColorTint;
     /* 78 */ u32 mPlaneYOverride;
     /* 7c */ s16 mTexCoordU;
     /* 7e */ s16 mTexCoordV;
@@ -236,21 +256,21 @@ typedef struct ParticleEmitter {
     /* 82 */ s16 mChildTexCoordV;
     union {
         struct {
-            /* 84 */ u8 mUnk_84;
-            /* 85 */ u8 mUnk_85;
+            /* 84 */ u8 mEmitInterval;
+            /* 85 */ u8 mStartAlpha;
         };
         struct {
             /* 84 */ u32 mUnk_84_a : 16;
-            /* 84 */ u32 mUnk_84_b : 3;
+            /* 84 */ u32 mUpdateCycle : 3;
             /* 84 */ u32 mUnk_84_c : 13;
         };
     };
-    /* 88 */ Vec3s16 mUnk_88;
-    /* 8e */ Vec3s16 mUnk_8e;
-    /* 94 */ s32 mUnk_94;
+    /* 88 */ Vec3s16 mOrthoAxisA;
+    /* 8e */ Vec3s16 mOrthoAxisB;
+    /* 94 */ void (*mUpdateCallback)(struct ParticleEmitter *a, s32 b);
     /* 98 */ s32 mUnk_98;
     /* 9c */ s32 mUnk_9c;
-    /* a0 */ u16 mUnk_a0;
+    /* a0 */ u16 mSpawnAngleY;
     /* a2 */ u16 mUnk_a2;
 } ParticleEmitter;
 
@@ -303,105 +323,13 @@ typedef struct SPLManager SPLManager;
 extern "C" {
 #endif
 
-typedef struct Unk0204ff64Flags {
-    /* 00 */ u32 mUnk_00_0 : 8;
-    /* 00 */ u32 mUnk_b8 : 1;
-    /* 00 */ u32 mUnk_b9 : 1;
-    /* 00 */ u32 mUnk_b10 : 1;
-    /* 00 */ u32 mUnk_b11 : 1;
-    /* 00 */ u32 mUnk_00_12 : 3;
-    /* 00 */ u32 mUnk_b15 : 1;
-    /* 00 */ u32 mUnk_b16 : 1;
-    /* 00 */ u32 mUnk_00_17 : 13;
-    /* 00 */ u32 mUnk_b30 : 1;
-    /* 00 */ u32 mUnk_b31 : 1;
-} Unk0204ff64Flags;
-
-typedef struct Unk0204ff64H {
-    /* 00 */ Unk0204ff64Flags mUnk_00;
-    /* 04 */ u8 mUnk_04[0x3c];
-    /* 40 */ u16 mUnk_40;
-    /* 42 */ u8 mUnk_42[8];
-    /* 4a */ u8 mUnk_4a;
-} Unk0204ff64H;
-
-typedef struct Unk0204ff64A {
-    /* 00 */ u16 mUnk_00_0 : 1;
-    /* 00 */ u16 mUnk_00_1 : 1;
-    /* 00 */ u16 mUnk_00_2 : 1;
-    /* 00 */ u16 mUnk_00_3 : 2;
-    /* 00 */ u16 mUnk_00_5 : 1;
-    /* 00 */ u16 mUnk_00_6 : 10;
-    /* 02 */ u8 mUnk_02[11];
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 mUnk_10[4];
-    /* 14 */ s16 mUnk_14;
-} Unk0204ff64A;
-
-typedef struct Unk0204ff64B {
-    /* 00 */ u8 mUnk_00[8];
-    /* 08 */ u16 mUnk_08_0 : 1;
-    /* 08 */ u16 mUnk_08_1 : 1;
-    /* 08 */ u16 mUnk_08_2 : 14;
-} Unk0204ff64B;
-
-typedef struct Unk0204ff64C {
-    /* 00 */ u8 mUnk_00[2];
-    /* 02 */ u16 mUnk_02_0 : 8;
-    /* 02 */ u16 mUnk_02_8 : 1;
-    /* 02 */ u16 mUnk_02_9 : 7;
-} Unk0204ff64C;
-
-typedef struct Unk0204ff64D {
-    /* 00 */ u8 mUnk_00[8];
-    /* 08 */ u32 mUnk_08_0 : 16;
-    /* 08 */ u32 mUnk_08_16 : 1;
-    /* 08 */ u32 mUnk_08_17 : 1;
-    /* 08 */ u32 mUnk_08_18 : 14;
-} Unk0204ff64D;
-
-struct Unk0204ff64F;
-struct Unk0204ff64N;
 
 typedef struct Unk0204ff64G {
-    /* 00 */ void (*mUnk_00)(void *a, ParticleInstance *b, Vec3 *c, struct Unk0204ff64N *d);
+    /* 00 */ void (*mUnk_00)(void *a, ParticleInstance *b, Vec3 *c, struct ParticleEmitter *d);
     /* 04 */ void *mUnk_04;
 } Unk0204ff64G;
 
-typedef struct Unk0204ff64F {
-    /* 00 */ Unk0204ff64H *mUnk_00;
-    /* 04 */ Unk0204ff64B *mUnk_04;
-    /* 08 */ Unk0204ff64B *mUnk_08;
-    /* 0c */ Unk0204ff64C *mUnk_0c;
-    /* 10 */ Unk0204ff64D *mUnk_10;
-    /* 14 */ Unk0204ff64A *mUnk_14;
-    /* 18 */ Unk0204ff64G *mUnk_18;
-    /* 1c */ u16 mUnk_1c;
-} Unk0204ff64F;
-
-typedef struct Unk0204ff64N {
-    /* 00 */ u8 mUnk_00[8];
-    /* 08 */ ParticleList mUnk_08;
-    /* 14 */ ParticleList mUnk_14;
-    /* 20 */ Unk0204ff64F *mUnk_20;
-    /* 24 */ u32 mUnk_24_0 : 1;
-    /* 24 */ u32 mUnk_24_1 : 1;
-    /* 24 */ u32 mUnk_24_2 : 2;
-    /* 24 */ u32 mUnk_24_4 : 1;
-    /* 24 */ u32 mUnk_24_5 : 27;
-    /* 28 */ Vec3 mUnk_28;
-    /* 34 */ Vec3 mUnk_34;
-    /* 40 */ u8 mUnk_40[0xc];
-    /* 4c */ u16 mUnk_4c;
-    /* 4e */ u8 mUnk_4e[0x36];
-    /* 84 */ u8 mUnk_84;
-    /* 85 */ u8 mUnk_85[0xf];
-    /* 94 */ void (*mUnk_94)(struct Unk0204ff64N *a, s32 b);
-} Unk0204ff64N;
-
-void SPLEmitter_Update(SPLManager *mgr, Unk0204ff64N *emtr);
+void SPLEmitter_Update(SPLManager *mgr, ParticleEmitter *emtr);
 
 #ifdef __cplusplus
 }
@@ -514,34 +442,6 @@ void SPLUtil_RotateY(s32 sinValue, s32 cosValue, MtxFx43 *mtx);
 extern "C" {
 #endif
 
-typedef struct Unk020536b0Info {
-    /* 00 */ u16 mUnk_00_0 : 3;
-    /* 00 */ u16 mUnk_00_3 : 2;
-    /* 00 */ u16 mUnk_00_5 : 1;
-    /* 00 */ u16 mUnk_00_6 : 1;
-    /* 00 */ u16 mUnk_00_7 : 9;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u8 mUnk_04[2];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d[2];
-    /* 0f */ u8 mUnk_0f;
-} Unk020536b0Info;
-
-typedef struct Unk020536b0Holder {
-    /* 00 */ u8 mUnk_00[0x14];
-    /* 14 */ Unk020536b0Info *mUnk_14;
-} Unk020536b0Holder;
-
-typedef struct Unk020536b0Owner {
-    /* 00 */ u8 mUnk_00[0x14];
-    /* 14 */ ParticleList mUnk_14;
-    /* 20 */ Unk020536b0Holder *mUnk_20;
-} Unk020536b0Owner;
-
 typedef union Unk02053484 {
     /* 00 */ u32 mUnk_00;
     /* 00 */ MtxFx43 mUnk_00_m;
@@ -551,7 +451,7 @@ void SPLUtil_RotateXYZ(s32 sinValue, s32 cosValue, MtxFx43 *mtx);
 void RotateAroundFlagSelectedAxis(s32 a, s32 b, Unk02053484 *c);
 void SPLUtil_DrawXZPlane(s32 texCoordU, s32 texCoordV, s32 centerX, s32 centerZ);
 void SPLUtil_DrawXYPlane(s32 texCoordU, s32 texCoordV, s32 centerX, s32 centerY);
-void SPLEmitter_EmitChildren(ParticleInstance *ptcl, Unk020536b0Owner *emtr, ParticleList *list);
+void SPLEmitter_EmitChildren(ParticleInstance *ptcl, ParticleEmitter *emtr, ParticleList *list);
 
 #ifdef __cplusplus
 }
@@ -563,100 +463,9 @@ typedef struct MtxFx43 MtxFx43;
 extern "C" {
 #endif
 
-typedef struct Unk020539c4F {
-    /* 00 */ u32 mUnk_00_0 : 4;
-    /* 00 */ u32 mUnk_00_4 : 5;
-    /* 00 */ u32 mUnk_00_9 : 1;
-    /* 00 */ u32 mUnk_00_10 : 1;
-    /* 00 */ u32 mUnk_00_11 : 1;
-    /* 00 */ u32 mUnk_00_12 : 1;
-    /* 00 */ u32 mUnk_00_13 : 1;
-    /* 00 */ u32 mUnk_00_14 : 6;
-    /* 00 */ u32 mUnk_00_20 : 1;
-    /* 00 */ u32 mUnk_00_21 : 11;
-} Unk020539c4F;
-
-typedef struct Unk020539c4H {
-    /* 00 */ Unk020539c4F mUnk_00;
-    /* 04 */ u8 mUnk_04[0x22];
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ u8 mUnk_28[0x10];
-    /* 38 */ s16 mUnk_38;
-    /* 3a */ s16 mUnk_3a;
-    /* 3c */ u8 mUnk_3c[2];
-    /* 3e */ u8 mUnk_3e;
-    /* 3f */ u8 mUnk_3f[5];
-    /* 44 */ u8 mUnk_44;
-    /* 45 */ u8 mUnk_45;
-    /* 46 */ u8 mUnk_46;
-    /* 47 */ u8 mUnk_47[4];
-    /* 4b */ u8 mUnk_4b;
-    /* 4c */ u8 mUnk_4c;
-    /* 4d */ u8 mUnk_4d[3];
-    /* 50 */ u32 mUnk_50_0 : 5;
-    /* 50 */ u32 mUnk_50_5 : 1;
-    /* 50 */ u32 mUnk_50_6 : 26;
-} Unk020539c4H;
-
-typedef struct Unk020539c4B {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 mUnk_04[4];
-    /* 08 */ u16 mUnk_08_0 : 1;
-    /* 08 */ u16 mUnk_08_1 : 15;
-} Unk020539c4B;
-
-typedef struct Unk020539c4D {
-    /* 00 */ u8 mUnk_00[8];
-    /* 08 */ u32 mUnk_08_0 : 8;
-    /* 08 */ u32 mUnk_08_8 : 8;
-    /* 08 */ u32 mUnk_08_16 : 1;
-    /* 08 */ u32 mUnk_08_17 : 15;
-} Unk020539c4D;
-
-typedef struct Unk020539c4R {
-    /* 00 */ Unk020539c4H *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ Unk020539c4B *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ Unk020539c4D *mUnk_10;
-} Unk020539c4R;
-
-typedef struct Unk020539c4 {
-    /* 00 */ u8 mUnk_00[8];
-    /* 08 */ ParticleList mUnk_08;
-    /* 14 */ ParticleList mUnk_14;
-    /* 20 */ Unk020539c4R *mUnk_20;
-    /* 24 */ u32 mUnk_24;
-    /* 28 */ Vec3 mUnk_28;
-    /* 34 */ Vec3 mUnk_34;
-    /* 40 */ Vec3 mUnk_40;
-    /* 4c */ u16 mUnk_4c;
-    /* 4e */ s16 mUnk_4e;
-    /* 50 */ Vec3s16 mUnk_50;
-    /* 56 */ u16 mUnk_56;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u16 mUnk_74;
-    /* 76 */ u8 mUnk_76[0xf];
-    /* 85 */ u8 mUnk_85;
-    /* 86 */ u8 mUnk_86[2];
-    /* 88 */ Vec3s16 mUnk_88;
-    /* 8e */ Vec3s16 mUnk_8e;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ u16 mUnk_a0;
-} Unk020539c4;
-
 extern const s16 FX_SinCosTable_[];
 
-void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c);
+void SPLEmitter_EmitParticles(ParticleEmitter *a, ParticleList *b, MtxFx43 *c);
 
 #ifdef __cplusplus
 }
@@ -677,6 +486,9 @@ typedef struct Unk02055298 {
     /* 04 */ s16 mUnk_04;
     /* 06 */ u8 mUnk_06;
     /* 07 */ u8 mUnk_07;
+    /* 08 */ u16 mUnk_08_0 : 1;
+    /* 08 */ u16 mUnk_08_1 : 1;
+    /* 08 */ u16 mUnk_08_2 : 14;
 } Unk02055298;
 
 typedef struct Unk020550e4 {
@@ -686,7 +498,8 @@ typedef struct Unk020550e4 {
     /* 05 */ u8 mUnk_05;
     /* 06 */ u8 mUnk_06;
     /* 07 */ u8 mUnk_07;
-    /* 08 */ u16 mUnk_08_0 : 2;
+    /* 08 */ u16 mUnk_08_0 : 1;
+    /* 08 */ u16 mUnk_08_1 : 1;
     /* 08 */ u16 mUnk_08_2 : 1;
     /* 08 */ u16 mUnk_08_3 : 13;
 } Unk020550e4;
@@ -696,16 +509,36 @@ typedef struct Unk0205500c {
     /* 00 */ u16 mUnk_00_5 : 5;
     /* 00 */ u16 mUnk_00_10 : 5;
     /* 00 */ u16 mUnk_00_15 : 1;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
+    union {
+        struct {
+            /* 02 */ u8 mUnk_02;
+            /* 03 */ u8 mUnk_03;
+        };
+        struct {
+            /* 02 */ u16 mUnk_02_0 : 8;
+            /* 02 */ u16 mUnk_02_8 : 1;
+            /* 02 */ u16 mUnk_02_9 : 7;
+        };
+    };
     /* 04 */ u8 mUnk_04;
     /* 05 */ u8 mUnk_05;
 } Unk0205500c;
 
 typedef struct Unk02054fb4 {
     /* 00 */ u8 mUnk_00[8];
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
+    union {
+        struct {
+            /* 08 */ u8 mUnk_08;
+            /* 09 */ u8 mUnk_09;
+        };
+        struct {
+            /* 08 */ u32 mUnk_08_0 : 8;
+            /* 08 */ u32 mUnk_08_8 : 8;
+            /* 08 */ u32 mUnk_08_16 : 1;
+            /* 08 */ u32 mUnk_08_17 : 1;
+            /* 08 */ u32 mUnk_08_18 : 14;
+        };
+    };
 } Unk02054fb4;
 
 typedef struct Unk02054f70 {

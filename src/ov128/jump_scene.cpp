@@ -252,8 +252,8 @@ s32 JumpScene::AdvanceOnExecute() {
     mEmitterHandle = KeepEmitterWithExpireAllKeeper(mEmitterHandle, 3, 524288, 1048576, -589824, NULL);
     ParticleEmitter *emitter = GetEmitterByHandleUnchecked(mEmitterHandle);
     if (emitter != NULL) {
-        emitter->mUnk_70 = 16384;
-        emitter->mUnk_84 = 44;
+        emitter->mStartSize = 16384;
+        emitter->mEmitInterval = 44;
     }
     UpdateNumberPopups();
     (this->*mHandlerFunc)();

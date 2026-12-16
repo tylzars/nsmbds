@@ -559,12 +559,12 @@ void StartBurstAtPos(Vector &pos) {
     ParticleEmitter *firstBurstPtr = GetEmitterByHandleUnchecked(firstBurstId);
     ParticleEmitter *secondBurstPtr = GetEmitterByHandleUnchecked(secondBurstId);
     if (firstBurstPtr != NULL) {
-        firstBurstPtr->mUnk_70 = 0x1000;
-        firstBurstPtr->mUnk_68 = 0xc00;
+        firstBurstPtr->mStartSize = 0x1000;
+        firstBurstPtr->mRadialSpeed = 0xc00;
     }
     if (secondBurstPtr != NULL) {
-        secondBurstPtr->mUnk_70 = 0x1000;
-        secondBurstPtr->mUnk_68 = 0xc00;
+        secondBurstPtr->mStartSize = 0x1000;
+        secondBurstPtr->mRadialSpeed = 0xc00;
     }
 }
 

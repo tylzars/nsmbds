@@ -1037,10 +1037,10 @@ void Floater::AddScoreAndPark() {
     }
     scaleShifted = (mScale << 28) >> 16;
     if (firstCreated) {
-        firstCreated->mUnk_70 = scaleShifted;
+        firstCreated->mStartSize = scaleShifted;
     }
     if (secondCreated) {
-        firstCreated->mUnk_70 = scaleShifted;
+        firstCreated->mStartSize = scaleShifted;
     }
     ApproachTargetValue(&gActiveFloaterCount, 0, 1);
     ApproachTargetValue(&gScore, 0x270f, 1);

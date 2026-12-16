@@ -810,15 +810,15 @@ void MultiBall::ShrinkRadiusWithBurst(s32 shrinkAmount, PlaneVector *contactPosP
     }
     ParticleEmitter *firstBurstPtr = GetEmitterByHandleUnchecked(firstBurstId);
     if (firstBurstPtr != NULL) {
-        firstBurstPtr->mUnk_5c = (s16) ((mRadius - 0x4000) * 11 / 60 + 0x3000);
-        firstBurstPtr->mUnk_68 = (s16) ((mRadius - 0x4000) * 36 / 10 / 60 + 0x1333);
-        firstBurstPtr->mUnk_6c = (s16) ((mRadius - 0x4000) * 26 / 10 / 60 + 0x1666);
-        firstBurstPtr->mUnk_70 = (s16) ((mRadius - 0x4000) * 8 / 10 / 60 + 0x666);
+        firstBurstPtr->mSpawnRadius = (s16) ((mRadius - 0x4000) * 11 / 60 + 0x3000);
+        firstBurstPtr->mRadialSpeed = (s16) ((mRadius - 0x4000) * 36 / 10 / 60 + 0x1333);
+        firstBurstPtr->mAxisSpeed = (s16) ((mRadius - 0x4000) * 26 / 10 / 60 + 0x1666);
+        firstBurstPtr->mStartSize = (s16) ((mRadius - 0x4000) * 8 / 10 / 60 + 0x666);
     }
     ParticleEmitter *secondBurstPtr = GetEmitterByHandleUnchecked(secondBurstId);
     if (secondBurstPtr != NULL) {
-        secondBurstPtr->mUnk_68 = (s16) ((mRadius - 0x4000) * 62 / 10 / 60 + 0x1ccc);
-        secondBurstPtr->mUnk_70 = (s16) ((mRadius - 0x4000) * 45 / 10 / 60 + 0x1800);
+        secondBurstPtr->mRadialSpeed = (s16) ((mRadius - 0x4000) * 62 / 10 / 60 + 0x1ccc);
+        secondBurstPtr->mStartSize = (s16) ((mRadius - 0x4000) * 45 / 10 / 60 + 0x1800);
     }
     if (mScene->mState == MULTI_BALL_SCENE_STATE_FRAMES_REMAINING) {
         if (mPlayerIndex == gOwnParticipantIndex) {
@@ -1281,15 +1281,15 @@ s32 MultiBallScene::AdvanceOnExecute() {
                             }
                             ParticleEmitter *firstBurstPtr = GetEmitterByHandleUnchecked(firstBurstId);
                             if (firstBurstPtr != NULL) {
-                                firstBurstPtr->mUnk_5c = -32222;
-                                firstBurstPtr->mUnk_68 = 0x2e14;
-                                firstBurstPtr->mUnk_6c = 0x29cf;
-                                firstBurstPtr->mUnk_70 = 0xc5f;
+                                firstBurstPtr->mSpawnRadius = -32222;
+                                firstBurstPtr->mRadialSpeed = 0x2e14;
+                                firstBurstPtr->mAxisSpeed = 0x29cf;
+                                firstBurstPtr->mStartSize = 0xc5f;
                             }
                             ParticleEmitter *secondBurstPtr = GetEmitterByHandleUnchecked(secondBurstId);
                             if (secondBurstPtr != NULL) {
-                                secondBurstPtr->mUnk_68 = 0x4b17;
-                                secondBurstPtr->mUnk_70 = 0x3999;
+                                secondBurstPtr->mRadialSpeed = 0x4b17;
+                                secondBurstPtr->mStartSize = 0x3999;
                             }
                             StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_OVER, mPlayers[i]->mPos.mX);
                         }

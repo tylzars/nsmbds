@@ -89,7 +89,7 @@ gSceneStateFlags kind:bss addr:0x02085acc
 gUnusedWord kind:bss addr:0x02085ad0
 gButtonLayouts kind:bss addr:0x02085ad4
 gUnreadBytes kind:bss addr:0x02085adc
-@12235 kind:bss addr:0x02085ae4 local
+@12249 kind:bss addr:0x02085ae4 local
 gSavedGameState kind:bss(size=0x20) addr:0x02085af0
 gActiveWindowSwitch kind:bss addr:0x02085b10
 gScreenTransition kind:bss addr:0x02085b14
@@ -159,7 +159,7 @@ gMainMatrixRecordCount kind:bss(size=0x4) addr:0x02087704
 gMainPrevMatrixRecordCount kind:bss(size=0x4) addr:0x02087708
 gInverseZoomX kind:bss(size=0x4) addr:0x0208770c
 gSavedObjVramLoadOffset kind:bss(size=0x4) addr:0x02087710
-@1711 kind:bss(size=0xc) addr:0x02087714 local
+@1725 kind:bss(size=0xc) addr:0x02087714 local
 gMatrixInverseScales kind:bss(size=0x30) addr:0x02087720
 gMainEntryLists kind:bss(size=0x40) addr:0x02087760
 gSubEntryLists kind:bss(size=0x40) addr:0x020877a0
@@ -221,8 +221,8 @@ gReceivedByteCounts kind:bss addr:0x02088a5c
 gReservedMask kind:bss addr:0x02088a60
 gReceiveLengths kind:bss addr:0x02088a64
 gByteExchangeRandomState kind:bss addr:0x02088a68
-@1497 kind:bss addr:0x02088a6c local
-@1498 kind:bss addr:0x02088a78 local
+@1511 kind:bss addr:0x02088a6c local
+@1512 kind:bss addr:0x02088a78 local
 gParticipantMasks kind:bss addr:0x02088a84
 gSendBytes kind:bss addr:0x02088a94
 gSendQueue kind:bss addr:0x02088ab4
@@ -254,7 +254,7 @@ gIsEndFadeBitsReleased kind:bss(size=0x1) addr:0x02088f2c
 gIsEndFadeBitsActionEnabled kind:bss(size=0x1) addr:0x02088f30
 gIsObjectRequestLocked kind:bss(size=0x1) addr:0x02088f34
 gRequestedKindParam kind:bss(size=0x4) addr:0x02088f38
-@1758 kind:bss(size=0xc) addr:0x02088f3c local
+@1772 kind:bss(size=0xc) addr:0x02088f3c local
 gScreenTransitionHolder kind:bss(size=0x5c8) addr:0x02088f48
 @2719 kind:bss addr:0x02089518 local
 _ZGVhandlerTable$2666 kind:bss addr:0x02089510 local
@@ -284,12 +284,12 @@ gFontData kind:bss addr:0x0208ae4c
 gTopLineBuffer kind:bss(size=0x4) addr:0x0208ae50
 gParticipantCharacterIndices kind:bss(size=0x2) addr:0x0208ae54
 gAreMainScreenOverlaysLoaded kind:bss addr:0x0208ae58
-_ZGVattachFuncs$1468 kind:bss addr:0x0208ae5c local
+_ZGVattachFuncs$1482 kind:bss addr:0x0208ae5c local
 gLineHead kind:bss addr:0x0208ae60
 gLineTail kind:bss addr:0x0208ae64
-_ZGVadvanceFuncs$1625 kind:bss addr:0x0208ae68 local
-advanceFuncs$1625 kind:bss(size=0x10) addr:0x0208ae6c local
-attachFuncs$1468 kind:bss(size=0x10) addr:0x0208ae7c local
+_ZGVadvanceFuncs$1639 kind:bss addr:0x0208ae68 local
+advanceFuncs$1639 kind:bss(size=0x10) addr:0x0208ae6c local
+attachFuncs$1482 kind:bss(size=0x10) addr:0x0208ae7c local
 gLineAttachmentPointLine kind:bss addr:0x0208ae8c
 gListHead kind:bss addr:0x0208ae90
 gListTail kind:bss addr:0x0208ae94
@@ -308,7 +308,7 @@ gSlotEntryIds kind:bss addr:0x0208b094
 gSlotFlags kind:bss addr:0x0208b098
 gFlatItemIndex kind:bss addr:0x0208b09c
 gSlotEntries kind:bss addr:0x0208b0a0
-@2459 kind:bss addr:0x0208b0a8 local
+@2473 kind:bss addr:0x0208b0a8 local
 gSlotPositions kind:bss addr:0x0208b0b4
 gSlotPositionEntries kind:bss(size=0x28) addr:0x0208b0cc
 gItemSeqIds kind:bss addr:0x0208b0f4
@@ -352,7 +352,7 @@ gStripTextureCoords kind:bss addr:0x0208b498
 gStripTextureImageParam kind:bss addr:0x0208b49c
 gStripPointCount kind:bss addr:0x0208b4a0
 gStripTexturePaletteBase kind:bss addr:0x0208b4a4
-@3346 kind:bss addr:0x0208b4a8 local
+@3360 kind:bss addr:0x0208b4a8 local
 gStripScale kind:bss(size=0x10) addr:0x0208b4b4
 gTouchRecordIndex kind:bss(size=0x1) addr:0x0208b4c4
 gTouchRecords kind:bss addr:0x0208b4c8
@@ -419,10 +419,10 @@ gLastSetObjectFade kind:bss addr:0x0208b614
 gRequestedObjectArgument kind:bss addr:0x0208b618
 gEndFadeProcess kind:bss addr:0x0208b61c
 gEndResetHook kind:bss addr:0x0208b620
-@1438 kind:bss addr:0x0208b628 local
-@1439 kind:bss addr:0x0208b634 local
+@1452 kind:bss addr:0x0208b628 local
+@1453 kind:bss addr:0x0208b634 local
 gEndFade kind:bss addr:0x0208b640
-@1440 kind:bss addr:0x0208b64c local
+@1454 kind:bss addr:0x0208b64c local
 gObjectFade kind:bss(size=0x10) addr:0x0208b658
 gElapsedFrames kind:bss addr:0x0208b668
 gUnreadClearedWithElapsedFrames kind:bss addr:0x0208b66c

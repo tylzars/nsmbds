@@ -35,12 +35,12 @@ gCrasherVelocityXByFacing kind:data(any) addr:0x0218adac
 gCrasherColliderParams kind:data(any) addr:0x0218adb4
 __sinit_crasher.cpp kind:function(arm,size=0xd0) addr:0x0218add0 local
 .p__sinit_crasher.cpp kind:data(word) addr:0x0218aea0 local
-@3595 kind:data(any) addr:0x0218aec0 local
-@3605 kind:data(any) addr:0x0218aec8 local
-@3603 kind:data(any) addr:0x0218aed0 local
-@3601 kind:data(any) addr:0x0218aed8 local
-@3599 kind:data(any) addr:0x0218aee0 local
-@3597 kind:data(any) addr:0x0218aee8 local
+@3609 kind:data(any) addr:0x0218aec0 local
+@3619 kind:data(any) addr:0x0218aec8 local
+@3617 kind:data(any) addr:0x0218aed0 local
+@3615 kind:data(any) addr:0x0218aed8 local
+@3613 kind:data(any) addr:0x0218aee0 local
+@3611 kind:data(any) addr:0x0218aee8 local
 gCrasherRecord kind:data(any) addr:0x0218aef0 ambiguous
 gCrasherDefaultFuncEntry kind:bss addr:0x0218b020
 gCrasherStompedFuncEntry kind:bss addr:0x0218b028

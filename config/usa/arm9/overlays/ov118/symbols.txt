@@ -96,40 +96,40 @@ gAnglePerFrameBySide kind:data(any) addr:0x0218fafc
 gJointOffset kind:data(any) addr:0x0218fb00
 __sinit_w_turntable.cpp kind:function(arm,size=0xe0) addr:0x0218fb0c local
 .p__sinit_w_turntable.cpp kind:data(word) addr:0x0218fbec local
-@3835 kind:data(any) addr:0x0218fc00 local
-@3855 kind:data(any) addr:0x0218fc08 local
-@3862 kind:data(any) addr:0x0218fc10 local
-@3817 kind:data(any) addr:0x0218fc18 local
-@3802 kind:data(any) addr:0x0218fc20 local
-@3773 kind:data(any) addr:0x0218fc28 local
+@3849 kind:data(any) addr:0x0218fc00 local
+@3869 kind:data(any) addr:0x0218fc08 local
+@3876 kind:data(any) addr:0x0218fc10 local
+@3831 kind:data(any) addr:0x0218fc18 local
+@3816 kind:data(any) addr:0x0218fc20 local
+@3787 kind:data(any) addr:0x0218fc28 local
 gFlagEntranceRecord kind:data(any) addr:0x0218fc30
-@2744 kind:data(any) addr:0x0218fd50 local
-@2746 kind:data(any) addr:0x0218fd58 local
-@2734 kind:data(any) addr:0x0218fd60 local
-@2742 kind:data(any) addr:0x0218fd68 local
-@2740 kind:data(any) addr:0x0218fd70 local
-@2738 kind:data(any) addr:0x0218fd78 local
-@2736 kind:data(any) addr:0x0218fd80 local
+@2758 kind:data(any) addr:0x0218fd50 local
+@2760 kind:data(any) addr:0x0218fd58 local
+@2748 kind:data(any) addr:0x0218fd60 local
+@2756 kind:data(any) addr:0x0218fd68 local
+@2754 kind:data(any) addr:0x0218fd70 local
+@2752 kind:data(any) addr:0x0218fd78 local
+@2750 kind:data(any) addr:0x0218fd80 local
 gSavageLiftRecord kind:data(any) addr:0x0218fd88
 gAngleBySide kind:data(any) addr:0x0218fea8
-@4264 kind:data(any) addr:0x0218feac local
-@4239 kind:data(any) addr:0x0218feb4 local
-@4229 kind:data(any) addr:0x0218febc local
-@4249 kind:data(any) addr:0x0218fec4 local
-@4254 kind:data(any) addr:0x0218fecc local
-@4259 kind:data(any) addr:0x0218fed4 local
-@4244 kind:data(any) addr:0x0218fedc local
-@4234 kind:data(any) addr:0x0218fee4 local
+@4278 kind:data(any) addr:0x0218feac local
+@4253 kind:data(any) addr:0x0218feb4 local
+@4243 kind:data(any) addr:0x0218febc local
+@4263 kind:data(any) addr:0x0218fec4 local
+@4268 kind:data(any) addr:0x0218fecc local
+@4273 kind:data(any) addr:0x0218fed4 local
+@4258 kind:data(any) addr:0x0218fedc local
+@4248 kind:data(any) addr:0x0218fee4 local
 gWTurntableRecord kind:data(any) addr:0x0218feec
 _ZTV10WTurntable kind:data(word[69]) addr:0x0218fef8
-@3283 kind:data(any) addr:0x0219000c local
-@3337 kind:data(any) addr:0x02190014 local
-@3323 kind:data(any) addr:0x0219001c local
-@3303 kind:data(any) addr:0x02190024 local
-@3295 kind:data(any) addr:0x0219002c local
+@3297 kind:data(any) addr:0x0219000c local
+@3351 kind:data(any) addr:0x02190014 local
+@3337 kind:data(any) addr:0x0219001c local
+@3317 kind:data(any) addr:0x02190024 local
+@3309 kind:data(any) addr:0x0219002c local
 gDippingSurfaceRecord kind:data(any) addr:0x02190034
-_ZGVkindHandlers$2732 kind:bss addr:0x02190160 local
-kindHandlers$2732 kind:bss(size=0x38) addr:0x02190164 local
+_ZGVkindHandlers$2746 kind:bss addr:0x02190160 local
+kindHandlers$2746 kind:bss(size=0x38) addr:0x02190164 local
 gStateAdvanceFuncs kind:bss addr:0x0219019c
 gStateEnterFuncs kind:bss(size=0x20) addr:0x021901bc
 _ZTV12FlagEntrance kind:data(word[69]) addr:0x0218fc3c
