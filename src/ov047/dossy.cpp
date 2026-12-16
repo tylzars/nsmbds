@@ -138,7 +138,7 @@ s32 Dossy::TryInitOnCreate() {
     mAllLines[2]->mLineFlags |= POINT_LINE_FLAG_NO_START_EXTENSION | POINT_LINE_FLAG_NO_END_EXTENSION;
     mAllLines[3]->mLineFlags |= POINT_LINE_FLAG_NO_END_EXTENSION;
     for (i = 0; i < 4; i++) {
-        mAllLines[i]->mTileType = 11;
+        mAllLines[i]->mTileType = POINT_LINE_TILE_TYPE_NOT_SLIDE_SLOPE;
     }
     if (gCreationFlagMask == 0 || (gFlags & gCreationFlagMask) != 0) {
         mRotation.mAngleY = gDossyAngleYByFacing[mFacing];

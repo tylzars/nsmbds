@@ -17,6 +17,12 @@ BOOL TrySetPairOverlapWrapped(Collider *first, Collider *second);
 // Tile value bit that makes a strike use the break tables (gBreakTileValuesKind2 and gBreakVariantsKind2 in
 // WriteTileAndBreakBlock; ResolveTileStrike clears the tile and starts a timed bump) instead of the strike tables.
 #define TILE_VALUE_STRIKE_USES_BREAK_TABLE 0x80000
+// Tile value bit of a coin tile: with the coin request bit set in the request flags the tile is collected through
+// CollectCoinTile (src/itcm/tile_contact_itcm.cpp:364-366) and a bounds with it sets BOUNDS_CONTACT_FLAG_COIN_COLLECTED
+// (src/ov000/tile_contact_find.cpp:125-135).
+#define TILE_VALUE_COIN 0x20000
+// Tile value bit a strike needs (DoesRequestAllowTile, IsTileStrikeAllowedByFlags in src/ov000/tile_contact.cpp:53-55).
+#define TILE_VALUE_STRIKE_ALLOWED 0x100000
 #define TILE_STRIKE_RESOLVE_MASK 0xc3f
 
 typedef struct TileStrikeRecord {

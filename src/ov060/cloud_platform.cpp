@@ -61,7 +61,7 @@ void CloudPlatform::InitSegments() {
     PlaneVector *point = mCollisionPoints;
     do {
         segment->SetupFromArgs(this, point[0].mX, point[0].mY, point[1].mX, point[1].mY);
-        segment->mTileType = 11;
+        segment->mTileType = POINT_LINE_TILE_TYPE_NOT_SLIDE_SLOPE;
         segment->AddToList();
         segment++;
         point++;

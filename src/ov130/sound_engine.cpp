@@ -112,7 +112,7 @@ void InitSoundEngineWithZero(void) {
 
 void InitSoundEngine(s32 pathSelector) {
     NNS_SndInit();
-    gSoundHeap = NNS_SndHeapCreate(AllocFromCurrentHeap(0x100000), 0x100000);
+    gSoundHeap = NNS_SndHeapCreate(AllocFromCurrentHeap(SOUND_HEAP_BYTES), SOUND_HEAP_BYTES);
     if (NNS_SndArcInit(&gSoundArc, pathSelector ? "/mgvs_sound_data.sdat" : "/mgvs_sound_data.sdat", gSoundHeap, 0) ==
         0) {
         if (ConnectionMB_IsMultiBootChild() != 0) {

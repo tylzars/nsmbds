@@ -5348,7 +5348,7 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
         if (gBg1LineScrollKinds[slot] != 0) {
             switch (bg1Row->mMode) {
                 case LINE_SCROLL_ROW_MODE_SCALED_SCROLL:
-                    *bg1LineCursor = MulFixed12Rounded(gHorizontalScrolls[slot].mBg1Scroll, bg1Row->mUnk_04) >> 12;
+                    *bg1LineCursor = MulFixed12Rounded(gHorizontalScrolls[slot].mBg1Scroll, bg1Row->mScrollRate) >> 12;
                     break;
                 case LINE_SCROLL_ROW_MODE_WAVE: {
                     u16 y = bg1Line - (u16) (gVerticalScrolls[slot].mBg1Scroll >> 12);
@@ -5369,7 +5369,7 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
                     s32 z = bg1Row->mMode - LINE_SCROLL_ROW_MODE_ACCUMULATED_FIRST;
                     y = mBg1LineOffsets[slot][z];
                     if (bg1RowAdvanced == 0 && suspendCount == 0) {
-                        y += bg1Row->mUnk_04;
+                        y += bg1Row->mScrollRate;
                         mBg1LineOffsets[slot][z] = y;
                         bg1RowAdvanced = bg1RowAdvanced + 1;
                     }
@@ -5388,7 +5388,7 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
         if (gBg3LineScrollKinds[slot] != 0) {
             switch (bg3Row->mMode) {
                 case LINE_SCROLL_ROW_MODE_SCALED_SCROLL:
-                    *bg3LineCursor = MulFixed12Rounded(gHorizontalScrolls[slot].mBg3Scroll, bg3Row->mUnk_04) >> 4;
+                    *bg3LineCursor = MulFixed12Rounded(gHorizontalScrolls[slot].mBg3Scroll, bg3Row->mScrollRate) >> 4;
                     break;
                 case LINE_SCROLL_ROW_MODE_WAVE: {
                     u16 y = bg3Line - (u16) (gVerticalScrolls[slot].mBg3Scroll >> 12);
@@ -5408,7 +5408,7 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
                     s32 z = bg3Row->mMode - LINE_SCROLL_ROW_MODE_ACCUMULATED_FIRST;
                     bg3LineOffset = mBg3LineOffsets[slot][z];
                     if (bg3RowAdvanced == 0 && suspendCount == 0) {
-                        bg3LineOffset += bg3Row->mUnk_04;
+                        bg3LineOffset += bg3Row->mScrollRate;
                         mBg3LineOffsets[slot][z] = bg3LineOffset;
                         bg3RowAdvanced = bg3RowAdvanced + 1;
                     }
@@ -6523,11 +6523,11 @@ void TileMapView::RefreshQuadGridCells(s32 slotIndex) {
         for (j = 0; j < columnCount; j++) {
             cellValue = (cellValues + rowOffset + ((column & 0xf0) >> 4))[column & 0x100];
             if (cellValue >= 0x5e && cellValue <= 0x61) {
-                cellValue = (u8) mBg2Screens[6].mUnk_02 + 0x5e;
+                cellValue = (u8) mTileCycleIndex + 0x5e;
                 gQuadGridFlags[slotIndex] |= 1;
             }
             if (cellValue >= 0x5a && cellValue <= 0x5d) {
-                cellValue = (u8) mBg2Screens[6].mUnk_02 + 0x5a;
+                cellValue = (u8) mTileCycleIndex + 0x5a;
                 gQuadGridFlags[slotIndex] |= 1;
             }
             if ((u8) (cellValue + 0x88) <= 1) {

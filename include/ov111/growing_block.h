@@ -53,7 +53,8 @@ public:
     /* 4d2 */ u16 mLevelBeforeBump;
     /* 4d4 */ u8 pad_4d4[2];
     /* 4d6 */ u8 mBumpingUp;
-// Only written: set to 0, then to mUnk_407 and mUnk_408 when not -1, in the bump reaction; never read.
+// Only written: set to 0, then to mStrikerSlots[0] and mStrikerSlots[1] when not -1, in StartBumpUpIfBumped;
+// never read.
     /* 4d7 */ s8 mUnk_4d7;
     /* 4d8 */ s8 mCurrentFuncStep;
     /* 4d9 */ u8 pad_4d9[3];

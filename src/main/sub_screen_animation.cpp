@@ -131,8 +131,8 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
     mainListRecordIndex = 0;
     subListRecordIndex = 0;
     do {
-        oamSourceEntry.mUnk_00 = sourceRecord->mUnk_00;
-        oamSourceEntry.mUnk_04 = sourceRecord->mUnk_04;
+        oamSourceEntry.mUnk_00 = sourceRecord->mPositionAndFlags;
+        oamSourceEntry.mUnk_04 = sourceRecord->mTileBitsAndUpperHalf;
         if (alternateEntry == NULL) {
             oamSourceEntry.mUnk_04 = oamSourceEntry.mUnk_04 & ~0x3ff | sourceRecord->mTileIndex & 0x3ff;
         } else {

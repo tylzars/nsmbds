@@ -35,29 +35,15 @@ const s32 gEndRowLengths[4] = {0x4, 0x4, 0x4, 0x5};
 s32 gPairSceneArchiveSlots[3] = {13, 18, 47};
 const s32 gPairDealtCountsAfterFirstRow[4] = {0x4, 0x4, 0x4, 0x5};
 const s32 gPairDealtCountsAfterThirdRow[4] = {0x0, 0xc, 0xc, 0xf};
-OamSourceEntry *gPairCardImageEntryLists[23] = {gImageEntryLists.mFirstFrameEntries,
-                                                gImageEntryLists.mSecondFrameEntries,
-                                                gImageEntryLists.mThirdFrameEntries,
-                                                gImageEntryLists.mUnk_2c,
-                                                gImageEntryLists.mUnk_30,
-                                                gImageEntryLists.mUnk_34,
-                                                gImageEntryLists.mUnk_38,
-                                                gImageEntryLists.mUnk_0c,
-                                                gImageEntryLists.mUnk_10,
-                                                gImageEntryLists.mUnk_14,
-                                                gImageEntryLists.mUnk_18,
-                                                gImageEntryLists.mUnk_24,
-                                                gImageEntryLists.mUnk_28,
-                                                gImageEntryLists.mUnk_1c,
-                                                gImageEntryLists.mUnk_20,
-                                                gImageEntryLists.mUnk_3c,
-                                                gImageEntryLists.mUnk_40,
-                                                gImageEntryLists.mUnk_44,
-                                                gImageEntryLists.mUnk_48,
-                                                gImageEntryLists.mUnk_4c,
-                                                gImageEntryLists.mUnk_50,
-                                                gImageEntryLists.mUnk_54,
-                                                gImageEntryLists.mUnk_58};
+OamSourceEntry *gPairCardImageEntryLists[23] = {
+    gImageEntryLists.mFirstFrameEntries, gImageEntryLists.mSecondFrameEntries, gImageEntryLists.mThirdFrameEntries,
+    gImageEntryLists.mImageEntryLists[8],   gImageEntryLists.mImageEntryLists[9],    gImageEntryLists.mImageEntryLists[10],
+    gImageEntryLists.mImageEntryLists[11],  gImageEntryLists.mImageEntryLists[0],    gImageEntryLists.mImageEntryLists[1],
+    gImageEntryLists.mImageEntryLists[2],   gImageEntryLists.mImageEntryLists[3],    gImageEntryLists.mImageEntryLists[6],
+    gImageEntryLists.mImageEntryLists[7],   gImageEntryLists.mImageEntryLists[4],    gImageEntryLists.mImageEntryLists[5],
+    gImageEntryLists.mImageEntryLists[12],  gImageEntryLists.mImageEntryLists[13],   gImageEntryLists.mImageEntryLists[14],
+    gImageEntryLists.mImageEntryLists[15],  gImageEntryLists.mImageEntryLists[16],   gImageEntryLists.mImageEntryLists[17],
+    gImageEntryLists.mImageEntryLists[18],  gImageEntryLists.mImageEntryLists[19]};
 const s32 gPairDealtCountsAfterFourthRow[4] = {0x0, 0x0, 0x10, 0x14};
 PairSceneVoidNoArgFn gPairStateAdvanceFuncs[5] = {
     &PairScene::SetupCardsAndEnterDealState, &PairScene::AdvanceDealStepAndCards,

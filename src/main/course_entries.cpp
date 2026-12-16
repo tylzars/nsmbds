@@ -128,11 +128,11 @@ u32 ResolveEntryAtPositionForSlot(s32 positionX, s32 positionY, s32 slot) {
             continue;
         }
         if (flags & 8) {
-            if (!FindPathById(entry->mUnk_0a)) {
+            if (!FindPathById(entry->mSubgroupNumber)) {
                 return 0;
             }
-            gSlotPathIds[slot] = entry->mUnk_0a;
-            gIsSlotPathReversed[slot] = entry->mUnk_09;
+            gSlotPathIds[slot] = entry->mSubgroupNumber;
+            gIsSlotPathReversed[slot] = entry->mItemNumber;
             return 2;
         }
         if (entry->mUnreadSlotEntryHandle != 0) {
@@ -179,13 +179,13 @@ u32 ResolveEntryAtPositionForSlot(s32 positionX, s32 positionY, s32 slot) {
 }
 
 void SetFlatItemIndexAndEntryIdFromEntry(CourseEntry *entry) {
-    u8 itemHandle = entry->mUnk_09;
+    u8 itemHandle = entry->mItemNumber;
 
     if (itemHandle == 0) {
         gFlatItemIndex = gCurrentFlatItemIndex;
     } else {
         u32 itemIndex = itemHandle - 1;
-        u32 y = entry->mUnk_0a;
+        u32 y = entry->mSubgroupNumber;
         u32 z;
 
         if (y == 0) {
@@ -234,7 +234,7 @@ u32 StopSeqAndRequestEntryFadeOut(void) {
     }
     argumentRecord.mWord = 0;
     argumentRecord.mFields.mFlatItemIndex = gFlatItemIndex;
-    argumentRecord.mFields.mUnk_01 = gEntryId;
+    argumentRecord.mFields.mEntryId = gEntryId;
     argumentWord = argumentRecord.mWord;
     RequestFadeOutAndEnableSubScreen(3, argumentWord);
     return 0;
@@ -370,8 +370,8 @@ void SetupSlotEntryAtPosition(s32 positionX, s32 positionY, s32 slot, u8 entranc
     gSlotPositionEntries[slot].mPosY = -positionY >> 16;
     gSlotPositionEntries[slot].mUnk_04 = 0;
     gSlotPositionEntries[slot].mUnk_06 = 0;
-    gSlotPositionEntries[slot].mUnk_09 = 0;
-    gSlotPositionEntries[slot].mUnk_0a = 0;
+    gSlotPositionEntries[slot].mItemNumber = 0;
+    gSlotPositionEntries[slot].mSubgroupNumber = 0;
     gSlotPositionEntries[slot].mGroupNumber = 0;
     gSlotPositionEntries[slot].mDestinationEntryId = 0;
     gSlotPositionEntries[slot].mZoom = 16;

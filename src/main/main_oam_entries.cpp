@@ -99,7 +99,7 @@ void BuildAndUploadOam(void) {
         destIndex = groupStart + entryCount - 1;
         sourceIndex = gMainEntryLists[listIndex].mFirstListHead;
         for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
-            gMainOamRecords[destIndex].mUnk_00 = gMainEntryPool[sourceIndex].mUnk_00;
+            gMainOamRecords[destIndex].mPositionAndFlags = gMainEntryPool[sourceIndex].mUnk_00;
             gMainOamRecords[destIndex].mTileBits = gMainEntryPool[sourceIndex].mTileBits;
             sourceIndex = gMainEntryPool[sourceIndex].mUnk_06;
             destIndex--;
@@ -109,7 +109,7 @@ void BuildAndUploadOam(void) {
         sourceIndex = gMainEntryLists[listIndex].mUnk_02;
         entryCount = gMainEntryLists[listIndex].mUnk_06;
         for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
-            gMainOamRecords[destIndex].mUnk_00 = gMainEntryPool[sourceIndex].mUnk_00;
+            gMainOamRecords[destIndex].mPositionAndFlags = gMainEntryPool[sourceIndex].mUnk_00;
             gMainOamRecords[destIndex].mTileBits = gMainEntryPool[sourceIndex].mTileBits;
             sourceIndex = gMainEntryPool[sourceIndex].mUnk_06;
             destIndex++;
@@ -122,7 +122,7 @@ void BuildAndUploadOam(void) {
         destIndex = groupStart + entryCount - 1;
         sourceIndex = gSubEntryLists[listIndex].mFirstListHead;
         for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
-            gSubOamRecords[destIndex].mUnk_00 = gSubEntryPool[sourceIndex].mUnk_00;
+            gSubOamRecords[destIndex].mPositionAndFlags = gSubEntryPool[sourceIndex].mUnk_00;
             gSubOamRecords[destIndex].mTileBits = gSubEntryPool[sourceIndex].mTileBits;
             sourceIndex = gSubEntryPool[sourceIndex].mUnk_06;
             destIndex--;
@@ -132,7 +132,7 @@ void BuildAndUploadOam(void) {
         sourceIndex = gSubEntryLists[listIndex].mUnk_02;
         entryCount = gSubEntryLists[listIndex].mUnk_06;
         for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
-            gSubOamRecords[destIndex].mUnk_00 = gSubEntryPool[sourceIndex].mUnk_00;
+            gSubOamRecords[destIndex].mPositionAndFlags = gSubEntryPool[sourceIndex].mUnk_00;
             gSubOamRecords[destIndex].mTileBits = gSubEntryPool[sourceIndex].mTileBits;
             sourceIndex = gSubEntryPool[sourceIndex].mUnk_06;
             destIndex++;

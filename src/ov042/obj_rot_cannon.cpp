@@ -11,6 +11,7 @@
 #include "render_object_resources_5.h"
 #include "ov000/reactive_object.h"
 #include "ov000/tile_contact_find.h"
+#include "itcm/tile_contact_itcm.h"
 #include "main/plane_vector.h"
 #include "autoload_2/object_lists.h"
 #include "autoload_2/approach_target_values.h"
@@ -254,7 +255,7 @@ s32 ObjRotCannon::TryInitOnCreate() {
     mBoundsRecord.mUndersideContactFunc = NULL;
     mBoundsRecord.mSideContactFunc = (BoundsContactFn) FlagSideContactAndFallOnGiant;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mScale);
-    mBounds.mTileValue = 0x80000;
+    mBounds.mTileValue = TILE_VALUE_STRIKE_USES_BREAK_TABLE;
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
     mBounds.AddToList();
     mSegmentMask = 0;

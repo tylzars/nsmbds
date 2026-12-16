@@ -51,7 +51,7 @@ enum {
 };
 
 static inline BOOL IsTileStrikeAllowedByFlags(u32 tileValue, u32 flags) {
-    if (!(tileValue & 0x100000)) {
+    if (!(tileValue & TILE_VALUE_STRIKE_ALLOWED)) {
         return FALSE;
     }
     if (!(flags & 0x2000000)) {
@@ -72,7 +72,7 @@ static inline BOOL IsTinyPower(s8 power) {
 }
 
 static inline BOOL IsTileStrikeAllowedByMasks(u32 tileValue, u32 strikeRequestBits, u32 flaggedTileRequestBits) {
-    if (!(tileValue & 0x100000)) {
+    if (!(tileValue & TILE_VALUE_STRIKE_ALLOWED)) {
         return FALSE;
     }
     if (strikeRequestBits == 0) {
@@ -643,7 +643,7 @@ u32 TileContact::ProbeUndersideTile(s32 offsetX, s32 offsetY, u32 flags) {
             if (flags & 0x200000) {
                 gTileMapView->QueueTileWriteWithTimer(tileValue, tileColumn, tileRow);
             }
-        } else if (tileValue & 0x20000) {
+        } else if (tileValue & TILE_VALUE_COIN) {
             if (flags & 0x100000) {
                 CollectCoinTile(tileColumn, tileRow, tileValue, &tilePos);
             } else if (flags & 0x80000) {
@@ -663,7 +663,7 @@ u32 TileContact::ProbeUndersideTile(s32 offsetX, s32 offsetY, u32 flags) {
                 if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
                     tableKind = 0;
                 }
-                if (tileValue & 0x80000) {
+                if (tileValue & TILE_VALUE_STRIKE_USES_BREAK_TABLE) {
                     tableKind = 2;
                 }
                 WriteTileAndBreakBlock(blockX, blockY, tileValue & 0xff, tableKind, 2, mOwnerSlot, GetOwnerGroup());
@@ -678,7 +678,7 @@ u32 TileContact::ProbeUndersideTile(s32 offsetX, s32 offsetY, u32 flags) {
                 if (tileValue & 0x140000) {
                     contactBits |= 0x80000000;
                 }
-                if (tileValue & 0x100000) {
+                if (tileValue & TILE_VALUE_STRIKE_ALLOWED) {
                     if (flags & 0x10000000) {
                         tileValue = 0;
                     }
@@ -745,7 +745,7 @@ u32 TileContact::ProbeUndersideBumpTile(s32 offsetX, s32 offsetY, u32 flags, Und
                     ResolveTileStrike(blockX, blockY, tileValue & 0x3f, 0, 2, 0, mOwnerSlot, GetOwnerGroup());
                     contactBits |= 0x80002000;
                 }
-            } else if (tileValue & 0x100000) {
+            } else if (tileValue & TILE_VALUE_STRIKE_ALLOWED) {
                 BOOL isBlockFlagAllowed = IsTileStrikeAllowedByFlags(tileValue, flags);
                 if (isBlockFlagAllowed) {
                     if (ResolveTileStrike(blockX, blockY, tileValue & 0xff, 1, 2, 0, mOwnerSlot, GetOwnerGroup())) {
@@ -2395,7 +2395,7 @@ void Collider::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8
                 if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
                     tableKind = 0;
                 }
-                if (tileValue & 0x80000) {
+                if (tileValue & TILE_VALUE_STRIKE_USES_BREAK_TABLE) {
                     tableKind = 2;
                 }
                 WriteTileAndBreakBlock(blockColumn << 12, blockY, tileValue & 0xff, tableKind, direction, ownerSlot,
@@ -2410,7 +2410,7 @@ void Collider::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8
                 if (timedTileWriteBits != 0) {
                     gTileMapView->QueueTileWriteWithTimer(tileValue, x, y);
                 }
-            } else if (tileValue & 0x20000) {
+            } else if (tileValue & TILE_VALUE_COIN) {
                 if (coinCollectBits != 0) {
                     objectSlot = object->mOwnerSlot;
                     if (gLinkSessionKind != 0 ? 1 : 0) {
@@ -2433,7 +2433,7 @@ void Collider::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8
                 if (attackSoundBits != 0) {
                     StartSoundId(SE_PLY_STAR_ATTACK, &tilePos);
                 }
-            } else if (tileValue & 0x80000) {
+            } else if (tileValue & TILE_VALUE_STRIKE_USES_BREAK_TABLE) {
                 if (strikeRequestBits != 0) {
                     ResolveTileStrike(blockColumn << 12, blockY, tileValue & 0xff, 2, direction, 0, ownerSlot,
                                       ownerGroup);
@@ -2460,7 +2460,7 @@ u32 GetTileBitsAlongDirection(s32 startX, s32 startY, s32 length, s32 directionI
     startY = -startY;
     cursorX = startX;
     cursorY = startY;
-    testMask = gTestMasksByDirection[directionIndex].mUnk_04;
+    testMask = gTestMasksByDirection[directionIndex].mFirstTileMask;
     i = 0;
     while (i < length) {
         x = cursorX >> 12;
@@ -2475,12 +2475,12 @@ u32 GetTileBitsAlongDirection(s32 startX, s32 startY, s32 length, s32 directionI
             return tileValue;
         }
         i += 0x10000;
-        cursorX += gCursorStepByDirection[directionIndex].mUnk_00 << 16;
-        cursorY += gCursorStepByDirection[directionIndex].mUnk_04 << 16;
-        testMask = gTestMasksByDirection[directionIndex].mUnk_00;
+        cursorX += gCursorStepByDirection[directionIndex].mStepX << 16;
+        cursorY += gCursorStepByDirection[directionIndex].mStepY << 16;
+        testMask = gTestMasksByDirection[directionIndex].mLaterTileMask;
     }
-    endColumn = (length * gCursorStepByDirection[directionIndex].mUnk_00 + startX) >> 12;
-    endRow = (length * gCursorStepByDirection[directionIndex].mUnk_04 + startY) >> 12;
+    endColumn = (length * gCursorStepByDirection[directionIndex].mStepX + startX) >> 12;
+    endRow = (length * gCursorStepByDirection[directionIndex].mStepY + startY) >> 12;
     tileValue = GetTileValueAt(endColumn, endRow);
     if (tileValue & 0x8000000) {
         return tileValue & (1 << ((endColumn & 8) >> 3) + ((endRow & 8) >> 2));
@@ -2613,7 +2613,7 @@ BOOL TileContact::IsOnClassThreeSlideSlope() {
     if (GetSlopeClass() != 3) {
         return FALSE;
     }
-    if (GetBestTileType() == 0xb000) {
+    if (GetBestTileType() == (POINT_LINE_TILE_TYPE_NOT_SLIDE_SLOPE << 12)) {
         return FALSE;
     }
     if (GetBestTileType() != 0xc000) {
@@ -2629,7 +2629,7 @@ BOOL TileContact::IsOnSlideSlope() {
     if (mContactFlags & 0x4000000) {
         return FALSE;
     }
-    if (GetBestTileType() == 0xb000) {
+    if (GetBestTileType() == (POINT_LINE_TILE_TYPE_NOT_SLIDE_SLOPE << 12)) {
         return FALSE;
     }
     if (GetBestTileType() != 0xc000) {

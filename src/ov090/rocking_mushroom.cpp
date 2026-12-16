@@ -197,15 +197,15 @@ s32 RockingMushroom::TryInitOnCreate() {
     halfWidth = (widthBits << 16) + 0xe000;
     mHalfWidth = halfWidth;
     lines[0].SetupFromArgs(this, 0, halfHeight, halfHeight + 0xc000, halfWidth, -halfWidth, 0, 0, NULL);
-    lines[0].mTileType = 11;
+    lines[0].mTileType = POINT_LINE_TILE_TYPE_NOT_SLIDE_SLOPE;
     lines[0].mLineFlags = POINT_LINE_FLAG_START_BLOCKED | POINT_LINE_FLAG_END_BLOCKED;
     lines[0].mLineFlags = lines[0].mLineFlags | (POINT_LINE_FLAG_NO_START_EXTENSION | POINT_LINE_FLAG_NO_END_EXTENSION);
     lines[1].SetupFromArgs(this, 0, 0, 0, 0x14330, 0, 0, 0, NULL);
-    lines[1].mTileType = 11;
+    lines[1].mTileType = POINT_LINE_TILE_TYPE_NOT_SLIDE_SLOPE;
     lines[1].mLineFlags = POINT_LINE_FLAG_START_BLOCKED;
     lines[1].mLineFlags = lines[1].mLineFlags | POINT_LINE_FLAG_NO_START_EXTENSION;
     lines[2].SetupFromArgs(this, 0, 0, 0, 0, -0x14330, 0, 0, NULL);
-    lines[2].mTileType = 11;
+    lines[2].mTileType = POINT_LINE_TILE_TYPE_NOT_SLIDE_SLOPE;
     lines[2].mLineFlags = POINT_LINE_FLAG_END_BLOCKED;
     lines[2].mLineFlags = lines[2].mLineFlags | POINT_LINE_FLAG_NO_END_EXTENSION;
     mTopLineOffset = halfHeight + 0xc000;

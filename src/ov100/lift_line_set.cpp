@@ -18,7 +18,7 @@ void LiftLineSet::SetupFromTable(const StopTable *table, AngleLine *line) {
     AngleLine *linesEnd = line + table->mCount;
     for (; line < linesEnd; line++) {
         line->SetupFromArgs(this, 0, 0, row->mSideOffset, row->mEndDistance, row->mStartDistance, row->mAngle, 0, NULL);
-        line->mTileType = 11;
+        line->mTileType = POINT_LINE_TILE_TYPE_NOT_SLIDE_SLOPE;
         line->mLineFlags |= POINT_LINE_FLAG_NO_END_EXTENSION | POINT_LINE_FLAG_NO_START_EXTENSION;
         row++;
     }

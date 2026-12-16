@@ -85,6 +85,9 @@ extern s32 gJingleVolume;
 extern s32 gUnreadLowMusicStepFlag;
 extern s32 gMusicId;
 extern s32 gVolumeStep;
+// Bytes allocated from the current heap and given to the sound heap (InitSoundEngine).
+#define SOUND_HEAP_BYTES 0x100000
+
 extern NNSSndHeap *gSoundHeap;
 extern s8 gSavedJingleVolumeTarget;
 extern s8 gSavedMusicVolumeTarget;

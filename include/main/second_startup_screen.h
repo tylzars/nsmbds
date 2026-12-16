@@ -40,6 +40,9 @@ class LineAttachment;
 #define POINT_LINE_FLAG_NO_END_EXTENSION 0x400
 #define POINT_LINE_FLAG_NO_START_EXTENSION 0x800
 #define POINT_LINE_FLAG_SLOT_PLAYER_GROUP_ONLY 0x200
+// PointLine::mTileType whose best tile type (mTileType << 12, src/ov000/tile_contact.cpp:1003-1004) makes
+// TileContact::IsOnSlideSlope and IsOnClassThreeSlideSlope return FALSE (src/ov000/tile_contact.cpp:2616, 2632).
+#define POINT_LINE_TILE_TYPE_NOT_SLIDE_SLOPE 11
 #define POINT_LINE_LAYER_ANY 0xff
 
 // PointLine: owner, list links, attached objects, two end points and angle of the line classes derived from it.

@@ -38,8 +38,6 @@
 #include "main/sound_ids.h"
 #include "func_step.h"
 
-Process *CreateSurfaceJumper();
-
 const s32 gSurfaceJumperSpeedPerCallByLevel[3] = {0x100, 0x200, 0x400};
 const u16 gSurfaceJumperJumpVelocities[4][2] = {{0x6000, 0x2000}, {0x6400, 0x1c00}, {0x6200, 0x1e00}, {0x5e00, 0x1c00}};
 ProcessKindRecord gSurfaceJumperRecord = {{CreateSurfaceJumper, 0x88, 0x9a}, LoadPukupukuFiles};

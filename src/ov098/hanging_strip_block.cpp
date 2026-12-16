@@ -483,7 +483,7 @@ s32 HangingStripBlock::TryInitOnCreate() {
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
     mBounds.InitFromRecord(this, &gStripBoundsRecord, 0, 0, &mBoundsScale);
-    mBounds.mTileValue = 0x80000;
+    mBounds.mTileValue = TILE_VALUE_STRIKE_USES_BREAK_TABLE;
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
     mBounds.AddToList();
     mUnk_a5c = mPos.y;

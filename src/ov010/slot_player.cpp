@@ -5203,7 +5203,7 @@ void SlotPlayer::StartApproachPointX() {
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    mTargetSpeed = mPowerRecord->mUnk_08 * gSideSigns[isRight];
+    mTargetSpeed = mPowerRecord->mTargetSpeedNoRunKey * gSideSigns[isRight];
     mSpeedPerCall = gAccelerationTable.mDefaultAcceleration;
     mVerticalAcceleration = 0;
     mVerticalTarget = -0x4000;
@@ -6123,7 +6123,7 @@ void SlotPlayer::RefreshMoveAnimation(s32 blendFlag, s32 chooseByKeysWhenStopped
                 }
             }
         }
-        if ((mContactFlags & SLOT_PLAYER_CONTACT_ICE) != 0 && absoluteSpeed < mPowerRecord->mUnk_08) {
+        if ((mContactFlags & SLOT_PLAYER_CONTACT_ICE) != 0 && absoluteSpeed < mPowerRecord->mTargetSpeedNoRunKey) {
             animationSpeed <<= 3;
             animationSpeed = animationSpeed > 0x4000 ? 0x4000 : animationSpeed;
         }
@@ -8941,7 +8941,7 @@ BOOL SlotPlayer::AdvanceGuidedThenSpinJump(s32 funcArgument) {
                 SetCurrentFunc(HandlerForGroup10(HANDLER_ADVANCE_SPIN_JUMP), (s32) &spinJumpParams);
                 mInputLockTimer = SLOT_PLAYER_INPUT_LOCK_FRAMES;
                 StartSoundStacked(0x66, &mPos);
-                s32 exitSpeedLimit = mPowerRecord->mUnk_08;
+                s32 exitSpeedLimit = mPowerRecord->mTargetSpeedNoRunKey;
                 s32 exitSpeed = mGuidedByObjectState.mExitSpeed;
                 if (exitSpeed < -exitSpeedLimit) {
                     exitSpeed = -exitSpeedLimit;
@@ -12889,7 +12889,7 @@ void SlotPlayer::UpdateAccelerationBySpeed() {
         }
         return;
     }
-    if (speed < statsRow->mUnk_08) {
+    if (speed < statsRow->mTargetSpeedNoRunKey) {
         mSpeedPerCall = gAccelerationTable.mBelowThresholdAcceleration;
     } else {
         mSpeedPerCall = gAccelerationTable.mAboveThresholdAcceleration;
@@ -13095,7 +13095,7 @@ void SlotPlayer::UpdateAccelerationInAir() {
             }
             return;
         }
-        if (speed < statsRow->mUnk_08) {
+        if (speed < statsRow->mTargetSpeedNoRunKey) {
             mSpeedPerCall = gAccelerationTable.mBelowThresholdAcceleration;
         } else {
             mSpeedPerCall = gAccelerationTable.mAboveThresholdAcceleration;
@@ -13655,13 +13655,13 @@ void SlotPlayer::UpdateTargetSpeedToMaximum() {
         return;
     }
     if (IsSameValueForCarryObject(mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0) {
-        mTargetSpeed = mPowerRecord->mUnk_08;
+        mTargetSpeed = mPowerRecord->mTargetSpeedNoRunKey;
         return;
     }
     if (IsRunKeyDown() != 0) {
         mTargetSpeed = mPowerRecord->mRunSpeed;
     } else {
-        mTargetSpeed = mPowerRecord->mUnk_08;
+        mTargetSpeed = mPowerRecord->mTargetSpeedNoRunKey;
     }
 }
 

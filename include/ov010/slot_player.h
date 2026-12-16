@@ -421,9 +421,9 @@ class JumpStartParams;
 
 #define SLOT_PLAYER_START_SWIM 9
 
-// Second argument of SetActionFunc for the exit pipe actions: 0 from StartExitPipe<Direction>. LONG is the long exit
-// that sets no invulnerable timer; SHORT is the short exit that sets SLOT_PLAYER_EXIT_INVULNERABLE_TIMER; other
-// values are the long exit with the timer.
+// Second argument of SetActionFunc for the exit pipe actions: 0 from StartExitPipeUp, StartExitPipeDown,
+// StartExitPipeLeft and StartExitPipeRight. LONG is the long exit that sets no invulnerable timer; SHORT is the short
+// exit that sets SLOT_PLAYER_EXIT_INVULNERABLE_TIMER; other values are the long exit with the timer.
 #define SLOT_PLAYER_EXIT_PIPE_ARG_LONG 1
 
 #define SLOT_PLAYER_EXIT_PIPE_ARG_SHORT 2

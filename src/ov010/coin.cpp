@@ -61,16 +61,6 @@
 #define COIN_BLINK_START_FRAMES 0x78
 #define COIN_BLINK_INTERVAL_FRAMES 4
 
-extern CoinFn gStationaryFuncEntry;
-extern CoinFn gScatterFuncEntry;
-extern CoinFn gScatterThenSlideFuncEntry;
-extern CoinFn gDropFallFuncEntry;
-extern CoinFn gStraightMoveFuncEntry;
-extern CoinFn gAngledMoveWithTrailFuncEntry;
-extern CoinFn gUntilCreatorGoneFuncEntry;
-extern CoinFn gMoveThenFallFuncEntry;
-extern CoinFn gCollectedThenAddCoinFuncEntry;
-extern CoinFn gFallToFacingSideFuncEntry;
 struct Init {
     Init() {
         const CoinFn &advanceStraightMove = &Coin::AdvanceStraightMove;

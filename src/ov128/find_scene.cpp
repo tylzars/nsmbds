@@ -1283,8 +1283,8 @@ void FindScene::DrawCurtains() {
             for (;;) {
                 OamRecord *drawnEntry = DrawScaledEntryOnUpper(entry, drawX, drawY, -1, 1, 0x1000, 0);
                 if (drawnEntry != NULL) {
-                    u32 highNibble = (drawnEntry->mUnk_04 << 16) >> 28;
-                    drawnEntry->mUnk_00 = (drawnEntry->mUnk_00 & ~0xc00) | 0x800;
+                    u32 highNibble = (drawnEntry->mTileAndMatrixBits << 16) >> 28;
+                    drawnEntry->mPositionAndFlags = (drawnEntry->mPositionAndFlags & ~0xc00) | 0x800;
                     drawnEntry->mTileBits = (drawnEntry->mTileBits & ~TILE_BITS_PALETTE_MASK) | (highNibble << 12);
                 }
                 if (entry->mUnk_06 == 0xffff) {

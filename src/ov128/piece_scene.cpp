@@ -107,25 +107,14 @@ Piece *gLastVisiblePiece;
 KindTableRecord gPieceSceneRecord = {{CreatePieceScene, 351, 351}, 2, 6, gPieceSceneArchiveSlots};
 s32 gPiecesToStartRemaining = 0x50;
 s32 gActivePieceCountFixed = 0x14000;
-OamSourceEntry *gPieceImages[19] = {gImageEntryLists.mFirstFrameEntries,
-                                    gImageEntryLists.mSecondFrameEntries,
-                                    gImageEntryLists.mThirdFrameEntries,
-                                    gImageEntryLists.mUnk_2c,
-                                    gImageEntryLists.mUnk_30,
-                                    gImageEntryLists.mUnk_34,
-                                    gImageEntryLists.mUnk_38,
-                                    gImageEntryLists.mUnk_0c,
-                                    gImageEntryLists.mUnk_10,
-                                    gImageEntryLists.mUnk_14,
-                                    gImageEntryLists.mUnk_18,
-                                    gImageEntryLists.mUnk_24,
-                                    gImageEntryLists.mUnk_28,
-                                    gImageEntryLists.mUnk_1c,
-                                    gImageEntryLists.mUnk_20,
-                                    gImageEntryLists.mUnk_3c,
-                                    gImageEntryLists.mUnk_40,
-                                    gImageEntryLists.mUnk_44,
-                                    gImageEntryLists.mUnk_48};
+OamSourceEntry *gPieceImages[19] = {
+    gImageEntryLists.mFirstFrameEntries, gImageEntryLists.mSecondFrameEntries, gImageEntryLists.mThirdFrameEntries,
+    gImageEntryLists.mImageEntryLists[8],   gImageEntryLists.mImageEntryLists[9],    gImageEntryLists.mImageEntryLists[10],
+    gImageEntryLists.mImageEntryLists[11],  gImageEntryLists.mImageEntryLists[0],    gImageEntryLists.mImageEntryLists[1],
+    gImageEntryLists.mImageEntryLists[2],   gImageEntryLists.mImageEntryLists[3],    gImageEntryLists.mImageEntryLists[6],
+    gImageEntryLists.mImageEntryLists[7],   gImageEntryLists.mImageEntryLists[4],    gImageEntryLists.mImageEntryLists[5],
+    gImageEntryLists.mImageEntryLists[12],  gImageEntryLists.mImageEntryLists[13],   gImageEntryLists.mImageEntryLists[14],
+    gImageEntryLists.mImageEntryLists[15]};
 s32 gPairMatchFound = 1;
 
 s32 PieceScene::TryInitOnCreate() {

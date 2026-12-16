@@ -26,7 +26,7 @@ typedef struct SavedGameState {
 
 typedef struct ObjectArgument {
     /* 0x00 */ u8 mUnk_00;
-    /* 0x01 */ u8 mUnk_01;
+    /* 0x01 */ u8 mEntryId;
     /* 0x02 */ u16 mFlatItemIndex;
 } ObjectArgument;
 

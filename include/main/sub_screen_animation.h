@@ -69,8 +69,8 @@ struct LayoutFile {
 };
 
 struct LayoutOamRecord {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ u32 mUnk_04;
+    /* 0 */ u32 mPositionAndFlags;
+    /* 4 */ u32 mTileBitsAndUpperHalf;
     /* 8 */ u16 mTileIndex;
 };
 

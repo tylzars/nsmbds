@@ -74,9 +74,9 @@ struct EntrySize {
 };
 
 struct OamMatrixRecord {
-    /* 00 */ u32 mUnk_00;
+    /* 00 */ u32 mPositionAndFlags;
     union {
-        /* 04 */ u32 mUnk_04;
+        /* 04 */ u32 mTileAndMatrixBits;
         struct {
             u16 mTileBits;
             s16 mMatrixValue;

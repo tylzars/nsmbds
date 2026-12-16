@@ -173,7 +173,7 @@ void CourseScene::InitCourseSetup() {
         }
         LoadOrReleaseOverlaysByRowValues(gCourseTables[13].mBytes, 1);
         gUnreadPressToggle = 0;
-        gStartEntrySetup.mEntryIds[1] = params.mFields.mUnk_01;
+        gStartEntrySetup.mEntryIds[1] = params.mFields.mEntryId;
         gStartEntrySetup.mEntryIds[0] = gStartEntrySetup.mEntryIds[1];
         if (gStartEntrySetup.mEntryIds[0] == 0xff) {
             if (IsRememberedCourseCurrent() != 0) {

@@ -33,7 +33,7 @@ struct HeavyKnockBackParams {
 struct PowerRecord {
     /* 00 */ s32 mScale;
     /* 04 */ s32 mNoRunSpeed;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ s32 mTargetSpeedNoRunKey;
     /* 0c */ s32 mRunSpeed;
     /* 10 */ s32 mInvincibleRunSpeed;
     /* 14 */ s32 mNoRunSpeedTableOne;

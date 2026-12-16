@@ -745,7 +745,7 @@ s32 BallScene::AdvanceOnExecute() {
                             KeepOrAddEmitterEntry(0, 5, Vector(emitterPos), NULL, NULL, NULL, NULL);
                         ParticleEmitter *emitter = GetEmitterByHandleUnchecked(firstEmitterEntry);
                         if (emitter != NULL) {
-                            emitter->mSpawnRadius = -32222;
+                            emitter->mEmitRadius = -32222;
                             emitter->mRadialSpeed = 0x2e14;
                             emitter->mAxisSpeed = 0x29cf;
                             emitter->mStartSize = 0xc5f;
@@ -1409,7 +1409,7 @@ void BallScene::ResolveContacts() {
             u32 secondEmitterEntry = KeepOrAddEmitterEntry(0, 5, Vector(emitterPos), NULL, NULL, NULL, NULL);
             ParticleEmitter *emitter = GetEmitterByHandleUnchecked(firstEmitterEntry);
             if (emitter != NULL) {
-                emitter->mSpawnRadius = (s16) ((mRadius - 0x4000) * 11 / 60 + 0x3000);
+                emitter->mEmitRadius = (s16) ((mRadius - 0x4000) * 11 / 60 + 0x3000);
                 emitter->mRadialSpeed = (s16) ((mRadius - 0x4000) * 36 / 10 / 60 + 0x1333);
                 emitter->mAxisSpeed = (s16) ((mRadius - 0x4000) * 26 / 10 / 60 + 0x1666);
                 emitter->mStartSize = (s16) (((mRadius - 0x4000) << 3) / 10 / 60 + 0x666);

@@ -361,7 +361,7 @@ u32 TileContact::ProbeTopTile(s32 offsetX, s32 offsetY, u32 requestFlags) {
         if (requestFlags & 0x200000) {
             gTileMapView->QueueTileWriteWithTimer(tileValue, tileX, tileY);
         }
-    } else if (tileValue & 0x20000) {
+    } else if (tileValue & TILE_VALUE_COIN) {
         if (requestFlags & 0x100000) {
             CollectCoinTile(tileX, tileY, tileValue, &cellCenter);
         }
@@ -370,7 +370,7 @@ u32 TileContact::ProbeTopTile(s32 offsetX, s32 offsetY, u32 requestFlags) {
         if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
             tableKind = 0;
         }
-        if (tileValue & 0x80000) {
+        if (tileValue & TILE_VALUE_STRIKE_USES_BREAK_TABLE) {
             tableKind = 2;
         }
         WriteTileAndBreakBlock(cellX, cellY, tileValue & 0xff, tableKind, 3, mOwnerSlot, GetOwnerGroup());
@@ -490,7 +490,7 @@ u32 TileContact::ProbeTopBumpTile(s32 offsetX, s32 offsetY, u32 requestFlags, Ti
                 ResolveTileStrike(cellX, cellY, tileValue & 0x3f, 0, 3, 0, mOwnerSlot, GetOwnerGroup());
                 result |= 0x80000000;
             }
-        } else if (tileValue & 0x100000) {
+        } else if (tileValue & TILE_VALUE_STRIKE_ALLOWED) {
             isBlockFlagAllowed = DoesRequestAllowTile(tileValue, requestFlags);
             if (isBlockFlagAllowed != 0) {
                 if (ResolveTileStrike(cellX, cellY, tileValue & 0xff, 1, 3, 0, mOwnerSlot, GetOwnerGroup()) != 0) {
@@ -898,7 +898,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
         if (requestFlags & 0x200000) {
             gTileMapView->QueueTileWriteWithTimer(tileValue, tileColumn, tileRow);
         }
-    } else if (tileValue & 0x20000) {
+    } else if (tileValue & TILE_VALUE_COIN) {
         if (requestFlags & 0x100000) {
             CollectCoinTile(tileColumn, tileRow, tileValue, &tileCenterPos);
         }
@@ -907,7 +907,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
         if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
             tableKind = 0;
         }
-        if (tileValue & 0x80000) {
+        if (tileValue & TILE_VALUE_STRIKE_USES_BREAK_TABLE) {
             tableKind = 2;
         }
         WriteTileAndBreakBlock(tileLeft, tileTop, tileValue & 0xff, tableKind, side & 0xff, mOwnerSlot,

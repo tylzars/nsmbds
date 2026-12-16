@@ -49,7 +49,7 @@ void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupInde
     SetSlotPower(1, slotPower);
     *((u32 *) (&argumentFields)) = 0;
     argumentFields.mFlatItemIndex = flatItemIndex;
-    argumentFields.mUnk_01 = subitemIndex;
+    argumentFields.mEntryId = subitemIndex;
     objectArgument = *((u32 *) (&argumentFields));
     if (setupBits & 1) {
         gCourseSetupFlags &= ~1;

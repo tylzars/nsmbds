@@ -778,7 +778,7 @@ void Block::SetupTileForm() {
     mBoundsRecord.mUndersideContactFunc = (BoundsContactFn) ResolveBlockBottomContact;
     mBoundsRecord.mSideContactFunc = (BoundsContactFn) ResolveBlockSideContact;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
-    mBounds.mTileValue = 0x100000;
+    mBounds.mTileValue = TILE_VALUE_STRIKE_ALLOWED;
     mBounds.AddToList();
 }
 

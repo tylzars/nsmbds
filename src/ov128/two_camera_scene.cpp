@@ -81,15 +81,15 @@ void InitSubOamEntries(void) {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x60) | 0x20;
     entryIndex = 0;
     for (clearIndex = 0; clearIndex < 128; clearIndex++) {
-        gSceneSubOamCopy[clearIndex].mUnk_00 = 0;
-        gSceneSubOamCopy[clearIndex].mUnk_04 = 0;
+        gSceneSubOamCopy[clearIndex].mPositionAndFlags = 0;
+        gSceneSubOamCopy[clearIndex].mTileAndMatrixBits = 0;
     }
 
     for (rowTop = 0, tileRow = 0; rowTop < 192; rowTop += 64, tileRow += 8) {
         colLeft = 0;
         tileColumn = 0;
         do {
-            gSceneSubOamCopy[entryIndex].mUnk_00 = rowTop & 0xff | 0xc0000c00 | (colLeft & 0x1ff) << 16;
+            gSceneSubOamCopy[entryIndex].mPositionAndFlags = rowTop & 0xff | 0xc0000c00 | (colLeft & 0x1ff) << 16;
             gSceneSubOamCopy[entryIndex].mTileBits = tileColumn + ((u32) tileRow << 5) | TILE_BITS_PALETTE_MASK;
             colLeft += 64;
             tileColumn += 8;

@@ -1266,8 +1266,8 @@ void MultiFindScene::DrawCurtains() {
                 OamRecord *drawnImage =
                     DrawScaledEntryOnUpper(imageList, curtainHorizontal, curtainVertical, -1, 1, 0x1000, 0);
                 if (drawnImage != NULL) {
-                    u32 topNibble = (drawnImage->mUnk_04 << 16) >> 28;
-                    drawnImage->mUnk_00 = (drawnImage->mUnk_00 & ~0xc00) | 0x800;
+                    u32 topNibble = (drawnImage->mTileAndMatrixBits << 16) >> 28;
+                    drawnImage->mPositionAndFlags = (drawnImage->mPositionAndFlags & ~0xc00) | 0x800;
                     drawnImage->mTileBits = (drawnImage->mTileBits & ~TILE_BITS_PALETTE_MASK) | (topNibble << 12);
                 }
                 if (imageList->mUnk_06 == 0xffff) {

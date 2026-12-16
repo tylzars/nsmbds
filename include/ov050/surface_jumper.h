@@ -66,3 +66,5 @@ public:
     /* 4c6 */ u8 mDefeatKind;
     /* 4c7 */ u8 pad_4c7;
 };
+
+Process *CreateSurfaceJumper();

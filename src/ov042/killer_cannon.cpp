@@ -535,7 +535,7 @@ s32 KillerCannon::TryInitOnCreate() {
     mBoundsScale.z = mScale.z;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
     if (mKind != KILLER_CANNON_KIND_MAGNUM) {
-        mBounds.mTileValue = 0x80000;
+        mBounds.mTileValue = TILE_VALUE_STRIKE_USES_BREAK_TABLE;
         mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
     }
     mBounds.AddToList();

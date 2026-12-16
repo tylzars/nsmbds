@@ -247,15 +247,15 @@ gKillerRecord kind:data(any) addr:0x02151fb0
 gMagKillerRecord kind:data(any) addr:0x02151fbc
 _ZTV6Killer kind:data(any) addr:0x02151fc8
 _ZTV9MagKiller kind:data(word[69]) addr:0x021520dc weak
-@3980 kind:data(any) addr:0x021521f0 local
-@4154 kind:data(any) addr:0x021521f8 local
-@4106 kind:data(any) addr:0x02152200 local
-@4130 kind:data(any) addr:0x02152208 local
-@3972 kind:data(any) addr:0x02152210 local
-@3991 kind:data(any) addr:0x02152218 local
-@4048 kind:data(any) addr:0x02152220 local
-@4019 kind:data(any) addr:0x02152228 local
-@3999 kind:data(any) addr:0x02152230 local
+@4004 kind:data(any) addr:0x021521f0 local
+@4178 kind:data(any) addr:0x021521f8 local
+@4130 kind:data(any) addr:0x02152200 local
+@4154 kind:data(any) addr:0x02152208 local
+@3996 kind:data(any) addr:0x02152210 local
+@4015 kind:data(any) addr:0x02152218 local
+@4072 kind:data(any) addr:0x02152220 local
+@4043 kind:data(any) addr:0x02152228 local
+@4023 kind:data(any) addr:0x02152230 local
 gObjRotCannonRecord kind:data(any) addr:0x02152238
 @4978 kind:data(any) addr:0x02152358 local
 @4833 kind:data(any) addr:0x02152360 local

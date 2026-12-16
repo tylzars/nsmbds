@@ -810,7 +810,7 @@ void MultiBall::ShrinkRadiusWithBurst(s32 shrinkAmount, PlaneVector *contactPosP
     }
     ParticleEmitter *firstBurstPtr = GetEmitterByHandleUnchecked(firstBurstId);
     if (firstBurstPtr != NULL) {
-        firstBurstPtr->mSpawnRadius = (s16) ((mRadius - 0x4000) * 11 / 60 + 0x3000);
+        firstBurstPtr->mEmitRadius = (s16) ((mRadius - 0x4000) * 11 / 60 + 0x3000);
         firstBurstPtr->mRadialSpeed = (s16) ((mRadius - 0x4000) * 36 / 10 / 60 + 0x1333);
         firstBurstPtr->mAxisSpeed = (s16) ((mRadius - 0x4000) * 26 / 10 / 60 + 0x1666);
         firstBurstPtr->mStartSize = (s16) ((mRadius - 0x4000) * 8 / 10 / 60 + 0x666);
@@ -1281,7 +1281,7 @@ s32 MultiBallScene::AdvanceOnExecute() {
                             }
                             ParticleEmitter *firstBurstPtr = GetEmitterByHandleUnchecked(firstBurstId);
                             if (firstBurstPtr != NULL) {
-                                firstBurstPtr->mSpawnRadius = -32222;
+                                firstBurstPtr->mEmitRadius = -32222;
                                 firstBurstPtr->mRadialSpeed = 0x2e14;
                                 firstBurstPtr->mAxisSpeed = 0x29cf;
                                 firstBurstPtr->mStartSize = 0xc5f;

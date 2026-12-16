@@ -237,14 +237,14 @@ BOOL PathWiggler::AdvanceNormalState() {
             mRiderCarryLines[i].SetupFromArgs(this, gSegmentExtent[mSegmentKind[i]], mSegmentOffset[i].x,
                                               mSegmentOffset[i].y, mSegmentOffset[i].x, mSegmentOffset[i].y, -0x4000, 0,
                                               0x10000, 1);
-            mRiderCarryLines[i].mTileType = 11;
+            mRiderCarryLines[i].mTileType = POINT_LINE_TILE_TYPE_NOT_SLIDE_SLOPE;
             mRiderCarryLines[i].mLineFlags = 17;
             mRiderCarryLines[i].AddToList();
             if (i == 0) {
                 mRiderCarryLines[29].SetupFromArgs(this, 0x12000, mSegmentOffset[i].x + 0x2e000,
                                                    mSegmentOffset[i].y - 0x2000, mSegmentOffset[i].x + 0x2e000,
                                                    mSegmentOffset[i].y - 0x2000, -0x4000, 0, 0x10000, 1);
-                mRiderCarryLines[29].mTileType = 11;
+                mRiderCarryLines[29].mTileType = POINT_LINE_TILE_TYPE_NOT_SLIDE_SLOPE;
                 mRiderCarryLines[29].mLineFlags = 17;
                 mRiderCarryLines[29].AddToList();
             }

@@ -122,7 +122,7 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
             continue;
         }
         boundsValue = bounds->mTileValue;
-        if (boundsValue & 0x20000) {
+        if (boundsValue & TILE_VALUE_COIN) {
             if (requestFlags & 0x100000) {
                 if (boundsValue != 0x20002) {
                     Vector coinTilePos;
@@ -146,7 +146,7 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
                     if (boundsValue & TILE_VALUE_STRIKE_BLOCK) {
                         bumpKind = 0;
                     }
-                    if (boundsValue & 0x80000) {
+                    if (boundsValue & TILE_VALUE_STRIKE_USES_BREAK_TABLE) {
                         bumpKind = 2;
                     }
                     CreateTimedBumpAndAddScore((boundsLeft + boundsRight) >> 1, (boundsTop + (s32) boundsBottom) >> 1,
@@ -155,7 +155,7 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
             } else {
                 if ((boundsValue & TILE_VALUE_STRIKE_BLOCK) && (requestFlags & 0x400000)) {
                     contactFlags |= 0x80000000;
-                } else if (boundsValue & 0x100000) {
+                } else if (boundsValue & TILE_VALUE_STRIKE_ALLOWED) {
                     if (requestFlags & 0x2000000) {
                         contactFlags |= 0x10000000;
                     } else if (requestFlags & 0x1000000) {
@@ -305,7 +305,7 @@ u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
         if (undersideSegment.z < bottom) {
             continue;
         }
-        if (boundsValue & 0x20000) {
+        if (boundsValue & TILE_VALUE_COIN) {
             if (requestFlags & 0x100000) {
                 if (boundsValue != 0x20002) {
                     Vector coinTilePos;
@@ -326,14 +326,14 @@ u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
                     if (boundsValue & TILE_VALUE_STRIKE_BLOCK) {
                         tableKind = 0;
                     }
-                    if (boundsValue & 0x80000) {
+                    if (boundsValue & TILE_VALUE_STRIKE_USES_BREAK_TABLE) {
                         tableKind = 2;
                     }
                     CreateTimedBumpAndAddScore((left + rightEdge) >> 1, (j + bottom) >> 1, 2, tableKind,
                                                GetOwnerGroup(), *mOwnerSlotPtr, 0);
                 }
             } else {
-                if (boundsValue & 0x100000) {
+                if (boundsValue & TILE_VALUE_STRIKE_ALLOWED) {
                     if (requestFlags & 0x2000000) {
                         contactBits |= 0x10000000;
                     } else if (requestFlags & 0x1000000) {
@@ -472,7 +472,7 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
         if (verticalHits == 0) {
             continue;
         }
-        if (boundsValue & 0x20000) {
+        if (boundsValue & TILE_VALUE_COIN) {
             if (requestFlags & 0x100000) {
                 if (boundsValue != 0x20002) {
                     Vector coinTilePos;
@@ -498,7 +498,7 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
                         if (boundsValue & TILE_VALUE_STRIKE_BLOCK) {
                             tableKind = 0;
                         }
-                        if (boundsValue & 0x80000) {
+                        if (boundsValue & TILE_VALUE_STRIKE_USES_BREAK_TABLE) {
                             tableKind = 2;
                         }
                         bottom = bounds->mBottomRight.mY;
@@ -506,7 +506,7 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
                                                    GetOwnerGroup(), *mOwnerSlotPtr, 0);
                     }
                 } else {
-                    if (boundsValue & 0x100000) {
+                    if (boundsValue & TILE_VALUE_STRIKE_ALLOWED) {
                         if (requestFlags & 0x2000000) {
                             contactBits |= 0x10000000;
                         } else if (requestFlags & 0x1000000) {
@@ -699,7 +699,7 @@ BOOL IsPointInsideAnyBoundsWithFilter(s32 pointX, s32 pointY, u32 depthFilter) {
     while (bounds != NULL) {
         if (depthFilter == bounds->mDepthFilter) {
             if (!(u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
-                if (!(bounds->mTileValue & 0x20000)) {
+                if (!(bounds->mTileValue & TILE_VALUE_COIN)) {
                     if (pointX >= bounds->mTopLeft.mX) {
                         if (pointY <= bounds->mTopLeft.mY) {
                             if (pointX < bounds->mBottomRight.mX) {

@@ -3,9 +3,9 @@
 #include "types.h"
 
 struct OamRecord {
-    /* 00 */ u32 mUnk_00;
+    /* 00 */ u32 mPositionAndFlags;
     union {
-        /* 04 */ u32 mUnk_04;
+        /* 04 */ u32 mTileAndMatrixBits;
         struct {
             u16 mTileBits;
             u16 mMatrixValue;

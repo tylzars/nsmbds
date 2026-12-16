@@ -376,7 +376,7 @@ void FlyingRandomBlock::SetupBounds() {
     boundsRecord.mUndersideContactFunc = (BoundsContactFn) ResolveFlyingRandomBottomContact;
     boundsRecord.mSideContactFunc = (BoundsContactFn) ResolveFlyingRandomSideContact;
     mBounds.InitFromRecord(this, &boundsRecord, 0, 0, &mScale);
-    mBounds.mTileValue = 0x40000;
+    mBounds.mTileValue = TILE_VALUE_STRIKE_BLOCK;
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
     mBounds.AddToList();
 }

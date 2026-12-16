@@ -600,8 +600,8 @@ void InitSubOamGrid(void) {
     s32 tileRow;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x60 | 0x20;
     for (clearIndex = 0; clearIndex < 128; clearIndex++) {
-        gSubOamCopy[clearIndex].mUnk_00 = 0;
-        gSubOamCopy[clearIndex].mUnk_04 = 0;
+        gSubOamCopy[clearIndex].mPositionAndFlags = 0;
+        gSubOamCopy[clearIndex].mTileAndMatrixBits = 0;
     }
 
     rowTop = 0;
@@ -611,7 +611,7 @@ void InitSubOamGrid(void) {
         colLeft = 0;
         tileColumn = 0;
         do {
-            gSubOamCopy[entryIndex].mUnk_00 = rowTop & 255 | 0xc0000c00 | (colLeft & 0x1ff) << 16;
+            gSubOamCopy[entryIndex].mPositionAndFlags = rowTop & 255 | 0xc0000c00 | (colLeft & 0x1ff) << 16;
             gSubOamCopy[entryIndex].mTileBits = tileColumn + ((u32) tileRow << 5) | TILE_BITS_PALETTE_MASK;
             colLeft += 64;
             tileColumn = tileColumn + 8;

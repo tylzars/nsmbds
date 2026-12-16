@@ -38,8 +38,8 @@ struct CourseEntry {
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
     /* 08 */ u8 mEntryId;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
+    /* 09 */ u8 mItemNumber;
+    /* 0a */ u8 mSubgroupNumber;
     /* 0b */ u8 mGroupNumber;
     /* 0c */ u8 mDestinationEntryId;
     /* 0d */ u8 mZoom;

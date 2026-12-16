@@ -48,7 +48,7 @@ void FlushScreenOamBuffers(void) {
 
 void ResetScreenOamBuffers(void) {
     OamRecord *firstRecord = gOamBufferFirstScreen;
-    firstRecord->mUnk_00 = 0xc0;
+    firstRecord->mPositionAndFlags = 0xc0;
     firstRecord->mTileBits = 0;
     MIi_CpuCopy32(gOamBufferFirstScreen, gOamBufferFirstScreen + 1, 24);
     MIi_CpuCopyFast(gOamBufferFirstScreen, gOamBufferFirstScreen + 4, 0x3e0);
@@ -88,7 +88,7 @@ void AddCenteredScreenOamEntry(u32 screenIndex, u32 centerX, u32 centerY, u32 ti
     centerY = (u32) (centerY - (GetOamHeight(j, ((u32) attributes & 0xc0000000) >> 30) >> 1));
     centerY = (u32) centerY;
     k = ComputeOamXFieldFromCenter(((u32) attributes & 0xc0000000) >> 30, (s64) j, centerX);
-    entry->mUnk_00 = k | (attributes | centerY & 0xff);
+    entry->mPositionAndFlags = k | (attributes | centerY & 0xff);
     entry->mTileBits = palette << 12 | (tile | priority << 10);
     *countPtr = *countPtr + 1;
 }

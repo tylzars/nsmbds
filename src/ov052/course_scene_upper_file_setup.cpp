@@ -140,7 +140,7 @@ void CourseScene::InitUpperFileIdSetup() {
     }
     LoadOrReleaseOverlaysByRowValues(gCourseTables[13].mBytes, 1);
     u8 slotEntryIds[2];
-    slotEntryIds[1] = params.mFields.mUnk_01;
+    slotEntryIds[1] = params.mFields.mEntryId;
     slotEntryIds[0] = slotEntryIds[1];
     Vector viewCenterPos;
     gUnreadPressToggle = 0;

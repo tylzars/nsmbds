@@ -10,8 +10,13 @@ class TileContact;
 class TileMapView;
 
 struct DirectionValuePair {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ s32 mStepX;
+    /* 04 */ s32 mStepY;
+};
+
+struct DirectionTestMasks {
+    /* 00 */ s32 mLaterTileMask;
+    /* 04 */ s32 mFirstTileMask;
 };
 
 struct TilePair {
@@ -35,7 +40,7 @@ extern TilePair gRowPairTailTilePairs[8];
 
 extern DirectionValuePair gCursorStepByDirection[4];
 
-extern DirectionValuePair gTestMasksByDirection[4];
+extern DirectionTestMasks gTestMasksByDirection[4];
 
 extern TilePair gRowTailTilePairs[8];
 
