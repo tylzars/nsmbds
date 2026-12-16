@@ -44,7 +44,7 @@ void LoadOverlaysArchivesAndSoundGroup(s32 unusedArgument) {
     UnloadArchiveSlot(5);
 }
 
-void RunStartupThenLoadOverlays(s32 p) {
+void RunStartupThenLoadOverlays(s32 unusedArgument) {
     InitSoundLoadOverlayFilesAndHooks(0);
     LoadOverlaysArchivesAndSoundGroup(0);
     gAreMainScreenOverlaysLoaded = TRUE;

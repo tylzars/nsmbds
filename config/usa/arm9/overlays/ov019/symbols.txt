@@ -12,7 +12,7 @@ _Z23ExplodeBombheiOnContactP9ChorotankP14ReactiveObject kind:function(arm,size=0
 _Z21ResolveBodyTopContactP9ChorotankP14ColliderObject kind:function(arm,size=0x128) addr:0x021306fc
 _ZN9Chorotank21ReactToBlueShellSlideEv kind:function(arm,size=0xe8) addr:0x02130824
 _ZN9Chorotank19ReactToEnemyContactEv kind:function(arm,size=0xa0) addr:0x0213090c
-_ZN9Chorotank24ReactToPowerThreeContactEv kind:function(arm,size=0xc) addr:0x021309ac
+_ZN9Chorotank19ReactToGiantContactEv kind:function(arm,size=0xc) addr:0x021309ac
 _ZN9Chorotank18StartDefeatByGiantEv kind:function(arm,size=0x13c) addr:0x021309b8
 _ZN9Chorotank22ReactToGroundPoundDiveEv kind:function(arm,size=0x1b0) addr:0x02130af4
 _ZN9Chorotank19ReactToPlayerAttackEv kind:function(arm,size=0xd8) addr:0x02130ca4
@@ -123,50 +123,50 @@ gChorotankColliderParams kind:data(any) addr:0x021371a4
 gChorotankTireOffsets kind:data(any) addr:0x021371c0
 __sinit_chorotank.cpp kind:function(arm,size=0xd8) addr:0x021371e4 local
 .p__sinit_chorotank.cpp kind:data(word) addr:0x021372bc local
-@4977 kind:data(any) addr:0x021372e0 local
-@5006 kind:data(any) addr:0x021372e8 local
-@4909 kind:data(any) addr:0x021372f0 local
-@4971 kind:data(any) addr:0x021372f8 local
-@4975 kind:data(any) addr:0x02137300 local
-@4974 kind:data(any) addr:0x02137308 local
-@5468 kind:data(any) addr:0x02137310 local
-@4978 kind:data(any) addr:0x02137318 local
-@4981 kind:data(any) addr:0x02137320 local
-@5607 kind:data(any) addr:0x02137328 local
-@4969 kind:data(any) addr:0x02137330 local
-@5171 kind:data(any) addr:0x02137338 local
-@4968 kind:data(any) addr:0x02137340 local
-@4932 kind:data(any) addr:0x02137348 local
-@4957 kind:data(any) addr:0x02137350 local
-@5165 kind:data(any) addr:0x02137358 local
-@4973 kind:data(any) addr:0x02137360 local
-@4967 kind:data(any) addr:0x02137368 local
-@5685 kind:data(any) addr:0x02137370 local
-@5967 kind:data(any) addr:0x02137378 local
-@5195 kind:data(any) addr:0x02137380 local
-@5654 kind:data(any) addr:0x02137388 local
-@5219 kind:data(any) addr:0x02137390 local
-@5164 kind:data(any) addr:0x02137398 local
-@5173 kind:data(any) addr:0x021373a0 local
-@4979 kind:data(any) addr:0x021373a8 local
-@5634 kind:data(any) addr:0x021373b0 local
-@5169 kind:data(any) addr:0x021373b8 local
-@5168 kind:data(any) addr:0x021373c0 local
-@5167 kind:data(any) addr:0x021373c8 local
-@5166 kind:data(any) addr:0x021373d0 local
-@5877 kind:data(any) addr:0x021373d8 local
-@4783 kind:data(any) addr:0x021373e0 local
-@5550 kind:data(any) addr:0x021373e8 local
-@5737 kind:data(any) addr:0x021373f0 local
-@5541 kind:data(any) addr:0x021373f8 local
-@5142 kind:data(any) addr:0x02137400 local
-@4972 kind:data(any) addr:0x02137408 local
-@4980 kind:data(any) addr:0x02137410 local
-@5699 kind:data(any) addr:0x02137418 local
-@5872 kind:data(any) addr:0x02137420 local
-@4970 kind:data(any) addr:0x02137428 local
-@5084 kind:data(any) addr:0x02137430 local
-@4976 kind:data(any) addr:0x02137438 local
+@4979 kind:data(any) addr:0x021372e0 local
+@5008 kind:data(any) addr:0x021372e8 local
+@4911 kind:data(any) addr:0x021372f0 local
+@4973 kind:data(any) addr:0x021372f8 local
+@4977 kind:data(any) addr:0x02137300 local
+@4976 kind:data(any) addr:0x02137308 local
+@5470 kind:data(any) addr:0x02137310 local
+@4980 kind:data(any) addr:0x02137318 local
+@4983 kind:data(any) addr:0x02137320 local
+@5609 kind:data(any) addr:0x02137328 local
+@4971 kind:data(any) addr:0x02137330 local
+@5173 kind:data(any) addr:0x02137338 local
+@4970 kind:data(any) addr:0x02137340 local
+@4934 kind:data(any) addr:0x02137348 local
+@4959 kind:data(any) addr:0x02137350 local
+@5167 kind:data(any) addr:0x02137358 local
+@4975 kind:data(any) addr:0x02137360 local
+@4969 kind:data(any) addr:0x02137368 local
+@5687 kind:data(any) addr:0x02137370 local
+@5969 kind:data(any) addr:0x02137378 local
+@5197 kind:data(any) addr:0x02137380 local
+@5656 kind:data(any) addr:0x02137388 local
+@5221 kind:data(any) addr:0x02137390 local
+@5166 kind:data(any) addr:0x02137398 local
+@5175 kind:data(any) addr:0x021373a0 local
+@4981 kind:data(any) addr:0x021373a8 local
+@5636 kind:data(any) addr:0x021373b0 local
+@5171 kind:data(any) addr:0x021373b8 local
+@5170 kind:data(any) addr:0x021373c0 local
+@5169 kind:data(any) addr:0x021373c8 local
+@5168 kind:data(any) addr:0x021373d0 local
+@5879 kind:data(any) addr:0x021373d8 local
+@4785 kind:data(any) addr:0x021373e0 local
+@5552 kind:data(any) addr:0x021373e8 local
+@5739 kind:data(any) addr:0x021373f0 local
+@5543 kind:data(any) addr:0x021373f8 local
+@5144 kind:data(any) addr:0x02137400 local
+@4974 kind:data(any) addr:0x02137408 local
+@4982 kind:data(any) addr:0x02137410 local
+@5701 kind:data(any) addr:0x02137418 local
+@5874 kind:data(any) addr:0x02137420 local
+@4972 kind:data(any) addr:0x02137428 local
+@5086 kind:data(any) addr:0x02137430 local
+@4978 kind:data(any) addr:0x02137438 local
 gChorotankBodySideContactFuncs kind:data(any) addr:0x02137440
 gChorotankShotSideContactFuncs kind:data(any) addr:0x0213744c
 gChorotankRecord kind:data(any) addr:0x02137458

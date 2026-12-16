@@ -43,7 +43,7 @@ AutoloadCallback kind:function(arm,size=0x4) addr:0x02000a58
 init_cp15 kind:function(arm,size=0xe8) addr:0x02000a5c
 NopWithArgument kind:function(arm,size=0x4) addr:0x02000b44
 BuildInfo kind:data(any) addr:0x02000b48
-_Z32ClearEntryResetStagesStartState5v kind:function(arm,size=0x2c) addr:0x02001000
+_Z39ClearEntryResetStagesExchangeUntilLevelv kind:function(arm,size=0x2c) addr:0x02001000
 _Z16GetParentEntryIdj kind:function(arm,size=0x24) addr:0x0200102c
 _Z18GetParentEntryInfoj kind:function(arm,size=0x58) addr:0x02001050
 _Z27StartParentSessionStepTimerv kind:function(arm,size=0x40) addr:0x020010a8
@@ -387,7 +387,7 @@ _Z26AddMainOamEntriesWithScaleP14OamSourceEntryiiihhP11PlaneVectortP14RotationCe
 BuildAndUploadOam kind:function(arm,size=0x1e8) addr:0x0200da60
 _Z26RefreshZoomAndFourMatricesv kind:function(arm,size=0x14c) addr:0x0200dc48
 ResetOamBuffers kind:function(arm,size=0x128) addr:0x0200dd94
-__arraydtor$1708 kind:function(arm,size=0x24) addr:0x0200debc local
+__arraydtor$1710 kind:function(arm,size=0x24) addr:0x0200debc local
 _Z32LoadOrReleaseOverlaysByRowValuesPhi kind:function(arm,size=0x160) addr:0x0200dee0
 _Z21SetupKindOverlayHooksv kind:function(arm,size=0x6c) addr:0x0200e040
 _Z26ReleaseOverlaysForHighKindi kind:function(arm,size=0x4c) addr:0x0200e0ac
@@ -440,7 +440,7 @@ _Z19DeleteMessageThreadv kind:function(arm,size=0x90) addr:0x0200ef4c
 _Z19CreateMessageThreadv kind:function(arm,size=0xbc) addr:0x0200efdc
 _Z16RunMessageThreadj kind:function(arm,size=0xac) addr:0x0200f098
 _Z29ClearOwnPayloadAndStartState6v kind:function(arm,size=0x2c) addr:0x0200f144
-_Z30SetOwnIndexLevelAndStartState5v kind:function(arm,size=0x44) addr:0x0200f170
+_Z37SetOwnIndexLevelAndExchangeUntilLevelv kind:function(arm,size=0x44) addr:0x0200f170
 _Z16TryEntryToParentj kind:function(arm,size=0x114) addr:0x0200f1b4
 _Z15FindParentEntryh kind:function(arm,size=0x48) addr:0x0200f2c8
 _Z31ResetConnectionStateAndParentIdv kind:function(arm,size=0xc8) addr:0x0200f310
@@ -1487,13 +1487,13 @@ gBg1CharDataCompressed kind:data(any) addr:0x02039218
 gIsSubScreenUpdateEnabled kind:data(any) addr:0x02039678
 gValueExchangeScreenRecord kind:data(any) addr:0x0203967c
 _ZTV19ValueExchangeScreen kind:data(any) addr:0x02039684
-@1782 kind:data(any) addr:0x020396d4 local
-@1780 kind:data(any) addr:0x020396dc local
-@1746 kind:data(any) addr:0x020396e4 local
-@1732 kind:data(any) addr:0x020396ec local
-@1730 kind:data(any) addr:0x020396f4 local
-@1797 kind:data(any) addr:0x020396fc local
-@1819 kind:data(any) addr:0x02039704 local
+@1784 kind:data(any) addr:0x020396d4 local
+@1782 kind:data(any) addr:0x020396dc local
+@1748 kind:data(any) addr:0x020396e4 local
+@1734 kind:data(any) addr:0x020396ec local
+@1732 kind:data(any) addr:0x020396f4 local
+@1799 kind:data(any) addr:0x020396fc local
+@1821 kind:data(any) addr:0x02039704 local
 gFirstMarkerEntry kind:data(any) addr:0x0203970c
 gSecondMarkerFirstEntry kind:data(any) addr:0x02039714
 gTargetEntry kind:data(any) addr:0x0203971c
@@ -1685,19 +1685,19 @@ gLinkLevel1Tiles0 kind:data(any) addr:0x0203bedc
 gLinkLevel0Tiles0 kind:data(any) addr:0x0203bf1c
 gLinkLevel3Tiles1 kind:data(word[16]) addr:0x0203bf5c
 gConnectionObjPalette kind:data(word[8]) addr:0x0203bf9c
-@2481 kind:data(any) addr:0x0203bfbc local
-@2706 kind:data(any) addr:0x0203bfc4 local
-@2716 kind:data(any) addr:0x0203bfcc local
-@2479 kind:data(any) addr:0x0203bfd4 local
-@2705 kind:data(any) addr:0x0203bfdc local
-@2714 kind:data(any) addr:0x0203bfe4 local
-@2715 kind:data(any) addr:0x0203bfec local
-@2446 kind:data(any) addr:0x0203bff4 local
-@2707 kind:data(any) addr:0x0203bffc local
-@2480 kind:data(any) addr:0x0203c004 local
-@2444 kind:data(any) addr:0x0203c00c local
-@2442 kind:data(any) addr:0x0203c014 local
-@2708 kind:data(any) addr:0x0203c01c local
+@2483 kind:data(any) addr:0x0203bfbc local
+@2708 kind:data(any) addr:0x0203bfc4 local
+@2718 kind:data(any) addr:0x0203bfcc local
+@2481 kind:data(any) addr:0x0203bfd4 local
+@2707 kind:data(any) addr:0x0203bfdc local
+@2716 kind:data(any) addr:0x0203bfe4 local
+@2717 kind:data(any) addr:0x0203bfec local
+@2448 kind:data(any) addr:0x0203bff4 local
+@2709 kind:data(any) addr:0x0203bffc local
+@2482 kind:data(any) addr:0x0203c004 local
+@2446 kind:data(any) addr:0x0203c00c local
+@2444 kind:data(any) addr:0x0203c014 local
+@2710 kind:data(any) addr:0x0203c01c local
 _ZTV11EntryParser kind:data(any) addr:0x0203c024
 _ZTV16TextRenderCanvas kind:data(any) addr:0x0203c034
 gOptionTileRecords kind:data(any) addr:0x0203c044
@@ -1709,13 +1709,13 @@ _ZTV12ArgumentText kind:data(any) addr:0x0203c0e4
 _ZTV10TextBuffer kind:data(any) addr:0x0203c10c
 _ZTV12NicknameText kind:data(any) addr:0x0203c134
 _ZTV10CanvasText kind:data(any) addr:0x0203c15c
-handlerTable$2440 kind:data(any) addr:0x0203c184 local
+handlerTable$2442 kind:data(any) addr:0x0203c184 local
 gLineTileRecords kind:data(any) addr:0x0203c1e4
-handlerTable$2664 kind:data(word[28]) addr:0x0203c244 local
-@844 kind:data(any) addr:0x0203c2b4 local
-@812 kind:data(any) addr:0x0203c2bc local
-@900 kind:data(any) addr:0x0203c2c4 local
-@858 kind:data(any) addr:0x0203c2cc local
+handlerTable$2666 kind:data(word[28]) addr:0x0203c244 local
+@846 kind:data(any) addr:0x0203c2b4 local
+@814 kind:data(any) addr:0x0203c2bc local
+@902 kind:data(any) addr:0x0203c2c4 local
+@860 kind:data(any) addr:0x0203c2cc local
 _ZTV9TextPanel kind:data(any) addr:0x0203c2d4
 gRenderedTextIndex kind:data(byte[2]) addr:0x0203c30c
 gGlyphWidthTable kind:data(word[97]) addr:0x0203c310

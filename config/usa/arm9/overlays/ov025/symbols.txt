@@ -64,7 +64,7 @@ _ZN5GessoD0Ev kind:function(arm,size=0xcc) addr:0x0213f138 weak
 _ZN5Gesso13ReactToHazardEv kind:function(arm,size=0x4) addr:0x0213f204
 _ZN5Gesso26AdvanceDefeatedFlightStateEv kind:function(arm,size=0x40) addr:0x0213f208
 _ZN5Gesso22ReactToRecordedContactEv kind:function(arm,size=0x7c) addr:0x0213f248
-_ZN5Gesso24ReactToPowerThreeContactEv kind:function(arm,size=0x7c) addr:0x0213f2c4
+_ZN5Gesso19ReactToGiantContactEv kind:function(arm,size=0x7c) addr:0x0213f2c4
 _ZN5Gesso17ReactToProjectileEv kind:function(arm,size=0xf0) addr:0x0213f340
 _ZN5Gesso19ReactToPlayerAttackEv kind:function(arm,size=0x7c) addr:0x0213f430
 _ZN5Gesso19ReactToEnemyContactEv kind:function(arm,size=0x7c) addr:0x0213f4ac
@@ -148,29 +148,29 @@ __sinit_pukupuku_creator.cpp kind:function(arm,size=0x50) addr:0x0214156c local
 __sinit_pukupuku.cpp kind:function(arm,size=0xd0) addr:0x021415bc local
 .p__sinit_pukupuku_creator.cpp kind:data(word) addr:0x0214168c local
 .p__sinit_pukupuku.cpp kind:data(word) addr:0x02141690 local
-@3366 kind:data(any) addr:0x021416a0 local
-@3368 kind:data(any) addr:0x021416a8 local
+@3368 kind:data(any) addr:0x021416a0 local
+@3370 kind:data(any) addr:0x021416a8 local
 gPukupukuCreatorRecord kind:data(any) addr:0x021416b0
-@3669 kind:data(any) addr:0x021417d0 local
-@3675 kind:data(any) addr:0x021417d8 local
-@3673 kind:data(any) addr:0x021417e0 local
-@3679 kind:data(any) addr:0x021417e8 local
-@3671 kind:data(any) addr:0x021417f0 local
-@3677 kind:data(any) addr:0x021417f8 local
+@3671 kind:data(any) addr:0x021417d0 local
+@3677 kind:data(any) addr:0x021417d8 local
+@3675 kind:data(any) addr:0x021417e0 local
+@3681 kind:data(any) addr:0x021417e8 local
+@3673 kind:data(any) addr:0x021417f0 local
+@3679 kind:data(any) addr:0x021417f8 local
 gPukupukuRecord kind:data(any) addr:0x02141800
 gCoinTrailPukupukuRecord kind:data(any) addr:0x0214180c
 _ZTV8Pukupuku kind:data(word[71]) addr:0x02141818
 _ZTV17CoinTrailPukupuku kind:data(word[71]) addr:0x02141934 weak
 gObjWakameRecord kind:data(any) addr:0x02141a50
-@3920 kind:data(any) addr:0x02141b78 local
-@4033 kind:data(any) addr:0x02141b80 local
-@4029 kind:data(any) addr:0x02141b88 local
-@3878 kind:data(any) addr:0x02141b90 local
-@3953 kind:data(any) addr:0x02141b98 local
+@3922 kind:data(any) addr:0x02141b78 local
+@4035 kind:data(any) addr:0x02141b80 local
+@4031 kind:data(any) addr:0x02141b88 local
+@3880 kind:data(any) addr:0x02141b90 local
+@3955 kind:data(any) addr:0x02141b98 local
 gKindRecord144 kind:data(any) addr:0x02141ba0
 gGessoRecord kind:data(any) addr:0x02141bac
 gKindRecord143 kind:data(any) addr:0x02141bb8
-@3375 kind:data(any) addr:0x02141cdc local
+@3377 kind:data(any) addr:0x02141cdc local
 gGessoChildRecord kind:data(any) addr:0x02141ce4
 gPukupukuCreatorInRectFuncEntry kind:bss addr:0x02141e20
 gPukupukuCreatorRunsFuncEntry kind:bss(size=0x8) addr:0x02141e28

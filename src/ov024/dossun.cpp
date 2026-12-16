@@ -87,8 +87,8 @@ void Dossun::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void Dossun::ReactToPowerThreeContact() {
-    ReactiveObject::ReactToPowerThreeContact();
+void Dossun::ReactToGiantContact() {
+    ReactiveObject::ReactToGiantContact();
     mRotation.mAngleY = 0;
 }
 

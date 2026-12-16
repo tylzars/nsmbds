@@ -286,8 +286,8 @@ void Character::AdvanceFallingMove() {
     BOOL hasNewPress;
     s32 horizontalOffset;
     u16 requestCode = mRequestCode;
-    u8 b;
-    u8 c;
+    u8 touchX;
+    u8 touchRowCopy;
     u8 touchIndex;
     u8 touchRow;
     s32 adjustedRow;
@@ -317,17 +317,17 @@ void Character::AdvanceFallingMove() {
     }
     if (hasNewPress != 0) {
         screenRow = mScreenPosY;
-        b = gTouchRecords[touchIndex].mX;
+        touchX = gTouchRecords[touchIndex].mX;
         touchRow = gTouchRecords[touchIndex].mY;
         horizontalOffset = mScreenPosX;
         horizontalOffset = (u32) horizontalOffset;
-        horizontalOffset -= b;
-        c = touchRow;
+        horizontalOffset -= touchX;
+        touchRowCopy = touchRow;
         adjustedRow = screenRow - 32;
-        if (ComputeAbsoluteInt(horizontalOffset) < 24 && GetAbsoluteValue(adjustedRow - c) < 38 &&
+        if (ComputeAbsoluteInt(horizontalOffset) < 24 && GetAbsoluteValue(adjustedRow - touchRowCopy) < 38 &&
             screenRow < 188) {
             HideIndicator();
-            Vector penPos(b - 128 << 12, -c << 12, 0);
+            Vector penPos(touchX - 128 << 12, -touchRowCopy << 12, 0);
             mVelocity.y = gLaunchVelocityY;
             mVelocity.x = gLaunchVelocityXPerPixel * horizontalOffset;
             if (mAnimationIndex != 0) {
@@ -338,12 +338,12 @@ void Character::AdvanceFallingMove() {
             mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
             mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
             {
-                Vector b(mPos.x, mPos.y, mPos.z);
-                CreateEmitterAt(0, &b);
+                Vector emitterPos(mPos.x, mPos.y, mPos.z);
+                CreateEmitterAt(0, &emitterPos);
             }
             {
-                Vector c(penPos.x, penPos.y, penPos.z);
-                CreateEmitterAt(1, &c);
+                Vector penEmitterPos(penPos.x, penPos.y, penPos.z);
+                CreateEmitterAt(1, &penEmitterPos);
             }
             {
                 Vector d(penPos.x, penPos.y, penPos.z);

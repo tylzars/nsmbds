@@ -17,7 +17,7 @@ extern const s16 gAngleYLimitByFacing[2];
 extern const s16 gAngleZPerCallByMoveKind[4];
 extern const s16 gAngleZLimitByMoveKind[4];
 extern const s32 gHojiroSpeedPerCallByMoveKind[2];
-extern const s32 gHojiroAngleCapVelocityXKind1ByFacing[2];
+extern const s32 gHojiroCapVelocityXUnchangedByFacing[2];
 extern const s32 gAccelerateStartVelocityXKind1[2];
 extern const s32 gAccelerateStartVelocityXKind0[2];
 extern const s32 gAccelerateStartVelocityXOtherKind[2];

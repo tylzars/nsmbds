@@ -2431,13 +2431,13 @@ void TileMapView::CycleBg2TenTileImages() {
 void TileMapView::AdvanceBg2ImagePhases() {
     u8 *charData;
     s32 phase;
-    s32 b;
+    s32 unusedValue;
     u16 firstImageIndex;
     u16 imagePairIndex;
     s32 imageIndex;
     s32 phasePerCall;
-    u16 g;
-    s32 h;
+    u16 unusedHalf;
+    s32 unusedSecondValue;
     u16 k;
 
     charData = BG2_CHAR_U8();
@@ -3840,13 +3840,13 @@ void TileMapView::WriteEntryRow(TileRectWriter *writer, s32 *position, s32 count
 void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, TileEntryBlock *blocks) {
     s32 entryPosition;
     s32 i;
-    s32 n;
-    s32 o;
-    s32 p;
+    s32 lastColumnRowIndex;
+    s32 rowIndex;
+    s32 reverseRowIndex;
     s32 targetRow;
     s32 columnCountOffset;
-    s32 g;
-    s32 h;
+    s32 reverseRowStep;
+    s32 lastColumnRowStep;
 
     if (*writer->mEntries == RECT_WRITER_BLOCK_LAST_ROW_FIRST_COLUMN) {
         s32 j;
@@ -3918,14 +3918,15 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
     } else if (*writer->mEntries == RECT_WRITER_BLOCK_LAST_ROW_LAST_COLUMN) {
         s32 j;
         s32 cycleRowIndex;
-        for (p = 0; p < blocks->mRowCount; p++) {
-            targetRow = row - p;
+        for (reverseRowIndex = 0; reverseRowIndex < blocks->mRowCount; reverseRowIndex++) {
+            targetRow = row - reverseRowIndex;
             if (targetRow < 0) {
                 break;
             }
             writer->mColumn = writer->mLeft + column + blocks->mColumnCount - 1;
             writer->mRow = writer->mTop + targetRow;
-            entryPosition = blocks->mRowOffsets[blocks->mRowCount - p - 1] + (1 - blocks->mColumnCount) * -3;
+            entryPosition =
+                blocks->mRowOffsets[blocks->mRowCount - reverseRowIndex - 1] + (1 - blocks->mColumnCount) * -3;
             for (j = blocks->mColumnCount - 1; j >= 0; j--) {
                 if (column + j < 0) {
                     break;
@@ -3941,8 +3942,8 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
         }
         if (column > 0 && blocks[2].mRowOffsets != NULL) {
             cycleRowIndex = blocks[2].mRowCount - 1;
-            for (g = 0; g < blocks->mRowCount; g++) {
-                targetRow = row - g;
+            for (reverseRowStep = 0; reverseRowStep < blocks->mRowCount; reverseRowStep++) {
+                targetRow = row - reverseRowStep;
                 if (targetRow < 0) {
                     break;
                 }
@@ -3968,8 +3969,8 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
             return;
         }
         cycleRowIndex = blocks[1].mRowCount - 1;
-        for (p = 0; p < blocks->mRowCount; p++) {
-            targetRow = row - p;
+        for (reverseRowIndex = 0; reverseRowIndex < blocks->mRowCount; reverseRowIndex++) {
+            targetRow = row - reverseRowIndex;
             if (targetRow < 0) {
                 return;
             }
@@ -3991,14 +3992,14 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
     } else if (*writer->mEntries == RECT_WRITER_BLOCK_FIRST_ROW_FIRST_COLUMN) {
         s32 j;
         s32 cycleRowIndex;
-        for (o = 0; o < blocks->mRowCount; o++) {
-            targetRow = row + o;
+        for (rowIndex = 0; rowIndex < blocks->mRowCount; rowIndex++) {
+            targetRow = row + rowIndex;
             if (targetRow >= writer->mHeight) {
                 break;
             }
             writer->mColumn = writer->mLeft + column;
             writer->mRow = writer->mTop + targetRow;
-            entryPosition = blocks->mRowOffsets[o];
+            entryPosition = blocks->mRowOffsets[rowIndex];
             for (j = 0; j < blocks->mColumnCount; j++) {
                 if (column + j >= writer->mWidth) {
                     break;
@@ -4014,8 +4015,8 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
         }
         if (column + blocks->mColumnCount < writer->mWidth && blocks[2].mRowOffsets != NULL) {
             cycleRowIndex = 0;
-            for (o = 0; o < blocks->mRowCount; o++) {
-                targetRow = row + o;
+            for (rowIndex = 0; rowIndex < blocks->mRowCount; rowIndex++) {
+                targetRow = row + rowIndex;
                 if (targetRow >= writer->mHeight) {
                     break;
                 }
@@ -4036,8 +4037,8 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
             return;
         }
         cycleRowIndex = 0;
-        for (o = 0; o < blocks->mRowCount; o++) {
-            targetRow = row + o;
+        for (rowIndex = 0; rowIndex < blocks->mRowCount; rowIndex++) {
+            targetRow = row + rowIndex;
             if (targetRow >= writer->mHeight) {
                 return;
             }
@@ -4057,15 +4058,15 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
     } else if (*writer->mEntries == RECT_WRITER_BLOCK_FIRST_ROW_LAST_COLUMN) {
         s32 j;
         s32 cycleRowIndex;
-        for (n = 0; n < blocks->mRowCount; n++) {
-            targetRow = row + n;
+        for (lastColumnRowIndex = 0; lastColumnRowIndex < blocks->mRowCount; lastColumnRowIndex++) {
+            targetRow = row + lastColumnRowIndex;
             if (targetRow >= writer->mHeight) {
                 break;
             }
             writer->mColumn = writer->mLeft + column + blocks->mColumnCount - 1;
             writer->mRow = writer->mTop + targetRow;
             columnCountOffset = (1 - blocks->mColumnCount) * -3;
-            entryPosition = blocks->mRowOffsets[n] + columnCountOffset;
+            entryPosition = blocks->mRowOffsets[lastColumnRowIndex] + columnCountOffset;
             for (j = blocks->mColumnCount - 1; j >= 0; j--) {
                 if (column + j < 0) {
                     break;
@@ -4081,8 +4082,8 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
         }
         if (column > 0 && blocks[2].mRowOffsets != NULL) {
             cycleRowIndex = 0;
-            for (h = 0; h < blocks->mRowCount; h++) {
-                targetRow = row + h;
+            for (lastColumnRowStep = 0; lastColumnRowStep < blocks->mRowCount; lastColumnRowStep++) {
+                targetRow = row + lastColumnRowStep;
                 if (targetRow >= writer->mHeight) {
                     break;
                 }
@@ -4107,8 +4108,8 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
             return;
         }
         cycleRowIndex = 0;
-        for (n = 0; n < blocks->mRowCount; n++) {
-            targetRow = row + n;
+        for (lastColumnRowIndex = 0; lastColumnRowIndex < blocks->mRowCount; lastColumnRowIndex++) {
+            targetRow = row + lastColumnRowIndex;
             if (targetRow >= writer->mHeight) {
                 return;
             }

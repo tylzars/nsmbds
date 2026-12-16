@@ -77,7 +77,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual void ReactToEnemyContact();
     virtual void ReactToPlayerAttack();
-    virtual void ReactToPowerThreeContact();
+    virtual void ReactToGiantContact();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     BOOL AdvanceFlyApart(s32 argument);

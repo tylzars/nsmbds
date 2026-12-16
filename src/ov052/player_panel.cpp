@@ -120,7 +120,7 @@ inline WinMarksVoidPlayerPanelArgFn WinMarks::AdvanceNewMarkShownFunc() {
 }
 inline LifeIconsEnterFn LifeIcons::HandlerForGroup2(s32 use) {
     return use == HANDLER_ENTER_LAST_LIFE_HIDDEN_STATE ? &LifeIcons::EnterLastLifeHiddenState
-                                                       : &LifeIcons::EnterLastLifeHiddenState2;
+                                                       : &LifeIcons::EnterBlinkHiddenState;
 }
 inline WinMarksVoidPlayerPanelArgFn WinMarks::HandlerForGroup1(s32 use) {
     return use == HANDLER_ADVANCE_NEW_MARK_HIDDEN ? &WinMarks::AdvanceNewMarkHidden : &WinMarks::AdvanceShowWins;
@@ -657,7 +657,7 @@ void LifeIcons::AdvanceUntilPlayerDying(PlayerPanel *panel) {
     EnterStateByIndex(LIFE_ICONS_STATE_BLINK_HIDDEN);
 }
 
-BOOL LifeIcons::EnterLastLifeHiddenState2() {
+BOOL LifeIcons::EnterBlinkHiddenState() {
     mTimer = 10;
     mShownIconBits &= ~(1 << (mLivesRemaining - 1));
     return TRUE;

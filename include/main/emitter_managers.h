@@ -50,11 +50,11 @@ void SkipNextEmitterAdvance(void);
 
 void ClearSecondManagerPolygonAttrBits(void);
 
-void SetSecondManagerPolygonAttrBits(s32 a);
+void SetSecondManagerPolygonAttrBits(s32 polygonAttrBits);
 
-void SetEmitterHalfwordByHandle(u32 handle, u16 b);
+void SetEmitterHalfwordByHandle(u32 handle, u16 value);
 
-void SetEmitterWordByHandle(u32 handle, s32 b);
+void SetEmitterWordByHandle(u32 handle, s32 value);
 
 void *CreateSecondManagerEmitterWithWord(u32 resourceId, Vector &position, void *callbackData);
 

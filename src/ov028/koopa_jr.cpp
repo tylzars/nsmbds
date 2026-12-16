@@ -446,7 +446,7 @@ void KoopaJr::ReactToProjectile() {
 
 void KoopaJr::ReactToPlayerAttack() {}
 
-void KoopaJr::ReactToPowerThreeContact() {}
+void KoopaJr::ReactToGiantContact() {}
 
 void KoopaJr::ReactToRecordedContact() {}
 

@@ -119,9 +119,9 @@ void WindowFade::StopHBlankWindows() {
     }
 }
 
-s32 WindowFade::StartFadeIn(s32 stepDivisor, s32 b) {
+s32 WindowFade::StartFadeIn(s32 stepDivisor, s32 unusedArgument) {
     if (mFadeKind == 1) {
-        return BlendBrightnessFade::StartFadeIn(stepDivisor, b);
+        return BlendBrightnessFade::StartFadeIn(stepDivisor, unusedArgument);
     }
     if (mState == 0 || mState == WINDOW_FADE_STATE_FADED) {
         if (stepDivisor == 0) {
@@ -179,11 +179,11 @@ s32 WindowFade::StartFadeIn(s32 stepDivisor, s32 b) {
     return 0;
 }
 
-s32 WindowFade::StartFadeOut(s32 stepDivisor, s32 b) {
+s32 WindowFade::StartFadeOut(s32 stepDivisor, s32 unusedArgument) {
     u16 previousMasterEnable;
     if (mState == 0 || mState == WINDOW_FADE_STATE_CLEAR) {
         if (mFadeKind == 1) {
-            return BlendBrightnessFade::StartFadeOut(stepDivisor, b);
+            return BlendBrightnessFade::StartFadeOut(stepDivisor, unusedArgument);
         }
         if (stepDivisor == 0) {
             mSpeedPerCall = -0x200000;

@@ -325,7 +325,7 @@ inline TransientFn Transient::HandlerFor(s32 use) {
            : use == HANDLER_ADVANCE_ONE_THOUSAND_POINTS ? &Transient::AdvanceUntilTimerOrChange
            : use == HANDLER_ADVANCE_RISE_AND_PULSE ? &Transient::AdvanceRiseAndPulse
            : use == HANDLER_DRAW_BY_INIT_VALUE ? &Transient::DrawByInitValue
-           : use == HANDLER_SETUP_RISE_AND_PULSE ? &Transient::NopSetupForKind24
+           : use == HANDLER_SETUP_RISE_AND_PULSE ? &Transient::NopSetupRiseAndPulse
            : use == HANDLER_ADVANCE_SCATTERED_PARTS ? &Transient::AdvanceScatteredParts
            : use == HANDLER_DRAW_SCATTERED_PARTS ? &Transient::DrawScatteredParts
            : use == HANDLER_SETUP_SCATTERED_PARTS ? &Transient::SetupScatteredParts
@@ -470,7 +470,7 @@ void Transient::AdvanceUntilTimerOrChange() {
     }
 }
 
-void Transient::NopSetupForKind24() {}
+void Transient::NopSetupRiseAndPulse() {}
 
 void Transient::DrawByInitValue() {
     PlaneVector scale;

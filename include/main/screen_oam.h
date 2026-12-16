@@ -7,7 +7,7 @@ struct OamRecord {
     union {
         /* 04 */ u32 mUnk_04;
         struct {
-            u16 mUnk_04h;
+            u16 mTileBits;
             u16 mMatrixValue;
         };
     };

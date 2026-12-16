@@ -20,7 +20,7 @@ _ZN7Crasher22ReactToGroundPoundDiveEv kind:function(arm,size=0x18) addr:0x0218a9
 _ZN7Crasher19ReactToMovingPlayerEv kind:function(arm,size=0x18) addr:0x0218a98c
 _ZN7Crasher19ReactToEnemyContactEv kind:function(arm,size=0x18) addr:0x0218a9a4
 _ZN7Crasher22ReactToRecordedContactEv kind:function(arm,size=0x18) addr:0x0218a9bc
-_ZN7Crasher24ReactToPowerThreeContactEv kind:function(arm,size=0x18) addr:0x0218a9d4
+_ZN7Crasher19ReactToGiantContactEv kind:function(arm,size=0x18) addr:0x0218a9d4
 _ZN7Crasher19ReactToPlayerAttackEv kind:function(arm,size=0x18) addr:0x0218a9ec
 _ZN7Crasher17ReactToProjectileEv kind:function(arm,size=0x18) addr:0x0218aa04
 _ZN7Crasher12ReactToStompEv kind:function(arm,size=0xe4) addr:0x0218aa1c
@@ -35,12 +35,12 @@ gCrasherVelocityXByFacing kind:data(any) addr:0x0218adac
 gCrasherColliderParams kind:data(any) addr:0x0218adb4
 __sinit_crasher.cpp kind:function(arm,size=0xd0) addr:0x0218add0 local
 .p__sinit_crasher.cpp kind:data(word) addr:0x0218aea0 local
-@3593 kind:data(any) addr:0x0218aec0 local
-@3603 kind:data(any) addr:0x0218aec8 local
-@3601 kind:data(any) addr:0x0218aed0 local
-@3599 kind:data(any) addr:0x0218aed8 local
-@3597 kind:data(any) addr:0x0218aee0 local
-@3595 kind:data(any) addr:0x0218aee8 local
+@3595 kind:data(any) addr:0x0218aec0 local
+@3605 kind:data(any) addr:0x0218aec8 local
+@3603 kind:data(any) addr:0x0218aed0 local
+@3601 kind:data(any) addr:0x0218aed8 local
+@3599 kind:data(any) addr:0x0218aee0 local
+@3597 kind:data(any) addr:0x0218aee8 local
 gCrasherRecord kind:data(any) addr:0x0218aef0 ambiguous
 gCrasherDefaultFuncEntry kind:bss addr:0x0218b020
 gCrasherStompedFuncEntry kind:bss addr:0x0218b028

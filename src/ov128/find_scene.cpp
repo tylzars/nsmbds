@@ -1285,7 +1285,7 @@ void FindScene::DrawCurtains() {
                 if (drawnEntry != NULL) {
                     u32 highNibble = (drawnEntry->mUnk_04 << 16) >> 28;
                     drawnEntry->mUnk_00 = (drawnEntry->mUnk_00 & ~0xc00) | 0x800;
-                    drawnEntry->mUnk_04h = (drawnEntry->mUnk_04h & ~0xf000) | (highNibble << 12);
+                    drawnEntry->mTileBits = (drawnEntry->mTileBits & ~TILE_BITS_PALETTE_MASK) | (highNibble << 12);
                 }
                 if (entry->mUnk_06 == 0xffff) {
                     break;

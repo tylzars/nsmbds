@@ -47,10 +47,11 @@ public:
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
-    virtual void ReactToPowerThreeContact();
+    virtual void ReactToGiantContact();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
-    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                     u8 unreadValue);
 
     BOOL AdvanceDefeatedFall();
     BOOL AdvanceCrawl();

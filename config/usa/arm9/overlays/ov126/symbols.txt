@@ -54,7 +54,7 @@ gPlainCellPaletteRows kind:data(any) addr:0x0209a768
 __sinit_plain_entry_pick_screen.cpp kind:function(arm,size=0x34) addr:0x0209a7f8 local
 .p__sinit_plain_entry_pick_screen.cpp kind:data(word) addr:0x0209a82c local
 gPlainEntryPickScreenRecord kind:data(any) addr:0x0209a840
-@2750 kind:bss addr:0x0209a920 local
+@2752 kind:bss addr:0x0209a920 local
 gBgVBlankWriter kind:bss addr:0x0209a92c
 _ZTV14BgVBlankWriter kind:data(any) addr:0x0209a848
 _ZTV17BgScrollPopupMenu kind:data(any) addr:0x0209a860

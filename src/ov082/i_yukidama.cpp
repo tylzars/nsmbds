@@ -286,9 +286,9 @@ BOOL IYukidama::AdvanceSoundStartedFlightState() {
     return TRUE;
 }
 
-void IYukidama::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 d) {
+void IYukidama::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 unreadValue) {
     s16 savedAngleY = mRotation.mAngleY;
-    ReactiveObject::StartDefeatedFlight(velocityX, velocityY, verticalAcceleration, d);
+    ReactiveObject::StartDefeatedFlight(velocityX, velocityY, verticalAcceleration, unreadValue);
     mRotation.mAngleY = savedAngleY;
 }
 

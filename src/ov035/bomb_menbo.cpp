@@ -398,10 +398,10 @@ void BombMenbo::ReactToPlayerAttack() {
 }
 
 void BombMenbo::ReactToRecordedContact() {
-    ReactToPowerThreeContact();
+    ReactToGiantContact();
 }
 
-void BombMenbo::ReactToPowerThreeContact() {
+void BombMenbo::ReactToGiantContact() {
     GetObjectBySlot(mOwnerSlot);
     Vector centerPos(mPos);
     Vector *centerOffset = &mCenterOffset;

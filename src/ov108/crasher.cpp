@@ -140,8 +140,8 @@ void Crasher::ReactToPlayerAttack() {
     StartAnimationAndClearAngleY();
 }
 
-void Crasher::ReactToPowerThreeContact() {
-    ReactiveObject::ReactToPowerThreeContact();
+void Crasher::ReactToGiantContact() {
+    ReactiveObject::ReactToGiantContact();
     StartAnimationAndClearAngleY();
 }
 

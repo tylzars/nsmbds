@@ -141,8 +141,8 @@ class TileContact {
 public:
     TileContact();
     virtual ~TileContact();
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *memory) {
+        ::operator delete(memory);
     }
     u32 GetBestTileType();
     void KeepBestSideTile(u32 tileValue, u32 side);
@@ -179,7 +179,7 @@ public:
     u32 RefreshPlayerContacts(SlotPlayer *player);
     u32 RefreshPlayerTopContacts(SlotPlayer *player);
     u32 RefreshPlayerSideContacts(SlotPlayer *player);
-    u32 ForceSnapToUndersideSlope(u32 a);
+    u32 ForceSnapToUndersideSlope(u32 unusedFlags);
     u32 ProbeUndersideTile(s32 offsetX, s32 offsetY, u32 flags);
     void SnapBelowUndersideTile(u32 contactBits, s32 offsetY, u32 flags);
     BOOL TryStoreBestTile(u32 tileValue);

@@ -76,8 +76,8 @@ enum {
     HANDLER_FLIP_FACING_AND_ROTATE_FROM_RESOLVE_BOUNDS_CONTACTS,
     HANDLER_MOVE_IN_FACING_FROM_FLIP_FACING_AND_ROTATE_BY_WALL,
     HANDLER_SPIN_THEN_DEFEAT_FROM_REACT_TO_PLAYER_ATTACK,
-    HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT_CHECK,
-    HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT,
+    HANDLER_RECOIL_FROM_REACT_TO_GIANT_CONTACT_CHECK,
+    HANDLER_RECOIL_FROM_REACT_TO_GIANT_CONTACT,
     HANDLER_DEFEAT_RELEASE_PLAYER_FROM_DEFEAT_CARRY_PLAYER,
     HANDLER_HURT_THROW_PLAYER_AWAY_FROM_HURT_CARRY_PLAYER,
     HANDLER_HURT_CARRY_PLAYER_FROM_START_HURT_OR_DEFEAT,
@@ -92,8 +92,8 @@ inline KuriboFn Kuribo::HandlerFor(s32 use) {
            : use == HANDLER_HURT_CARRY_PLAYER_FROM_START_HURT_OR_DEFEAT         ? &Kuribo::AdvanceHurtCarryPlayer
            : use == HANDLER_HURT_THROW_PLAYER_AWAY_FROM_HURT_CARRY_PLAYER       ? &Kuribo::AdvanceHurtThrowPlayerAway
            : use == HANDLER_DEFEAT_RELEASE_PLAYER_FROM_DEFEAT_CARRY_PLAYER      ? &Kuribo::AdvanceDefeatReleasePlayer
-           : use == HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT            ? &Kuribo::AdvanceRecoil
-           : use == HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT_CHECK      ? &Kuribo::AdvanceRecoil
+           : use == HANDLER_RECOIL_FROM_REACT_TO_GIANT_CONTACT            ? &Kuribo::AdvanceRecoil
+           : use == HANDLER_RECOIL_FROM_REACT_TO_GIANT_CONTACT_CHECK      ? &Kuribo::AdvanceRecoil
            : use == HANDLER_SPIN_THEN_DEFEAT_FROM_REACT_TO_PLAYER_ATTACK        ? &Kuribo::AdvanceSpinThenDefeat
            : use == HANDLER_MOVE_IN_FACING_FROM_FLIP_FACING_AND_ROTATE_BY_WALL  ? &Kuribo::AdvanceMoveInFacing
            : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_RESOLVE_BOUNDS_CONTACTS ? &Kuribo::AdvanceFlipFacingAndRotate
@@ -548,7 +548,7 @@ void Kuribo::ReactToPlayerAttack() {
     StartSoundId(SE_EMY_DOWN_BY_PUNCH, &mPos);
 }
 
-void Kuribo::ReactToPowerThreeContact() {
+void Kuribo::ReactToGiantContact() {
     SlotPlayer *ownerSlotObject = GetObjectBySlot(mOwnerSlot);
     if (mRecoilTimer != 0) {
         return;
@@ -571,13 +571,13 @@ void Kuribo::ReactToPowerThreeContact() {
         ownerSlotObject->KnockBackOrNudgeLight(&knockBackVector);
         mKnockBackTimer = 0x10;
     }
-    KuriboFn recoilFunc = HandlerFor(HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT_CHECK);
+    KuriboFn recoilFunc = HandlerFor(HANDLER_RECOIL_FROM_REACT_TO_GIANT_CONTACT_CHECK);
     if (!IsCurrentFuncEqualForPowerThree(&mCurrentFunc, &recoilFunc)) {
         mRecoilTimer = 0x20;
         mVelocity.x = gKuriboRecoilVelocityX[nearestHorizontalSignBit ^ 1];
         mTargetVelocity.x = 0;
         mResumeFunc = mCurrentFunc;
-        SetCurrentFunc(HandlerFor(HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT), 0);
+        SetCurrentFunc(HandlerFor(HANDLER_RECOIL_FROM_REACT_TO_GIANT_CONTACT), 0);
     }
 }
 
@@ -599,7 +599,7 @@ void Kuribo::ReactToBlueShellSlide() {
     } else {
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
     }
-    Kuribo::ReactToPowerThreeContact();
+    Kuribo::ReactToGiantContact();
 }
 
 void Kuribo::AdvanceFogTable() {

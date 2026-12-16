@@ -80,7 +80,7 @@ public:
     void StartStateTimer(s32 nextState, s32 timerFrames);
     void CloseWhenRestored();
     void AdvanceChoiceButtons();
-    void AdvanceConfirmToState10OrState0();
+    void AdvanceConfirmPowerOff();
     void AdvanceConfirmPrintMessageOrMenu();
     void AdvanceOkButtonThenPowerOff();
     void AdvanceConfirmEndWirelessOrMenu();

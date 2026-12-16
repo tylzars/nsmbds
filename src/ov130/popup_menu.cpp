@@ -122,7 +122,7 @@ u8 PopupMenu::UpdateMenu() {
                     break;
 
                 case POPUP_MENU_STATE_CONFIRM_POWER_OFF:
-                    AdvanceConfirmToState10OrState0();
+                    AdvanceConfirmPowerOff();
                     break;
 
                 case POPUP_MENU_STATE_CHOICE_BUTTONS:
@@ -247,7 +247,7 @@ void PopupMenu::AdvanceConfirmPrintMessageOrMenu() {
     }
 }
 
-void PopupMenu::AdvanceConfirmToState10OrState0() {
+void PopupMenu::AdvanceConfirmPowerOff() {
     if (mConfirmButtons[0].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(POPUP_MENU_STATE_AFTER_CONFIRM, 20);
         StartSound(NCS_SE_SYS_TITLE_RETBUTTON);

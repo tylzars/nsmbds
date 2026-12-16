@@ -114,7 +114,7 @@ public:
     void ReactToMovingPlayer();
     void ReactToProjectile();
     void ReactToGroundPoundDive();
-    void ReactToPowerThreeContact();
+    void ReactToGiantContact();
     void ReactToRecordedContact();
     void ReactToStomp();
     void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);

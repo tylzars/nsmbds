@@ -1331,13 +1331,13 @@ s32 ReactiveObject::AdvanceOnExecute() {
     }
 }
 
-void CreateTimedBumpAndAddScore(s32 posX, s32 posY, u8 valueAtBit4, u32 d, u8 twoBitValueAtBit24, s8 slotIndex,
+void CreateTimedBumpAndAddScore(s32 posX, s32 posY, u8 valueAtBit4, u32 unreadValue, u8 bumpKind, s8 slotIndex,
                                 u16 breakVariant) {
     Vector bumpPos;
     bumpPos.x = posX;
     bumpPos.y = posY;
     bumpPos.z = 0;
-    u32 startValues = (valueAtBit4 << 4) | (d << 8) | (((u32) twoBitValueAtBit24 << 24) & 0x3000000) |
+    u32 startValues = (valueAtBit4 << 4) | (unreadValue << 8) | (((u32) bumpKind << 24) & 0x3000000) |
                       ((slotIndex & 3) << 16) | (breakVariant << 20);
     CreateWithStartValues(PROCESS_KIND_TIMED_BUMP, startValues, &bumpPos, NULL, NULL, NULL);
     if ((slotIndex & 3) != 3) {
@@ -1346,8 +1346,8 @@ void CreateTimedBumpAndAddScore(s32 posX, s32 posY, u8 valueAtBit4, u32 d, u8 tw
     StartSoundId(SE_OBJ_BLOCK_BREAK, &bumpPos);
 }
 
-void AddBreakTransientAndScore(s32 posX, s32 posY, u32 initValueLowBits, s32 d, u8 unusedValue, s8 slotIndex,
-                               u16 breakVariant) {
+void AddBreakTransientAndScore(s32 posX, s32 posY, u32 initValueLowBits, s32 unusedValue, u8 unusedBumpKind,
+                               s8 slotIndex, u16 breakVariant) {
     Vector transientPos;
     transientPos.x = posX;
     transientPos.y = posY;
@@ -1406,7 +1406,8 @@ u32 AddStrikeAtTile(s32 strikeX, s32 strikeY) {
     return 0;
 }
 
-BOOL SlotPlayerState::ComputeStrikeSideFlag(s32 strikeX, s32 slotObjectX, s32 compareCode, u8 branchCode, u8 e) {
+BOOL SlotPlayerState::ComputeStrikeSideFlag(s32 strikeX, s32 slotObjectX, s32 compareCode, u8 branchCode,
+                                            u8 comparesPosition) {
     BOOL result;
     if (gWrapLevel == 1) {
         slotObjectX &= gWrapMask;
@@ -1421,7 +1422,7 @@ BOOL SlotPlayerState::ComputeStrikeSideFlag(s32 strikeX, s32 slotObjectX, s32 co
                 result = TRUE;
             }
         }
-    } else if (e == 0) {
+    } else if (comparesPosition == 0) {
         return result;
     } else if (mPower == 0 && compareCode == 2) {
         if (strikeX < slotObjectX + gStrikeCompareOffsetXByFacing[mFacing]) {
@@ -1440,12 +1441,12 @@ static inline s32 IsOwnerSlotInvincible(SlotPlayerState *object) {
     return 0;
 }
 
-BOOL ResolveTileStrike(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 valueAtBit18, u8 f, s8 slot,
+BOOL ResolveTileStrike(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 valueAtBit18, u8 skipsEarlyBreak, s8 slot,
                        u8 valueAtBit24) {
     u32 unwrappedPosX = posX;
     u32 strikeSideFlag;
     u32 strikeResultBits;
-    u32 k2;
+    u32 movementKindBits;
     u32 strikeKeptFlag;
     u32 bitsAt18;
     u32 bitsAt24;
@@ -1463,7 +1464,7 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 value
     }
     Vector tilePos;
     strikeResultBits = 0;
-    k2 = strikeResultBits;
+    movementKindBits = strikeResultBits;
     strikeKeptFlag = strikeResultBits;
     bitsAt24 = (valueAtBit24 << 24) & 0x3000000;
     bitsAt18 = valueAtBit18 << 18;
@@ -1475,7 +1476,7 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 value
     if (tableKind == 1) {
         tileValue = gStrikeTileValuesKind1[tileCode & 0x3f];
         tileCode = gStrikeObjectCodesKind1[tileCode & 0x3f];
-        if ((tileCode == 15 || tileCode == 31) && f == 0) {
+        if ((tileCode == 15 || tileCode == 31) && skipsEarlyBreak == 0) {
             gTileMapView->WriteTileValueFromTable(posX >> 12, -(posY >> 12), 0, 0x39);
             if (tileCode == 15) {
                 CreateTimedBumpAndAddScore(posX, posY, valueAtBit18, 0, valueAtBit24, slot, 0);
@@ -1503,7 +1504,7 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 value
         switch ((s32) tileCode & 0x3f) {
             case 16:
             case 17:
-                k2 = 0x100;
+                movementKindBits = 0x100;
                 tileCode &= 0x3f;
                 tileValue = gStrikeTileValuesKind0[tileCode];
                 tileCode = gStrikeObjectCodesKind0[tileCode];
@@ -1527,11 +1528,12 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 value
     tilePos.x = posX;
     tilePos.y = posY;
     tilePos.z = 0;
-    createdObject = CreateWithStartValuesAs<BumpingBlock>(
-        PROCESS_KIND_CONTENT_BLOCK,
-        ((originalTileCode >= 0x30) ? 0x800000 : 0) | ((tileCode & 31) | strikeSideFlag << 31 | (tableKind & 7) << 5 |
-                                                       k2 | strikeResultBits | slot << 16 | bitsAt24 | bitsAt18),
-        &tilePos, NULL, NULL, NULL);
+    createdObject = CreateWithStartValuesAs<BumpingBlock>(PROCESS_KIND_CONTENT_BLOCK,
+                                                          ((originalTileCode >= 0x30) ? 0x800000 : 0) |
+                                                              ((tileCode & 31) | strikeSideFlag << 31 |
+                                                               (tableKind & 7) << 5 | movementKindBits |
+                                                               strikeResultBits | slot << 16 | bitsAt24 | bitsAt18),
+                                                          &tilePos, NULL, NULL, NULL);
     if (createdObject != NULL) {
         createdObject->mStrikeTileValue = tileValue;
     }
@@ -1542,7 +1544,7 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 value
 }
 
 BOOL WriteTileAndBreakBlock(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 valueAtBit4, s8 slotIndex,
-                            u8 twoBitValueAtBit24) {
+                            u8 bumpKind) {
     u16 tileValue = 0;
     u16 breakVariant = 0;
     s32 k = 0;
@@ -1571,9 +1573,9 @@ BOOL WriteTileAndBreakBlock(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 
         gTileMapView->WriteTileValueFromTable(posX >> 12, -(posY >> 12), 15, tileValue);
     }
     if (valueAtBit4 != 2) {
-        AddBreakTransientAndScore(posX, posY, valueAtBit4, 1, twoBitValueAtBit24, slotIndex, breakVariant);
+        AddBreakTransientAndScore(posX, posY, valueAtBit4, 1, bumpKind, slotIndex, breakVariant);
     } else {
-        CreateTimedBumpAndAddScore(posX, posY, valueAtBit4, 1, twoBitValueAtBit24, slotIndex, breakVariant);
+        CreateTimedBumpAndAddScore(posX, posY, valueAtBit4, 1, bumpKind, slotIndex, breakVariant);
     }
     return TRUE;
 }
@@ -1593,7 +1595,7 @@ void ClearTileCreateCoin(u32 posX, u32 posY, s32 slotIndex) {
 }
 
 Process *ReactiveObject::CreateContentObjectBySlotSide(Vector *position, u32 contentIndex, u32 slot, u32 startValues,
-                                                       u8 flagValue, u8 f) {
+                                                       u8 flagValue, u8 hasFixedDepth) {
     Process *createdObject;
     s32 k;
     Vector *slotPositionPtr = &GetObjectBySlot(slot)->mPos;
@@ -1603,7 +1605,7 @@ Process *ReactiveObject::CreateContentObjectBySlotSide(Vector *position, u32 con
     k = flagValue != 0 && deltaX > 0;
     u32 contentObjectCode = gContentObjectCodes[contentIndex];
     startValues = startValues | contentObjectCode | k << 31 | slot << 16;
-    if (f != 0) {
+    if (hasFixedDepth != 0) {
         startValues |= 0x1000;
     }
     createdObject = CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, startValues, position, NULL, NULL, NULL);
@@ -1667,7 +1669,7 @@ static inline BOOL IsLinkSessionActive(void) {
     return gLinkSessionKind != 0;
 }
 
-void SlotPlayerState::RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL removesUpToThree) {
+void SlotPlayerState::RemoveCoinsCreateSecondPickupCoin(BOOL isLaunched, BOOL removesUpToThree) {
     u32 removedCoinCount;
     u8 ownerSlot;
     s32 collectedCoinCount;
@@ -1704,8 +1706,8 @@ void SlotPlayerState::RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL removesUpTo
     }
     facingBit = (s64) mFacing << 31;
     CreateWithStartValues(PROCESS_KIND_SECOND_PICKUP_COIN,
-                          facingBit | 2 | ((a != 0) ? (16) : (0)) | ownerSlot << 8 | removedCoinCount << 12, &coinPos,
-                          NULL, NULL, NULL);
+                          facingBit | 2 | ((isLaunched != 0) ? (16) : (0)) | ownerSlot << 8 | removedCoinCount << 12,
+                          &coinPos, NULL, NULL, NULL);
 }
 
 void CreateRandomViewTopObjectCreator(void) {
@@ -1844,9 +1846,9 @@ BOOL ReactiveObject::TryPassExecuteGate() {
     } else if (pendingReactions & PENDING_REACTION_MOVING_PLAYER) {
         mPendingReactions &= ~PENDING_REACTION_MOVING_PLAYER;
         ReactToMovingPlayer();
-    } else if (pendingReactions & PENDING_REACTION_POWER_THREE_CONTACT) {
-        mPendingReactions &= ~PENDING_REACTION_POWER_THREE_CONTACT;
-        ReactToPowerThreeContact();
+    } else if (pendingReactions & PENDING_REACTION_GIANT_CONTACT) {
+        mPendingReactions &= ~PENDING_REACTION_GIANT_CONTACT;
+        ReactToGiantContact();
     } else if (pendingReactions & PENDING_REACTION_STOMP) {
         mPendingReactions &= ~PENDING_REACTION_STOMP;
         ReactToStomp();
@@ -2040,18 +2042,18 @@ void ReactiveObject::ReactToMovingPlayer() {
     StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
 }
 
-BOOL ReactiveObject::TryRequestPowerThreeContact(WorldObject *other) {
-    if (mFlags & REACTIVE_FLAG_BLOCK_POWER_THREE_CONTACT) {
+BOOL ReactiveObject::TryRequestGiantContact(WorldObject *other) {
+    if (mFlags & REACTIVE_FLAG_BLOCK_GIANT_CONTACT) {
         return FALSE;
     }
     s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
     mOwnerSlot = other->mOwnerSlot;
     mContactSide = (u32) (difference & 0x80000000) >> 31;
-    mPendingReactions |= PENDING_REACTION_POWER_THREE_CONTACT;
+    mPendingReactions |= PENDING_REACTION_GIANT_CONTACT;
     return TRUE;
 }
 
-void ReactiveObject::ReactToPowerThreeContact() {
+void ReactiveObject::ReactToGiantContact() {
     SlotPlayer *owner = GetObjectBySlot(mOwnerSlot);
     if (mScoreKind == 0) {
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
@@ -2263,7 +2265,7 @@ void ReactiveObject::NudgeUpLight() {
 
 void ReactiveObject::NudgeUpHeavy() {}
 
-void ReactiveObject::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 d) {
+void ReactiveObject::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 unreadValue) {
     for (s32 i = 0; i < GetSlotCount(); i++) {
         SlotPlayer *slotPlayer = GetObjectBySlot(i);
         if (slotPlayer != NULL && slotPlayer->mLinkedObject == this) {
@@ -2277,7 +2279,7 @@ void ReactiveObject::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verti
         mRotation.mAngleY = gFacingAngleY[mFacing] << 1;
         mPos.z = 0x180000;
     }
-    mUnk_3e3 = d;
+    mUnk_3e3 = unreadValue;
     mUnk_3ea = 0;
     mDefeated = 1;
     mVerticalAcceleration = verticalAcceleration;
@@ -3599,13 +3601,16 @@ u32 AdvanceRandomAndSetCallerWrapper(void) {
     return AdvanceRandomAndSetCaller();
 }
 
-BOOL TryCreateTileRunProcess(s32 posX, s32 posY, u32 c, u32 d, u8 e, u8 f, s8 g) {
+BOOL TryCreateTileRunProcess(s32 posX, s32 posY, u32 kindAndSetIndex, u32 tileCount, u8 tileCountSecondByte,
+                             u8 direction, s8 ownerSlot) {
     Vector runPos;
     runPos.x = posX;
     runPos.y = posY;
     runPos.z = 0;
-    if (CreateWithStartValues(0xd3, d | (e << 8) | (c << 16) | (f << 28) | (g << 31), &runPos, NULL, NULL, NULL) ==
-        NULL) {
+    if (CreateWithStartValues(0xd3,
+                              tileCount | (tileCountSecondByte << 8) | (kindAndSetIndex << 16) | (direction << 28) |
+                                  (ownerSlot << 31),
+                              &runPos, NULL, NULL, NULL) == NULL) {
         return FALSE;
     }
     return TRUE;
@@ -3896,14 +3901,15 @@ void ReactiveObject::RequestEndAndAdjustEntry(u8 isDefeated) {
     }
 }
 
-void ReactiveObject::WriteFlagAndFlagTimer(u8 flagIndex, s32 timerValue, BOOL isFlagSet, u8 d, BOOL setsTimerBit2) {
+void ReactiveObject::WriteFlagAndFlagTimer(u8 flagIndex, s32 timerValue, BOOL isFlagSet, u8 flipsFlag,
+                                           BOOL playsCountdownSound) {
     if (isFlagSet == 0) {
         if (timerValue != 0) {
-            if (d == 0) {
+            if (flipsFlag == 0) {
                 gFlags &= ~((u64) 1 << flagIndex);
                 gFlagTimers[flagIndex] = timerValue * 10;
                 gFlagTimerBits[flagIndex] |= 1;
-                if (setsTimerBit2) {
+                if (playsCountdownSound) {
                     gFlagTimerBits[flagIndex] |= 2;
                 } else {
                     gFlagTimerBits[flagIndex] &= ~2;
@@ -3912,7 +3918,7 @@ void ReactiveObject::WriteFlagAndFlagTimer(u8 flagIndex, s32 timerValue, BOOL is
                 gFlags |= (u64) 1 << flagIndex;
                 gFlagTimers[flagIndex] = timerValue * 10;
                 gFlagTimerBits[flagIndex] &= ~1;
-                if (setsTimerBit2) {
+                if (playsCountdownSound) {
                     gFlagTimerBits[flagIndex] |= 2;
                 } else {
                     gFlagTimerBits[flagIndex] &= ~2;
@@ -3923,11 +3929,11 @@ void ReactiveObject::WriteFlagAndFlagTimer(u8 flagIndex, s32 timerValue, BOOL is
         }
     } else {
         if (timerValue != 0) {
-            if (d == 0) {
+            if (flipsFlag == 0) {
                 gFlags |= (u64) 1 << flagIndex;
                 gFlagTimers[flagIndex] = timerValue * 10;
                 gFlagTimerBits[flagIndex] &= ~1;
-                if (setsTimerBit2) {
+                if (playsCountdownSound) {
                     gFlagTimerBits[flagIndex] |= 2;
                 } else {
                     gFlagTimerBits[flagIndex] &= ~2;
@@ -3936,7 +3942,7 @@ void ReactiveObject::WriteFlagAndFlagTimer(u8 flagIndex, s32 timerValue, BOOL is
                 gFlags &= ~((u64) 1 << flagIndex);
                 gFlagTimers[flagIndex] = timerValue * 10;
                 gFlagTimerBits[flagIndex] |= 1;
-                if (setsTimerBit2) {
+                if (playsCountdownSound) {
                     gFlagTimerBits[flagIndex] |= 2;
                 } else {
                     gFlagTimerBits[flagIndex] &= ~2;
@@ -4284,7 +4290,7 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *ownCollider, Collider *
         return FALSE;
     }
     if (IsGiantPower(otherObject->mPower)) {
-        if (TryRequestPowerThreeContact(otherObject)) {
+        if (TryRequestGiantContact(otherObject)) {
             return TRUE;
         }
     }

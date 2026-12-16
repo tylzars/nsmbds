@@ -53,8 +53,8 @@ BOOL IsColliderOffViewTop(s32 ownerY, Collider *collider, s32 slot);
 
 void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider);
 void RecordPlayerContact(Collider *ownCollider, Collider *otherCollider);
-BOOL TryCreateTileRunProcess(s32 posX, s32 posY, u32 valueAtBit16, u32 valueAtBit0, u8 valueAtBit8, u8 valueAtBit28,
-                             s8 valueAtBit31);
+BOOL TryCreateTileRunProcess(s32 posX, s32 posY, u32 kindAndSetIndex, u32 tileCount, u8 tileCountSecondByte,
+                             u8 direction, s8 ownerSlot);
 u32 AdvanceRandomAndSetCallerWrapper(void);
 void AddStompChainScoreAtPosition(Vector *position, u32 scoreIndex, s32 slot);
 void AddScoreAtPosition(Vector *position, u32 scoreIndex, s32 slot);
@@ -109,14 +109,14 @@ enum FlagTimerSound { UNK_020986e0_A_0, UNK_020986e0_A_1 };
 #define PENDING_REACTION_BLUE_SHELL_SLIDE 0x8000
 #define PENDING_REACTION_SPIN_JUMP_CONTACT 0x800
 #define PENDING_REACTION_NET_ATTACK_CONTACT 0x10000
-#define PENDING_REACTION_POWER_THREE_CONTACT 0x400
+#define PENDING_REACTION_GIANT_CONTACT 0x400
 // Bits of ReactiveObject::mFlags; BLOCK_ ones stop the PENDING_REACTION_ bit of the same name from being set,
 // except BLOCK_END_ON_EVENT, which makes RequestEndOnEvent do nothing.
 #define REACTIVE_FLAG_ADD_RIPPLE 0x4
 #define REACTIVE_FLAG_NO_BOUNDS_END 0x2
 #define REACTIVE_FLAG_BLOCK_END_ON_EVENT 0x10
 #define REACTIVE_FLAG_BLOCK_GROUND_POUND_DIVE 0x20
-#define REACTIVE_FLAG_BLOCK_POWER_THREE_CONTACT 0x80
+#define REACTIVE_FLAG_BLOCK_GIANT_CONTACT 0x80
 #define REACTIVE_FLAG_BLOCK_PLAYER_ATTACK 0x100
 #define REACTIVE_FLAG_BLOCK_MOVING_PLAYER 0x200
 #define REACTIVE_FLAG_BLOCK_BLUE_SHELL_SLIDE 0x400
@@ -181,7 +181,7 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
     virtual void ReactToMovingPlayer();
-    virtual void ReactToPowerThreeContact();
+    virtual void ReactToGiantContact();
     virtual void ReactToRecordedContact();
     virtual void ReactToSpinJumpContact();
     virtual void ReactToStomp();
@@ -197,7 +197,7 @@ public:
     virtual BOOL TryClaimContactFromPlayer(Collider *ownCollider, Collider *otherCollider);
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
     virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject);
-    virtual void StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 unreadValue);
     virtual void StartDefeatedFlightWithSound(s32 velocityX, s32 velocityY, s32 verticalAcceleration);
     virtual BOOL ClearContactHandler();
     virtual void FlipFacingAndRestoreContactHandler();
@@ -208,7 +208,7 @@ public:
     u8 ComputeStateDrawFlags(u32 rowOverride);
     void ClearIndexBit(u32 bitIndex);
     void SetIndexBit(u32 bitIndex);
-    void WriteFlagAndFlagTimer(u8 flagIndex, s32 timerValue, BOOL isFlagSet, u8 d, BOOL setsTimerBit2);
+    void WriteFlagAndFlagTimer(u8 flagIndex, s32 timerValue, BOOL isFlagSet, u8 flipsFlag, BOOL playsCountdownSound);
     void RefreshRectIdAt(Vector *position);
     Vector NormalizeUnlessZero(Vector &vector);
     s32 RefreshSideContactsByMove();
@@ -228,7 +228,7 @@ public:
     void AddScoreAtOffsetUnlessTwoSlots(s32 scoreIndex, s32 offsetX, s32 offsetY, s32 slot);
     void AddScoreAtOffset(s32 scoreIndex, s32 offsetX, s32 offsetY, s32 slot);
     u8 IsLeftOfOther(WorldObject *other);
-    BOOL TryRequestPowerThreeContact(WorldObject *other);
+    BOOL TryRequestGiantContact(WorldObject *other);
     BOOL TryRequestPlayerAttack(WorldObject *other);
     BOOL TryRequestBlueShellSlide(WorldObject *other);
     BOOL TryRequestMovingPlayer(SlotPlayer *other);
@@ -252,7 +252,7 @@ public:
     Process *CreateContentObjectWithSound(Vector *position, u32 contentIndex, u32 slot, u32 startValues,
                                           u8 valueAtBit31);
     Process *CreateContentObjectBySlotSide(Vector *position, u32 contentIndex, u32 slot, u32 startValues, u8 flagValue,
-                                           u8 f);
+                                           u8 hasFixedDepth);
     SlotPlayer *FindNearestSlotObject(void *horizontalOut, void *verticalOut);
     BOOL IsAnySlotObjectInSameRect();
     void PlaceAtCarrier(s32 depth, s32 vertical, s32 horizontal);
@@ -373,15 +373,14 @@ struct TileStrikeEntry {
 class TileMapView;
 BOOL AddTransientForSlotToPool(s8 kind, Vector *pos, s8 slotIndex);
 
-void CreateTimedBumpAndAddScore(s32 posX, s32 posY, u8 valueAtBit4, u32 d, u8 twoBitValueAtBit24, s8 slotIndex,
+void CreateTimedBumpAndAddScore(s32 posX, s32 posY, u8 valueAtBit4, u32 unreadValue, u8 bumpKind, s8 slotIndex,
                                 u16 breakVariant);
-void AddBreakTransientAndScore(s32 posX, s32 posY, u32 initValueLowBits, s32 d, u8 unusedValue, s8 slotIndex,
-                               u16 breakVariant);
+void AddBreakTransientAndScore(s32 posX, s32 posY, u32 initValueLowBits, s32 unusedValue, u8 unusedBumpKind,
+                               s8 slotIndex, u16 breakVariant);
 u32 AddStrikeAtTile(s32 strikeX, s32 strikeY);
-BOOL ResolveTileStrike(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 valueAtBit18, u8 f, s8 slot,
+BOOL ResolveTileStrike(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 valueAtBit18, u8 skipsEarlyBreak, s8 slot,
                        u8 valueAtBit24);
-BOOL WriteTileAndBreakBlock(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 valueAtBit4, s8 slotIndex,
-                            u8 twoBitValueAtBit24);
+BOOL WriteTileAndBreakBlock(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 valueAtBit4, s8 slotIndex, u8 bumpKind);
 void ClearTileCreateCoin(u32 posX, u32 posY, s32 slotIndex);
 void CreateFallingBlockOrPlatform(u32 posX, s32 posY, s32 tileCode);
 void CreateRandomViewTopObjectCreator(void);

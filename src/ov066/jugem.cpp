@@ -730,7 +730,7 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject
         }
         mOwnerSlot = player->mOwnerSlot;
         mContactSide = IsLeftOfOther(otherObject);
-        ReactiveObject::ReactToPowerThreeContact();
+        ReactiveObject::ReactToGiantContact();
         return;
     }
     if (IsJugemFuncEqual(&mCurrentFunc, &Jugem::AdvanceEmptyCloud)) {

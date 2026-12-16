@@ -57,7 +57,8 @@ public:
     virtual BOOL AdvanceSoundStartedFlightState();
     virtual s32 ReactToHazard();
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject);
-    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                     u8 unreadValue);
     BOOL ReverseCrawlAndTurn(s32 funcArgument);
     BOOL AdvanceCrawl(s32 funcArgument);
     void AdvanceCurrentFunc(s32 funcArgument);

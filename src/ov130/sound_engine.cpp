@@ -94,12 +94,12 @@ s32 gJingleVolume;
 NNSSndArc gSoundArc;
 u8 gCaptureBuffer[0x1000];
 
-void MoveVolumeUnlessMuted(NNSSndHandle *handle, s32 targetVolume, s32 c) {
+void MoveVolumeUnlessMuted(NNSSndHandle *handle, s32 targetVolume, s32 stepCount) {
     if (gIsVolumeMuted != 0) {
         targetVolume = 0;
-        c = targetVolume;
+        stepCount = targetVolume;
     }
-    NNS_SndPlayerMoveVolume(handle, targetVolume, c);
+    NNS_SndPlayerMoveVolume(handle, targetVolume, stepCount);
 }
 
 s32 LoadArcGroup(u32 groupId, void *heap) {
@@ -110,10 +110,11 @@ void InitSoundEngineWithZero(void) {
     InitSoundEngine(0);
 }
 
-void InitSoundEngine(s32 a) {
+void InitSoundEngine(s32 pathSelector) {
     NNS_SndInit();
     gSoundHeap = NNS_SndHeapCreate(AllocFromCurrentHeap(0x100000), 0x100000);
-    if (NNS_SndArcInit(&gSoundArc, a ? "/mgvs_sound_data.sdat" : "/mgvs_sound_data.sdat", gSoundHeap, 0) == 0) {
+    if (NNS_SndArcInit(&gSoundArc, pathSelector ? "/mgvs_sound_data.sdat" : "/mgvs_sound_data.sdat", gSoundHeap, 0) ==
+        0) {
         if (ConnectionMB_IsMultiBootChild() != 0) {
             OS_ExitThread();
         }
@@ -314,13 +315,13 @@ s32 StartOrRenewEntryId(s32 entryId, s32 archiveIndex, s32 index, s16 frameCount
     return gSoundEntryPool.StartEntryInFreeSlot(archiveIndex, index, frameCount);
 }
 
-s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 archiveIndex, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
-                                      s16 frameCount) {
+s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 archiveIndex, s32 index, s32 flags, s32 volume, s32 pitch,
+                                      s32 pan, s16 frameCount) {
     s32 renewedEntryId;
     SoundEntry *soundEntryCopy;
     SoundEntry *soundEntry;
-    c = StartOrRenewEntryId(entryId, archiveIndex, c, frameCount);
-    renewedEntryId = c;
+    index = StartOrRenewEntryId(entryId, archiveIndex, index, frameCount);
+    renewedEntryId = index;
     soundEntry = gSoundEntryPool.FindEntryById(renewedEntryId);
     soundEntryCopy = soundEntry;
     if (soundEntryCopy != NULL) {
@@ -334,7 +335,7 @@ s32 StartOrRenewSoundEntryId(s32 entryId, s32 index, s16 frameCount) {
 }
 
 // Not on the child path: group 0 is loaded, its heap state kept, then group 1; later groups restore it first.
-void SetupSoundGroup(s32 groupId, u8 b) {
+void SetupSoundGroup(s32 groupId, u8 unreadValue) {
     if (ConnectionMB_IsMultiBootChild() != 0) {
         if (groupId < 3) {
             return;
@@ -343,7 +344,7 @@ void SetupSoundGroup(s32 groupId, u8 b) {
             return;
         }
         SetStatusBitsIfZero(LoadArcGroup(groupId, gSoundHeap));
-        gUnreadSoundGroupSecondArg = b;
+        gUnreadSoundGroupSecondArg = unreadValue;
         gLoadedGroupId = groupId;
         return;
     }
@@ -362,7 +363,7 @@ void SetupSoundGroup(s32 groupId, u8 b) {
         LoadArcGroup(groupId, gSoundHeap);
         gLaterGroupHeapState = NNS_SndHeapSaveState(gSoundHeap);
     }
-    gUnreadSoundGroupSecondArg = b;
+    gUnreadSoundGroupSecondArg = unreadValue;
     gLoadedGroupId = groupId;
     gUnreadSoundEngine = 0;
 }

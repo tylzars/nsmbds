@@ -54,7 +54,7 @@ BOOL ScreenTransition::TryInitModelRenderObjectSlots() {
 void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 diffuse, s32 alpha, s32 placementKind) {
     Vector position;
     Vector scale;
-    s16 h;
+    s16 angleZ;
     s32 scaleFactor = gCameraZoom;
     CameraPose *cameraObject = gCameraObject;
     s32 currentSlot;
@@ -63,7 +63,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
     scale.y = MUL_FIXED12_ROUNDED(scaleAndLevel[1], scaleFactor);
     scale.z = 0x1000;
     currentSlot = gCurrentSlot;
-    h = 0;
+    angleZ = 0;
     if (placementKind == TRANSITION_PLACEMENT_CAMERA_CENTERED) {
         position.x = 0;
         position.y = 0;
@@ -72,17 +72,17 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
             position.y = ((0x1000 - scaleAndLevel[2]) << 8) + 0x60000;
         } else if (shapeIndex == 9) {
             position.y = (0x1000 - scaleAndLevel[2]) * -0x100 - 0x60000;
-            h = -0x8000;
+            angleZ = -0x8000;
         }
         gScratchMatrix = gCameraRotationMatrix;
         MTX_MultVec43(&position, &gScratchMatrix, &position);
         AddWorldObjectVelocityToPosition(&position, cameraObject);
     } else if (placementKind == TRANSITION_PLACEMENT_SLOT_OBJECT_OFFSET) {
-        SlotPlayer *slotPlayer = GetObjectBySlot(h);
+        SlotPlayer *slotPlayer = GetObjectBySlot(angleZ);
         Vector *slotPositionPointer = &slotPlayer->mPos;
         Vector slotPosition = *slotPositionPointer;
 
-        position.x = h;
+        position.x = angleZ;
         if (slotPlayer->mPower == 0) {
             position.y = slotPosition.y + 0x190000;
         } else {
@@ -94,7 +94,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
         AddWorldObjectVelocityToPosition(&position, cameraObject);
     } else if (placementKind == TRANSITION_PLACEMENT_SLOT_TILE_BY_POWER ||
                placementKind == TRANSITION_PLACEMENT_SLOT_TILE_ALIGNED) {
-        SlotPlayer *slotPlayer = GetObjectBySlot(h);
+        SlotPlayer *slotPlayer = GetObjectBySlot(angleZ);
         Vector *slotPositionPointer = &slotPlayer->mPos;
         Vector slotPosition = *slotPositionPointer;
         s32 x = ((slotPosition.x - gViewLeft[0] + 1) & -0x1000) + 0x8000;
@@ -139,7 +139,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
     }
     WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
     MTX_Concat43(&gCameraRotationMatrix, &gScratchMatrix, &gScratchMatrix);
-    ConcatRotationMatrixZ(&gScratchMatrix, h);
+    ConcatRotationMatrixZ(&gScratchMatrix, angleZ);
     mShapeModels[shapeIndex].mDrawMatrix = gScratchMatrix;
     NNS_G3dMdlSetMdlDiffAll(mShapeModels[shapeIndex].mModelResource, diffuse);
     NNS_G3dMdlSetMdlAlphaAll(mShapeModels[shapeIndex].mModelResource, alpha);

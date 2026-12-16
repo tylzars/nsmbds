@@ -5,6 +5,12 @@
 
 class PlaneVector;
 
+// Bits of OamSourceEntry::mTileBits that hold the tile index.
+#define TILE_BITS_INDEX_MASK 0x3ff
+
+// Bits of OamSourceEntry::mTileBits that hold the palette (`palette << 12` in src/main/screen_oam.cpp).
+#define TILE_BITS_PALETTE_MASK 0xf000
+
 struct OamSourceEntry {
     void DrawOnLowerWithMatrix(s32 column, s32 row, s32 *matrix);
     union {
@@ -40,7 +46,11 @@ struct OamSourceEntry {
     union {
         u32 mUnk_04;
         struct {
-            u16 mUnk_04h;
+            union {
+                u16 mTileBits;
+                // Entry count in a list head record.
+                u16 mEntryCount;
+            };
             u16 mUnk_06;
         };
         struct {
@@ -68,7 +78,7 @@ struct OamMatrixRecord {
     union {
         /* 04 */ u32 mUnk_04;
         struct {
-            u16 mUnk_04h;
+            u16 mTileBits;
             s16 mMatrixValue;
         };
     };

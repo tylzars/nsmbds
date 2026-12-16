@@ -306,9 +306,10 @@ BOOL TogeMetBody::AdvanceSoundStartedFlightState() {
     return TRUE;
 }
 
-void TogeMetBody::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
+void TogeMetBody::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                      u8 unreadValue) {
     s16 savedAngleY = mRotation.mAngleY;
-    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, unreadValue);
     mRotation.mAngleY = savedAngleY;
 }
 

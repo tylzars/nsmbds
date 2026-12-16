@@ -23,8 +23,8 @@ static inline BOOL IsLinkSession(void) {
 
 void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupIndex, u8 subgroupIndex, u8 itemIndex,
                                  u8 slotIndex, u8 slotMask, u8 firstSlotCharacter, u8 secondSlotCharacter, u8 slotPower,
-                                 u8 subitemIndex, u8 setupBits, u32 param_13, u32 unusedParam14, u32 param_15,
-                                 u32 unusedParam16, u32 randomSeed) {
+                                 u8 subitemIndex, u8 setupBits, u32 unusedValue, u32 unusedParam14,
+                                 u32 unusedSecondValue, u32 unusedParam16, u32 randomSeed) {
     ObjectArgument argumentFields;
     u16 flatItemIndex;
     u8 slotCount;

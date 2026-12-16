@@ -58,7 +58,7 @@ void StartParkedFloaterFromEarlyRecords();
 void StartParkedFloaterFromLateRecords();
 void DrawFloaters();
 void AdvanceFloatersAndPushApart();
-void ClearScoreAndStartFloaters(void *a, s32 layoutIndex);
+void ClearScoreAndStartFloaters(void *unreadValue, s32 layoutIndex);
 void RefreshCharacterSpeedsFromSquared(s32 squared);
 void DrawCharactersAndFallMarkers();
 void AdvanceCharactersAndFallMarkers();

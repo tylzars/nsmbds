@@ -48,11 +48,12 @@ public:
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
-    virtual void ReactToPowerThreeContact();
+    virtual void ReactToGiantContact();
     virtual void ReactToGroundPoundDive();
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *other);
     virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *other);
-    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                     u8 unreadValue);
     virtual void StartDefeatedFlightWithSound(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration);
     void UpdateSegments();
     void AdvanceSegmentIndices();

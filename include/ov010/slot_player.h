@@ -696,7 +696,7 @@ public:
     virtual void StartStopInPlaceAction();
     virtual Vector GetAttachPosition();
     virtual void SetApproachPoint(s32 posX, s32 posY, s32 posZ);
-    virtual void StartApproachPoint(s32 b);
+    virtual void StartApproachPoint(s32 startWhenZero);
     virtual BOOL RequestStop();
     virtual BOOL RequestStopAndFaceToward(s32 facePosX);
     virtual BOOL EnterDefaultAction();
@@ -740,7 +740,7 @@ public:
                                           u8 refreshChain, s8 jumpKind);
     virtual BOOL TryEnterAttachedState();
     virtual BOOL TryLaunchFromCarriedState(ReactiveObject *reactiveObject, s32 speed, s32 firstAngle, s16 facingAngle,
-                                           s32 useShootFlight, s32 g, s16 h);
+                                           s32 useShootFlight, s32 unreadWord, s16 verticalHoldFrameCount);
     void PlaceAtOffsetFromPointWithAngles(Vector *anchorPoint, s32 firstAngle, s16 facingAngle);
     virtual BOOL TryUnlinkFromMonkeyWait();
     virtual BOOL TryEnterCarriedStateAtPoint(ReactiveObject *objectToLink, Vector *anchorPoint, s32 firstAngle,
@@ -1007,7 +1007,7 @@ public:
     void SetupByEntranceType(u8 entranceType);
     void StartActionByEntranceType(u8 entranceType);
     void StartAnimationByEntranceType(s32 entranceType);
-    void StartEntranceOrEndLevel(s32 b);
+    void StartEntranceOrEndLevel(s32 unusedValue);
     BOOL AdvanceDeathAtFixedDepth(s32 funcArgument);
     BOOL AdvanceDeathAfterPowerChange(s32 funcArgument);
     BOOL AdvanceDeathRiseWithSound(s32 funcArgument);

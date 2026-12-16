@@ -111,10 +111,10 @@ void WAwa::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObje
     mUnk_4c4 = 0x100;
 }
 
-void WAwa::ReactToPowerThreeContact() {
+void WAwa::ReactToGiantContact() {
     Vector emitterPosition(mPos);
     CreateEmitters118To120At(emitterPosition);
-    ReactiveObject::ReactToPowerThreeContact();
+    ReactiveObject::ReactToGiantContact();
 }
 
 void WAwa::ReactToStomp() {}

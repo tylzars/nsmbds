@@ -395,7 +395,7 @@ void UpdateSleep(void) {
     u16 buttonXyBits;
     u8 amountPerCall;
     BOOL isConnectionStateNotZeroOrNine;
-    BOOL buttonXyBit15;
+    BOOL hasButtonXyTopBit;
     connectionState = gConnectionState;
     sleepState = gSleepState;
     delayTimer = gSleepDelayTimer;
@@ -419,8 +419,8 @@ void UpdateSleep(void) {
     isLcdCutMode = (flags & 0x1f) != 0;
     buttonXyBits = ((OSSystemWork *) 0x027ffc00)->mButtonXY;
     amountPerCall = gSleepIrqsPerFrame;
-    buttonXyBit15 = (buttonXyBits & 0x8000) >> 15;
-    if (sleepState == 0 && buttonXyBit15 != 0 && !hasHighFlags) {
+    hasButtonXyTopBit = (buttonXyBits & 0x8000) >> 15;
+    if (sleepState == 0 && hasButtonXyTopBit != 0 && !hasHighFlags) {
         gSleepStartHook();
         SaveBacklight();
         sleepState = 1;
@@ -430,7 +430,7 @@ void UpdateSleep(void) {
         sleepState = 2;
     }
     if (sleepState == 2) {
-        if (!buttonXyBit15) {
+        if (!hasButtonXyTopBit) {
             RestoreBacklightOrHalt();
             sleepState = 5;
             delayTimer = 1;
@@ -450,7 +450,7 @@ void UpdateSleep(void) {
             StopDmaByStartTiming();
             PM_GoSleepMode(12, 0, 0);
             sleepState = 4;
-        } else if (!buttonXyBit15) {
+        } else if (!hasButtonXyTopBit) {
             sleepState = 4;
         }
     }
@@ -479,7 +479,7 @@ void UpdateSleep(void) {
             sleepState = 0;
         }
     }
-    if (gIsRecentlySlept != 0 && !buttonXyBit15) {
+    if (gIsRecentlySlept != 0 && !hasButtonXyTopBit) {
         gFramesSinceSleep += amountPerCall;
         if (gFramesSinceSleep >= 30) {
             gIsRecentlySlept = 0;

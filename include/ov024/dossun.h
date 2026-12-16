@@ -23,7 +23,7 @@ public:
     virtual BOOL AdvanceSoundStartedFlightState();
     virtual s32 ReactToHazard();
     virtual void ReactToPlayerAttack();
-    virtual void ReactToPowerThreeContact();
+    virtual void ReactToGiantContact();
     virtual void ReactToRecordedContact();
     virtual void ReactToBlueShellSlide();
     BOOL AdvanceRiseState();

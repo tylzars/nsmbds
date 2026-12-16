@@ -221,7 +221,7 @@ public:
     ValueExchange();
     virtual ~ValueExchange();
     BOOL TrySendValue(s32 *valuePtr);
-    void SetupBuffersAndHandler(u8 bufferSize, void (*b)(s32, ValueExchangeScreen *), void *userData);
+    void SetupBuffersAndHandler(u8 bufferSize, void (*receiveFunc)(s32, ValueExchangeScreen *), void *userData);
 
     /* 0x04 */ u8 *mParticipantBuffers[4];
     /* 0x14 */ u8 mHandlerIndex;
@@ -334,6 +334,6 @@ void operator delete(void *memory);
 
 int main(void);
 void ReceiveSlotValueWrapper(s32 slotIndex, ValueExchangeScreen *screen);
-void RunStartupThenLoadOverlays(s32 p);
+void RunStartupThenLoadOverlays(s32 unusedArgument);
 void LoadOverlaysArchivesAndSoundGroup(s32 unusedArgument);
 Process *CreateValueExchangeScreen(void);

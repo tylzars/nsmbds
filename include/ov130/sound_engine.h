@@ -25,12 +25,12 @@ s32 StartSeqArcGated(void *handle, u32 archiveIndex, s32 index);
 
 void ClearUnreadSoundEngineByte(void);
 void SetupSoundGroupWithOne(s32 groupId);
-void SetupSoundGroup(s32 groupId, u8 b);
+void SetupSoundGroup(s32 groupId, u8 unreadValue);
 
 s32 StartOrRenewSoundEntryId(s32 entryId, s32 index, s16 frameCount);
 
-s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 archiveIndex, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
-                                      s16 frameCount);
+s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 archiveIndex, s32 index, s32 flags, s32 volume, s32 pitch,
+                                      s32 pan, s16 frameCount);
 
 s32 StartOrRenewEntryId(s32 entryId, s32 archiveIndex, s32 index, s16 frameCount);
 
@@ -61,12 +61,12 @@ void SaveAndEqualizeVolumeTargets(void);
 void StopMusic(s32 frameCount);
 void StartMusicOrStopIfNegative(s32 musicId);
 void AdvanceSound(void);
-void InitSoundEngine(s32 a);
+void InitSoundEngine(s32 pathSelector);
 void InitSoundEngineWithZero(void);
 
 s32 LoadArcGroup(u32 groupId, void *heap);
 
-void MoveVolumeUnlessMuted(NNSSndHandle *handle, s32 targetVolume, s32 c);
+void MoveVolumeUnlessMuted(NNSSndHandle *handle, s32 targetVolume, s32 stepCount);
 
 struct NNSSndHeap;
 

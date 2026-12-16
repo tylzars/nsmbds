@@ -189,7 +189,7 @@ public:
     void StartOffsetStepIfStopped();
     void AdvanceSmallOffsetStepThenFinish(s32 offsetIndex);
     void AdvanceLargeOffsetStep(s32 offsetIndex);
-    void NopOffsetStepHandler(s32 a);
+    void NopOffsetStepHandler(s32 offsetIndex);
     void AdvanceOffsetStep();
     void EnableOffsetSteps();
     void DisableOffsetSteps();

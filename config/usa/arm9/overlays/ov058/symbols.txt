@@ -26,12 +26,12 @@ _Z24LoadTogepukuFilesWrapperv kind:function(arm,size=0x18) addr:0x021735e8
 _Z21CreateTogepukuCreatorv kind:function(arm,size=0x30) addr:0x02173600
 gTogepukuVelocityXByFacing kind:data(any) addr:0x02173630
 gTogepukuColliderParams kind:data(any) addr:0x02173638
-@3991 kind:data(any) addr:0x02173660 local
-@4028 kind:data(any) addr:0x02173668 local
-@3973 kind:data(any) addr:0x02173670 local
-@4010 kind:data(any) addr:0x02173678 local
+@3993 kind:data(any) addr:0x02173660 local
+@4030 kind:data(any) addr:0x02173668 local
+@3975 kind:data(any) addr:0x02173670 local
+@4012 kind:data(any) addr:0x02173678 local
 gTogepukuRecord kind:data(any) addr:0x02173680 ambiguous
-@2980 kind:data(any) addr:0x021737a0 local
+@2982 kind:data(any) addr:0x021737a0 local
 gTogepukuCreatorRecord kind:data(any) addr:0x021737a8 ambiguous
 _ZTV8Togepuku kind:data(word[69]) addr:0x0217368c
 _ZTV15TogepukuCreator kind:data(word[69]) addr:0x021737b4

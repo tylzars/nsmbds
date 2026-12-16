@@ -57,9 +57,9 @@ struct S32Point {
 
 struct S32PointXY : public S32Point {
     S32PointXY() {}
-    S32PointXY(s32 a, s32 b) {
-        mX = a;
-        mY = b;
+    S32PointXY(s32 valueX, s32 valueY) {
+        mX = valueX;
+        mY = valueY;
     }
     ~S32PointXY() {}
 };

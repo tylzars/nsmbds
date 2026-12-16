@@ -124,7 +124,7 @@ void PickupCoin::ReactToPlayerAttack() {
     AddCoinAndRequestEnd(GetObjectBySlot(ownerSlot), ownerSlot);
 }
 
-void PickupCoin::ReactToPowerThreeContact() {
+void PickupCoin::ReactToGiantContact() {
     PickupCoin::ReactToPlayerAttack();
 }
 

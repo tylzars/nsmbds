@@ -73,8 +73,8 @@ typedef void (OpponentSearchScreen::*OpponentSearchScreenFn)();
 
 struct Page {
     Page() : mEnterFunc(0), mHandlerFunc(0), mDrawFunc(0), mUnk_18(0) {}
-    Page(OpponentSearchScreenFn a, OpponentSearchScreenFn b, OpponentSearchScreenFn c)
-        : mEnterFunc(a), mHandlerFunc(b), mDrawFunc(c), mUnk_18(0) {}
+    Page(OpponentSearchScreenFn enterFunc, OpponentSearchScreenFn handlerFunc, OpponentSearchScreenFn drawFunc)
+        : mEnterFunc(enterFunc), mHandlerFunc(handlerFunc), mDrawFunc(drawFunc), mUnk_18(0) {}
 
     /* 00 */ OpponentSearchScreenFn mEnterFunc;
     /* 08 */ OpponentSearchScreenFn mHandlerFunc;

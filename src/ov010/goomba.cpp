@@ -187,7 +187,7 @@ BOOL Goomba::TryClaimContactFromPlayer(Collider *collider, Collider *otherCollid
             if (TryRecordContactFromPlayer(other) != 0) {
                 return TRUE;
             }
-        } else if (TryRequestPowerThreeContact(other) != 0) {
+        } else if (TryRequestGiantContact(other) != 0) {
             return TRUE;
         }
     }

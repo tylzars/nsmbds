@@ -615,11 +615,12 @@ void Wiggler::StartDefeatedFlightWithSound(s32 horizontalVelocity, s32 verticalV
     ReactiveObject::StartDefeatedFlightWithSound(horizontalVelocity, verticalVelocity, verticalAcceleration);
 }
 
-void Wiggler::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
+void Wiggler::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                  u8 unreadValue) {
     for (s32 i = 0; i < 5; i++) {
         mSegmentColliders[i].RemoveFromColliderList();
     }
-    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, unreadValue);
 }
 
 BOOL Wiggler::AdvanceDefeatedFlightState() {
@@ -815,7 +816,7 @@ void Wiggler::ReactToPlayerAttack() {
     StartDefeatedFlight(0, 0x5000, -0x300, 0);
 }
 
-void Wiggler::ReactToPowerThreeContact() {
+void Wiggler::ReactToGiantContact() {
     SlotPlayer *player = GetObjectBySlot(mOwnerSlot);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     AddGaugeValueClamped(mOwnerSlot, 10);

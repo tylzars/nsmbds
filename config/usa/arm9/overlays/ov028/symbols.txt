@@ -54,7 +54,7 @@ _ZN7KoopaJr22ReactToGroundPoundDiveEv kind:function(arm,size=0x198) addr:0x0213f
 _ZN7KoopaJr19ReactToMovingPlayerEv kind:function(arm,size=0x4) addr:0x02140154
 _ZN7KoopaJr19ReactToEnemyContactEv kind:function(arm,size=0x84) addr:0x02140158
 _ZN7KoopaJr22ReactToRecordedContactEv kind:function(arm,size=0x4) addr:0x021401dc
-_ZN7KoopaJr24ReactToPowerThreeContactEv kind:function(arm,size=0x4) addr:0x021401e0
+_ZN7KoopaJr19ReactToGiantContactEv kind:function(arm,size=0x4) addr:0x021401e0
 _ZN7KoopaJr19ReactToPlayerAttackEv kind:function(arm,size=0x4) addr:0x021401e4
 _ZN7KoopaJr17ReactToProjectileEv kind:function(arm,size=0xe4) addr:0x021401e8
 _ZN7KoopaJr12ReactToStompEv kind:function(arm,size=0x1cc) addr:0x021402cc
@@ -122,32 +122,32 @@ gKoopaJrGuardEndFrameSpeeds kind:data(any) addr:0x02140f58
 gKoopaJrColliderParams kind:data(any) addr:0x02140f68
 __sinit_koopa_jr.cpp kind:function(arm,size=0x358) addr:0x02140f84 local
 .p__sinit_koopa_jr.cpp kind:data(word) addr:0x021412dc local
-@5874 kind:data(any) addr:0x02141300 local
-@5879 kind:data(any) addr:0x02141308 local
-@5884 kind:data(any) addr:0x02141310 local
-@5914 kind:data(any) addr:0x02141318 local
-@5829 kind:data(any) addr:0x02141320 local
-@5824 kind:data(any) addr:0x02141328 local
-@5819 kind:data(any) addr:0x02141330 local
-@5814 kind:data(any) addr:0x02141338 local
-@5809 kind:data(any) addr:0x02141340 local
-@5804 kind:data(any) addr:0x02141348 local
-@5799 kind:data(any) addr:0x02141350 local
-@5834 kind:data(any) addr:0x02141358 local
-@5889 kind:data(any) addr:0x02141360 local
-@5839 kind:data(any) addr:0x02141368 local
-@5844 kind:data(any) addr:0x02141370 local
-@5894 kind:data(any) addr:0x02141378 local
-@5919 kind:data(any) addr:0x02141380 local
-@5849 kind:data(any) addr:0x02141388 local
-@5909 kind:data(any) addr:0x02141390 local
-@5854 kind:data(any) addr:0x02141398 local
-@5869 kind:data(any) addr:0x021413a0 local
-@5899 kind:data(any) addr:0x021413a8 local
-@5859 kind:data(any) addr:0x021413b0 local
-@5924 kind:data(any) addr:0x021413b8 local
-@5864 kind:data(any) addr:0x021413c0 local
-@5904 kind:data(any) addr:0x021413c8 local
+@5876 kind:data(any) addr:0x02141300 local
+@5881 kind:data(any) addr:0x02141308 local
+@5886 kind:data(any) addr:0x02141310 local
+@5916 kind:data(any) addr:0x02141318 local
+@5831 kind:data(any) addr:0x02141320 local
+@5826 kind:data(any) addr:0x02141328 local
+@5821 kind:data(any) addr:0x02141330 local
+@5816 kind:data(any) addr:0x02141338 local
+@5811 kind:data(any) addr:0x02141340 local
+@5806 kind:data(any) addr:0x02141348 local
+@5801 kind:data(any) addr:0x02141350 local
+@5836 kind:data(any) addr:0x02141358 local
+@5891 kind:data(any) addr:0x02141360 local
+@5841 kind:data(any) addr:0x02141368 local
+@5846 kind:data(any) addr:0x02141370 local
+@5896 kind:data(any) addr:0x02141378 local
+@5921 kind:data(any) addr:0x02141380 local
+@5851 kind:data(any) addr:0x02141388 local
+@5911 kind:data(any) addr:0x02141390 local
+@5856 kind:data(any) addr:0x02141398 local
+@5871 kind:data(any) addr:0x021413a0 local
+@5901 kind:data(any) addr:0x021413a8 local
+@5861 kind:data(any) addr:0x021413b0 local
+@5926 kind:data(any) addr:0x021413b8 local
+@5866 kind:data(any) addr:0x021413c0 local
+@5906 kind:data(any) addr:0x021413c8 local
 gKoopaJrRecord kind:data(any) addr:0x021413d0
 _ZTV7KoopaJr kind:data(word[71]) addr:0x021413dc
 gKoopaJrSlowToStopEntry kind:bss addr:0x02141500

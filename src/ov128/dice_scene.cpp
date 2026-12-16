@@ -108,7 +108,7 @@ s32 DiceScene::TryInitOnCreate() {
     s32 endMarker;
     do {
         entryRecord->mUnk_00 = (entryRecord->mUnk_00 & ~0xc00) | 0x400;
-        entryRecord->mUnk_04h &= ~0xf000;
+        entryRecord->mTileBits &= ~TILE_BITS_PALETTE_MASK;
         endMarker = entryRecord->mUnk_06;
         entryRecord++;
     } while (endMarker != 0xffff);

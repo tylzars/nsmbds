@@ -51,7 +51,7 @@ enum {
     HANDLER_FACE_TARGET_FROM_POST_LUNGE_LEFT,
     HANDLER_FACE_TARGET_FROM_POST_LUNGE_RIGHT,
     HANDLER_FACE_TARGET_FROM_PATROL_LEFT,
-    HANDLER_FLY_APART_FROM_POWER_THREE,
+    HANDLER_FLY_APART_FROM_GIANT_CONTACT,
 };
 
 enum {
@@ -82,7 +82,7 @@ static inline void RequestEndUnlessFlyApart(Wanwan *wanwanObject) {
 }
 
 inline WanwanFn Wanwan::HandlerForGroup1(s32 use) {
-    return use == HANDLER_FLY_APART_FROM_POWER_THREE ? &Wanwan::AdvanceFlyApart
+    return use == HANDLER_FLY_APART_FROM_GIANT_CONTACT ? &Wanwan::AdvanceFlyApart
            : use == HANDLER_FACE_TARGET_FROM_PATROL_LEFT ? &Wanwan::AdvanceFaceTarget
            : use == HANDLER_FACE_TARGET_FROM_POST_LUNGE_RIGHT ? &Wanwan::AdvanceFaceTarget
            : use == HANDLER_PATROL_FROM_POST_LUNGE_RIGHT ? &Wanwan::AdvancePatrol
@@ -754,10 +754,10 @@ void Wanwan::ReactToBlueShellSlide() {
     SetCurrentFunc(FlyApartFromBlueShellSlide(), 0);
 }
 
-void Wanwan::ReactToPowerThreeContact() {
-    ReactiveObject::ReactToPowerThreeContact();
+void Wanwan::ReactToGiantContact() {
+    ReactiveObject::ReactToGiantContact();
     mBehaviorState = 0;
-    SetCurrentFunc(HandlerForGroup1(HANDLER_FLY_APART_FROM_POWER_THREE), 0);
+    SetCurrentFunc(HandlerForGroup1(HANDLER_FLY_APART_FROM_GIANT_CONTACT), 0);
 }
 
 ChainLink::~ChainLink() {}

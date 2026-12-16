@@ -403,7 +403,8 @@ BOOL SlotPlayerState::TryEnterCarriedStateAtPoint(ReactiveObject *objectToLink, 
 }
 
 BOOL SlotPlayerState::TryLaunchFromCarriedState(ReactiveObject *reactiveObject, s32 speed, s32 angleXComplement,
-                                                s16 facingAngle, s32 useShootFlight, s32 f, s16 g) {
+                                                s16 facingAngle, s32 useShootFlight, s32 unusedWord,
+                                                s16 verticalHoldFrameCount) {
     return FALSE;
 }
 

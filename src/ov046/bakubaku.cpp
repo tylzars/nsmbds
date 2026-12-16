@@ -54,8 +54,8 @@ BakubakuFn gBakubakuTowardOffsetFuncEntry = &Bakubaku::AdvanceTowardOffsetUntilT
 
 const s16 gBakubakuRotateYawPerCallByFacing[2] = {0x200, -0x200};
 
-static inline BOOL IsInvincibleTimerSet(s32 a) {
-    return a != 0;
+static inline BOOL IsInvincibleTimerSet(s32 timer) {
+    return timer != 0;
 }
 
 Process *CreateBakubaku(void) {
@@ -177,7 +177,8 @@ void Bakubaku::UpdateColliderFromNodePos() {
     mCollider.mParams.mHalfHeight = mColliderHalfHeight;
 }
 
-void Bakubaku::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
+void Bakubaku::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                   u8 unreadValue) {
     s32 slotIndex;
     for (slotIndex = 0; slotIndex < GetSlotCount(); slotIndex++) {
         SlotPlayer *slotObject = GetObjectBySlot(slotIndex);
@@ -190,7 +191,7 @@ void Bakubaku::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity,
     } else {
         mPos.z = 0x180000;
     }
-    mUnk_3e3 = d;
+    mUnk_3e3 = unreadValue;
     mDefeated = 1;
     mVerticalAcceleration = verticalAcceleration;
     mVelocity.x = horizontalVelocity;
@@ -662,7 +663,7 @@ void Bakubaku::NotifyBeforeDraw() {
 }
 
 void Bakubaku::RefreshNodePositionsAfterDraw() {
-    Vector a;
+    Vector unusedVector;
     mModel.TryGetNodePosition(0, &mNodePos);
 }
 

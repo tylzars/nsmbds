@@ -207,8 +207,8 @@ void Killer::ReactToStomp() {
     }
 }
 
-void Killer::ReactToPowerThreeContact() {
-    ReactiveObject::ReactToPowerThreeContact();
+void Killer::ReactToGiantContact() {
+    ReactiveObject::ReactToGiantContact();
     if (mHasSlopeLineAndCollider != 0) {
         mSlopeLine.RemoveFromList();
         mSecondCollider.RemoveFromColliderList();

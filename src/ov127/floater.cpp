@@ -1314,14 +1314,14 @@ BOOL Floater::TryInitFloaters(s32 floaterCount) {
     return TRUE;
 }
 
-void ClearScoreAndStartFloaters(void *a, s32 layoutIndex) {
+void ClearScoreAndStartFloaters(void *unreadValue, s32 layoutIndex) {
     s32 i;
     s32 j;
     s32 startRow;
     s32 startColumn;
     s32 floaterCount = gFloaterCount;
     gStartLayoutIndex = layoutIndex;
-    gUnreadFloaterStartArgument = a;
+    gUnreadFloaterStartArgument = unreadValue;
     gActiveFloaterCount = floaterCount;
     gScore = 0;
     for (i = 0; i < gFloaterCount; i++) {

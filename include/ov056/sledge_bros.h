@@ -59,7 +59,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
-    virtual void ReactToPowerThreeContact();
+    virtual void ReactToGiantContact();
     virtual void ReactToSpinJumpContact();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();

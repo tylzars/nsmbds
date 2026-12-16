@@ -166,8 +166,8 @@ void HammerBros::ReactToStomp() {
     mCollider.RemoveFromColliderList();
 }
 
-void HammerBros::ReactToPowerThreeContact() {
-    ReactiveObject::ReactToPowerThreeContact();
+void HammerBros::ReactToGiantContact() {
+    ReactiveObject::ReactToGiantContact();
     CreateRandomContent();
 }
 

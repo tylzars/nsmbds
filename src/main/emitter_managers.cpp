@@ -636,19 +636,19 @@ BOOL TryStopEmitInSecondManager(u32 handle) {
     return result;
 }
 
-void SetEmitterWordByHandle(u32 handle, s32 b) {
+void SetEmitterWordByHandle(u32 handle, s32 value) {
     ParticleEmitter *particleEmitter = FindEmitterByHandle(handle);
 
     if (particleEmitter != NULL) {
-        particleEmitter->mUnk_58 = b;
+        particleEmitter->mUnk_58 = value;
     }
 }
 
-void SetEmitterHalfwordByHandle(u32 handle, u16 b) {
+void SetEmitterHalfwordByHandle(u32 handle, u16 value) {
     ParticleEmitter *particleEmitter = FindEmitterByHandle(handle);
 
     if (particleEmitter != NULL) {
-        particleEmitter->mUnk_74 = b;
+        particleEmitter->mUnk_74 = value;
     }
 }
 
@@ -668,14 +668,14 @@ u32 KeepOrAddEmitterEntryEx(u32 handle, u32 emitterIndex, Vector &position, s16 
     return newHandle;
 }
 
-void SetSecondManagerPolygonAttrBits(s32 a) {
+void SetSecondManagerPolygonAttrBits(s32 polygonAttrBits) {
     EmitterManagerHolder *emitterManagers = gEmitterManagers;
 
     if (emitterManagers == NULL) {
         return;
     }
     if (emitterManagers->mSecondEmitterManager != NULL) {
-        emitterManagers->mSecondEmitterManager->mMiscPolygonAttr = a;
+        emitterManagers->mSecondEmitterManager->mMiscPolygonAttr = polygonAttrBits;
     }
 }
 

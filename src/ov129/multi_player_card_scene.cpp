@@ -710,7 +710,7 @@ s32 MultiPlayerCardScene::Release() {
     return 1;
 }
 
-void ResetDeckMasks(s32 a) {
+void ResetDeckMasks(s32 unusedValue) {
     for (s32 i = 0; i < 52; i++) {
         gDeckAvailableMask |= (u64) 1 << i;
         gDeckRefillMask &= ~((u64) 1 << i);
@@ -964,7 +964,7 @@ void TallyPayoutCounter::GiveUpWithTally(s32 targetTally) {
     PlayerCounter::GiveUpWithTally(targetTally);
 }
 
-BOOL AdvanceTallyPayoutAndIsDone(TallyPayoutCounter *counters, s16 *payoutTimer, s16 *c) {
+BOOL AdvanceTallyPayoutAndIsDone(TallyPayoutCounter *counters, s16 *payoutTimer, s16 *unusedHalfPtr) {
     BOOL hasWinner = FALSE;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0 && gIsWinnerByPlayer[i] != 0) {

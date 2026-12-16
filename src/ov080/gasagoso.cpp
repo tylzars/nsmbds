@@ -173,8 +173,8 @@ void Gasagoso::ReactToPlayerAttack() {
     TryStartCurveLengthDown();
 }
 
-void Gasagoso::ReactToPowerThreeContact() {
-    ReactiveObject::ReactToPowerThreeContact();
+void Gasagoso::ReactToGiantContact() {
+    ReactiveObject::ReactToGiantContact();
     TryStartCurveLengthDown();
 }
 

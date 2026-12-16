@@ -338,7 +338,7 @@ void ThunderJugem::ReactToStomp() {
 
 void ThunderJugem::ReactToRecordedContact() {}
 
-void ThunderJugem::ReactToPowerThreeContact() {}
+void ThunderJugem::ReactToGiantContact() {}
 
 void ThunderJugem::ReactToGroundPoundDive() {
     if (IsFuncEntryEqual(mCurrentFuncEntry, &gHurtAfterStompFuncEntry)) {

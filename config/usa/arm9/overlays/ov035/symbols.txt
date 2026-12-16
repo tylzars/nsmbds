@@ -3,7 +3,7 @@ _ZN9BombMenboD0Ev kind:function(arm,size=0x78) addr:0x02141ef0 weak
 _ZN9BombMenbo13ReactToHazardEv kind:function(arm,size=0x4) addr:0x02141f68
 _ZN9BombMenbo13IsOutsideViewEv kind:function(arm,size=0x7c) addr:0x02141f6c
 _ZN9BombMenbo21ReactToBlueShellSlideEv kind:function(arm,size=0xe4) addr:0x02141fe8
-_ZN9BombMenbo24ReactToPowerThreeContactEv kind:function(arm,size=0xbc) addr:0x021420cc
+_ZN9BombMenbo19ReactToGiantContactEv kind:function(arm,size=0xbc) addr:0x021420cc
 _ZN9BombMenbo22ReactToRecordedContactEv kind:function(arm,size=0x1c) addr:0x02142188
 _ZN9BombMenbo19ReactToPlayerAttackEv kind:function(arm,size=0xe4) addr:0x021421a4
 _ZN9BombMenbo19ReactToEnemyContactEv kind:function(arm,size=0x7c) addr:0x02142288
@@ -52,22 +52,22 @@ gBombMenboBoundsRecord kind:data(any) addr:0x02143a10
 gBombMenboColliderParams kind:data(word[7]) addr:0x02143a1c
 gBakudanBoundsRecord kind:data(any) addr:0x02143a38
 gBakudanColliderParams kind:data(any) addr:0x02143a48
-@4296 kind:data(any) addr:0x02143a80 local
-@4211 kind:data(any) addr:0x02143a88 local
-@4215 kind:data(any) addr:0x02143a90 local
-@4246 kind:data(any) addr:0x02143a98 local
-@4240 kind:data(any) addr:0x02143aa0 local
-@4300 kind:data(any) addr:0x02143aa8 local
-@4283 kind:data(any) addr:0x02143ab0 local
-@4249 kind:data(any) addr:0x02143ab8 local
-@4205 kind:data(any) addr:0x02143ac0 local
-@4201 kind:data(any) addr:0x02143ac8 local
-@4193 kind:data(any) addr:0x02143ad0 local
-@4105 kind:data(any) addr:0x02143ad8 local
-@4101 kind:data(any) addr:0x02143ae0 local
-@4236 kind:data(any) addr:0x02143ae8 local
+@4298 kind:data(any) addr:0x02143a80 local
+@4213 kind:data(any) addr:0x02143a88 local
+@4217 kind:data(any) addr:0x02143a90 local
+@4248 kind:data(any) addr:0x02143a98 local
+@4242 kind:data(any) addr:0x02143aa0 local
+@4302 kind:data(any) addr:0x02143aa8 local
+@4285 kind:data(any) addr:0x02143ab0 local
+@4251 kind:data(any) addr:0x02143ab8 local
+@4207 kind:data(any) addr:0x02143ac0 local
+@4203 kind:data(any) addr:0x02143ac8 local
+@4195 kind:data(any) addr:0x02143ad0 local
+@4107 kind:data(any) addr:0x02143ad8 local
+@4103 kind:data(any) addr:0x02143ae0 local
+@4238 kind:data(any) addr:0x02143ae8 local
 gBombMenboRecord kind:data(any) addr:0x02143af0 ambiguous
-@4065 kind:data(any) addr:0x02143c10 local
+@4067 kind:data(any) addr:0x02143c10 local
 gBakudanRecord kind:data(word[3]) addr:0x02143c18
 _ZTV7Bakudan kind:data(word[69]) addr:0x02143c24
 _ZTV9BombMenbo kind:data(word[69]) addr:0x02143afc

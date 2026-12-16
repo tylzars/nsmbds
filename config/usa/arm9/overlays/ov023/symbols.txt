@@ -8,7 +8,7 @@ _ZN5Sanbo7ReleaseEv kind:function(arm,size=0x48) addr:0x0213c4e4
 _ZN5Sanbo18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0213c52c
 _ZN5Sanbo10DrawObjectEv kind:function(arm,size=0x198) addr:0x0213c530
 _ZN5Sanbo21ReactToBlueShellSlideEv kind:function(arm,size=0x44) addr:0x0213c6c8
-_ZN5Sanbo24ReactToPowerThreeContactEv kind:function(arm,size=0x50) addr:0x0213c70c
+_ZN5Sanbo19ReactToGiantContactEv kind:function(arm,size=0x50) addr:0x0213c70c
 _ZN5Sanbo19ReactToPlayerAttackEv kind:function(arm,size=0x88) addr:0x0213c75c
 _ZN5Sanbo22ReactToSpinJumpContactEv kind:function(arm,size=0x44) addr:0x0213c7e4
 _ZN5Sanbo17ReactToProjectileEv kind:function(arm,size=0xc4) addr:0x0213c828
@@ -64,18 +64,18 @@ gHopVelocityYByRandomBit kind:data(any) addr:0x0213eb84
 gFSnakeZeroBoundsRecord kind:data(any) addr:0x0213eb8c
 gFSnakeTrailColliderParams kind:data(any) addr:0x0213eb98
 gFSnakeColliderParams kind:data(any) addr:0x0213ebb4
-@3928 kind:data(any) addr:0x0213ebe0 local
-@3831 kind:data(any) addr:0x0213ebe8 local
+@3930 kind:data(any) addr:0x0213ebe0 local
+@3833 kind:data(any) addr:0x0213ebe8 local
 gSanboRecord kind:data(any) addr:0x0213ebf0
-@3573 kind:data(any) addr:0x0213ed10 local
-@3509 kind:data(any) addr:0x0213ed18 local
-@3543 kind:data(any) addr:0x0213ed20 local
-@3583 kind:data(any) addr:0x0213ed28 local
-@3524 kind:data(any) addr:0x0213ed30 local
+@3575 kind:data(any) addr:0x0213ed10 local
+@3511 kind:data(any) addr:0x0213ed18 local
+@3545 kind:data(any) addr:0x0213ed20 local
+@3585 kind:data(any) addr:0x0213ed28 local
+@3526 kind:data(any) addr:0x0213ed30 local
 gFirstFSnakeRecord kind:data(any) addr:0x0213ed38
 gSecondFSnakeRecord kind:data(any) addr:0x0213ed44
-_ZGVtrailScale$3473 kind:bss addr:0x0213ee80 local
-@3476 kind:bss addr:0x0213ee84 local
-trailScale$3473 kind:bss addr:0x0213ee90 local
+_ZGVtrailScale$3475 kind:bss addr:0x0213ee80 local
+@3478 kind:bss addr:0x0213ee84 local
+trailScale$3475 kind:bss addr:0x0213ee90 local
 _ZTV5Sanbo kind:data(word[69]) addr:0x0213ebfc
 _ZTV6FSnake kind:data(word[69]) addr:0x0213ed50

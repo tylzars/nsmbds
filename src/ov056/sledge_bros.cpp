@@ -158,9 +158,9 @@ void SledgeBros::ReactToProjectile() {
     ReactiveObject::ReactToProjectile();
 }
 
-void SledgeBros::ReactToPowerThreeContact() {
+void SledgeBros::ReactToGiantContact() {
     mSecondCollider.RemoveFromColliderList();
-    ReactiveObject::ReactToPowerThreeContact();
+    ReactiveObject::ReactToGiantContact();
 }
 
 void SledgeBros::ReactToSpinJumpContact() {

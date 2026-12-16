@@ -1273,14 +1273,14 @@ void Missile::UpdateFlightAndContacts() {
 }
 
 void Missile::DrawModelAndTail() {
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-    s32 e;
-    s32 f;
-    s32 g;
-    s32 h;
+    s32 commandArg1;
+    s32 commandArg2;
+    s32 commandArg3;
+    s32 commandArg4;
+    s32 commandArg5;
+    s32 commandArg6;
+    s32 commandArg7;
+    s32 commandArg8;
     s32 k;
     u32 leftVertexArgs[2];
     u32 rightVertexArgs[2];
@@ -1300,26 +1300,26 @@ void Missile::DrawModelAndTail() {
     NNS_G3dGeFlushBuffer();
     MTX_Concat43(&gScratchMatrix, &gViewMatrix, &positionVectorMatrix);
     MTX_Concat43(&gScratchMatrix, &gViewMatrix, &positionMatrix);
-    a = 2;
-    NNS_G3dGeBufferOP_N(0x10, &a, 1);
+    commandArg1 = 2;
+    NNS_G3dGeBufferOP_N(0x10, &commandArg1, 1);
     NNS_G3dGeBufferOP_N(0x17, &positionVectorMatrix, 12);
-    b = 1;
-    NNS_G3dGeBufferOP_N(0x10, &b, 1);
+    commandArg2 = 1;
+    NNS_G3dGeBufferOP_N(0x10, &commandArg2, 1);
     NNS_G3dGeBufferOP_N(0x17, &positionMatrix, 12);
     WriteGeBufferOp1bTriple(0x100000, 0x100000, 0x100000);
-    c = 3;
-    NNS_G3dGeBufferOP_N(0x10, &c, 1);
+    commandArg3 = 3;
+    NNS_G3dGeBufferOP_N(0x10, &commandArg3, 1);
     NNS_G3dGeBufferOP_N(0x15, NULL, 0);
-    d = 0;
-    NNS_G3dGeBufferOP_N(0x2a, &d, 1);
-    e = 0;
-    NNS_G3dGeBufferOP_N(0x2b, &e, 1);
-    f = 0x010a00c0;
-    NNS_G3dGeBufferOP_N(0x29, &f, 1);
-    g = 0xd210;
-    NNS_G3dGeBufferOP_N(0x30, &g, 1);
-    h = 0;
-    NNS_G3dGeBufferOP_N(0x31, &h, 1);
+    commandArg4 = 0;
+    NNS_G3dGeBufferOP_N(0x2a, &commandArg4, 1);
+    commandArg5 = 0;
+    NNS_G3dGeBufferOP_N(0x2b, &commandArg5, 1);
+    commandArg6 = 0x010a00c0;
+    NNS_G3dGeBufferOP_N(0x29, &commandArg6, 1);
+    commandArg7 = 0xd210;
+    NNS_G3dGeBufferOP_N(0x30, &commandArg7, 1);
+    commandArg8 = 0;
+    NNS_G3dGeBufferOP_N(0x31, &commandArg8, 1);
     k = 0;
     NNS_G3dGeBufferOP_N(0x40, &k, 1);
     {
@@ -1967,11 +1967,11 @@ BOOL TeamRoulette::TryDrawTeamLineup() {
         s32 localTeamBit = teamRowPtr[gOwnParticipantIndex] & 1;
         s32 firstTeamCount = 0;
         s32 secondTeamCount = 0;
-        s32 f = 0;
+        s32 unusedValue = 0;
         s32 firstTeamColumn = 160;
         s32 secondTeamColumn = 64;
-        s32 k = 0;
-        s32 m = 0;
+        s32 secondTeamDrawMode = 0;
+        s32 firstTeamDrawMode = 0;
         for (s32 i = 0; i < gPresentParticipantCount; i++) {
             s32 teamBit = teamRowPtr[i] & 1;
             if (localTeamBit != teamBit) {
@@ -1980,7 +1980,7 @@ BOOL TeamRoulette::TryDrawTeamLineup() {
                     DrawEntriesOnLower(gMarkerEntryTables[4], secondTeamColumn, secondTeamRow, -1, -1);
                     secondTeamColumn += 22;
                 }
-                DrawEntryByIndex(i, secondTeamColumn, secondTeamRow, k, -1);
+                DrawEntryByIndex(i, secondTeamColumn, secondTeamRow, secondTeamDrawMode, -1);
                 secondTeamColumn += 20;
                 secondTeamCount++;
             } else {
@@ -1992,7 +1992,7 @@ BOOL TeamRoulette::TryDrawTeamLineup() {
                     DrawEntriesOnLower(gMarkerEntryTables[4], firstTeamColumn, firstTeamRow, -1, -1);
                     firstTeamColumn += 22;
                 }
-                DrawEntryByIndex(i, firstTeamColumn, firstTeamRow, m, -1);
+                DrawEntryByIndex(i, firstTeamColumn, firstTeamRow, firstTeamDrawMode, -1);
                 firstTeamColumn += 20;
                 firstTeamCount++;
             }

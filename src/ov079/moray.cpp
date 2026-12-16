@@ -128,7 +128,7 @@ void Moray::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObj
     }
 }
 
-void Moray::ReactToPowerThreeContact() {
+void Moray::ReactToGiantContact() {
     if (mHasPartColliders == 0) {
         StartDefeatedFlight();
         if (mKind == 1) {

@@ -69,7 +69,7 @@
 #include "sequence_archive_slot_control.h"
 #include "main/sound_ids.h"
 
-static inline BOOL IsConnectionStateActiveNotState8(u8 connectionState) {
+static inline BOOL IsConnectionStateActiveNotNopHandler(u8 connectionState) {
     return connectionState != 0 && connectionState != 9 && connectionState != 8;
 }
 
@@ -77,7 +77,7 @@ static inline BOOL IsConnectionActiveForInit() {
     return gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN;
 }
 
-static inline BOOL IsConnectionActiveNotState8ForInit() {
+static inline BOOL IsConnectionActiveNotNopHandlerForInit() {
     return IsConnectionActiveForInit() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
 }
 
@@ -85,7 +85,7 @@ static inline BOOL IsConnectionActiveForPause() {
     return gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN;
 }
 
-static inline BOOL IsConnectionActiveNotState8ForPause() {
+static inline BOOL IsConnectionActiveNotNopHandlerForPause() {
     return IsConnectionActiveForPause() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
 }
 
@@ -213,13 +213,13 @@ s32 CourseScene::TryInitOnCreate() {
         if (!TryCreateFittedHeap(0x60, gProcessHeap)) {
             return 0;
         }
-        if (IsConnectionActiveNotState8ForInit()) {
+        if (IsConnectionActiveNotNopHandlerForInit()) {
             SetOwnSyncBitWrapper(0);
         }
         gSoundRequestBlockFlags = 0;
         mIsInitDone = 1;
     }
-    if (IsConnectionActiveNotState8ForInit()) {
+    if (IsConnectionActiveNotNopHandlerForInit()) {
         if (DoesAllHaveSyncBitWrapper(0) == 0) {
             return -1;
         }
@@ -666,7 +666,7 @@ void CourseScene::AdvancePauseMenuState() {
                     if (pressedBits & 1) {
                         StartSoundId(SE_SYS_DECIDE, NULL);
                         if (gMenuChoiceIndex == 0) {
-                            if (IsConnectionActiveNotState8ForPause()) {
+                            if (IsConnectionActiveNotNopHandlerForPause()) {
                                 if (IsMultiBootParentInactive()) {
                                     if (ConnectionMB_IsMultiBootChild() == 0) {
                                         gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;

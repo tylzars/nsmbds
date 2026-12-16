@@ -37,7 +37,8 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject);
-    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                     u8 unreadValue);
     BOOL AdvanceArcCapped();
     BOOL AdvanceApproachVelocityTargets();
     BOOL AdvanceDiveState();

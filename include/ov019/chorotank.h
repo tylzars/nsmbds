@@ -68,7 +68,7 @@ public:
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
-    virtual void ReactToPowerThreeContact();
+    virtual void ReactToGiantContact();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
     virtual void NudgeUpLight();

@@ -143,8 +143,8 @@ BOOL CharacterModel::TryInitBodyModelsAndAnimation(u32 animationFileId) {
 BOOL CharacterModel::TryInitPartModels() {
     u32 i;
     u32 j;
-    ModelRender *p;
-    ModelRender *q;
+    ModelRender *unusedModelFirst;
+    ModelRender *unusedModelSecond;
     NNSG3dResMdl *modelRes;
     AnimationResource *animation;
     NNSG3dResFileHeader *fileData;

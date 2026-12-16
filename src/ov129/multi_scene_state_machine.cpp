@@ -612,7 +612,7 @@ void InitSubOamGrid(void) {
         tileColumn = 0;
         do {
             gSubOamCopy[entryIndex].mUnk_00 = rowTop & 255 | 0xc0000c00 | (colLeft & 0x1ff) << 16;
-            gSubOamCopy[entryIndex].mUnk_04h = tileColumn + ((u32) tileRow << 5) | 0xf000;
+            gSubOamCopy[entryIndex].mTileBits = tileColumn + ((u32) tileRow << 5) | TILE_BITS_PALETTE_MASK;
             colLeft += 64;
             tileColumn = tileColumn + 8;
             entryIndex++;

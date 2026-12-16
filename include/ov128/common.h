@@ -1242,7 +1242,7 @@ void PlaceCharactersFromStartTable();
 void ShowIndicator();
 void HideIndicator();
 void ResetCharactersAndSpeeds(s32 startCount, s32 startTableIndex);
-void ClearScoreAndStartFloaters(void *a, s32 layoutIndex);
+void ClearScoreAndStartFloaters(void *unreadValue, s32 layoutIndex);
 extern OamSourceEntry *gJumpSceneOamEntry;
 
 extern DropBinSceneVoidNoArgFn gGameStateAdvanceFuncs[];

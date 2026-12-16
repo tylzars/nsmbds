@@ -173,7 +173,7 @@ void Gorem::ReactToStomp() {
     RequestEndAndAdjustEntry(1);
 }
 
-void Gorem::ReactToPowerThreeContact() {
+void Gorem::ReactToGiantContact() {
     RemoveAllHeads();
     if (mHeadsRemaining == 0) {
         mAngleLine.RemoveFromList();
@@ -197,10 +197,10 @@ void Gorem::ReactToBlueShellSlide() {
     ReactiveObject::ReactToBlueShellSlide();
 }
 
-void Gorem::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 d) {
+void Gorem::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 unreadValue) {
     mAngleLine.RemoveFromList();
     mHeadBounds.RemoveFromList();
-    ReactiveObject::StartDefeatedFlight(velocityX, velocityY, verticalAcceleration, d);
+    ReactiveObject::StartDefeatedFlight(velocityX, velocityY, verticalAcceleration, unreadValue);
 }
 
 void Gorem::RemoveAllHeads() {

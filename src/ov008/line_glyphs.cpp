@@ -1193,7 +1193,8 @@ void DrawGlyphs(void) {
         reachTimer = gGlyphReachTimers + glyphIndex;
         glyphLevel = gGlyphLevels + glyphIndex;
         do {
-            gGlyphOamSource.mUnk_04h = gGlyphOamSource.mUnk_04h & ~0x3ff | (u16) gGlyphTileIndices[glyphIndex] & 0x3ff;
+            gGlyphOamSource.mTileBits = gGlyphOamSource.mTileBits & ~TILE_BITS_INDEX_MASK |
+                                        (u16) gGlyphTileIndices[glyphIndex] & TILE_BITS_INDEX_MASK;
             level = (*reachTimer >> 2) + *glyphLevel;
             levelOffset = glyphLine->mLevelOffset;
             if (level >= 7) {

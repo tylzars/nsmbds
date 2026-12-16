@@ -522,7 +522,7 @@ void ResolveGessoContact(Collider *gessoCollider, Collider *otherCollider) {
         }
         BOOL isGiant = other->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
         if (isGiant != 0) {
-            if (gesso->TryRequestPowerThreeContact(other) != 0) {
+            if (gesso->TryRequestGiantContact(other) != 0) {
                 gesso->mContactSegmentIndex = segmentIndex;
                 return;
             }
@@ -622,7 +622,7 @@ void Gesso::ReactToProjectile() {
     }
 }
 
-void Gesso::ReactToPowerThreeContact() {
+void Gesso::ReactToGiantContact() {
     u8 segmentIndex = mContactSegmentIndex;
     if (segmentIndex != 0) {
         mSegmentColliders[segmentIndex].RemoveFromColliderList();
@@ -630,7 +630,7 @@ void Gesso::ReactToPowerThreeContact() {
         CreateEmitters121And122At(mSegmentPositions[mContactSegmentIndex]);
         StartSoundId(SE_EMY_KAME_KERU, &mSegmentPositions[mContactSegmentIndex]);
     } else {
-        ReactiveObject::ReactToPowerThreeContact();
+        ReactiveObject::ReactToGiantContact();
     }
 }
 

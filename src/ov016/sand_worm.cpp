@@ -344,7 +344,7 @@ void SandWorm::ReactToStomp() {
 
 void SandWorm::ReactToRecordedContact() {}
 
-void SandWorm::ReactToPowerThreeContact() {}
+void SandWorm::ReactToGiantContact() {}
 
 void SandWorm::ReactToGroundPoundDive() {
     u32 emitterY;

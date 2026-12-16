@@ -28,7 +28,8 @@ public:
     virtual void ReactToStomp();
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
     virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
-    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                     u8 unreadValue);
     BOOL TryResolveContactAndReflect(SlotPlayer *reactiveObject);
     BOOL AdvanceBurstEnlargeColliderThenEnd();
     BOOL AdvanceRiseAndRotateYaw();

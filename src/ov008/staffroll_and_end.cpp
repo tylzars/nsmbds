@@ -444,7 +444,7 @@ const u32 gTextureOffsets[2] = {0, 0x10000};
 inline EndKpVoidFn EndKp::HandlerForGroup2(s32 use) {
     return use == HANDLER_ADVANCE_INITIAL_STATE ? &EndKp::AdvanceInitialState : &EndKp::AdvanceAnimationUntilFlagSet;
 }
-inline EndKpjrVoidFn EndKpjr::AdvanceInitialState2Func() {
+inline EndKpjrVoidFn EndKpjr::AdvanceInitialStateFunc() {
     return &EndKpjr::AdvanceInitialState;
 }
 inline EndKpBoolFn EndKp::NopTryEnterStateFunc() {
@@ -622,7 +622,7 @@ inline EndKpVoidFn EndKp::AdvanceFollowPosUntilFlagClearFunc() {
     return &EndKp::AdvanceFollowPosUntilFlagClear;
 }
 void EndKpjr::AdvanceState() {
-    static EndKpjrVoidFn stateHandlers[4] = {AdvanceInitialState2Func(), AdvanceMoveSoundAndNextStateFunc(),
+    static EndKpjrVoidFn stateHandlers[4] = {AdvanceInitialStateFunc(), AdvanceMoveSoundAndNextStateFunc(),
                                              HandlerForGroup2(HANDLER_ADVANCE_ANIMATION_AND_SOUND_UNTIL_END),
                                              HandlerForGroup2(HANDLER_ADVANCE_MOVE_SOUND_AND_NEXT_STATE_WRAPPER)};
     if (mState < 4) {

@@ -44,7 +44,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToEnemyContact();
-    virtual void ReactToPowerThreeContact();
+    virtual void ReactToGiantContact();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void RequestEndOnEvent(SlotPlayer *touchingObject);

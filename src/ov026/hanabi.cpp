@@ -449,8 +449,9 @@ void Hanabi::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObj
     }
 }
 
-void Hanabi::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
-    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
+void Hanabi::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                 u8 unreadValue) {
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, unreadValue);
     mRotation.mAngleY = gFacingAngleY[mFacing];
 }
 

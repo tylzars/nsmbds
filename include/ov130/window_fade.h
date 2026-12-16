@@ -30,8 +30,8 @@ public:
     WindowFade();
     virtual ~WindowFade();
     virtual void UpdateFade();
-    virtual s32 StartFadeIn(s32 stepDivisor, s32 b);
-    virtual s32 StartFadeOut(s32 stepDivisor, s32 b);
+    virtual s32 StartFadeIn(s32 stepDivisor, s32 unusedArgument);
+    virtual s32 StartFadeOut(s32 stepDivisor, s32 unusedArgument);
     virtual BOOL IsFadeClear();
     virtual BOOL IsFaded();
     virtual BOOL IsFading();

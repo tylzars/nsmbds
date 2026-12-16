@@ -112,7 +112,7 @@ void Hojiro::ReactToPlayerAttack() {
     StartDefeatedFlight();
 }
 
-void Hojiro::ReactToPowerThreeContact() {
+void Hojiro::ReactToGiantContact() {
     AddGaugeValueClamped(mOwnerSlot, 10);
     StartDefeatedFlight();
 }
@@ -346,8 +346,8 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
                     }
                 } else if (mMoveKind == HOJIRO_MOVE_KIND_ANGLE_Z_UNCHANGED) {
                     if (isAtAngleCap != 0) {
-                        if (mTargetVelocity.x >= gHojiroAngleCapVelocityXKind1ByFacing[mFacing]) {
-                            mTargetVelocity.x = gHojiroAngleCapVelocityXKind1ByFacing[mFacing];
+                        if (mTargetVelocity.x >= gHojiroCapVelocityXUnchangedByFacing[mFacing]) {
+                            mTargetVelocity.x = gHojiroCapVelocityXUnchangedByFacing[mFacing];
                         }
                     } else if (mTargetVelocity.x >= gHojiroStartVelocityXKind1ByFacing[mFacing]) {
                         mTargetVelocity.x = gHojiroStartVelocityXKind1ByFacing[mFacing];
@@ -529,7 +529,7 @@ GasagosoFn gStopThenAccelerateFuncEntry = &Hojiro::AdvanceStopThenAccelerate;
 ProcessKindRecord gHojiroRecord = {{CreateHojiro, 0x4a, 0x56}, LoadHojiroFiles};
 const s16 gAngleYLimitByFacing[2] = {0x4000, -0x4000};
 const s16 gAngleYPerCallByFacing[2] = {0x200, -0x200};
-const s32 gHojiroAngleCapVelocityXKind1ByFacing[2] = {0x3000, -0x3000};
+const s32 gHojiroCapVelocityXUnchangedByFacing[2] = {0x3000, -0x3000};
 const s32 gHojiroStartVelocityXKind0ByFacing[2] = {0x2800, -0x1000};
 const s32 gHojiroStartVelocityXKind2ByFacing[2] = {0xc00, -0xc00};
 const s32 gHojiroStartVelocityXKind1ByFacing[2] = {0x2000, -0x2000};

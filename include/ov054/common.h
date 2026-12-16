@@ -275,7 +275,7 @@ class ValueGauge;
 
 typedef BOOL (ValueGauge::*ValueGaugeEnterFn)();
 
-typedef void (ValueGauge::*ValueGaugeCreateFn)(Vector *a, s32 b);
+typedef void (ValueGauge::*ValueGaugeCreateFn)(Vector *iconPosition, s32 iconIndex);
 
 typedef void (ValueGauge::*ValueGaugeVoidNoArgFn)();
 

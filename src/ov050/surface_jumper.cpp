@@ -142,9 +142,9 @@ void SurfaceJumper::ReactToGroundPoundDive() {
 }
 
 const s16 gSurfaceJumperJumpAngleYByFacing[2] = {0x3000, -0x3000};
-void SurfaceJumper::ReactToPowerThreeContact() {
+void SurfaceJumper::ReactToGiantContact() {
     SetCurrentFunc(&SurfaceJumper::AdvanceDefeatedFall, 2);
-    ReactiveObject::ReactToPowerThreeContact();
+    ReactiveObject::ReactToGiantContact();
     mBehaviorState = 0;
 }
 

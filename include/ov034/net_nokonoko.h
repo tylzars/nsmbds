@@ -43,7 +43,8 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToStomp();
     virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
-    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                     u8 unreadValue);
     s32 GetFlaggedTileValueAtBounds(const TileBoundsRecord *tileBounds);
     BOOL AdvanceJumpRotateYawAndLand(s32 funcArgument);
     BOOL AdvanceFlipFacingAndAnimate(s32 funcArgument);

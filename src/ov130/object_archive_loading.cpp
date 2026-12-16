@@ -156,7 +156,7 @@ void SetupSoundGroupByCode(s32 musicId) {
     SetupSoundGroupWithOne(groupId);
 }
 
-void LoadNextObjectArchivesAndSoundGroup(s32 a) {
+void LoadNextObjectArchivesAndSoundGroup(s32 unusedArgument) {
     u16 previousObjectId = gLoadedObjectId;
     u16 nextObjectId = gNextObjectId;
     KindTableRecord *nextKindRecord = NULL;
@@ -183,6 +183,6 @@ s32 QueueNextObjectArchiveLoad(void) {
     return RunOrQueueCallbackWithStage(LoadNextObjectArchivesAndSoundGroup, 0, 10, 1);
 }
 
-void SetupSoundGroup5Callback(s32 a) {
+void SetupSoundGroup5Callback(s32 unusedArgument) {
     SetupSoundGroupWithOne(5);
 }

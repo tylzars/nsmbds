@@ -51,7 +51,7 @@ _ZN6Dossun13ReactToHazardEv kind:function(arm,size=0x40) addr:0x0213e1f0
 _ZN6Dossun21ReactToBlueShellSlideEv kind:function(arm,size=0x18) addr:0x0213e230
 _ZN6Dossun19ReactToPlayerAttackEv kind:function(arm,size=0x18) addr:0x0213e248
 _ZN6Dossun22ReactToRecordedContactEv kind:function(arm,size=0x18) addr:0x0213e260
-_ZN6Dossun24ReactToPowerThreeContactEv kind:function(arm,size=0x18) addr:0x0213e278
+_ZN6Dossun19ReactToGiantContactEv kind:function(arm,size=0x18) addr:0x0213e278
 _ZN6Dossun27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0213e290
 _ZN6Dossun14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0213e2d8
 _Z15LoadDossunFilesv kind:function(arm,size=0x34) addr:0x0213e364
@@ -104,26 +104,26 @@ __sinit_firebar_1.cpp kind:function(arm,size=0x24) addr:0x0213f3ec local
 .p__sinit_karon.cpp kind:data(word) addr:0x0213f410 local
 .p__sinit_dossun.cpp kind:data(word) addr:0x0213f414 local
 .p__sinit_firebar_1.cpp kind:data(word) addr:0x0213f418 local
-@3791 kind:data(any) addr:0x0213f420 local
-@3785 kind:data(any) addr:0x0213f428 local
-@3787 kind:data(any) addr:0x0213f430 local
-@3783 kind:data(any) addr:0x0213f438 local
-@3781 kind:data(any) addr:0x0213f440 local
-@3789 kind:data(any) addr:0x0213f448 local
+@3793 kind:data(any) addr:0x0213f420 local
+@3787 kind:data(any) addr:0x0213f428 local
+@3789 kind:data(any) addr:0x0213f430 local
+@3785 kind:data(any) addr:0x0213f438 local
+@3783 kind:data(any) addr:0x0213f440 local
+@3791 kind:data(any) addr:0x0213f448 local
 gKaronRecord kind:data(any) addr:0x0213f450
 gLargeKaronRecord kind:data(any) addr:0x0213f45c
 _ZTV10LargeKaron kind:data(word[71]) addr:0x0213f584 weak
-@3680 kind:data(any) addr:0x0213f6a0 local
-@3682 kind:data(any) addr:0x0213f6a8 local
-@3692 kind:data(any) addr:0x0213f6b0 local
-@3678 kind:data(any) addr:0x0213f6b8 local
-@3686 kind:data(any) addr:0x0213f6c0 local
-@3684 kind:data(any) addr:0x0213f6c8 local
+@3682 kind:data(any) addr:0x0213f6a0 local
+@3684 kind:data(any) addr:0x0213f6a8 local
+@3694 kind:data(any) addr:0x0213f6b0 local
+@3680 kind:data(any) addr:0x0213f6b8 local
+@3688 kind:data(any) addr:0x0213f6c0 local
+@3686 kind:data(any) addr:0x0213f6c8 local
 gDossunRecord kind:data(any) addr:0x0213f6d0
 gDossunBigRecord kind:data(any) addr:0x0213f6dc
 _ZTV6Dossun kind:data(word[71]) addr:0x0213f6e8
 _ZTV9DossunBig kind:data(word[71]) addr:0x0213f804 weak
-@3749 kind:data(any) addr:0x0213f920 local
+@3751 kind:data(any) addr:0x0213f920 local
 gFirebar1Record kind:data(any) addr:0x0213f928
 gKaronHoldDetachedFuncEntry kind:bss addr:0x0213fa60
 gKaronHeadReattachFuncEntry kind:bss addr:0x0213fa68

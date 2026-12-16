@@ -320,9 +320,10 @@ BOOL NetNokonoko::AdvanceNormalState() {
     return TRUE;
 }
 
-void NetNokonoko::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
+void NetNokonoko::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                      u8 unreadValue) {
     mTargetVelocity.y = -0x4000;
-    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, unreadValue);
     mRotation.mAngleY = 0;
     if (mDepthIndex != 0) {
         mPos.z = -0x100000;

@@ -121,13 +121,13 @@ void WriteDecimalDigitTiles(OamSourceEntry *entries, OamSourceEntry **digitEntri
                 entries[i + digitCount].mUnk_06 |= 1;
             }
         } else {
-            entryWord = entries[i].mUnk_04h & ~0x3ff;
-            entryWord |= digitEntries[digit]->mUnk_04h & 0x3ff;
+            entryWord = entries[i].mTileBits & ~TILE_BITS_INDEX_MASK;
+            entryWord |= digitEntries[digit]->mTileBits & TILE_BITS_INDEX_MASK;
             entries[i].mUnk_06 &= 0xff00;
-            entries[i].mUnk_04h = entryWord;
+            entries[i].mTileBits = entryWord;
             if (flags & 1) {
                 entries[i + digitCount].mUnk_06 &= 0xff00;
-                entries[i + digitCount].mUnk_04h = entryWord;
+                entries[i + digitCount].mTileBits = entryWord;
             }
         }
         value -= digit * divisor;

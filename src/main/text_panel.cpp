@@ -314,12 +314,12 @@ void TextPanel::ResetOamEntries() {
     }
     u16 first = gEmptyOamSourceEntry.mFirstListHead;
     u16 second = gEmptyOamSourceEntry.mUnk_02;
-    u16 third = gEmptyOamSourceEntry.mUnk_04h;
+    u16 third = gEmptyOamSourceEntry.mTileBits;
     u16 fourth = gEmptyOamSourceEntry.mUnk_06;
     do {
         entry->mFirstListHead = first;
         entry->mUnk_02 = second;
-        entry->mUnk_04h = third;
+        entry->mTileBits = third;
         entry->mUnk_06 = fourth;
         entry++;
     } while (entry < endEntry);

@@ -1256,7 +1256,8 @@ s32 Togezo::ReactToHazard() {
     SetCurrentFunc(HandlerFor(HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_HAZARD));
 }
 
-void Togezo::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
+void Togezo::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                 u8 unreadValue) {
     mCollider.RemoveFromColliderList();
     if (mModelKind != 1 || (mCreationParam & 0x10) == 0) {
         mModelKind = 2;
@@ -1265,7 +1266,7 @@ void Togezo::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s
         mScale.z = 0x1c59;
     }
     mRotation.mAngleY = gFacingAngleY[mFacing];
-    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, unreadValue);
 }
 
 void Togezo::ReactToEnemyContact() {
@@ -1283,9 +1284,9 @@ void Togezo::ReactToProjectile() {
     ReactiveObject::ReactToProjectile();
 }
 
-void Togezo::ReactToPowerThreeContact() {
+void Togezo::ReactToGiantContact() {
     mRotation.mAngleY = gFacingAngleY[mFacing];
-    ReactiveObject::ReactToPowerThreeContact();
+    ReactiveObject::ReactToGiantContact();
 }
 
 void Togezo::ReactToRecordedContact() {

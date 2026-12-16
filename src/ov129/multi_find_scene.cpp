@@ -1268,7 +1268,7 @@ void MultiFindScene::DrawCurtains() {
                 if (drawnImage != NULL) {
                     u32 topNibble = (drawnImage->mUnk_04 << 16) >> 28;
                     drawnImage->mUnk_00 = (drawnImage->mUnk_00 & ~0xc00) | 0x800;
-                    drawnImage->mUnk_04h = (drawnImage->mUnk_04h & ~0xf000) | (topNibble << 12);
+                    drawnImage->mTileBits = (drawnImage->mTileBits & ~TILE_BITS_PALETTE_MASK) | (topNibble << 12);
                 }
                 if (imageList->mUnk_06 == 0xffff) {
                     break;

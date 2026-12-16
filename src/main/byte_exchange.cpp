@@ -17,7 +17,7 @@ static inline BOOL IsConnectionActive() {
     return gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN;
 }
 
-static inline BOOL IsConnectionActiveNotState8() {
+static inline BOOL IsConnectionActiveNotNopHandler() {
     return IsConnectionActive() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
 }
 
@@ -261,12 +261,12 @@ BOOL DoesEveryParticipantHaveSyncBit(u32 bit) {
 
 BOOL DoesEveryParticipantHavePayloadBits(u32 byteIndex, u32 mask) {
     s32 participant;
-    u8 g;
-    u32 f;
+    u8 unusedByte;
+    u32 unusedWord;
     u32 isConnected;
     u32 isModeTwo;
 
-    isConnected = IsConnectionActiveNotState8();
+    isConnected = IsConnectionActiveNotNopHandler();
     if (isConnected) {
         isModeTwo = gConnectionLevel == 2 ? 1 : 0;
         if (!isModeTwo) {
@@ -291,16 +291,16 @@ BOOL AdvanceRandomSeedSync(void) {
     u32 seedWord;
     u32 receivedSeed;
     u32 isDone;
-    u32 f;
+    u32 unusedWord;
     u32 isConnected;
     u32 isModeTwo;
-    u8 g;
+    u8 unusedByte;
     u32 firstByte;
     u32 secondByte;
     u32 thirdByte;
     u32 fourthByte;
 
-    isConnected = IsConnectionActiveNotState8();
+    isConnected = IsConnectionActiveNotNopHandler();
     if (!isConnected) {
         gRandomSeedSyncState = 0;
         return TRUE;

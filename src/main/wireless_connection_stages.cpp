@@ -50,7 +50,7 @@ void AdvanceConnectionParentEntry(void) {
             if (!(exchangeResult & 16)) {
                 UpdateParticipantFlagsAndCount();
                 if (exchangeResult & 1) {
-                    SetOwnIndexLevelAndStartState5();
+                    SetOwnIndexLevelAndExchangeUntilLevel();
                 } else if (!(*gParticipantFlags & 1)) {
                     if (gIsMultiBootOrFakeScan != 0) {
                         gStatusBits |= 2;
@@ -103,7 +103,7 @@ void AdvanceConnectionStageExchange(void) {
         if (ConnectionMB_IsMultiBootChild() == 0) {
             ResetStages();
         }
-        SetOwnIndexLevelAndStartState5();
+        SetOwnIndexLevelAndExchangeUntilLevel();
         return;
     }
     if (exchangeResult & 4) {
@@ -417,17 +417,17 @@ void ShutDownConnection(void) {
     ResetConnectionStateAndParentId();
 }
 
-static inline BOOL IsOwnConnectionActiveNotState8(void) {
-    BOOL isConnectionStateActiveNotState8 = FALSE;
+static inline BOOL IsOwnConnectionActiveNotNopHandler(void) {
+    BOOL isConnectionActiveNotNopHandler = FALSE;
     BOOL isStateNotZeroOrNine = FALSE;
 
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         isStateNotZeroOrNine = TRUE;
     }
     if (isStateNotZeroOrNine && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
-        isConnectionStateActiveNotState8 = TRUE;
+        isConnectionActiveNotNopHandler = TRUE;
     }
-    return isConnectionStateActiveNotState8;
+    return isConnectionActiveNotNopHandler;
 }
 
 u8 gParentId[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
@@ -508,7 +508,7 @@ u32 TryEntryToParent(u32 parentIndex) {
     return 1;
 }
 
-void SetOwnIndexLevelAndStartState5(void) {
+void SetOwnIndexLevelAndExchangeUntilLevel(void) {
     gOwnParticipantIndex = GetOwnParticipantIndex();
     gConnectionLevel = 1;
     gIsRecordExchangeStarted = 1;
@@ -570,8 +570,8 @@ void DeleteMessageThread(void) {
 
 s32 RunOrQueueCallbackWithStage(void (*callbackFunction)(s32), s32 callbackArgument, s32 timeLimit, u32 stage) {
     s32 entryIndex;
-    BOOL isConnectionStateActiveNotState8 = IsOwnConnectionActiveNotState8();
-    if (!isConnectionStateActiveNotState8) {
+    BOOL isConnectionActiveNotNopHandler = IsOwnConnectionActiveNotNopHandler();
+    if (!isConnectionActiveNotNopHandler) {
         callbackFunction(callbackArgument);
         return 1;
     }
@@ -594,8 +594,8 @@ BOOL IsQueuedCallbackDone(s32 entryIndex) {
 }
 
 void RequestStageUnlessInStage2(u32 stage) {
-    BOOL isConnectionStateActiveNotState8 = IsOwnConnectionActiveNotState8();
-    if (!isConnectionStateActiveNotState8) {
+    BOOL isConnectionActiveNotNopHandler = IsOwnConnectionActiveNotNopHandler();
+    if (!isConnectionActiveNotNopHandler) {
         return;
     }
     if (gCurrentStage == 2) {
@@ -682,8 +682,8 @@ u32 ComputeParentGgid(void) {
 }
 
 SharedRecord *FindParticipantRecordOrOwn(u32 participantIndex) {
-    BOOL isConnectionStateActiveNotState8 = IsOwnConnectionActiveNotState8();
-    if (isConnectionStateActiveNotState8) {
+    BOOL isConnectionActiveNotNopHandler = IsOwnConnectionActiveNotNopHandler();
+    if (isConnectionActiveNotNopHandler) {
         SharedRecord *participantRecord = (SharedRecord *) FindParticipantRecord((u16) participantIndex);
         if (participantRecord) {
             return participantRecord;
@@ -765,9 +765,9 @@ void UploadObjTilePair(void *vramBase, const void *firstTile, const void *second
     MIi_CpuCopyFast(secondTile, destination + 0x40, 0x40);
 }
 
-void UploadObjPltt(u32 a, u32 paletteIndex, u32 isSubDisplay) {
-    BOOL isConnectionStateActiveNotState8 = IsOwnConnectionActiveNotState8();
-    if (!isConnectionStateActiveNotState8 && !IsWirelessEnabled()) {
+void UploadObjPltt(u32 unusedTileIndex, u32 paletteIndex, u32 isSubDisplay) {
+    BOOL isConnectionActiveNotNopHandler = IsOwnConnectionActiveNotNopHandler();
+    if (!isConnectionActiveNotNopHandler && !IsWirelessEnabled()) {
         return;
     }
     if (isSubDisplay != 0) {
@@ -783,8 +783,8 @@ void DrawLinkLevelTiles(u32 tileIndex, u32 paletteIndex, u8 isSubDisplay) {
     if (!(gConnectionInitBits & 2)) {
         return;
     }
-    BOOL isConnectionStateActiveNotState8 = IsOwnConnectionActiveNotState8();
-    if (!isConnectionStateActiveNotState8 && !IsWirelessEnabled()) {
+    BOOL isConnectionActiveNotNopHandler = IsOwnConnectionActiveNotNopHandler();
+    if (!isConnectionActiveNotNopHandler && !IsWirelessEnabled()) {
         return;
     }
     linkLevel = GetLinkLevel();

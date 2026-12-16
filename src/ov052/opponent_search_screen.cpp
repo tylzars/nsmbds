@@ -578,7 +578,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                         mStep = OPPONENT_SEARCH_FOURTH_STEP_COUNT_DOWN;
                         StartSoundId(SE_SYS_DECIDE, 0);
                     } else if (mSearchKind == OPPONENT_SEARCH_KIND_MESSAGE_THREAD) {
-                        ClearEntryResetStagesStartState5();
+                        ClearEntryResetStagesExchangeUntilLevel();
                         RequestPageAndStartTimer(&gConnectPage, 30, 1);
                     } else {
                         RequestPageAndStartTimer(&gEntryRequestPage, 30, 1);

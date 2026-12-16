@@ -211,7 +211,7 @@ s32 MultiDraggableCardScene::TryInitOnCreate() {
     s32 endMarker;
     do {
         recordPtr->mUnk_00 = (recordPtr->mUnk_00 & ~0xc00) | 0x400;
-        recordPtr->mUnk_04h &= ~0xf000;
+        recordPtr->mTileBits &= ~TILE_BITS_PALETTE_MASK;
         endMarker = recordPtr->mUnk_06;
         recordPtr++;
     } while (endMarker != 0xffff);

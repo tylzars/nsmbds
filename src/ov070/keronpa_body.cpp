@@ -149,7 +149,7 @@ void KeronpaBody::ReactToBlueShellSlide() {
     CreateEmittersThenRequestEnd();
 }
 
-void KeronpaBody::ReactToPowerThreeContact() {
+void KeronpaBody::ReactToGiantContact() {
     CreateEmittersThenRequestEnd();
 }
 

@@ -278,9 +278,9 @@ const s16 gCrowDiveSpeedY[8] = {0x1800, 0x1b6d, 0x1eda, 0x2247, 0x25b4, 0x2921, 
 
 const s32 gCrowTargetVelocityXByFacing[2] = {0x2000, -0x2000};
 
-void Crow::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
+void Crow::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 unreadValue) {
     Vector emitterPos;
-    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, unreadValue);
     emitterPos = ComputeVectorSum(mPos, mCenterOffset);
     CreateEmitterAt(0x9d, &emitterPos);
     CreateEmitterAt(0x9e, &emitterPos);

@@ -17,7 +17,7 @@ NoLevelFade::NoLevelFade() {
 
 void NoLevelFade::NopUpdateFade() {}
 
-s32 NoLevelFade::StartFadeIn(s32 stepDivisor, s32 b) {
+s32 NoLevelFade::StartFadeIn(s32 stepDivisor, s32 unusedArgument) {
     mState = NO_LEVEL_FADE_STATE_CLEAR;
     return 1;
 }

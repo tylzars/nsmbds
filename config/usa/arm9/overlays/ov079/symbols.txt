@@ -24,7 +24,7 @@ _ZN5Moray21ReactToBlueShellSlideEv kind:function(arm,size=0x24) addr:0x0217b704
 _ZN5Moray19ReactToPlayerAttackEv kind:function(arm,size=0x24) addr:0x0217b728
 _ZN5Moray13ReactToHazardEv kind:function(arm,size=0x4) addr:0x0217b74c
 _ZN5Moray17ReactToProjectileEv kind:function(arm,size=0x4) addr:0x0217b750
-_ZN5Moray24ReactToPowerThreeContactEv kind:function(arm,size=0x8c) addr:0x0217b754
+_ZN5Moray19ReactToGiantContactEv kind:function(arm,size=0x8c) addr:0x0217b754
 _ZN5Moray24ResolveContactWithPlayerEP8ColliderP10SlotPlayer kind:function(arm,size=0xcc) addr:0x0217b7e0
 _ZN5Moray22KnockBackCurrentPlayerEv kind:function(arm,size=0x64) addr:0x0217b8ac
 _ZN5Moray19StartDefeatedFlightEv kind:function(arm,size=0x58) addr:0x0217b910
@@ -56,14 +56,14 @@ gMorayStartOffsetX kind:data(any) addr:0x0217c12c
 gMorayKnockBackSpeed kind:data(any) addr:0x0217c134
 gMorayColliderParams kind:data(any) addr:0x0217c13c
 gMorayPartColliderParams kind:data(any) addr:0x0217c158
-@3814 kind:data(any) addr:0x0217c180 local
-@3700 kind:data(any) addr:0x0217c188 local
-@3786 kind:data(any) addr:0x0217c190 local
-@3622 kind:data(any) addr:0x0217c198 local
-@3377 kind:data(any) addr:0x0217c1a0 local
-@3790 kind:data(any) addr:0x0217c1a8 local
-@3720 kind:data(any) addr:0x0217c1b0 local
-@3818 kind:data(any) addr:0x0217c1b8 local
+@3816 kind:data(any) addr:0x0217c180 local
+@3702 kind:data(any) addr:0x0217c188 local
+@3788 kind:data(any) addr:0x0217c190 local
+@3624 kind:data(any) addr:0x0217c198 local
+@3379 kind:data(any) addr:0x0217c1a0 local
+@3792 kind:data(any) addr:0x0217c1a8 local
+@3722 kind:data(any) addr:0x0217c1b0 local
+@3820 kind:data(any) addr:0x0217c1b8 local
 gMorayRecord kind:data(any) addr:0x0217c1c0 ambiguous
 gMorayBigRecord kind:data(any) addr:0x0217c1cc ambiguous
 _ZTV5Moray kind:data(word[71]) addr:0x0217c1d8

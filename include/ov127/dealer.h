@@ -119,7 +119,7 @@ public:
     void AdvanceDealSequence();
     void StartDeal(s16 dealCycles, s16 *dealtCountPtr);
     void AdvanceShuffleThenDeal();
-    void StartShuffleThenDeal(s32 a, s16 dealCycles, s16 *dealtCountPtr);
+    void StartShuffleThenDeal(s32 unusedValue, s16 dealCycles, s16 *dealtCountPtr);
     BOOL IsReadyInWaitFilePose();
     BOOL IsReady();
     void NopHandler();

@@ -94,7 +94,7 @@ BOOL AddSubOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 anc
                 }
                 if (y >= -gEntrySizes[sizeTableIndex].mHeight && y < 192) {
                     newEntry.mUnk_00 = entries->mUnk_00 & 0xc000fc00;
-                    newEntry.mUnk_04h = entries->mUnk_04h & ~0xf000;
+                    newEntry.mTileBits = entries->mTileBits & ~TILE_BITS_PALETTE_MASK;
                     newEntry.mX = x;
                     newEntry.mY = y;
                     newEntry.mUnk_00 |= (entries->mUnk_00 & 0x30000000) ^ flipBitsShifted;
@@ -111,7 +111,7 @@ BOOL AddSubOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 anc
                         newEntry.mUnk_06 = gSubEntryLists[listRecordIndex].mFirstListHead;
                         gSubEntryPool[gSubFirstNextIndex] = newEntry;
                         gSubEntryLists[listRecordIndex].mFirstListHead = gSubFirstNextIndex;
-                        gSubEntryLists[listRecordIndex].mUnk_04h++;
+                        gSubEntryLists[listRecordIndex].mEntryCount++;
                         gSubFirstNextIndex++;
                     }
                     gSubRemainingEntryCount--;
@@ -195,7 +195,7 @@ BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 a
                 }
                 if (y >= -height && y < 192) {
                     newEntry.mUnk_00 = (entries->mUnk_00 & 0xc000fc00) | 0x100;
-                    newEntry.mUnk_04h = entries->mUnk_04h & ~0xf000;
+                    newEntry.mTileBits = entries->mTileBits & ~TILE_BITS_PALETTE_MASK;
                     newEntry.mX = x;
                     newEntry.mY = y;
                     newEntry.mMatrixIndex = matrixIndex;
@@ -211,7 +211,7 @@ BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 a
                         newEntry.mUnk_06 = gSubEntryLists[listRecordIndex].mFirstListHead;
                         gSubEntryPool[gSubFirstNextIndex] = newEntry;
                         gSubEntryLists[listRecordIndex].mFirstListHead = gSubFirstNextIndex;
-                        gSubEntryLists[listRecordIndex].mUnk_04h++;
+                        gSubEntryLists[listRecordIndex].mEntryCount++;
                         gSubFirstNextIndex++;
                     }
                     gSubRemainingEntryCount--;
@@ -323,7 +323,7 @@ BOOL AddSubOamEntriesWithScaleAndAngle(OamSourceEntry *entries, s32 anchorColumn
             y += anchorRow;
             if (x >= -width * 2 && x < 256 && y >= -height * 2 && y < 192) {
                 newEntry.mUnk_00 = (entries->mUnk_00 & 0xc000fc00) | 0x300;
-                newEntry.mUnk_04h = entries->mUnk_04h & ~0xf000;
+                newEntry.mTileBits = entries->mTileBits & ~TILE_BITS_PALETTE_MASK;
                 newEntry.mX = x;
                 newEntry.mY = y;
                 newEntry.mMatrixIndex = matrixIndex;
@@ -339,7 +339,7 @@ BOOL AddSubOamEntriesWithScaleAndAngle(OamSourceEntry *entries, s32 anchorColumn
                     newEntry.mUnk_06 = gSubEntryLists[listRecordIndex].mFirstListHead;
                     gSubEntryPool[gSubFirstNextIndex] = newEntry;
                     gSubEntryLists[listRecordIndex].mFirstListHead = gSubFirstNextIndex;
-                    gSubEntryLists[listRecordIndex].mUnk_04h++;
+                    gSubEntryLists[listRecordIndex].mEntryCount++;
                     gSubFirstNextIndex++;
                 }
                 gSubRemainingEntryCount--;

@@ -523,7 +523,7 @@ _ZN9PopupMenu15SaveScreenStateEv kind:function(arm,size=0x4) addr:0x02136a58
 _ZN9PopupMenu4OpenEi kind:function(arm,size=0x5c) addr:0x02136a5c
 _ZN9PopupMenu8DrawMenuEv kind:function(arm,size=0x84) addr:0x02136ab8
 _ZN9PopupMenu20AdvanceChoiceButtonsEv kind:function(arm,size=0x74) addr:0x02136b3c
-_ZN9PopupMenu31AdvanceConfirmToState10OrState0Ev kind:function(arm,size=0x68) addr:0x02136bb0
+_ZN9PopupMenu22AdvanceConfirmPowerOffEv kind:function(arm,size=0x68) addr:0x02136bb0
 _ZN9PopupMenu32AdvanceConfirmPrintMessageOrMenuEv kind:function(arm,size=0xa0) addr:0x02136c18
 _ZN9PopupMenu27AdvanceOkButtonThenPowerOffEv kind:function(arm,size=0x40) addr:0x02136cb8
 _ZN9PopupMenu31AdvanceConfirmEndWirelessOrMenuEv kind:function(arm,size=0x70) addr:0x02136cf8
@@ -564,7 +564,7 @@ gTitleButtonHalfSizes kind:data(any) addr:0x02137c18
 gTitleButtonImageIndices kind:data(any) addr:0x02137c1c
 gTitleButtonStartPositions kind:data(word[2]) addr:0x02137c20
 gLobbyKindButtonImageIndices kind:data(word) addr:0x02137c28
-@3559 kind:data(word) addr:0x02137c2c local
+@3561 kind:data(word) addr:0x02137c2c local
 gRankSoundIds kind:data(any) addr:0x02137c30
 gTiedRowPositions kind:data(any) addr:0x02137c40
 gLowerRowPositions kind:data(word[8]) addr:0x02137c60
@@ -572,7 +572,7 @@ gSubBgScrollYByEntry kind:data(any) addr:0x02137c80
 gPaletteFileIdByEntry kind:data(any) addr:0x02137c90
 gSubBgScrollXByEntry kind:data(word[4]) addr:0x02137ca0
 gEntryCounts kind:data(word[4]) addr:0x02137cb0
-@2720 kind:data(word[27]) addr:0x02137cc0 local
+@2722 kind:data(word[27]) addr:0x02137cc0 local
 gIdentityQuaternion kind:data(any) addr:0x02137d2c
 __sinit_sound_engine.cpp kind:function(arm,size=0x14) addr:0x02137d3c local
 __sinit_tally_screen.cpp kind:function(arm,size=0x24) addr:0x02137d50 local
@@ -599,7 +599,7 @@ gJingleId kind:data(any) addr:0x021385a4
 gLastStartedMusicId kind:data(any) addr:0x021385a8
 gUnreadSetAtMusicJingleResetFirst kind:data(any) addr:0x021385ac
 gPlayableSeqCounts kind:data(any) addr:0x021385b0
-@4631 kind:data(byte[22]) addr:0x02138660 local
+@4633 kind:data(byte[22]) addr:0x02138660 local
 gRowSpacingByPlayerCount kind:data(any) addr:0x02138678
 gFirstRowByPlayerCount kind:data(any) addr:0x0213867c
 gSlideRowByPlayerCountAndPlayer kind:data(any) addr:0x02138680
@@ -654,34 +654,34 @@ gHubButtonRows kind:data(byte[2]) addr:0x02138f84
 gHubButtonImageIndices kind:data(any) addr:0x02138f88
 gHubButtonStartColumns kind:data(any) addr:0x02138f8c
 gHubScreenRecord kind:data(any) addr:0x02138f90
-@2701 kind:data(byte[5]) addr:0x02139000 local
-@2696 kind:data(byte[5]) addr:0x02139008 local
-@2707 kind:data(byte[5]) addr:0x02139010 local
-@2703 kind:data(byte[6]) addr:0x02139018 local
-@2702 kind:data(byte[6]) addr:0x02139020 local
-@2719 kind:data(byte[6]) addr:0x02139028 local
-@2710 kind:data(byte[6]) addr:0x02139030 local
-@2706 kind:data(byte[6]) addr:0x02139038 local
-@2695 kind:data(byte[6]) addr:0x02139040 local
-@2697 kind:data(byte[7]) addr:0x02139048 local
-@2712 kind:data(byte[7]) addr:0x02139050 local
-@2704 kind:data(byte[7]) addr:0x02139058 local
-@2708 kind:data(byte[7]) addr:0x02139060 local
-@2718 kind:data(byte[7]) addr:0x02139068 local
-@2715 kind:data(any) addr:0x02139070 local
-@2716 kind:data(any) addr:0x02139078 local
-@2698 kind:data(any) addr:0x02139080 local
-@2717 kind:data(any) addr:0x02139088 local
-@2700 kind:data(any) addr:0x02139090 local
+@2703 kind:data(byte[5]) addr:0x02139000 local
+@2698 kind:data(byte[5]) addr:0x02139008 local
+@2709 kind:data(byte[5]) addr:0x02139010 local
+@2705 kind:data(byte[6]) addr:0x02139018 local
+@2704 kind:data(byte[6]) addr:0x02139020 local
+@2721 kind:data(byte[6]) addr:0x02139028 local
+@2712 kind:data(byte[6]) addr:0x02139030 local
+@2708 kind:data(byte[6]) addr:0x02139038 local
+@2697 kind:data(byte[6]) addr:0x02139040 local
+@2699 kind:data(byte[7]) addr:0x02139048 local
+@2714 kind:data(byte[7]) addr:0x02139050 local
+@2706 kind:data(byte[7]) addr:0x02139058 local
+@2710 kind:data(byte[7]) addr:0x02139060 local
+@2720 kind:data(byte[7]) addr:0x02139068 local
+@2717 kind:data(any) addr:0x02139070 local
+@2718 kind:data(any) addr:0x02139078 local
+@2700 kind:data(any) addr:0x02139080 local
+@2719 kind:data(any) addr:0x02139088 local
+@2702 kind:data(any) addr:0x02139090 local
 gKindRecord338 kind:data(any) addr:0x02139098
-@2693 kind:data(byte[9]) addr:0x021390a0 local
-@2694 kind:data(byte[9]) addr:0x021390ac local
-@2699 kind:data(byte[9]) addr:0x021390b8 local
-@2713 kind:data(byte[9]) addr:0x021390c4 local
-@2705 kind:data(byte[9]) addr:0x021390d0 local
-@2709 kind:data(byte[10]) addr:0x021390dc local
-@2714 kind:data(byte[11]) addr:0x021390e8 local
-@2711 kind:data(any) addr:0x021390f4 local
+@2695 kind:data(byte[9]) addr:0x021390a0 local
+@2696 kind:data(byte[9]) addr:0x021390ac local
+@2701 kind:data(byte[9]) addr:0x021390b8 local
+@2715 kind:data(byte[9]) addr:0x021390c4 local
+@2707 kind:data(byte[9]) addr:0x021390d0 local
+@2711 kind:data(byte[10]) addr:0x021390dc local
+@2716 kind:data(byte[11]) addr:0x021390e8 local
+@2713 kind:data(any) addr:0x021390f4 local
 gMenuEntryCodes kind:data(byte[54]) addr:0x02139100
 gFadeOutColorDefault kind:data(byte[2]) addr:0x02139194
 gFadeInColorDefault kind:data(byte[2]) addr:0x02139198
@@ -748,7 +748,7 @@ gFadeInColorKind2 kind:bss(size=0x2) addr:0x0213acec
 gFadeOutColorKind2 kind:bss(size=0x2) addr:0x0213acf0
 gShownWindowEdgeTableIndex kind:bss addr:0x0213acf4
 gBuiltWindowEdgeTableIndex kind:bss addr:0x0213acf8
-@2255 kind:bss addr:0x0213acfc local
+@2257 kind:bss addr:0x0213acfc local
 gWindowFade kind:bss addr:0x0213ad08
 gWindowEdgeTables kind:bss(size=0x600) addr:0x0213ad34
 gRoundIndex kind:bss addr:0x0213b334

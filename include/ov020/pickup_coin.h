@@ -55,7 +55,7 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToPlayerAttack();
     virtual void ReactToMovingPlayer();
-    virtual void ReactToPowerThreeContact();
+    virtual void ReactToGiantContact();
     virtual void ReactToRecordedContact();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();

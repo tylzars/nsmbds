@@ -567,10 +567,10 @@ void VPakkun::ReactToPlayerAttack() {
 }
 
 void VPakkun::ReactToRecordedContact() {
-    ReactToPowerThreeContact();
+    ReactToGiantContact();
 }
 
-void VPakkun::ReactToPowerThreeContact() {
+void VPakkun::ReactToGiantContact() {
     GetObjectBySlot(mOwnerSlot);
     Vector centerPos(mPos);
     Vector *centerOffset = &mCenterOffset;

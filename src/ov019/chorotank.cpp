@@ -2188,7 +2188,7 @@ void Chorotank::StartDefeatByGiant() {
 }
 
 const u16 gChorotankFuseTimers[4] = {0xb0, 0xd0, 0xf0, 0x110};
-void Chorotank::ReactToPowerThreeContact() {
+void Chorotank::ReactToGiantContact() {
     StartDefeatByGiant();
 }
 

@@ -223,7 +223,7 @@ BOOL DoesParentGgidMatchAnyInfo(void) {
 }
 
 void AddLinkLevelSubOamEntry(u32 tile, u32 palette) {
-    gLinkLevelOamEntry.mUnk_04h = tile | (palette << 12);
+    gLinkLevelOamEntry.mTileBits = tile | (palette << 12);
     AddSubOamEntriesWithScale(&gLinkLevelOamEntry, 2, 0xae, 0x10, 0, 0, NULL, 0, NULL, 0);
 }
 

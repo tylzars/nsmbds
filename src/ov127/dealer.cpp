@@ -208,7 +208,7 @@ void Dealer::DrawModelsWithLights() {
     s32 i;
     s32 boardMaterial;
     s32 slotMaterial;
-    s32 e;
+    s32 unusedWord;
     mainLight.RotateYZ(-0x1000);
     mainLight.RotateXZ(0x1000);
     secondLight.RotateXZ(mLightAngle);
@@ -280,7 +280,7 @@ BOOL Dealer::IsReadyInWaitFilePose() {
     return IsNopHandlerWithWaitAnimation(this);
 }
 
-void Dealer::StartShuffleThenDeal(s32 a, s16 dealCycles, s16 *dealtCountPtr) {
+void Dealer::StartShuffleThenDeal(s32 unusedValue, s16 dealCycles, s16 *dealtCountPtr) {
     if (mShuffleStartCount == 0) {
         mCyclesRemaining = 4;
         mNotifyAtCyclesRemaining = 3;

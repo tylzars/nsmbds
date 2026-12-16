@@ -70,7 +70,7 @@ void AdvanceParticipantConnection(void) {
     if ((ExchangeAndReadParticipantRecords(RECORD_PAYLOAD_PARTICIPANT_INFO) & 0x10) == 0) {
         UpdateParticipantFlagsAndCount();
         if (gIsMultiBootOrFakeScan != 0 && gPresentParticipantCount >= gParticipantCountThreshold) {
-            ClearEntryResetStagesStartState5();
+            ClearEntryResetStagesExchangeUntilLevel();
         }
     }
     if (gIsMultiBootOrFakeScan == 0) {
@@ -228,11 +228,11 @@ u8 *GetParentEntryId(u32 entryIndex) {
     return NULL;
 }
 
-void ClearEntryResetStagesStartState5(void) {
+void ClearEntryResetStagesExchangeUntilLevel(void) {
     if (IsMultiBootParentActive() == 0) {
         return;
     }
     TryClearEntryFlag();
     ResetStages();
-    SetOwnIndexLevelAndStartState5();
+    SetOwnIndexLevelAndExchangeUntilLevel();
 }

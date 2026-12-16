@@ -67,7 +67,7 @@ public:
     void SetupFrameSequence();
     void AdvanceRiseAndPulse();
     void DrawByInitValue();
-    void NopSetupForKind24();
+    void NopSetupRiseAndPulse();
     void AdvanceUntilTimerOrChange();
     void DrawByKind();
     void CopySlotValue();

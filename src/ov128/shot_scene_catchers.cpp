@@ -904,7 +904,7 @@ void CatcherScene::ClearBandWhenShotNearFixedPoint() {
     s32 shotIndex;
     s32 deltaColumn;
     s32 deltaRow;
-    s32 v4;
+    s32 unusedWord;
     if (mBandShotNumber == 0) {
         return;
     }

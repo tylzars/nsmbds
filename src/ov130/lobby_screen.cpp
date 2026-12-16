@@ -202,7 +202,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                     mStateCounter = 0;
                     gEndFadeRequestBlocked = 1;
                 } else {
-                    ClearEntryResetStagesStartState5();
+                    ClearEntryResetStagesExchangeUntilLevel();
                     mIsStartCounting = 1;
                     mState = LOBBY_SCREEN_STATE_RENEW_SOUND_FRAMES;
                 }

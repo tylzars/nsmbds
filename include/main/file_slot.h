@@ -112,10 +112,10 @@ public:
     void RotateXZ(s32 angle);
     void RotateYZ(s32 angle);
     Vector SetToCrossProduct(Vec3 *firstVec, Vec3 *secondVec);
-    Vector(s32 a, s32 b, s32 c) {
-        x = a;
-        y = b;
-        z = c;
+    Vector(s32 valueX, s32 valueY, s32 valueZ) {
+        x = valueX;
+        y = valueY;
+        z = valueZ;
     }
     Vector(const Vector &a) {
         x = a.x;

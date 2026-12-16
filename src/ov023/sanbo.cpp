@@ -491,7 +491,7 @@ void Sanbo::ReactToPlayerAttack() {
     StartDefeatedFlight();
 }
 
-void Sanbo::ReactToPowerThreeContact() {
+void Sanbo::ReactToGiantContact() {
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     AddGaugeValueClamped(mOwnerSlot, 10);
     mFacing = mContactSide;
@@ -565,7 +565,7 @@ void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider) {
             return;
         }
         if (AreValuesEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-            if (sanbo->TryRequestPowerThreeContact(player) != 0) {
+            if (sanbo->TryRequestGiantContact(player) != 0) {
                 return;
             }
         }

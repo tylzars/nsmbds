@@ -14,7 +14,7 @@ _ZN6Wakaba11AdvanceFallEv kind:function(arm,size=0x1d4) addr:0x0217b5f4
 _ZN6Wakaba27AdvanceLookAroundAfterEntryEv kind:function(arm,size=0x514) addr:0x0217b7c8
 _ZN6Wakaba16AdvanceEntryMoveEv kind:function(arm,size=0x14c) addr:0x0217bcdc
 _ZN6Wakaba22AdvanceHoldBeforeEntryEv kind:function(arm,size=0x68) addr:0x0217be28
-_ZN6Wakaba24ReactToPowerThreeContactEv kind:function(arm,size=0x28) addr:0x0217be90
+_ZN6Wakaba19ReactToGiantContactEv kind:function(arm,size=0x28) addr:0x0217be90
 _ZN6Wakaba13ReactToHazardEv kind:function(arm,size=0x74) addr:0x0217beb8
 _ZN6Wakaba19StartDefeatedFlightEiiih kind:function(arm,size=0x38) addr:0x0217bf2c
 _ZN6Wakaba21ReactToBlueShellSlideEv kind:function(arm,size=0x28) addr:0x0217bf64
@@ -43,14 +43,14 @@ gBodyColliderParams kind:data(any) addr:0x0217c508
 __sinit_wakaba.cpp kind:function(arm,size=0x110) addr:0x0217c524 local
 .p__sinit_wakaba.cpp kind:data(word) addr:0x0217c634 local
 gLookAngleZByFacing kind:data(any) addr:0x0217c640
-@3277 kind:data(any) addr:0x0217c644 local
-@3271 kind:data(any) addr:0x0217c64c local
-@3273 kind:data(any) addr:0x0217c654 local
-@3279 kind:data(any) addr:0x0217c65c local
-@3281 kind:data(any) addr:0x0217c664 local
-@3265 kind:data(any) addr:0x0217c66c local
-@3275 kind:data(any) addr:0x0217c674 local
-@3263 kind:data(any) addr:0x0217c67c local
+@3279 kind:data(any) addr:0x0217c644 local
+@3273 kind:data(any) addr:0x0217c64c local
+@3275 kind:data(any) addr:0x0217c654 local
+@3281 kind:data(any) addr:0x0217c65c local
+@3283 kind:data(any) addr:0x0217c664 local
+@3267 kind:data(any) addr:0x0217c66c local
+@3277 kind:data(any) addr:0x0217c674 local
+@3265 kind:data(any) addr:0x0217c67c local
 gWakabaRecord kind:data(any) addr:0x0217c684 ambiguous
 gPathDirectionByFacing kind:data(word[8]) addr:0x0217c690
 _ZTV6Wakaba kind:data(word[71]) addr:0x0217c6b0

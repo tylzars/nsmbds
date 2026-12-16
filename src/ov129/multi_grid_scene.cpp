@@ -1107,7 +1107,7 @@ void MultiGridScene::AdvanceOffsetStep() {
     (this->*gMultiGridOffsetStepAdvanceFuncs[mOffsetSteps[0].mStep])(0);
 }
 
-void MultiGridScene::NopOffsetStepHandler(s32 a) {}
+void MultiGridScene::NopOffsetStepHandler(s32 offsetIndex) {}
 
 void MultiGridScene::AdvanceLargeOffsetStep(s32 offsetIndex) {
     mOffsetSteps[offsetIndex].mStepFrames++;

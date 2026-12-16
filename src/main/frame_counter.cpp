@@ -99,7 +99,7 @@ static inline BOOL IsLinkSessionActive(void) {
     return gLinkSessionKind != 0;
 }
 
-s32 FillSubgroupTableAndFindRemembered(s32 a) {
+s32 FillSubgroupTableAndFindRemembered(s32 flatItemIndex) {
     s32 itemCount;
     s32 resultIndex;
     s32 i;
@@ -107,33 +107,33 @@ s32 FillSubgroupTableAndFindRemembered(s32 a) {
     s32 subgroup;
     s32 itemInSubgroup;
 
-    resultIndex = a;
+    resultIndex = flatItemIndex;
     for (i = 0; i < 4; i++) {
         gItemSeqIds[i] = 0x70;
     }
     ResetPathProgress();
     if (IsLinkSessionActive()) {
-        return a;
+        return flatItemIndex;
     }
-    if (SplitFlatItemIndex(a, &group, &subgroup, &itemInSubgroup) != 0) {
+    if (SplitFlatItemIndex(flatItemIndex, &group, &subgroup, &itemInSubgroup) != 0) {
         itemCount = GetItemCount(group, subgroup);
-        a -= itemInSubgroup;
+        flatItemIndex -= itemInSubgroup;
         if (itemCount > 4) {
             itemCount = 4;
         }
         GetGroupTagFirstChar(group);
         for (i = 0; i < itemCount; i++) {
-            if (TryLoadCourseTables(a)) {
+            if (TryLoadCourseTables(flatItemIndex)) {
                 gItemSeqIds[i] = gCourseTables[7].mBytes[10];
                 RefreshPathLengths();
                 if (IsRememberedCourseCurrent()) {
                     if (gCourseTables[0].mRecord->mSecondEntryId != 0) {
-                        resultIndex = a;
+                        resultIndex = flatItemIndex;
                     }
                 }
-                ReleaseCourseTableFile(a);
+                ReleaseCourseTableFile(flatItemIndex);
             }
-            a++;
+            flatItemIndex++;
         }
         RefreshPathOffsetsAndTotal();
     }

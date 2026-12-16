@@ -422,8 +422,8 @@ void Keronpa::ReactToBlueShellSlide() {
     SetCurrentFunc(&Keronpa::AdvanceFall, 0);
 }
 
-void Keronpa::ReactToPowerThreeContact() {
-    ReactiveObject::ReactToPowerThreeContact();
+void Keronpa::ReactToGiantContact() {
+    ReactiveObject::ReactToGiantContact();
     mBehaviorState = 0;
     SetCurrentFunc(&Keronpa::AdvanceFall, 0);
 }

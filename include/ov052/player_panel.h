@@ -168,7 +168,7 @@ public:
     void AdvanceBlinkShown(PlayerPanel *panel);
     BOOL EnterBlinkShownState();
     void AdvanceBlinkHidden(PlayerPanel *panel);
-    BOOL EnterLastLifeHiddenState2();
+    BOOL EnterBlinkHiddenState();
     void AdvanceUntilPlayerDying(PlayerPanel *panel);
     void EnterStateByIndex(s32 stateIndex);
     void Init(PlayerPanel *panel);

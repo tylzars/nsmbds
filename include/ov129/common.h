@@ -1071,8 +1071,8 @@ public:
     BOOL TryContactTargets();
     void Start(Vector *startPosPtr, Vector *targetPosPtr, s32 playerIndex);
     void InitModel();
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *memory) {
+        ::operator delete(memory);
     }
 
     /* 04 */ MaterialShapeModel mModel;
@@ -1091,8 +1091,8 @@ public:
     virtual ~TeamScore();
     void DrawIconsAndScore();
     void InitPosAndPlayerMask(PlaneVector *posPtr, s32 playerMask);
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *memory) {
+        ::operator delete(memory);
     }
 
     /* 04 */ PlaneVector mPos;
@@ -1317,7 +1317,7 @@ BOOL IsEveryFloaterParked(void);
 
 void StartAllFloatersFlyAway(void);
 void StartParkedFloaterFromLateRecords(void);
-void ClearScoreAndStartFloaters(void *a, s32 layoutIndex);
+void ClearScoreAndStartFloaters(void *unreadValue, s32 layoutIndex);
 
 extern s32 gIsPressEnabled;
 extern OamSourceEntry *gRegionJAndGiveUpEntryTable[];

@@ -57,12 +57,13 @@ public:
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
-    virtual void ReactToPowerThreeContact();
+    virtual void ReactToGiantContact();
     virtual void ReactToRecordedContact();
     virtual void ReactToGroundPoundDive();
     virtual void ResolveEnemyContact(Collider *ownCollider, ReactiveObject *otherObject);
     virtual void ResolveContactWithPlayer(Collider *ownCollider, SlotPlayer *otherObject);
-    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                     u8 unreadValue);
     BOOL TryResolveContactAndSetFacing(SlotPlayer *otherObject);
     BOOL SetCurrentFunc(TogezoFn newFunc);
     void ResetToKindZero();

@@ -306,10 +306,10 @@ void PakkunWithBubble::ReactToPlayerAttack() {
 }
 
 void PakkunWithBubble::ReactToRecordedContact() {
-    ReactToPowerThreeContact();
+    ReactToGiantContact();
 }
 
-void PakkunWithBubble::ReactToPowerThreeContact() {
+void PakkunWithBubble::ReactToGiantContact() {
     GetObjectBySlot(mOwnerSlot);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     AddGaugeValueClamped(mOwnerSlot, 10);

@@ -37,9 +37,9 @@ static inline BOOL IsBasabasaFuncEqual(BasabasaFn *funcPtr, BasabasaFn otherFunc
 }
 
 ProcessKindRecord gBasabasaRecord = {{CreateBasabasa, 0x5a, 0x7e}, LoadBasabasaFiles};
-const ColliderParams gBasabasaBit0ClearColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
+const ColliderParams gBasabasaDefaultScaleColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
                                                          0, 0x83,   -2,     0,      ResolveEnemyOrPlayerContact};
-const ColliderParams gBasabasaBit0SetColliderParams = {0, 0xc000, 0xc000, 0xc000, 4,
+const ColliderParams gBasabasaDoubleScaleColliderParams = {0, 0xc000, 0xc000, 0xc000, 4,
                                                        0, 0x83,   -2,     0,      ResolveEnemyOrPlayerContact};
 const s32 gBasabasaTargetVelocityXByFacing[2] = {0x1000, -0x1000};
 
@@ -227,7 +227,7 @@ s32 Basabasa::TryInitOnCreate() {
         mScale.x = 0x2000;
         mScale.y = 0x2000;
         mScale.z = 0x2000;
-        mCollider.SetupCollider(this, &gBasabasaBit0SetColliderParams, 0);
+        mCollider.SetupCollider(this, &gBasabasaDoubleScaleColliderParams, 0);
         mCenterOffset.x = 0;
         mCenterOffset.y = 0x10000;
         mCenterOffset.z = 0;
@@ -235,7 +235,7 @@ s32 Basabasa::TryInitOnCreate() {
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
-        mCollider.SetupCollider(this, &gBasabasaBit0ClearColliderParams, 0);
+        mCollider.SetupCollider(this, &gBasabasaDefaultScaleColliderParams, 0);
         mCenterOffset.x = 0;
         mCenterOffset.y = 0x8000;
         mCenterOffset.z = 0;

@@ -4,7 +4,7 @@
 
 struct ParticipantInfo;
 
-void ClearEntryResetStagesStartState5(void);
+void ClearEntryResetStagesExchangeUntilLevel(void);
 u8 *GetParentEntryId(u32 entryIndex);
 ParticipantInfo *GetParentEntryInfo(u32 entryIndex);
 void StartParentSessionStepTimer(void);

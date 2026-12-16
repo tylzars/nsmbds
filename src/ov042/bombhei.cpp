@@ -414,14 +414,14 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 funcArgument) {
             blockColumn += gExplosionTileOffsets[offsetIndex];
             blockRow += gExplosionTileOffsets[offsetIndex + 9];
             s32 blockWorldY = -blockRow << 12;
-            s32 l8 = cellIndex;
+            s32 zeroTileValue = cellIndex;
             s32 zeroInitByte = cellIndex;
-            s32 l14 = cellIndex;
+            s32 zeroPieceArg = cellIndex;
             s32 transientKind = 22;
             for (; cellIndex < 2; cellIndex++) {
                 s32 tileFlags = gTileMapView->GetTileFlagsForSlot(blockColumn, blockRow, gCurrentSlot);
                 if ((tileFlags & 0x1c0000) != 0) {
-                    gTileMapView->WriteTileValueFromTable(blockColumn, blockRow, l8, l8);
+                    gTileMapView->WriteTileValueFromTable(blockColumn, blockRow, zeroTileValue, zeroTileValue);
                     Vector piecePosition(blockColumn << 12, blockWorldY, 0x200000);
                     u32 initByte;
                     if ((tileFlags & 0x40000) != 0) {
@@ -431,7 +431,8 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 funcArgument) {
                     } else {
                         initByte = gTransientInitByteByTileValue[0x80003 - tileFlags];
                     }
-                    AddTransientToPool(transientKind, &piecePosition, l14, l14, 3, (initByte << 8) | 2);
+                    AddTransientToPool(transientKind, &piecePosition, zeroPieceArg, zeroPieceArg, 3,
+                                       (initByte << 8) | 2);
                     StartSoundId(SE_OBJ_BLOCK_BREAK, &piecePosition);
                 }
                 blockColumn = blockColumn + 16;
@@ -503,9 +504,10 @@ BOOL Bombhei::AdvanceMoveFromParamVelocity(s32 funcArgument) {
     return TRUE;
 }
 
-void Bombhei::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
+void Bombhei::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                  u8 unreadValue) {
     mCollider.RemoveFromColliderList();
-    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, unreadValue);
 }
 
 s32 Bombhei::TryInitOnCreate() {

@@ -55,7 +55,7 @@ void DestroyEach(Rotation *rotation, Vector *vector, ScreenTransitionHolder *hol
 int main(void) {
     u32 mainFunctionIndex;
     u32 startupScreenValue;
-    u32 fieldAtBit16;
+    u32 startupUnreadValue;
 
     if (ConnectionMB_IsMultiBootChild() != 0) {
         if (DoesParentGgidMatchAnyInfo() != 0) {
@@ -68,10 +68,10 @@ int main(void) {
         mainFunctionIndex = SYSTEM_WORK_PTR->mUnk_020 & 0xf;
         startupScreenValue = (SYSTEM_WORK_PTR->mUnk_020 & 0xf00) >> 8;
     }
-    fieldAtBit16 = (SYSTEM_WORK_PTR->mUnk_020 & 0xf0000) >> 16;
+    startupUnreadValue = (SYSTEM_WORK_PTR->mUnk_020 & 0xf0000) >> 16;
     SetMainFunctionIndex(mainFunctionIndex);
     SetStartupScreenValue(startupScreenValue);
-    SetStartupUnreadValue(fieldAtBit16);
+    SetStartupUnreadValue(startupUnreadValue);
     while (1) {
         RunMainFunction();
     }

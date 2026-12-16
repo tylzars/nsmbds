@@ -41,7 +41,7 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
-    virtual void ReactToPowerThreeContact();
+    virtual void ReactToGiantContact();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
     virtual void NotifyBeforeDraw();

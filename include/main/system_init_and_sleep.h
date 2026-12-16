@@ -58,7 +58,8 @@ void RunInitFunctionByIndex(void);
 
 BOOL TryFreeThreadStackIfTerminated(void);
 
-BOOL StartThreadOrRunDirectly(void (*a)(u32), u32 threadArgument, u32 priority, void *stackBlock, u32 stackSize);
+BOOL StartThreadOrRunDirectly(void (*threadFunction)(u32), u32 threadArgument, u32 priority, void *stackBlock,
+                              u32 stackSize);
 
 void InitSoundLoadOverlayFilesAndHooks(s32 isMultiBootChild);
 

@@ -332,7 +332,8 @@ public:
     virtual BOOL TryEnterCarriedStateAtPoint(ReactiveObject *objectToLink, Vector *anchorPoint, s32 angleXComplement,
                                              s16 facingAngle);
     virtual BOOL TryLaunchFromCarriedState(ReactiveObject *reactiveObject, s32 speed, s32 angleXComplement,
-                                           s16 facingAngle, s32 useShootFlight, s32 f, s16 g);
+                                           s16 facingAngle, s32 useShootFlight, s32 unusedWord,
+                                           s16 verticalHoldFrameCount);
     virtual BOOL TryEnterAttachedState();
     virtual BOOL func_v39();
     virtual BOOL IsFreeOfPinnedStates();
@@ -369,8 +370,8 @@ public:
     s32 ScaleForTinyPower(s32 value);
     void SetPosXY(Vector *point);
     BOOL RemoveLifeOnce();
-    void RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL removesUpToThree);
-    BOOL ComputeStrikeSideFlag(s32 strikeX, s32 slotObjectX, s32 compareCode, u8 branchCode, u8 e);
+    void RemoveCoinsCreateSecondPickupCoin(BOOL isLaunched, BOOL removesUpToThree);
+    BOOL ComputeStrikeSideFlag(s32 strikeX, s32 slotObjectX, s32 compareCode, u8 branchCode, u8 comparesPosition);
     BOOL IsLeftKeyDownWrapper();
     BOOL IsRightKeyDownWrapper();
     BOOL IsRightKeyDown();

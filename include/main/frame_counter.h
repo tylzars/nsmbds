@@ -33,7 +33,7 @@ s32 GetSlotPower(s32 slotIndex);
 
 BOOL TryLoadCourseTables(s32 flatIndex);
 
-s32 FillSubgroupTableAndFindRemembered(s32 a);
+s32 FillSubgroupTableAndFindRemembered(s32 flatItemIndex);
 
 u32 GetLifeRemovalCount(s32 slotIndex);
 

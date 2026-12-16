@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-void SetupSoundGroup5Callback(s32 a);
+void SetupSoundGroup5Callback(s32 unusedArgument);
 
 s32 QueueNextObjectArchiveLoad(void);
 
-void LoadNextObjectArchivesAndSoundGroup(s32 a);
+void LoadNextObjectArchivesAndSoundGroup(s32 unusedArgument);
 void SetupSoundGroupByCode(s32 musicId);
 
 BOOL TryEndWirelessResetAndRequestTitle(void);

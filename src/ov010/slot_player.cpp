@@ -4330,7 +4330,7 @@ BOOL SlotPlayer::AdvanceDeathAtFixedDepth(s32 funcArgument) {
     return TRUE;
 }
 
-void SlotPlayer::StartEntranceOrEndLevel(s32 b) {
+void SlotPlayer::StartEntranceOrEndLevel(s32 unusedValue) {
     s32 destinationNumber = gSlotEntries[mOwnerSlot]->mNextCourseNumber;
     if (destinationNumber != 0) {
         if (destinationNumber != 0xff) {
@@ -9887,7 +9887,7 @@ BOOL SlotPlayer::AdvanceSwim(s32 funcArgument) {
                 (mSurfaceFlags & SLOT_PLAYER_SURFACE_UNDERSIDE_UNDER) == 0) {
                 CreateSurfaceEmitters();
             }
-            BOOL v1;
+            BOOL canStartJump;
             if ((mActionFlags & PLAYER_FLAG_CARRYING) != 0) {
                 if (mPos.y + mCenterOffset.y > mSurfacePosY - 0x10000) {
                     if (mIsJumpKeyLatched == 0) {
@@ -9898,21 +9898,21 @@ BOOL SlotPlayer::AdvanceSwim(s32 funcArgument) {
                 }
                 if ((mContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0 && mVelocity.y >= 0 &&
                     mIsJumpKeyLatched != 0) {
-                    v1 = 1;
+                    canStartJump = 1;
                 } else {
-                    v1 = 0;
+                    canStartJump = 0;
                 }
                 StartPaddleCarryAnimationOnce();
             } else {
                 mIsJumpKeyLatched = 0;
                 if ((mContactFlags & SLOT_PLAYER_CONTACT_CENTER_UNDER_SURFACE) == 0 && mVelocity.y >= 0) {
-                    v1 = 1;
+                    canStartJump = 1;
                 } else {
-                    v1 = 0;
+                    canStartJump = 0;
                 }
             }
             u32 groundContact = mContactFlags & SLOT_PLAYER_CONTACT_NEGATIVE_Y_BLOCKED;
-            if (groundContact == 0 && v1 != 0) {
+            if (groundContact == 0 && canStartJump != 0) {
                 JumpStartParams jumpParams;
                 switch (mPower) {
                     case SLOT_PLAYER_STATE_POWER_TINY:
@@ -9928,14 +9928,14 @@ BOOL SlotPlayer::AdvanceSwim(s32 funcArgument) {
                         break;
                 }
 
-                v1 = 1;
-                jumpParams.mWithSound = v1;
+                canStartJump = 1;
+                jumpParams.mWithSound = canStartJump;
                 jumpParams.mForceSpeed = 0;
-                jumpParams.mRefreshChain = v1;
+                jumpParams.mRefreshChain = canStartJump;
                 SetCurrentFunc(HandlerForGroup10(HANDLER_ADVANCE_FALL19), (s32) (&jumpParams));
                 mStatusFlags |= PLAYER_FLAG_ALWAYS_RISE_BANDS;
                 mStatusFlags |= PLAYER_FLAG_SWIM_EXIT_RISE;
-                return v1;
+                return canStartJump;
             }
             if ((gCourseSetupFlags & 8) == 0 && groundContact != 0) {
                 s32 nextFuncArgument;
@@ -14019,15 +14019,15 @@ void SlotPlayer::PlaceAtOffsetFromPointWithAngles(Vector *anchorPoint, s32 first
 }
 
 BOOL SlotPlayer::TryLaunchFromCarriedState(ReactiveObject *reactiveObject, s32 speed, s32 firstAngle, s16 facingAngle,
-                                           s32 useShootFlight, s32 g, s16 h) {
+                                           s32 useShootFlight, s32 unreadWord, s16 verticalHoldFrameCount) {
     SlotPlayerFn shootPoseFunc = HandlerForGroup12(HANDLER_ADVANCE_SHOOT_POSE);
     if (IsFuncSameForMotion(&mCurrentFunc, &shootPoseFunc)) {
         ShootLaunch launch;
         launch.mSpeed = speed;
-        launch.mUnk_04 = g;
+        launch.mUnk_04 = unreadWord;
         launch.mAngleX = 0x4000 - firstAngle;
         launch.mAngleY = facingAngle;
-        launch.mUnk_0c = h;
+        launch.mUnk_0c = verticalHoldFrameCount;
         LinkObject(NULL);
         if (useShootFlight != 0) {
             StartShootFlightAction(this, &launch);
@@ -15207,8 +15207,8 @@ BOOL SlotPlayer::RequestStop() {
     return TRUE;
 }
 
-void SlotPlayer::StartApproachPoint(s32 b) {
-    if (b == 0) {
+void SlotPlayer::StartApproachPoint(s32 startWhenZero) {
+    if (startWhenZero == 0) {
         StartApproachPointAction();
     }
 }

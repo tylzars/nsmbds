@@ -95,12 +95,12 @@ void BuildAndUploadOam(void) {
     s32 entryCount;
     groupStart = 0;
     for (listIndex = 0; listIndex < 8; listIndex++) {
-        entryCount = gMainEntryLists[listIndex].mUnk_04h;
+        entryCount = gMainEntryLists[listIndex].mEntryCount;
         destIndex = groupStart + entryCount - 1;
         sourceIndex = gMainEntryLists[listIndex].mFirstListHead;
         for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             gMainOamRecords[destIndex].mUnk_00 = gMainEntryPool[sourceIndex].mUnk_00;
-            gMainOamRecords[destIndex].mUnk_04h = gMainEntryPool[sourceIndex].mUnk_04h;
+            gMainOamRecords[destIndex].mTileBits = gMainEntryPool[sourceIndex].mTileBits;
             sourceIndex = gMainEntryPool[sourceIndex].mUnk_06;
             destIndex--;
         }
@@ -110,7 +110,7 @@ void BuildAndUploadOam(void) {
         entryCount = gMainEntryLists[listIndex].mUnk_06;
         for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             gMainOamRecords[destIndex].mUnk_00 = gMainEntryPool[sourceIndex].mUnk_00;
-            gMainOamRecords[destIndex].mUnk_04h = gMainEntryPool[sourceIndex].mUnk_04h;
+            gMainOamRecords[destIndex].mTileBits = gMainEntryPool[sourceIndex].mTileBits;
             sourceIndex = gMainEntryPool[sourceIndex].mUnk_06;
             destIndex++;
         }
@@ -118,12 +118,12 @@ void BuildAndUploadOam(void) {
     }
     groupStart = 0;
     for (listIndex = 0; listIndex < 8; listIndex++) {
-        entryCount = gSubEntryLists[listIndex].mUnk_04h;
+        entryCount = gSubEntryLists[listIndex].mEntryCount;
         destIndex = groupStart + entryCount - 1;
         sourceIndex = gSubEntryLists[listIndex].mFirstListHead;
         for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             gSubOamRecords[destIndex].mUnk_00 = gSubEntryPool[sourceIndex].mUnk_00;
-            gSubOamRecords[destIndex].mUnk_04h = gSubEntryPool[sourceIndex].mUnk_04h;
+            gSubOamRecords[destIndex].mTileBits = gSubEntryPool[sourceIndex].mTileBits;
             sourceIndex = gSubEntryPool[sourceIndex].mUnk_06;
             destIndex--;
         }
@@ -133,7 +133,7 @@ void BuildAndUploadOam(void) {
         entryCount = gSubEntryLists[listIndex].mUnk_06;
         for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             gSubOamRecords[destIndex].mUnk_00 = gSubEntryPool[sourceIndex].mUnk_00;
-            gSubOamRecords[destIndex].mUnk_04h = gSubEntryPool[sourceIndex].mUnk_04h;
+            gSubOamRecords[destIndex].mTileBits = gSubEntryPool[sourceIndex].mTileBits;
             sourceIndex = gSubEntryPool[sourceIndex].mUnk_06;
             destIndex++;
         }
@@ -320,7 +320,7 @@ BOOL AddMainOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 an
                 }
                 if (y >= -gEntrySizes[sizeIndex].mHeight && y < 192) {
                     entry.mUnk_00 = entries->mUnk_00 & 0xc000fc00;
-                    entry.mUnk_04h = entries->mUnk_04h & ~0xf000;
+                    entry.mTileBits = entries->mTileBits & ~TILE_BITS_PALETTE_MASK;
                     entry.mX = x;
                     entry.mY = y;
                     entry.mUnk_00 |= (entries->mUnk_00 & 0x30000000) ^ flipBits;
@@ -337,7 +337,7 @@ BOOL AddMainOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 an
                         entry.mUnk_06 = gMainEntryLists[listRecordIndex].mFirstListHead;
                         gMainEntryPool[gMainFirstNextIndex] = entry;
                         gMainEntryLists[listRecordIndex].mFirstListHead = gMainFirstNextIndex;
-                        gMainEntryLists[listRecordIndex].mUnk_04h++;
+                        gMainEntryLists[listRecordIndex].mEntryCount++;
                         gMainFirstNextIndex++;
                     }
                     gMainRemainingEntryCount--;
@@ -424,7 +424,7 @@ BOOL AddMainOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 
                 }
                 if (y >= -entryHeight && y < 192) {
                     entry.mUnk_00 = (entries->mUnk_00 & 0xc000fc00) | 0x100;
-                    entry.mUnk_04h = entries->mUnk_04h & ~0xf000;
+                    entry.mTileBits = entries->mTileBits & ~TILE_BITS_PALETTE_MASK;
                     entry.mX = x;
                     entry.mY = y;
                     entry.mMatrixIndex = matrixSlot;
@@ -441,7 +441,7 @@ BOOL AddMainOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 
                         entry.mUnk_06 = gMainEntryLists[listRecordIndex].mFirstListHead;
                         gMainEntryPool[gMainFirstNextIndex] = entry;
                         gMainEntryLists[listRecordIndex].mFirstListHead = gMainFirstNextIndex;
-                        gMainEntryLists[listRecordIndex].mUnk_04h++;
+                        gMainEntryLists[listRecordIndex].mEntryCount++;
                         gMainFirstNextIndex++;
                     }
                     gMainRemainingEntryCount--;
@@ -554,7 +554,7 @@ BOOL AddMainOamEntriesRotatedScaled(OamSourceEntry *sourceEntry, s32 offsetX, s3
             y += offsetY;
             if (x >= -width * 2 && x < 256 && y >= -height * 2 && y < 192) {
                 outputEntry.mUnk_00 = (sourceEntry->mUnk_00 & 0xc000fc00) | 0x300;
-                outputEntry.mUnk_04h = sourceEntry->mUnk_04h & ~0xf000;
+                outputEntry.mTileBits = sourceEntry->mTileBits & ~TILE_BITS_PALETTE_MASK;
                 outputEntry.mX = x;
                 outputEntry.mY = y;
                 outputEntry.mMatrixIndex = entryMatrixIndex;
@@ -571,7 +571,7 @@ BOOL AddMainOamEntriesRotatedScaled(OamSourceEntry *sourceEntry, s32 offsetX, s3
                     outputEntry.mUnk_06 = gMainEntryLists[listRecordIndex].mFirstListHead;
                     gMainEntryPool[gMainFirstNextIndex] = outputEntry;
                     gMainEntryLists[listRecordIndex].mFirstListHead = gMainFirstNextIndex;
-                    gMainEntryLists[listRecordIndex].mUnk_04h++;
+                    gMainEntryLists[listRecordIndex].mEntryCount++;
                     gMainFirstNextIndex++;
                 }
                 gMainRemainingEntryCount--;

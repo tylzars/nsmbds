@@ -166,8 +166,9 @@ void Wakaba::ReactToBlueShellSlide() {
     SetCurrentFunc(&gDefeatedFallFuncEntry);
 }
 
-void Wakaba::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
-    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
+void Wakaba::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                 u8 unreadValue) {
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, unreadValue);
     mBehaviorState = 0;
     SetCurrentFunc(&gDefeatedFallFuncEntry);
 }
@@ -180,8 +181,8 @@ s32 Wakaba::ReactToHazard() {
     return SetCurrentFunc(&gDefeatedFallFuncEntry);
 }
 
-void Wakaba::ReactToPowerThreeContact() {
-    ReactiveObject::ReactToPowerThreeContact();
+void Wakaba::ReactToGiantContact() {
+    ReactiveObject::ReactToGiantContact();
     mBehaviorState = 0;
     SetCurrentFunc(&gDefeatedFallFuncEntry);
 }

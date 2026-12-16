@@ -90,7 +90,7 @@ void InitSubOamEntries(void) {
         tileColumn = 0;
         do {
             gSceneSubOamCopy[entryIndex].mUnk_00 = rowTop & 0xff | 0xc0000c00 | (colLeft & 0x1ff) << 16;
-            gSceneSubOamCopy[entryIndex].mUnk_04h = tileColumn + ((u32) tileRow << 5) | 0xf000;
+            gSceneSubOamCopy[entryIndex].mTileBits = tileColumn + ((u32) tileRow << 5) | TILE_BITS_PALETTE_MASK;
             colLeft += 64;
             tileColumn += 8;
             entryIndex++;

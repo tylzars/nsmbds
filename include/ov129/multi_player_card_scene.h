@@ -154,7 +154,7 @@ public:
 
 BOOL AdvanceAllOffsetsToTargets(TallyPayoutCounter *counters);
 
-BOOL AdvanceTallyPayoutAndIsDone(TallyPayoutCounter *counters, s16 *payoutTimer, s16 *c);
+BOOL AdvanceTallyPayoutAndIsDone(TallyPayoutCounter *counters, s16 *payoutTimer, s16 *unusedHalfPtr);
 
 typedef struct IsTopByPlayerFlags {
     /* 00 */ s32 mIsTopByPlayer[4];
@@ -165,7 +165,7 @@ extern const IsTopByPlayerFlags gRankTimerTopFlagsInitial;
 extern const IsTopByPlayerFlags gRankMessageTopFlagsInitial;
 extern s32 gCounterPosXByPlayer[];
 
-void ResetDeckMasks(s32 a);
+void ResetDeckMasks(s32 unusedValue);
 
 class Process;
 

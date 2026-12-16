@@ -36,7 +36,7 @@ _ZN5Gorem19StartDefeatedFlightEiiih kind:function(arm,size=0x5c) addr:0x02177d14
 _ZN5Gorem21ReactToBlueShellSlideEv kind:function(arm,size=0x48) addr:0x02177d70
 _ZN5Gorem17ReactToProjectileEv kind:function(arm,size=0x4) addr:0x02177db8
 _ZN5Gorem22ReactToGroundPoundDiveEv kind:function(arm,size=0x4) addr:0x02177dbc
-_ZN5Gorem24ReactToPowerThreeContactEv kind:function(arm,size=0x5c) addr:0x02177dc0
+_ZN5Gorem19ReactToGiantContactEv kind:function(arm,size=0x5c) addr:0x02177dc0
 _ZN5Gorem12ReactToStompEv kind:function(arm,size=0x7c) addr:0x02177e1c
 _ZN5Gorem19ResolveEnemyContactEP8ColliderP14ReactiveObject kind:function(arm,size=0x70) addr:0x02177e98
 _ZN5Gorem24ResolveContactWithPlayerEP8ColliderP10SlotPlayer kind:function(arm,size=0x108) addr:0x02177f08
@@ -54,17 +54,17 @@ gGoremFixedHeadBoundsOffsetsY kind:data(any) addr:0x0217821c
 gGoremColliderParams kind:data(any) addr:0x02178230
 __sinit_gorem.cpp kind:function(arm,size=0x170) addr:0x0217824c local
 .p__sinit_gorem.cpp kind:data(word) addr:0x021783bc local
-@3694 kind:data(any) addr:0x021783e0 local
-@3692 kind:data(any) addr:0x021783e8 local
-@3714 kind:data(any) addr:0x021783f0 local
-@3713 kind:data(any) addr:0x021783f8 local
-@3712 kind:data(any) addr:0x02178400 local
-@3706 kind:data(any) addr:0x02178408 local
-@3704 kind:data(any) addr:0x02178410 local
-@3702 kind:data(any) addr:0x02178418 local
-@3700 kind:data(any) addr:0x02178420 local
-@3698 kind:data(any) addr:0x02178428 local
-@3696 kind:data(any) addr:0x02178430 local
+@3696 kind:data(any) addr:0x021783e0 local
+@3694 kind:data(any) addr:0x021783e8 local
+@3716 kind:data(any) addr:0x021783f0 local
+@3715 kind:data(any) addr:0x021783f8 local
+@3714 kind:data(any) addr:0x02178400 local
+@3708 kind:data(any) addr:0x02178408 local
+@3706 kind:data(any) addr:0x02178410 local
+@3704 kind:data(any) addr:0x02178418 local
+@3702 kind:data(any) addr:0x02178420 local
+@3700 kind:data(any) addr:0x02178428 local
+@3698 kind:data(any) addr:0x02178430 local
 gGoremRecord kind:data(any) addr:0x02178438 ambiguous
 gGoremAngleLineRecord kind:data(any) addr:0x02178444
 _ZTV5Gorem kind:data(word[71]) addr:0x0217845c

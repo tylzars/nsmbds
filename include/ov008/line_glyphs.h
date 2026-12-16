@@ -47,7 +47,7 @@ public:
     BOOL TryInitModelAndAnmEntries();
     static EndKpjrBoolFn HandlerForGroup1(s32 use);
     static EndKpjrVoidFn HandlerForGroup2(s32 use);
-    static EndKpjrVoidFn AdvanceInitialState2Func();
+    static EndKpjrVoidFn AdvanceInitialStateFunc();
     static EndKpjrVoidFn AdvanceMoveSoundAndNextStateFunc();
 
     /* 00 */ ModelRenderAnimationBlend mModelAndAnimation;

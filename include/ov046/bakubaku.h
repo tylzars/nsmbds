@@ -36,7 +36,8 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToStomp();
     virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject);
-    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                     u8 unreadValue);
     virtual void NotifyBeforeDraw();
     virtual void RefreshNodePositionsAfterDraw();
     BOOL AdvanceEatenUntilTimerEnds();
