@@ -12,7 +12,7 @@
 #include "main/slot_players.h"
 #include "main/file_slot.h"
 #include "main/second_startup_screen.h"
-#include "code_0204baf0.h"
+#include "parent_start_and_heap_forwarding.h"
 #include "main/plane_vector.h"
 #include "autoload_2/object_lists.h"
 #include "autoload_2/approach_target_values.h"

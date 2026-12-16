@@ -28,7 +28,7 @@
 #include "main/second_startup_screen.h"
 #include "ov011/common.h"
 #include "main/sound_requests.h"
-#include "code_01ffef50.h"
+#include "neighbor_slope_rules.h"
 #include "autoload_3/scratch_matrix.h"
 #include "heap_block_free_and_resize.h"
 #include "angle.h"

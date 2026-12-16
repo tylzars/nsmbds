@@ -4,7 +4,7 @@
 #include "ov127/mic_sample_analysis.h"
 #include "main/frame_counter.h"
 #include "ov127/common.h"
-#include "code_02065cb0.h"
+#include "cache_range_operations.h"
 #include "power_management_commands.h"
 
 MicState gMicState;

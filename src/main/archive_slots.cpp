@@ -10,7 +10,7 @@
 #include "wireless_system_commands.h"
 #include "heap_block_free_and_resize.h"
 #include "file_archive_access.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "file_archive_access_2.h"
 #include "file_archive_access_4.h"
 #include "overlay_rom_loader.h"

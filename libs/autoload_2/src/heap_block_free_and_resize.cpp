@@ -5,7 +5,7 @@
 #include "fixed_vector_math_4.h"
 #include "thread_sync_and_console_info_8.h"
 #include "heap_expanded_allocator.h"
-#include "code_0204baf0.h"
+#include "parent_start_and_heap_forwarding.h"
 #include "heap_list_common_head.h"
 #include "dma_copy_fill_wait_5.h"
 #include "file_references_touch_and_rotation_matrices.h"

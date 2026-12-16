@@ -39,7 +39,7 @@
 #include "vram_load_2d_graphics.h"
 #include "cpu_copy_clear_16.h"
 #include "model_draw_state.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "fixed_vector_math_3.h"
 #include "ov128/oam_source_entries.h"
 #include "fixed12.h"

@@ -1,5 +1,5 @@
 #include "array_new.h"
-#include "code_0204baf0.h"
+#include "parent_start_and_heap_forwarding.h"
 #include "range_backwards_call.h"
 
 extern "C" void *__cxa_vec_new(u32 a, u32 b, u32 c, void (*d)(u8 *), void (*e)(u8 *)) {

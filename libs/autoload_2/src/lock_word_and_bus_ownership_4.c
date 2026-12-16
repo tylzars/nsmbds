@@ -1,13 +1,13 @@
 #include "lock_word_and_bus_ownership_4.h"
 #include "registers.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "dma_copy_fill_wait_5.h"
 #include "autoload_3/vram_bank_masks.h"
 #include "autoload_3/thread_and_vram_state.h"
 #include "wireless_system_commands.h"
-#include "code_020671bc.h"
+#include "swap_word_with_lock.h"
 #include "main/cpu_set_and_wait_loop.h"
-#include "code_02064050.h"
+#include "lock_id_release_and_owner.h"
 
 void OS_InitLock(void) {
     OSLockWord *p;

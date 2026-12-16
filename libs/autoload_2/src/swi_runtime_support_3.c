@@ -1,9 +1,9 @@
 #include "swi_runtime_support_3.h"
 #include "callback_stream_run.h"
-#include "code_0207e548.h"
+#include "restore_registers_and_rethrow.h"
 #include "swi_runtime_support_4.h"
 #include "type_string_match_and_global_object_register.h"
-#include "code_0207e714.h"
+#include "swi_calls_and_byte_io.h"
 
 u32 ScanCodesUntilThirteenAndFillRecord(Unk0207e614 *a, Unk0207e614F *b) {
     Unk0207f730 t;

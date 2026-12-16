@@ -33,7 +33,7 @@
 #include "main/set_next_and_loaded_object_id.h"
 #include "interrupt_control.h"
 #include "dma_copy_fill_wait_5.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "main/connection_callback_queue.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_2/process_create_delete.h"

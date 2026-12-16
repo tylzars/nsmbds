@@ -61,7 +61,7 @@ typedef struct Unk0207c1e4 {
 typedef struct Unk0207b6e4 {
     /* 0000 */ u8 mUnk_0000[0x20];
     /* 0020 */ u8 mUnk_0020[0x480];
-    /* 04a0 */ u8 mUnk_04a0[0x20];
+    /* 04a0 */ u8 mChildSendBuffer[0x20];
     /* 04c0 */ Unk0207c0d4 mUnk_04c0;
     /* 0580 */ Unk0207c0d4 *mUnk_0580;
     /* 0584 */ u16 mUnk_0584;
@@ -71,19 +71,19 @@ typedef struct Unk0207b6e4 {
     /* 05a0 */ Unk0207c1e4 mUnk_05a0;
     /* 05c4 */ u8 mUnk_05c4[0x16];
     /* 05da */ u8 mUnk_05da[2];
-    /* 05dc */ void (*mUnk_05dc)(s32 a, void *b);
-    /* 05e0 */ void (*mUnk_05e0)(s32 a, void *b);
-    /* 05e4 */ u32 mUnk_05e4;
+    /* 05dc */ void (*mScanHandler)(s32 a, void *b);
+    /* 05e0 */ void (*mChildStateCallback)(s32 a, void *b);
+    /* 05e4 */ u32 mGameGroupId;
     /* 05e8 */ u8 mUnk_05e8[6];
     /* 05ee */ u16 mUnk_05ee;
     /* 05f0 */ u8 mUnk_05f0[0x5908];
     /* 5ef8 */ s32 mUnk_5ef8;
     /* 5efc */ s32 mUnk_5efc;
     /* 5f00 */ s32 mUnk_5f00;
-    /* 5f04 */ s32 mUnk_5f04;
+    /* 5f04 */ s32 mEndStarted;
     /* 5f08 */ u32 mUnk_5f08;
     /* 5f0c */ u16 mUnk_5f0c;
-    /* 5f0e */ u16 mUnk_5f0e;
+    /* 5f0e */ u16 mChildState;
     /* 5f10 */ u8 mUnk_5f10[0x10];
 } Unk0207b6e4;
 

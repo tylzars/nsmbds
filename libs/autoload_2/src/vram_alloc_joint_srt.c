@@ -3,7 +3,7 @@
 #include "geometry_buffer_op_write.h"
 #include "matrix_concat_and_fixed_division.h"
 #include "fixed_vector_math.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "autoload_3/model_render_scale_cache_and_state_records.h"
 #include "render_object_resources_5.h"
 

@@ -1,7 +1,7 @@
 #pragma once
 #include "types.h"
-#include "code_01ffc378.h"
-#include "code_01ffbbe0.h"
+#include "matrix_copy_44_to_43_and_identity.h"
+#include "matrix_copy_43_to_44_and_identity.h"
 #include "autoload_2/process_create_delete.h"
 #include "model_draw_state.h"
 

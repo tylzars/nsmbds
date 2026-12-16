@@ -41,7 +41,7 @@
 #include "render_object_resources_5.h"
 #include "ov000/tile_contact.h"
 #include "main/line_attachment.h"
-#include "code_0204baf0.h"
+#include "parent_start_and_heap_forwarding.h"
 #include "itcm/tile_contact_itcm.h"
 #include "ov013/speed_x_by_side.h"
 #include "ov013/object_param_table.h"
@@ -52,9 +52,9 @@
 #include "matrix_4x3_basic_2.h"
 #include "model_set_and_texture_getters.h"
 #include "heap_block_free_and_resize.h"
-#include "code_02059220.h"
-#include "code_01ffb720.h"
-#include "code_01ffbc3c.h"
+#include "billboard_opcodes_and_draw_setup.h"
+#include "matrix_copy_33_to_43.h"
+#include "matrix_scale_and_rotation_43.h"
 #include "main/sound_ids.h"
 
 enum {
@@ -3791,7 +3791,7 @@ void KoopaNew::GetEmitterParticlePositions(Vector *positions, u32 handle, u32 ma
     if (record == NULL) {
         return;
     }
-    node = record->mUnk_08;
+    node = record->mFirstParticle;
     count = 0;
     if (node == NULL) {
         return;

@@ -13,7 +13,7 @@
 #include "ov010/quad_grid.h"
 #include "ov054/common.h"
 #include "registers.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 
 const u16 gRippleAnglesPerCall[4] = {0x1000, 0x800, 0xaaa, 0};
 

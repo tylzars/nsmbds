@@ -29,7 +29,7 @@
 #include "main/file_slot_loading.h"
 #include "model_set_and_texture_getters.h"
 #include "heap_block_free_and_resize.h"
-#include "code_02059220.h"
+#include "billboard_opcodes_and_draw_setup.h"
 #include "model_material_set.h"
 
 ProcessKindRecord gEfWaterRecord = {{CreateEfWater, 0x12e, 0x112}, LoadEfWaterFiles};

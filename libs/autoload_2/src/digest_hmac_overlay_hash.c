@@ -1,6 +1,6 @@
 #include "digest_hmac_overlay_hash.h"
 #include "autoload_3/touch_panel_state.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 
 u32 DGT_SetOverlayTableMode(u32 flag) {
     u32 prev;

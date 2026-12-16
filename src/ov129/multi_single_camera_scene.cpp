@@ -22,7 +22,7 @@
 #include "model_draw_state.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 
 const u8 gEightSoundIdOffsets[8] = {0, 0x40, 0x80, 0xc0, 0xc0, 0, 0, 0};
 

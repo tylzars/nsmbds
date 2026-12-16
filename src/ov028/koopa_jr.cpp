@@ -48,7 +48,7 @@
 #include "ov010/tile_follower_platform_scale.h"
 #include "ov000/tile_contact.h"
 #include "main/line_attachment.h"
-#include "code_0204baf0.h"
+#include "parent_start_and_heap_forwarding.h"
 #include "itcm/tile_contact_itcm.h"
 #include "ov020/common.h"
 #include "ov020/damaging_edge_mover.h"

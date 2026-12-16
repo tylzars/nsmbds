@@ -3,8 +3,8 @@
 #include "types.h"
 #include "ov128/common.h"
 #include "card_removal_handling.h"
-#include "code_02097ed8.h"
-#include "code_02047f30.h"
+#include "game_info_block_types.h"
+#include "block_session_buffer_and_receive.h"
 
 struct KindTableRecord;
 

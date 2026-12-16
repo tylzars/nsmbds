@@ -20,7 +20,7 @@
 #include "matrix_4x3_basic_2.h"
 #include "model_set_and_texture_getters.h"
 #include "model_draw_state.h"
-#include "code_02059220.h"
+#include "billboard_opcodes_and_draw_setup.h"
 #include "animation_object_calc.h"
 
 FallingPart::FallingPart() {}

@@ -13,7 +13,7 @@
 #include "ov008/world_map_scene.h"
 #include "ov008/world_select_camera.h"
 #include "background_pointer_getters.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "registers.h"
 
 const NodeTileEntry gNodeTileEntryWorld4Index2 = {0x4000, gNodeTilePairsWorld4Index2, 9};

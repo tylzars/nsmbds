@@ -18,7 +18,7 @@
 #include "main/text_reader_and_canvas.h"
 #include "main/sub_oam_entries.h"
 #include "main/common.h"
-#include "code_01ffef50.h"
+#include "neighbor_slope_rules.h"
 #include "ov080/common.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"

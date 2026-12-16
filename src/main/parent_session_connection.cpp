@@ -1,7 +1,7 @@
 #include "main/parent_session_connection.h"
 #include "main/connection_callback_queue.h"
 #include "main/wireless_connection_stages.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 
 static inline BOOL IsConnectionInitBitsSet(void) {
     return gConnectionInitBits == 6;

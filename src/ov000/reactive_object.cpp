@@ -49,7 +49,7 @@
 #include "ov010/transient.h"
 #include "ov010/bumping_block.h"
 #include "file_references_touch_and_rotation_matrices.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "ov000/world_object.h"
 #include "ov000/course_scene.h"
 #include "angle.h"

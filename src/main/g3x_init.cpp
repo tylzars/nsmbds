@@ -4,7 +4,7 @@
 #include "autoload_3/transition_view_and_toon_state.h"
 #include "autoload_3/sound_engine_flags.h"
 #include "matrix_4x3_basic_2.h"
-#include "code_02059220.h"
+#include "billboard_opcodes_and_draw_setup.h"
 #include "stream_main_and_output_effects.h"
 #include "vram_bank_display_setup_4.h"
 #include "geometry_render_state_2.h"

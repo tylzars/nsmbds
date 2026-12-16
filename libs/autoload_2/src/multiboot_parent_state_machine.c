@@ -1,5 +1,5 @@
 #include "multiboot_parent_state_machine.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "cpu_copy_clear_16.h"
 #include "dma_copy_fill_wait_5.h"
 #include "block_transfer_next_command.h"
@@ -27,7 +27,7 @@ s32 MBi_CommParentSendData(void) {
     MIi_CpuClear16(0, f, 10);
     p = mbc;
     for (i = 1; i <= 15; i++) {
-        switch (p->mUnk_14e8[i - 1]) {
+        switch (p->mChildState[i - 1]) {
         case 2:
             f[0] |= 1 << i;
             break;
@@ -73,21 +73,21 @@ void MBi_calc_sendblock(u32 a) {
         return;
     }
     e = (Unk0209804c *) ((u8 *) mbc + a * 0x5d4);
-    if (e->mUnk_1788[0].mUnk_5ca == 0) {
+    if (e->mEntries[0].mUnk_5ca == 0) {
         return;
     }
-    if (e->mUnk_1788[0].mUnk_5c4 == 0) {
+    if (e->mEntries[0].mUnk_5c4 == 0) {
         return;
     }
-    s = e->mUnk_1788[0].mUnk_5c0;
-    t = e->mUnk_1788[0].mUnk_5c2;
+    s = e->mEntries[0].mUnk_5c0;
+    t = e->mEntries[0].mUnk_5c2;
     if (t <= s) {
         if (s <= t + 2) {
-            e->mUnk_1788[0].mUnk_5c0 = s + 1;
+            e->mEntries[0].mUnk_5c0 = s + 1;
             return;
         }
     }
-    e->mUnk_1788[0].mUnk_5c0 = t;
+    e->mEntries[0].mUnk_5c0 = t;
 }
 
 u32 MBi_calc_nextsendblock(u32 first, u32 second) {

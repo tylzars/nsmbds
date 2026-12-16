@@ -1,6 +1,6 @@
 #include "vram_load_2d_graphics.h"
 #include "cpu_copy_clear_16.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "geometry_render_state_2.h"
 #include "dma_copy_fill_wait_6.h"
 #include "vram_bank_display_setup_4.h"

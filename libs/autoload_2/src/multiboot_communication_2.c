@@ -8,7 +8,7 @@
 #include "multiboot_cache_and_task_info.h"
 #include "dma_copy_fill_wait_5.h"
 
-extern Unk02078f50 *p_mbi_param;
+extern Unk02098048 *p_mbi_param;
 
 #include "main/halt_with_registers.h"
 
@@ -32,7 +32,7 @@ void MBi_ParentCallback(WirelessMessage *a) {
                 p_mbi_param->mUnk_51c(0x100, a);
                 return;
             }
-            MBi_CheckWmErrcode(7, WM_SetParentParameter(MBi_ParentCallback, &p_mbi_param->mUnk_00));
+            MBi_CheckWmErrcode(7, WM_SetParentParameter(MBi_ParentCallback, &p_mbi_param->mParentParameter));
             return;
         case 7:
             p_mbi_param->mUnk_51c(21, a);
@@ -56,7 +56,7 @@ void MBi_ParentCallback(WirelessMessage *a) {
                     p_mbi_param->mUnk_528 = 0;
                     return;
                 case 7:
-                    if (p_mbi_param->mUnk_526 == 1) {
+                    if (p_mbi_param->mEndStarted == 1) {
                         return;
                     }
                     p_mbi_param->mUnk_52a |= 1 << a->mLength;
@@ -79,7 +79,7 @@ void MBi_ParentCallback(WirelessMessage *a) {
                     p_mbi_param->mUnk_51c(1, a);
                     return;
                 case 2:
-                    if (p_mbi_param->mUnk_526 == 1) {
+                    if (p_mbi_param->mEndStarted == 1) {
                         return;
                     }
                     p_mbi_param->mUnk_51c(28, a);
@@ -107,7 +107,7 @@ void MBi_ParentCallback(WirelessMessage *a) {
         case 15:
             if (mbc->mUnk_74c8 != 0) {
                 for (c = 0, b = 0; b < 15; b++) {
-                    if (mbc->mUnk_14e8[b] != 0) {
+                    if (mbc->mChildState[b] != 0) {
                         c++;
                         if (c >= 2) {
                             break;
@@ -132,7 +132,7 @@ void MBi_ParentCallback(WirelessMessage *a) {
         case 1:
             if (mbc->mUnk_1320 == 0) {
                 if (a->mResultCode != 0) {
-                    p_mbi_param->mUnk_526 = 0;
+                    p_mbi_param->mEndStarted = 0;
                     p_mbi_param->mUnk_51c(0x100, a);
                     return;
                 }
@@ -145,7 +145,7 @@ void MBi_ParentCallback(WirelessMessage *a) {
             WM_SetIndCallback(0);
         case 2:
             if (a->mResultCode != 0) {
-                p_mbi_param->mUnk_526 = 0;
+                p_mbi_param->mEndStarted = 0;
                 p_mbi_param->mUnk_51c(0x100, a);
                 return;
             }

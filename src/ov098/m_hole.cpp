@@ -9,7 +9,7 @@
 #include "main/file_slot_loading.h"
 #include "main/text_reader_and_canvas.h"
 #include "main/sub_oam_entries.h"
-#include "code_01ffef50.h"
+#include "neighbor_slope_rules.h"
 #include "file_references_touch_and_rotation_matrices.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov098/common.h"

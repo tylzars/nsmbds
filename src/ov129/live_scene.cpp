@@ -24,7 +24,7 @@
 #include "model_draw_state.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "ov130/sound_engine.h"
 #include "ov130/object_archive_loading.h"
 #include "ov130/mgvs_sound_ids.h"

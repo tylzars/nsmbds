@@ -46,7 +46,7 @@
 #include "itcm/irq_wake.h"
 #include "main/file_slot.h"
 #include "main/line_attachment.h"
-#include "code_0204baf0.h"
+#include "parent_start_and_heap_forwarding.h"
 #include "itcm/tile_contact_itcm.h"
 #include "ov010/scrolling_quad_grid.h"
 #include "ov010/coin.h"

@@ -4,11 +4,11 @@
 #include "cpu_copy_clear_16.h"
 #include "multiboot_child_port_message.h"
 #include "multiboot_cache_and_task_info.h"
-#include "code_02065cb0.h"
+#include "cache_range_operations.h"
 #include "multiboot_parent_state_machine_2.h"
 #include "multiboot_beacon_and_game_info.h"
 
-extern Unk02078f50 *p_mbi_param;
+extern Unk02098048 *p_mbi_param;
 #include "autoload_3/wireless_buffer_state.h"
 #include "dma_copy_fill_wait_6.h"
 #include "multiboot_communication_2.h"
@@ -22,7 +22,7 @@ u16 mbi_life_frame __attribute__((aligned(4))) = 0xffff;
 u16 *gMultibootGameNameCursor = gMultibootGameNameText;
 
 void MBi_ChildCallback(WirelessMessage *result) {
-    Unk02078f50 *b;
+    Unk02098048 *b;
     Unk02078f50E *f;
     s32 e;
     Unk02078f50E *c;
@@ -196,7 +196,7 @@ void MBi_ChildCallback(WirelessMessage *result) {
             return;
         case 1:
             if (result->mResultCode != 0) {
-                b->mUnk_526 = 0;
+                b->mEndStarted = 0;
                 b->mUnk_51c(0x100, result);
                 return;
             }
@@ -206,7 +206,7 @@ void MBi_ChildCallback(WirelessMessage *result) {
             return;
         case 2:
             if (result->mResultCode != 0) {
-                b->mUnk_526 = 0;
+                b->mEndStarted = 0;
                 b->mUnk_51c(0x100, result);
                 return;
             }

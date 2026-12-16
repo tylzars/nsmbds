@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "geometry_flush_and_node_opcodes.h"
-#include "code_02058bb4.h"
+#include "node_mix_opcode.h"
 
 typedef struct NNSG3dRSOnGlb {
     /* 0000 */ NNSG3dMatAnmResult mMatCache[64];

@@ -45,7 +45,7 @@
 #include "heap_block_free_and_resize.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "main/file_ids.h"
 #include "main/input_repeat.h"
 #include "autoload_3/scratch_matrix.h"

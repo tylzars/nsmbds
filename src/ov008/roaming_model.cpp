@@ -10,7 +10,7 @@
 #include "ov008/common.h"
 #include "ov008/scripted_cursor.h"
 #include "background_pointer_getters.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "main/file_ids.h"
 
 u32 gRoamingFileIdsByKind[2][2] = {{FILE_ENEMY_HAMMER_BROS_NSBMD, FILE_ENEMY_HAMMER_BROS_NSBCA},

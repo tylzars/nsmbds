@@ -34,7 +34,7 @@
 #include "autoload_2/vector_arithmetic.h"
 #include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "main/connection_callback_queue.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/remembered_game_state.h"

@@ -1,6 +1,6 @@
 #include "main/text_rendering.h"
 #include "main/file_loading.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "cpu_copy_clear_16.h"
 #include "file_references_touch_and_rotation_matrices.h"
 #include "main/connection_callback_queue.h"

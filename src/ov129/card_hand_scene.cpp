@@ -8,7 +8,7 @@
 #include "registers.h"
 #include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "ov129/local_marker_hand_result_entries.h"
 #include "ov129/card_hand_scene_after_lines_entries.h"
 #include "main/kind_overlays.h"

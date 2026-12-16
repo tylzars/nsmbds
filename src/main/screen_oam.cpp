@@ -1,6 +1,6 @@
 #include "main/screen_oam.h"
 #include "main/file_loading.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "vram_load_2d_graphics.h"
 #include "file_references_touch_and_rotation_matrices.h"
 #include "registers.h"

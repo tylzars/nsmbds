@@ -10,7 +10,7 @@
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
 #include "fixed_arctangent.h"
-#include "code_01ffef50.h"
+#include "neighbor_slope_rules.h"
 #include "file_references_touch_and_rotation_matrices.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/sub_screen_animation.h"

@@ -1,11 +1,11 @@
 #include "sound_archive_item_loading.h"
 #include "sound_archive_stream.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "linked_list_ops.h"
 #include "sound_fader.h"
 #include "wave_data_and_bank_access.h"
 #include "thread_sync_and_console_info_7.h"
-#include "code_02065cb0.h"
+#include "cache_range_operations.h"
 #include "dma_copy_fill_wait_5.h"
 #include "sound_archive_load.h"
 

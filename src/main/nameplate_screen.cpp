@@ -26,8 +26,8 @@
 #include "vram_load_2d_graphics.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
-#include "code_02066e98.h"
-#include "code_02067258.h"
+#include "cpu_clear_copy_fill_bytes.h"
+#include "uncompress_to_halfwords.h"
 #include "main/random_init_from_ticks.h"
 #include "timing.h"
 

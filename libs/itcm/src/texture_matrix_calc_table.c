@@ -1,8 +1,8 @@
 #include "render_object_resources.h"
 #include "texture_matrix_calc_variants.h"
-#include "code_02059220.h"
+#include "billboard_opcodes_and_draw_setup.h"
 #include "linked_list_ops.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "model_draw_state.h"
 
 #pragma define_section ITCM_DATA ".text" ".bss" abs32 RWX

@@ -1,5 +1,5 @@
 #include "main/fill_words_fast.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 
 #pragma thumb on
 void FillWordsFast(u32 value, void *destination, u32 size) {

@@ -1,7 +1,7 @@
 #include "thread_scheduler_2.h"
 #include "wireless_system_commands.h"
 #include "thread_scheduler_4.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "interrupt_table_entry_nop.h"
 #include "dma_copy_fill_wait_5.h"
 

@@ -4,7 +4,7 @@
 #include "ov000/collider.h"
 #include "types.h"
 #include "ov000/reactive_object.h"
-#include "code_01ffe660.h"
+#include "signed_word_pair.h"
 #include "file_references_touch_and_rotation_matrices.h"
 #include "autoload_2/approach_target_values.h"
 #include "main/halt_screen_and_irq_wait.h"

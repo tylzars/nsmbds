@@ -53,7 +53,7 @@
 #include "registers.h"
 #include "main/file_loading.h"
 #include "vram_load_2d_graphics.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "ov129/catcher_marker_entries.h"
 #include "ov129/catcher_entries.h"
 #include "main/main_oam_entries.h"

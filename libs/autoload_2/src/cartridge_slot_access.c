@@ -2,16 +2,16 @@
 #include "interrupt_control_3.h"
 #include "wireless_system_commands.h"
 #include "registers.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "fifo_callback_and_command_translation.h"
 #include "multiboot_task_thread_and_fake_parent.h"
-#include "code_02065cb0.h"
-#include "code_02063ff8.h"
+#include "cache_range_operations.h"
+#include "lock_id_get.h"
 #include "arm_fifo_messaging.h"
 #include "dma_copy_fill_wait_6.h"
 
 #include "main/cpu_set_and_wait_loop.h"
-#include "code_02065c44.h"
+#include "data_cache_flush_all.h"
 #include "main/halt_with_registers.h"
 
 Unk020980c0 gCartridgeHeaderCopy __attribute__((aligned(32)));

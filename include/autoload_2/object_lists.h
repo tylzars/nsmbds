@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "autoload_2/approach_target_values.h"
-#include "code_02048890.h"
-#include "code_02097ed8.h"
+#include "block_request_and_port_messages.h"
+#include "game_info_block_types.h"
 #include "itcm/irq_wake.h"
 
 struct TreeLink;

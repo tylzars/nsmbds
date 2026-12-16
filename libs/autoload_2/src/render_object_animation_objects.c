@@ -1,5 +1,5 @@
 #include "render_object_animation_objects.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "render_object_resources.h"
 #include "animation_object_calc.h"
 #include "model_draw_state.h"

@@ -12,8 +12,8 @@
 #include "model_set_and_texture_getters.h"
 #include "heap_block_free_and_resize.h"
 #include "file_archive_access.h"
-#include "code_02059220.h"
-#include "code_02066e98.h"
+#include "billboard_opcodes_and_draw_setup.h"
+#include "cpu_clear_copy_fill_bytes.h"
 
 const s32 gStartupArchiveSlotList[3] = {0x8, 0xa, 0x2f};
 const s32 gUnloadableArchiveSlotList[4] = {0x1b, 0x18, 0xb, 0x2f};

@@ -4,7 +4,7 @@
 #include "ov000/reactive_object.h"
 #include "main/display_and_geometry_init.h"
 #include "main/file_slot.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "background_pointer_getters.h"
 #include "geometry_flush_and_node_opcodes.h"
 #include "ov091/sine_wave_surface.h"

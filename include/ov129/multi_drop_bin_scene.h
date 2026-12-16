@@ -5,7 +5,7 @@
 #include "ov129/common.h"
 #include "ov129/player_cycle.h"
 #include "card_removal_handling.h"
-#include "code_02048890.h"
+#include "block_request_and_port_messages.h"
 
 // Values of MultiDropBinScene.mState; END_MESSAGE is entered once no filled bin remains; BLANK_BIN_TILES counts a timer
 // down and then blanks the bin tiles.

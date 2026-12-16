@@ -84,31 +84,31 @@ typedef struct Unk0209804c {
     /* 0400 */ u8 mUnk_0400[0xf00];
     /* 1300 */ MBUserInfo mUnk_1300;
     /* 1316 */ u16 mUnk_1316;
-    /* 1318 */ u32 mUnk_1318;
+    /* 1318 */ u32 mChunkSize;
     /* 131c */ u32 mUnk_131c;
     /* 1320 */ u32 mUnk_1320;
     /* 1324 */ u8 mUnk_1324[28];
     /* 1340 */ Unk02075178U mUnk_1340[15];
     /* 148a */ u16 mUnk_148a[15];
     /* 14a8 */ u32 mUnk_14a8[15];
-    /* 14e4 */ void (*mUnk_14e4)(s32 a, s32 b, s32 c);
-    /* 14e8 */ s32 mUnk_14e8[15];
-    /* 1524 */ u8 mUnk_1524;
-    /* 1525 */ u8 mUnk_1525;
-    /* 1526 */ s8 mUnk_1526[15];
-    /* 1535 */ u8 mUnk_1535;
-    /* 1536 */ u16 mUnk_1536;
-    /* 1538 */ MbRequestPieceBuf mUnk_1538;
+    /* 14e4 */ void (*mStateCallback)(s32 a, s32 b, s32 c);
+    /* 14e8 */ s32 mChildState[15];
+    /* 1524 */ u8 mEntryCount;
+    /* 1525 */ u8 mSendEntryIndex;
+    /* 1526 */ s8 mEntryOfChild[15];
+    /* 1535 */ u8 mAssignedChildCount;
+    /* 1536 */ u16 mAssignedChildMask;
+    /* 1538 */ MbRequestPieceBuf mParentPieceBuffer;
     /* 1754 */ u16 mUnk_1754[15];
     /* 1772 */ u8 mUnk_1772[22];
-    /* 1788 */ Unk02074b6cE mUnk_1788[16];
+    /* 1788 */ Unk02074b6cE mEntries[16];
     /* 74c8 */ u32 mUnk_74c8;
     /* 74cc */ u8 mUnk_74cc[20];
-    /* 74e0 */ u8 mUnk_74e0[2048];
-    /* 7ce0 */ Unk02074b6cT mUnk_7ce0;
+    /* 74e0 */ u8 mTaskThreadBuffer[2048];
+    /* 7ce0 */ Unk02074b6cT mTaskInfo;
 } Unk0209804c;
 
-#define UNK_ENTRY(g) (((Unk0209804c *)((u8 *)mbc + (g) * sizeof(Unk02074b6cE)))->mUnk_1788[0])
+#define UNK_ENTRY(g) (((Unk0209804c *)((u8 *)mbc + (g) * sizeof(Unk02074b6cE)))->mEntries[0])
 
 typedef struct Unk02074b6cM {
     /* 00 */ u8 mUnk_00;

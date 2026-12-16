@@ -35,7 +35,7 @@
 #include "ov013/tile_clear_switch.h"
 #include "ov000/tile_contact_find.h"
 #include "heap_block_free_and_resize.h"
-#include "code_02059220.h"
+#include "billboard_opcodes_and_draw_setup.h"
 #include "angle.h"
 #include "timing.h"
 #include "main/sound_ids.h"

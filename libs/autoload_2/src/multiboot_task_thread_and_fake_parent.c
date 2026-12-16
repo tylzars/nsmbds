@@ -1,16 +1,16 @@
 #include "multiboot_task_thread_and_fake_parent.h"
 #include "wireless_system_commands.h"
 #include "registers.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "thread_scheduler_2.h"
 #include "wireless_link_control.h"
 #include "multiboot_parent_callback_and_block_info.h"
-#include "code_02065cb0.h"
+#include "cache_range_operations.h"
 #include "dma_copy_fill_wait_5.h"
 #include "autoload_3/multiboot_task_work.h"
 #include "autoload_3/multiboot_file_work.h"
 #include "multiboot_beacon_and_game_info.h"
-#include "code_01ffd798.h"
+#include "cache_all_ops_and_dma_start.h"
 #include "autoload_2/multiboot_scan_default_bytes.h"
 
 extern void _Z17HaltWithRegistersv(void);
@@ -395,7 +395,7 @@ void SetupFakeChild(Unk0207b6e4 *workBuffer, void *userRecord) {
     mbf_initialize = 1;
     MI_CpuFill8(workBuffer, 0, sizeof(*workBuffer));
     mbf_work = workBuffer;
-    workBuffer->mUnk_5f0e = 0;
+    workBuffer->mChildState = 0;
     MI_CpuCopy8(userRecord, mbf_work->mUnk_05c4, 22);
     MBi_SetBeaconRecvStatusBuffer(mbf_work->mUnk_05e8);
     MB_InitRecvGameInfoStatus();
@@ -403,11 +403,11 @@ void SetupFakeChild(Unk0207b6e4 *workBuffer, void *userRecord) {
 }
 
 void StartFakeChildEnd(void) {
-    if (mbf_work->mUnk_5f04 != 0) {
+    if (mbf_work->mEndStarted != 0) {
         return;
     }
-    mbf_work->mUnk_5f04 = 1;
-    switch (mbf_work->mUnk_5f0e) {
+    mbf_work->mEndStarted = 1;
+    switch (mbf_work->mChildState) {
     case 0:
         if (mbf_work->mUnk_5ef8 != 0) {
             mbf_work->mUnk_5ef8 = 0;
@@ -447,7 +447,7 @@ void StartFakeChildEnd(void) {
 
 void MBFi_EndComplete(void) {
     mbf_initialize = 0;
-    mbf_work->mUnk_5f04 = 0;
+    mbf_work->mEndStarted = 0;
     MBi_WMClearCallback();
     MBFi_CommChangeChildState(20, 0);
 }
@@ -459,23 +459,23 @@ s32 MB_FakeGetWorkSize(void) {
 void MB_FakeSetCStateCallback(void *a) {
     u32 e = OS_DisableInterrupts();
 
-    mbf_work->mUnk_05e0 = a;
+    mbf_work->mChildStateCallback = a;
     OS_RestoreInterrupts(e);
 }
 
 void MBFi_CommChangeChildState(s32 a, void *b) {
     u32 e = OS_DisableInterrupts();
 
-    mbf_work->mUnk_5f0e = a;
+    mbf_work->mChildState = a;
     OS_RestoreInterrupts(e);
-    if (mbf_work->mUnk_05e0 != 0) {
-        mbf_work->mUnk_05e0(a, b);
+    if (mbf_work->mChildStateCallback != 0) {
+        mbf_work->mChildStateCallback(a, b);
     }
 }
 
 void StartFakeScan(void *stateHandler, u32 gameGroupId) {
-    mbf_work->mUnk_05dc = stateHandler;
-    mbf_work->mUnk_05e4 = gameGroupId;
+    mbf_work->mScanHandler = stateHandler;
+    mbf_work->mGameGroupId = gameGroupId;
     mbf_work->mUnk_0584 = 0;
     mbf_work->mUnk_0580 = &mbf_work->mUnk_04c0;
     mbf_work->mUnk_5ef8 = 1;
@@ -523,7 +523,7 @@ void MBFi_StateOutStartScanParent(Unk0207b298 *a) {
     case 3:
         return;
     case 5:
-        if (a->mUnk_3c == mbf_work->mUnk_05e4) {
+        if (a->mUnk_3c == mbf_work->mGameGroupId) {
             DC_InvalidateRange(&mbf_work->mUnk_04c0, 0xc0);
             MB_RecvGameInfoBeacon((u32) MBFi_CommBeaconRecvCallback, a->mUnk_12, &mbf_work->mUnk_04c0);
             MB_CountGameInfoLifetime((void (*)(s32, s32, s32)) MBFi_CommBeaconRecvCallback, 1);
@@ -545,7 +545,7 @@ void MBFi_StateOutStartScanParent(Unk0207b298 *a) {
 void MBFi_ScanCallback(s32 a, Unk0207af04 *b, u16 c) {
     Unk0207b238 m;
 
-    if (mbf_work->mUnk_05dc == 0) {
+    if (mbf_work->mScanHandler == 0) {
         return;
     }
     m.mUnk_00 = c;
@@ -556,18 +556,18 @@ void MBFi_ScanCallback(s32 a, Unk0207af04 *b, u16 c) {
         m.mUnk_04 = 0;
         m.mUnk_08 = 0;
     }
-    mbf_work->mUnk_05dc(a, &m);
+    mbf_work->mScanHandler(a, &m);
 }
 
 void MBFi_ScanErrorCallback(u16 a, u16 b) {
     Unk0207b1ec m;
 
-    if (mbf_work->mUnk_05dc == 0) {
+    if (mbf_work->mScanHandler == 0) {
         return;
     }
     m.mUnk_00 = a;
     m.mUnk_02 = b;
-    mbf_work->mUnk_05dc(2, &m);
+    mbf_work->mScanHandler(2, &m);
 }
 
 void MBFi_ScanLock(Unk0207b190 *a) {
@@ -639,7 +639,7 @@ void MBFi_StateOutEndScan(WirelessMessage *a) {
         return;
     }
     mbf_work->mUnk_5efc = 0;
-    if (mbf_work->mUnk_5f04 != 0) {
+    if (mbf_work->mEndStarted != 0) {
         MBFi_EndComplete();
         return;
     }
@@ -686,12 +686,12 @@ void MBFi_WMCallback(s32 a, Unk0207abfc *b) {
             break;
 
         case 15:
-            if (mbf_work->mUnk_5f0e == 10) {
+            if (mbf_work->mChildState == 10) {
                 MBFi_CommChangeChildState(11, 0);
             } else {
                 MBFi_CommChangeChildState(12, 0);
             }
-            if (mbf_work->mUnk_5f04 == 0) {
+            if (mbf_work->mEndStarted == 0) {
                 return;
             }
             MBFi_EndComplete();
@@ -704,7 +704,7 @@ void MBFi_WMCallback(s32 a, Unk0207abfc *b) {
             u16 c;
             u16 rc;
             u16 v = b->mUnk_02;
-            if (mbf_work->mUnk_05e0 == 0) {
+            if (mbf_work->mChildStateCallback == 0) {
                 return;
             }
             switch (v) {
@@ -729,7 +729,7 @@ void MBFi_WMCallback(s32 a, Unk0207abfc *b) {
             }
 
             c = rc;
-            mbf_work->mUnk_05e0(19, &c);
+            mbf_work->mChildStateCallback(19, &c);
             break;
         }
 
@@ -737,7 +737,7 @@ void MBFi_WMCallback(s32 a, Unk0207abfc *b) {
             u16 d;
             u16 rd;
             u16 v = b->mUnk_00;
-            if (mbf_work->mUnk_05e0 == 0) {
+            if (mbf_work->mChildStateCallback == 0) {
                 return;
             }
             switch (v) {
@@ -772,7 +772,7 @@ void MBFi_WMCallback(s32 a, Unk0207abfc *b) {
             }
 
             d = rd;
-            mbf_work->mUnk_05e0(19, &d);
+            mbf_work->mChildStateCallback(19, &d);
             break;
         }
 
@@ -790,44 +790,44 @@ void MBFi_CommChildRecvData(WMPortRecvCallback *a) {
     MBi_SetRecvBufferFromParent(&m, a->mData);
     switch (m.mType) {
     case 1:
-        if (mbf_work->mUnk_5f0e != 2) {
+        if (mbf_work->mChildState != 2) {
             return;
         }
         MBFi_CommChangeChildState(5, 0);
         break;
     case 2:
-        if (mbf_work->mUnk_5f0e != 5) {
+        if (mbf_work->mChildState != 5) {
             return;
         }
         MBFi_CommChangeChildState(6, 0);
         break;
     case 6:
-        if (mbf_work->mUnk_5f0e != 5) {
+        if (mbf_work->mChildState != 5) {
             return;
         }
         MBFi_CommChangeChildState(14, 0);
         break;
     case 3:
-        if (mbf_work->mUnk_5f0e != 5) {
+        if (mbf_work->mChildState != 5) {
             return;
         }
         MBFi_CommChangeChildState(7, 0);
         break;
     case 4:
-        if (mbf_work->mUnk_5f0e == 7) {
+        if (mbf_work->mChildState == 7) {
             MBFi_CommChangeChildState(8, 0);
         }
-        if (mbf_work->mUnk_5f0e != 8) {
+        if (mbf_work->mChildState != 8) {
             return;
         }
         MBFi_CommChangeChildState(9, 0);
         break;
     case 5:
-        if (mbf_work->mUnk_5f0e == 9) {
+        if (mbf_work->mChildState == 9) {
             MBFi_CommChangeChildState(10, 0);
             return;
         }
-        if (mbf_work->mUnk_5f0e != 10) {
+        if (mbf_work->mChildState != 10) {
             return;
         }
         MBi_WMDisconnect();
@@ -847,7 +847,7 @@ void MBFi_CommChildSendData(void) {
         u8 mUnk_1c;
     } l;
 
-    switch (mbf_work->mUnk_5f0e) {
+    switch (mbf_work->mChildState) {
     case 5:
         l.mUnk_00 = mbf_work->mUnk_5f08;
         l.mUnk_1a = 1;
@@ -855,32 +855,32 @@ void MBFi_CommChildSendData(void) {
         MI_CpuCopy8(mbf_work->mUnk_05c4, l.mUnk_04, 22);
         m.mUnk_00 = 7;
         m.mUnk_02 = MBi_SendRequestDataPiece(m.mUnk_03, &l);
-        if (MBi_MakeChildSendBuffer(&m, mbf_work->mUnk_04a0) == 0) {
+        if (MBi_MakeChildSendBuffer(&m, mbf_work->mChildSendBuffer) == 0) {
             return;
         }
-        MBi_MPSendToParent(8, 0xffff, mbf_work->mUnk_04a0);
+        MBi_MPSendToParent(8, 0xffff, mbf_work->mChildSendBuffer);
         break;
     case 7:
         m.mUnk_00 = 8;
-        MBi_MakeChildSendBuffer(&m, mbf_work->mUnk_04a0);
-        MBi_MPSendToParent(8, 0xffff, mbf_work->mUnk_04a0);
+        MBi_MakeChildSendBuffer(&m, mbf_work->mChildSendBuffer);
+        MBi_MPSendToParent(8, 0xffff, mbf_work->mChildSendBuffer);
         break;
     case 9:
         m.mUnk_00 = 10;
-        MBi_MakeChildSendBuffer(&m, mbf_work->mUnk_04a0);
-        MBi_MPSendToParent(8, 0xffff, mbf_work->mUnk_04a0);
+        MBi_MakeChildSendBuffer(&m, mbf_work->mChildSendBuffer);
+        MBi_MPSendToParent(8, 0xffff, mbf_work->mChildSendBuffer);
         break;
     case 10:
         m.mUnk_00 = 11;
-        MBi_MakeChildSendBuffer(&m, mbf_work->mUnk_04a0);
-        MBi_MPSendToParent(8, 0xffff, mbf_work->mUnk_04a0);
+        MBi_MakeChildSendBuffer(&m, mbf_work->mChildSendBuffer);
+        MBi_MPSendToParent(8, 0xffff, mbf_work->mChildSendBuffer);
         break;
     case 8:
         break;
     default:
         m.mUnk_00 = 0;
-        MBi_MakeChildSendBuffer(&m, mbf_work->mUnk_04a0);
-        MBi_MPSendToParent(8, 0xffff, mbf_work->mUnk_04a0);
+        MBi_MakeChildSendBuffer(&m, mbf_work->mChildSendBuffer);
+        MBi_MPSendToParent(8, 0xffff, mbf_work->mChildSendBuffer);
         break;
     }
 }

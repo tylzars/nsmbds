@@ -24,7 +24,7 @@
 #include "ov010/koopa_troopa.h"
 #include "ov000/tile_contact.h"
 #include "main/line_attachment.h"
-#include "code_0204baf0.h"
+#include "parent_start_and_heap_forwarding.h"
 #include "itcm/tile_contact_itcm.h"
 #include "ov000/common.h"
 #include "autoload_3/transition_view_and_toon_state.h"

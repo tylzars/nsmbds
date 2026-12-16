@@ -18,7 +18,7 @@
 #include "main/textured_strip.h"
 #include "main/minigames_text_screen.h"
 #include "vram_load_2d_graphics.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "main/plane_vector.h"

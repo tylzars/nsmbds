@@ -4,7 +4,7 @@
 #include "fixed_vector_math_4.h"
 #include "model_draw_state.h"
 #include "animation_object_calc.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "linked_list_ops.h"
 #include "fixed_vector_math_3.h"
 

@@ -1,6 +1,6 @@
 #include "block_transfer_next_command.h"
 #include "multiboot_parent_state_machine.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "multiboot_parent_state_machine.h"
 #include "block_transfer_replies.h"
 

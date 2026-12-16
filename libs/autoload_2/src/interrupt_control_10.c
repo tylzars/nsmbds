@@ -1,7 +1,7 @@
 #include "vram_load_3d_graphics.h"
 #include "interrupt_control_4.h"
 #include "dma_copy_fill_wait_6.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "interrupt_control.h"
 #include "vram_bank_display_setup_4.h"
 

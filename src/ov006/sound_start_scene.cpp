@@ -10,7 +10,7 @@
 #include "background_pointer_getters.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "main/input_repeat.h"
 #include "timing.h"
 

@@ -52,7 +52,7 @@
 #include "vram_load_2d_graphics.h"
 #include "particle_system.h"
 #include "vram_bank_display_setup_4.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "linked_list_ops.h"
 #include "main/sound_ids.h"
 

@@ -23,7 +23,7 @@
 #include "render_object_resources_5.h"
 #include "file_references_touch_and_rotation_matrices.h"
 #include "matrix_4x3_basic_2.h"
-#include "code_01ffef50.h"
+#include "neighbor_slope_rules.h"
 #include "ov081/common.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/slot_player.h"
@@ -39,7 +39,7 @@
 #include "main/display_and_geometry_init.h"
 #include "model_set_and_texture_getters.h"
 #include "heap_block_free_and_resize.h"
-#include "code_02059220.h"
+#include "billboard_opcodes_and_draw_setup.h"
 #include "main/sound_ids.h"
 #include "func_step.h"
 

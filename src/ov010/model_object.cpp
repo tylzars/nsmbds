@@ -34,7 +34,7 @@
 #include "autoload_3/scratch_matrix.h"
 #include "itcm/tile_contact_itcm.h"
 #include "file_references_touch_and_rotation_matrices.h"
-#include "code_02059220.h"
+#include "billboard_opcodes_and_draw_setup.h"
 #include "geometry_flush_and_node_opcodes.h"
 
 ProcessKindRecord gSceneDriverRecord = {{CreateSceneDriver, 0x145, 0x133}, 0};

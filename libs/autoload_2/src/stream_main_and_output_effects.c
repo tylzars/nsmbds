@@ -1,7 +1,7 @@
 #include "stream_main_and_output_effects.h"
 #include "cpu_copy_clear_16.h"
 #include "sound_fader.h"
-#include "code_02065cb0.h"
+#include "cache_range_operations.h"
 #include "dma_copy_fill_wait_5.h"
 #include "sound_archive_item_loading.h"
 #include "autoload_2/texture_vram_bank_and_sound_volume_tables.h"
@@ -9,7 +9,7 @@
 #include "autoload_3/sound_stream_player_slots.h"
 #include "sound_player_control.h"
 #include "sound_command_requests.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 CallbackInfo sCallbackInfo = {-1};
 
 extern s32 NNS_SndCaptureStartEffect(void *buffer, s32 bufSize, s32 format, s32 rate, s32 interval,

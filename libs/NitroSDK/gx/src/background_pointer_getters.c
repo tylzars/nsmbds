@@ -2,7 +2,7 @@
 #include "registers.h"
 #include "vram_bank_display_setup_3.h"
 #include "vram_load_3d_graphics.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 
 // Sends the load 4x3 matrix command and the 12 words of mtx to the geometry FIFO.
 void G3_LoadMtx43(const void *mtx) {

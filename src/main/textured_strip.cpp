@@ -11,7 +11,7 @@
 #include "geometry_flush_and_node_opcodes.h"
 #include "linked_list_ops.h"
 #include "model_material_set.h"
-#include "code_01ffb720.h"
+#include "matrix_copy_33_to_43.h"
 
 void DrawTexturedStrip(Vector *translationSource) {
     u16 *pointCursor = gStripPoints;

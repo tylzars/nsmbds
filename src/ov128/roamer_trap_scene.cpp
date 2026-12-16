@@ -44,8 +44,8 @@
 #include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "cpu_copy_clear_16.h"
-#include "code_02066e98.h"
-#include "code_02067258.h"
+#include "cpu_clear_copy_fill_bytes.h"
+#include "uncompress_to_halfwords.h"
 #include "ov128/oam_source_entries.h"
 #include "timing.h"
 

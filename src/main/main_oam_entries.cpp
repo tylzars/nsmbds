@@ -16,7 +16,7 @@
 #include "main/connection_callback_queue.h"
 #include "main/archive_slots.h"
 #include "vram_load_2d_graphics.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "animation_blend_and_joint_calc.h"
 #include "fixed_vector_math_3.h"
 #include "main/slot_players.h"

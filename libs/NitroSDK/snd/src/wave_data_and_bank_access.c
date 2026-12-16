@@ -1,5 +1,5 @@
 #include "wave_data_and_bank_access.h"
-#include "code_02065cb0.h"
+#include "cache_range_operations.h"
 #include "linked_list_ops.h"
 #include "sound_init_and_mutex.h"
 

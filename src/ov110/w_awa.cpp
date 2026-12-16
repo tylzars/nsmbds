@@ -23,7 +23,7 @@
 #include "autoload_2/approach_target_values.h"
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
-#include "code_01ffef50.h"
+#include "neighbor_slope_rules.h"
 #include "ov110/common.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/slot_player.h"

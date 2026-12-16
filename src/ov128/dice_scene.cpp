@@ -37,7 +37,7 @@
 #include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "cpu_copy_clear_16.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "timing.h"
 
 #define DICE_SCENE_WAIT_FOR_CONFIRM_DELAY_FRAMES 16

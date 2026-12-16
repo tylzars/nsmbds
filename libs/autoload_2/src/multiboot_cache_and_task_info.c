@@ -2,7 +2,7 @@
 #include "dma_copy_fill_wait_5.h"
 #include "wireless_link_control.h"
 #include "wireless_beacon_wep_settings.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "multiboot_beacon_and_game_info.h"
 
 extern Unk02098048 *p_mbi_param;
@@ -220,7 +220,7 @@ u32 MBi_IsSendEnabled(void) {
         }
     }
     if (d != 0) {
-        if (a->mUnk_526 == 0) {
+        if (a->mEndStarted == 0) {
             c = 1;
         }
     }

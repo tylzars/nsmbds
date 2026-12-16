@@ -5,7 +5,7 @@
 #include "reset_interrupts_halt_5.h"
 #include "wireless_system_commands.h"
 #include "thread_sync_and_console_info_7.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "main/link_level_tiles.h"
 #include "registers.h"
 #include "types.h"
@@ -15,7 +15,7 @@
 #include "thread_sync_and_console_info_6.h"
 #include "file_references_touch_and_rotation_matrices.h"
 #include "heap_block_free_and_resize.h"
-#include "code_020472a8.h"
+#include "scanned_parent_and_mp_flag.h"
 
 void AdvanceConnectionParentEntry(void) {
     u32 exchangeResult;

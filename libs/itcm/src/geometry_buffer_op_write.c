@@ -1,5 +1,5 @@
 #include "geometry_buffer_op_write.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "autoload_3/geometry_buffer_state.h"
 #include "registers.h"
 #include "geometry_flush_and_node_opcodes.h"

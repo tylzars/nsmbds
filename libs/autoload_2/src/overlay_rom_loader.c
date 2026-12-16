@@ -1,6 +1,6 @@
 #include "overlay_rom_loader.h"
-#include "code_02066e98.h"
-#include "code_02065cb0.h"
+#include "cpu_clear_copy_fill_bytes.h"
+#include "cache_range_operations.h"
 #include "autoload_3/file_system_rom_state.h"
 #include "sound_archive_stream.h"
 #include "file_archive_access_7.h"
@@ -17,7 +17,7 @@
 #include "card_enable_and_lock.h"
 #include "file_archive_access_3.h"
 #include "archive_load_and_table_reading.h"
-#include "code_02063ff8.h"
+#include "lock_id_get.h"
 
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info) {
     if (info->mCompressedSizeAndFlags.bytes[3] & 1) {

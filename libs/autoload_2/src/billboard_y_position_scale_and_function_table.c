@@ -1,6 +1,6 @@
 #include "draw_opcodes_and_render_init.h"
-#include "code_02058bb4.h"
-#include "code_02059220.h"
+#include "node_mix_opcode.h"
+#include "billboard_opcodes_and_draw_setup.h"
 #include "geometry_flush_and_node_opcodes.h"
 #include "node_opcodes_and_joint_send.h"
 

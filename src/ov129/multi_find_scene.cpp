@@ -28,7 +28,7 @@
 #include "vram_load_2d_graphics.h"
 #include "geometry_clear_fog_and_matrix_stack.h"
 #include "cpu_copy_clear_16.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "ov129/multi_lives_indicator_icon_entries.h"
 #include "ov129/multi_lives_scene.h"
 #include "ov129/player_counter_tally.h"
@@ -62,7 +62,7 @@
 #include "ov130/common.h"
 #include "interrupt_control.h"
 #include "hblank_interrupt_and_texture_palette_size.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "dma_copy_fill_wait_5.h"
 
 #define MULTI_FIND_STATE_START_CURTAINS 0

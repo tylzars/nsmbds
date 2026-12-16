@@ -6,16 +6,16 @@
 #include "sound_fader.h"
 #include "thread_sync_and_console_info_6.h"
 #include "thread_scheduler_2.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "microphone_start_stop_and_sleep_callbacks.h"
-#include "code_02065cb0.h"
+#include "cache_range_operations.h"
 #include "sound_command_requests.h"
 #include "autoload_3/sound_capture_state.h"
 #include "sound_command_queue_5.h"
 #include "sound_command_queue_7.h"
 #include "sound_command_queue_6.h"
 #include "dma_copy_fill_wait_5.h"
-#include "code_0207e138.h"
+#include "signed_unsigned_division.h"
 
 s32 NNS_SndCaptureStartEffect(void *buffer, s32 bufSize, s32 format, s32 rate, s32 interval,
                               void (*callback)(void *buffer, void *bufSize, s32 format, s32 rate, void *interval),

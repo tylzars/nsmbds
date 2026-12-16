@@ -2,13 +2,13 @@
 #include "wireless_system_commands.h"
 #include "interrupt_control.h"
 #include "registers.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "interrupt_control_2.h"
 #include "thread_scheduler_2.h"
 #include "fifo_callback_and_command_translation.h"
 #include "card_dma_copy.h"
 #include "card_request_and_task_thread.h"
-#include "code_02065cb0.h"
+#include "cache_range_operations.h"
 #include "dma_copy_fill_wait_5.h"
 
 #include "autoload_3/cartridge_common_state.h"
@@ -19,12 +19,12 @@
 #include "card_enable_and_lock.h"
 #include "card_rom_backup_access.h"
 #include "card_removal_handling.h"
-#include "code_01ffd798.h"
+#include "cache_all_ops_and_dma_start.h"
 
 #include "main/nop_with_argument.h"
 #include "main/halt_with_registers.h"
 struct OSThreadQueue;
-#include "code_0206621c.h"
+#include "protection_region_and_exception_handler.h"
 
 void CARDi_SetCardDma(void) {
     CARDiCommon *const d = &gAccessState;

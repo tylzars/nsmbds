@@ -189,13 +189,13 @@ typedef struct ParticleFileHeader {
 typedef struct ParticleEmitter {
     /* 00 */ struct ParticleEmitter *mUnk_00;
     /* 04 */ struct ParticleEmitter *mUnk_04;
-    /* 08 */ ParticleInstance *mUnk_08;
+    /* 08 */ ParticleInstance *mFirstParticle;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 mUnk_10[4];
-    /* 14 */ ParticleInstance *mUnk_14;
+    /* 14 */ ParticleInstance *mFirstChildParticle;
     /* 18 */ s32 mUnk_18;
     /* 1c */ u8 mUnk_1c[4];
-    /* 20 */ ParticleResource *mUnk_20;
+    /* 20 */ ParticleResource *mResource;
     union {
         /* 24 */ u32 mUnk_24;
         struct {
@@ -229,11 +229,11 @@ typedef struct ParticleEmitter {
     /* 70 */ s32 mUnk_70;
     /* 74 */ u16 mUnk_74;
     /* 76 */ u16 mUnk_76;
-    /* 78 */ u32 mUnk_78;
-    /* 7c */ s16 mUnk_7c;
-    /* 7e */ s16 mUnk_7e;
-    /* 80 */ s16 mUnk_80;
-    /* 82 */ s16 mUnk_82;
+    /* 78 */ u32 mPlaneYOverride;
+    /* 7c */ s16 mTexCoordU;
+    /* 7e */ s16 mTexCoordV;
+    /* 80 */ s16 mChildTexCoordU;
+    /* 82 */ s16 mChildTexCoordV;
     union {
         struct {
             /* 84 */ u8 mUnk_84;

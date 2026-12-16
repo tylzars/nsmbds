@@ -25,7 +25,7 @@
 #include "main/minigames_text_screen.h"
 #include "main/display_and_geometry_init.h"
 #include "main/common.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "fixed_vector_math_3.h"
 #include "main/slot_players.h"
 #include "main/file_slot.h"

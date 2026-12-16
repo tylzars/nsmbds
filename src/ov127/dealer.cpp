@@ -34,7 +34,7 @@
 #include "matrix_4x3_basic_2.h"
 #include "geometry_engine_setup.h"
 #include "model_set_and_texture_getters.h"
-#include "code_02059220.h"
+#include "billboard_opcodes_and_draw_setup.h"
 #include "model_material_set.h"
 #include "animation_object_calc.h"
 #include "vram_load_2d_graphics.h"

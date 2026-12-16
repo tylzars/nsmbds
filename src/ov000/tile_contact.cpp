@@ -11,7 +11,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
-#include "code_0204baf0.h"
+#include "parent_start_and_heap_forwarding.h"
 #include "itcm/tile_contact_itcm.h"
 #include "ov000/tile_contact_tile_pairs.h"
 #include "ov011/slot_player_state.h"
@@ -36,7 +36,7 @@
 #include "main/textured_strip.h"
 #include "particle_system.h"
 #include "ov010/common.h"
-#include "code_01ffef50.h"
+#include "neighbor_slope_rules.h"
 #include "main/sound_ids.h"
 
 enum {

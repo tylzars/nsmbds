@@ -39,7 +39,7 @@
 #include "main/minigames_text_screen.h"
 #include "background_pointer_getters.h"
 #include "cpu_copy_clear_16.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "main/view_bounds_checks.h"
 #include "main/random_init_from_ticks.h"
 #include "ov127/mic_sampling.h"

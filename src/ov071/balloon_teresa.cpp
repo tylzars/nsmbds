@@ -12,7 +12,7 @@
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
 #include "main/file_slot.h"
-#include "code_01ffef50.h"
+#include "neighbor_slope_rules.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/file_slot_loading.h"
 #include "main/sound_requests.h"

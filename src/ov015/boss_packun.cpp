@@ -46,7 +46,7 @@
 #include "geometry_clear_fog_and_matrix_stack.h"
 #include "model_set_and_texture_getters.h"
 #include "heap_block_free_and_resize.h"
-#include "code_02059220.h"
+#include "billboard_opcodes_and_draw_setup.h"
 #include "main/sound_ids.h"
 
 enum {

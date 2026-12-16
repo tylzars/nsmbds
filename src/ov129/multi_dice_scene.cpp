@@ -41,7 +41,7 @@
 #include "ov129/live_scene.h"
 #include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "ov127/upper_entry_records.h"
 #include "ov127/image_entry_lists.h"
 #include "ov127/confirm_button_entries.h"

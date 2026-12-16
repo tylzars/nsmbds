@@ -37,7 +37,7 @@
 #include "registers.h"
 #include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "ov129/board_banner_entries.h"
 #include "ov129/board_eliminated_row_entries.h"
 #include "ov129/board_queue_kind_elimination_drop_frame_images.h"

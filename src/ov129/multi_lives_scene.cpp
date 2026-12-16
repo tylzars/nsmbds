@@ -43,7 +43,7 @@
 #include "vram_load_2d_graphics.h"
 #include "geometry_clear_fog_and_matrix_stack.h"
 #include "cpu_copy_clear_16.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "main/file_loading.h"
 #include "ov127/matrix_entry.h"
 #include "fixed_vector_math_3.h"

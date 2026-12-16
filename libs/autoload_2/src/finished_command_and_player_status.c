@@ -1,5 +1,5 @@
 #include "finished_command_and_player_status.h"
-#include "code_02065cb0.h"
+#include "cache_range_operations.h"
 #include "autoload_3/sound_shared_work.h"
 #include "autoload_2/texture_vram_bank_and_sound_volume_tables.h"
 

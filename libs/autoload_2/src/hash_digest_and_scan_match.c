@@ -1,7 +1,7 @@
 #include "hash_digest_and_scan_match.h"
 #include "digest_hmac_overlay_hash.h"
-#include "code_02066e98.h"
-#include "code_02065cb0.h"
+#include "cpu_clear_copy_fill_bytes.h"
+#include "cache_range_operations.h"
 
 s32 IsScanGameInfoMatch(Unk0207ce20 *a) {
     volatile u16 t[4];

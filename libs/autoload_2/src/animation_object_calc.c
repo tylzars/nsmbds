@@ -8,7 +8,7 @@
 #include "autoload_3/model_render_state.h"
 #include "render_object_resources_5.h"
 #include "model_material_set.h"
-#include "code_020671ac.h"
+#include "zero_36_bytes.h"
 #include "animation_blend_and_joint_calc.h"
 #include "fixed_vector_math_4.h"
 

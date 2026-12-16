@@ -37,7 +37,7 @@
 #include "registers.h"
 #include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "timing.h"
 
 static inline u8 GetTouchRecordDown(const TouchRecord *touchRecord) {

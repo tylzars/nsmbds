@@ -26,7 +26,7 @@
 #include "main/file_slot_loading.h"
 #include "ov000/tile_contact_find.h"
 #include "matrix_4x3_basic_2.h"
-#include "code_02059220.h"
+#include "billboard_opcodes_and_draw_setup.h"
 #include "ov000/camera_process.h"
 
 const u32 gModelIndices[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 8};

@@ -1,6 +1,6 @@
 #include "arena_cache_init_2.h"
 #include "thread_sync_and_console_info_5.h"
-#include "code_0206621c.h"
+#include "protection_region_and_exception_handler.h"
 #include "autoload_3/system_init_and_exception_handler_state.h"
 #include "card_backup_identify_and_requests.h"
 #include "thread_scheduler_2.h"

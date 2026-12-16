@@ -27,7 +27,7 @@
 #include "vram_load_2d_graphics.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "main/input_repeat.h"
 #include "timing.h"
 #include "main/sound_ids.h"

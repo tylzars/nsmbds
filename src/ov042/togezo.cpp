@@ -6,7 +6,7 @@
 #include "ov000/collider.h"
 #include "types.h"
 #include "ov000/reactive_object.h"
-#include "code_01ffe660.h"
+#include "signed_word_pair.h"
 #include "autoload_2/object_lists.h"
 #include "autoload_2/approach_target_values.h"
 #include "autoload_2/process_create_delete.h"

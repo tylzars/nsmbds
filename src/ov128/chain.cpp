@@ -30,7 +30,7 @@
 #include "registers.h"
 #include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "ov128/drop_bin_scene.h"
 #include "autoload_2/sine_table.h"
 #include "main/touch_record.h"

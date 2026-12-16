@@ -1,5 +1,5 @@
 #include "sound_alarm_and_shared_work_init.h"
-#include "code_02065cb0.h"
+#include "cache_range_operations.h"
 #include "sound_command_queue.h"
 
 // Clears the status words, the tick counters and sets every variable to -1, then writes the area back to memory.

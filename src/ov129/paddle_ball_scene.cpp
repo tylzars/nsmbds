@@ -41,7 +41,7 @@
 #include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "cpu_copy_clear_16.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "ov127/upper_entry_records.h"
 #include "ov127/piece_image_entries.h"
 #include "ov127/piece_burst_entries.h"

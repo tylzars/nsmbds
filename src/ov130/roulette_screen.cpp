@@ -25,7 +25,7 @@
 #include "main/textured_strip.h"
 #include "vram_bank_display_setup_4.h"
 #include "background_pointer_getters.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "autoload_2/vector.h"
 #include "main/connection_callback_queue.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"

@@ -13,9 +13,9 @@
 #include "reset_interrupts_halt_5.h"
 #include "file_references_touch_and_rotation_matrices.h"
 #include "heap_block_free_and_resize.h"
-#include "code_020472a8.h"
-#include "code_0204baf0.h"
-#include "code_02066e98.h"
+#include "scanned_parent_and_mp_flag.h"
+#include "parent_start_and_heap_forwarding.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "tick_counter.h"
 
 extern "C" char gIplNewMarioNcgPath[28] = "/ipl/d_2d_new_mario_ncg.bin";

@@ -1770,7 +1770,7 @@ gFakeScanState kind:data(byte[2]) addr:0x020851fc
 gParticipantCount kind:data(byte[2]) addr:0x02085200
 gFakeChildState kind:data(any) addr:0x02085204
 gParentStateFieldPtrTable kind:data(word[6]) addr:0x02085208
-@4609 kind:data(any) addr:0x02085220 local
+@4610 kind:data(any) addr:0x02085220 local
 gNextProcessId kind:data(any) addr:0x02085224
 @1532 kind:data(any) addr:0x02085228 local
 @1546 kind:data(any) addr:0x02085230 local

@@ -17,7 +17,7 @@
 #include "dma_copy_fill_wait_5.h"
 #include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "ov130/quaternion.h"
 #include "ov130/sound_engine.h"
 #include "ov130/object_archive_loading.h"

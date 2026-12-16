@@ -29,7 +29,7 @@
 #include "main/slot_players.h"
 #include "main/file_slot.h"
 #include "main/second_startup_screen.h"
-#include "code_0204baf0.h"
+#include "parent_start_and_heap_forwarding.h"
 #include "ov130/mgvs_sound_ids.h"
 
 OamSourceEntry gParticipant1Entries[1] = {{0x41f80000, 0xffff409d}};

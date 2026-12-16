@@ -8,7 +8,7 @@
 #include "autoload_2/vector.h"
 #include "main/wireless_connection_stages.h"
 #include "main/save_blocks.h"
-#include "code_0204baf0.h"
+#include "parent_start_and_heap_forwarding.h"
 #include "particle_system.h"
 
 extern "C" u16 gExchangeHandlerMask = 1;

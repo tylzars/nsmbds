@@ -4,27 +4,27 @@
 #include "file_archive_access_7.h"
 #include "file_handle_setup.h"
 #include "file_archive_access_5.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "cpu_copy_clear_16.h"
 #include "file_archive_access_2.h"
 #include "file_archive_access_6.h"
 #include "multiboot_parent_state_machine.h"
 #include "multiboot_task_thread_and_fake_parent.h"
-#include "code_02065cb0.h"
+#include "cache_range_operations.h"
 #include "dma_copy_fill_wait_5.h"
 #include "multiboot_beacon_and_game_info.h"
 #include "multiboot_cache_and_task_info.h"
-#include "code_02097ed8.h"
+#include "game_info_block_types.h"
 
 extern Unk02097edc *mbrsp;
 #include "main/autoload_callback.h"
 #include "autoload_3/multiboot_send_and_receive_state.h"
 #include "multiboot_beacon_and_game_info.h"
 #include "multiboot_cache_and_task_info.h"
-#include "code_01ffd798.h"
+#include "cache_all_ops_and_dma_start.h"
 
 #include "main/halt_with_registers.h"
-#include "code_0207e138.h"
+#include "signed_unsigned_division.h"
 #include "autoload_2/multiboot_load_segments.h"
 
 Unk02076718L *mbi_seg_header = gSegmentReadRangeTable;
@@ -397,17 +397,17 @@ s32 MB_RegisterFile(u8 *rangeTable, SegmentBuffer *source) {
         OS_RestoreInterrupts(intr);
         return 0;
     }
-    if (mbc->mUnk_1524 + 1 > 16) {
+    if (mbc->mEntryCount + 1 > 16) {
         OS_RestoreInterrupts(intr);
         return 0;
     }
     i = 0;
     do {
-        if (mbc->mUnk_1788[i].mUnk_5a4.mUnk_14 == rangeTable) {
+        if (mbc->mEntries[i].mUnk_5a4.mUnk_14 == rangeTable) {
             OS_RestoreInterrupts(intr);
             return 0;
         }
-        if (mbc->mUnk_1788[i].mUnk_5ca == 0) {
+        if (mbc->mEntries[i].mUnk_5ca == 0) {
             idx = i;
             break;
         }
@@ -417,31 +417,31 @@ s32 MB_RegisterFile(u8 *rangeTable, SegmentBuffer *source) {
         OS_RestoreInterrupts(intr);
         return 0;
     }
-    mbc->mUnk_1788[idx].mUnk_5a4.mUnk_14 = rangeTable;
-    e = &mbc->mUnk_1788[idx];
+    mbc->mEntries[idx].mUnk_5a4.mUnk_14 = rangeTable;
+    e = &mbc->mEntries[idx];
     MBi_MakeDownloadFileInfo(e, source);
     MI_CpuCopy8(rangeTable + 28, e->mUnk_0c4, 32);
-    if (MBi_MakeBlockInfoTable(&mbc->mUnk_1788[idx].mUnk_5a4, e) == 0) {
+    if (MBi_MakeBlockInfoTable(&mbc->mEntries[idx].mUnk_5a4, e) == 0) {
         OS_RestoreInterrupts(intr);
         return 0;
     }
-    MBi_MakeGameInfo((struct GameInfoEntry *) (mbc->mUnk_1788[idx].mUnk_0e4),
+    MBi_MakeGameInfo((struct GameInfoEntry *) (mbc->mEntries[idx].mUnk_0e4),
                      (struct MBGameRegistry *) rangeTable, &mbc->mUnk_1300);
-    mbc->mUnk_1788[idx].mUnk_599 = idx;
-    MB_AddGameInfo((struct GameInfoEntry *) (mbc->mUnk_1788[idx].mUnk_0e4));
-    mbc->mUnk_1788[idx].mUnk_597 = gNextSeqNoFixed++;
-    mbc->mUnk_1788[idx].mUnk_5c6 = 1;
-    mbc->mUnk_1788[idx].mUnk_5a4.mUnk_18 = source;
-    mbc->mUnk_1788[idx].mUnk_5cc = &source->mCacheList;
-    mbc->mUnk_1788[idx].mUnk_5d0 = source->mCardMapping;
-    if (mbc->mUnk_1788[idx].mUnk_5cc->mUnk_30[3].mState != 0) {
+    mbc->mEntries[idx].mUnk_599 = idx;
+    MB_AddGameInfo((struct GameInfoEntry *) (mbc->mEntries[idx].mUnk_0e4));
+    mbc->mEntries[idx].mUnk_597 = gNextSeqNoFixed++;
+    mbc->mEntries[idx].mUnk_5c6 = 1;
+    mbc->mEntries[idx].mUnk_5a4.mUnk_18 = source;
+    mbc->mEntries[idx].mUnk_5cc = &source->mCacheList;
+    mbc->mEntries[idx].mUnk_5d0 = source->mCardMapping;
+    if (mbc->mEntries[idx].mUnk_5cc->mUnk_30[3].mState != 0) {
         if (MBi_IsTaskAvailable() == 0) {
-            MBi_InitTaskInfo(&mbc->mUnk_7ce0);
-            MBi_InitTaskThread((struct Unk02098080 *) mbc->mUnk_74e0, 2048);
+            MBi_InitTaskInfo(&mbc->mTaskInfo);
+            MBi_InitTaskThread((struct Unk02098080 *) mbc->mTaskThreadBuffer, 2048);
         }
     }
-    mbc->mUnk_1788[idx].mUnk_5ca = 1;
-    mbc->mUnk_1524++;
+    mbc->mEntries[idx].mUnk_5ca = 1;
+    mbc->mEntryCount++;
     OS_RestoreInterrupts(intr);
     return 1;
 }
@@ -534,7 +534,7 @@ void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *ran
 }
 
 static inline u32 func_02076094_inline(Unk0209804c *g) {
-    return g->mUnk_1318;
+    return g->mChunkSize;
 }
 
 s32 MBi_MakeBlockInfoTable(Unk02074b6cA *a, Unk02074b6cE *b) {
@@ -560,7 +560,7 @@ s32 MBi_MakeBlockInfoTable(Unk02074b6cA *a, Unk02074b6cE *b) {
     do {
         s = &b->mUnk_00c[i];
         v = h[i] +
-            (u16) _u32_div_f((sum = s->mUnk_08) + func_02076094_inline(mbc) - 1, mbc->mUnk_1318);
+            (u16) _u32_div_f((sum = s->mUnk_08) + func_02076094_inline(mbc) - 1, mbc->mChunkSize);
         if (IsAbleToLoad(i, s->mUnk_04, sum) == 0) {
             return 0;
         }
@@ -595,11 +595,11 @@ s32 MBi_get_blockinfo(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d) 
         return 0;
     }
     t = c - b->mUnk_0c[i];
-    off = t * mbc->mUnk_1318;
+    off = t * mbc->mChunkSize;
     s = &d->mUnk_00c[i];
     a->mUnk_04 = s->mUnk_08 - off;
-    if (a->mUnk_04 > mbc->mUnk_1318) {
-        a->mUnk_04 = mbc->mUnk_1318;
+    if (a->mUnk_04 > mbc->mChunkSize) {
+        a->mUnk_04 = mbc->mChunkSize;
     }
     a->mUnk_08 = off + b->mUnk_00[i];
     a->mUnk_00 = off + s->mUnk_00;
@@ -676,7 +676,7 @@ void MB_CommSetParentStateCallback(void (*a)(s32, s32, s32)) {
     u32 intr;
 
     intr = OS_DisableInterrupts();
-    mbc->mUnk_14e4 = a;
+    mbc->mStateCallback = a;
     OS_RestoreInterrupts(intr);
 }
 
@@ -698,7 +698,7 @@ u8 *MB_CommGetChildUser(s32 child) {
 s32 MB_CommIsBootable(s32 a) {
     if (mbc != 0) {
         if (IsChildAidValid(a) != 0) {
-            if (mbc->mUnk_14e8[a - 1] == 7) {
+            if (mbc->mChildState[a - 1] == 7) {
                 return 1;
             }
         }
@@ -735,7 +735,7 @@ s32 MB_CommResponseRequest(s32 child, s32 pairIndex) {
     }
     if (mbc != 0) {
         if (IsChildAidValid(child) != 0) {
-            if (c == mbc->mUnk_14e8[child - 1]) {
+            if (c == mbc->mChildState[child - 1]) {
                 mbc->mUnk_1754[child - 1] = y;
                 OS_RestoreInterrupts(intr);
                 return 1;
@@ -748,14 +748,14 @@ s32 MB_CommResponseRequest(s32 child, s32 pairIndex) {
 
 void MBi_CommChangeParentState(s32 child, s32 value, s32 data) {
     if (IsChildAidValid(child) != 0) {
-        mbc->mUnk_14e8[child - 1] = value;
+        mbc->mChildState[child - 1] = value;
     }
     MBi_CommChangeParentStateCallbackOnly(child, value, data);
 }
 
 s32 MBi_CommChangeParentStateCallbackOnly(s32 a, s32 b, s32 c) {
-    if (mbc->mUnk_14e4 != 0) {
-        mbc->mUnk_14e4(a, b, c);
+    if (mbc->mStateCallback != 0) {
+        mbc->mStateCallback(a, b, c);
     }
 }
 
@@ -785,23 +785,23 @@ void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
                 mbc->mUnk_1754[eventData->mLength - 1] = 0;
                 id = eventData->mLength;
                 id1 = id - 1;
-                slot = mbc->mUnk_1526[id1];
+                slot = mbc->mEntryOfChild[id1];
                 if (slot != -1) {
                     k = slot;
                     UNK_ENTRY(k).mUnk_5c6 &= ~(1 << id);
                     UNK_ENTRY(k).mUnk_5c8 |= 1 << id;
-                    mbc->mUnk_1526[id1] = -1;
+                    mbc->mEntryOfChild[id1] = -1;
                     UNK_ENTRY(k).mUnk_5c4 &= ~(1 << id);
                 }
-                if (mbc->mUnk_1536 & (1 << eventData->mLength)) {
-                    mbc->mUnk_1535--;
-                    mbc->mUnk_1536 &= ~(1 << eventData->mLength);
+                if (mbc->mAssignedChildMask & (1 << eventData->mLength)) {
+                    mbc->mAssignedChildCount--;
+                    mbc->mAssignedChildMask &= ~(1 << eventData->mLength);
                 }
-                if (mbc->mUnk_14e8[eventData->mLength - 1] == 8) {
+                if (mbc->mChildState[eventData->mLength - 1] == 8) {
                     MBi_CommChangeParentState(eventData->mLength, 9, 0);
                 }
                 MBi_CommChangeParentState(eventData->mLength, 3, (s32) eventData);
-                mbc->mUnk_14e8[eventData->mLength - 1] = 0;
+                mbc->mChildState[eventData->mLength - 1] = 0;
             }
             break;
         case 3:
@@ -812,11 +812,11 @@ void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
             break;
         case 28:
             for (k = 0; k < 16; k++) {
-                if (mbc->mUnk_1788[k].mUnk_5ca != 0 && mbc->mUnk_1788[k].mUnk_5c8 != 0) {
-                    MB_UpdateGameInfoMember((struct GameInfoEntry *) mbc->mUnk_1788[k].mUnk_0e4,
-                                            mbc->mUnk_1340, mbc->mUnk_1788[k].mUnk_5c6,
-                                            mbc->mUnk_1788[k].mUnk_5c8);
-                    mbc->mUnk_1788[k].mUnk_5c8 = 0;
+                if (mbc->mEntries[k].mUnk_5ca != 0 && mbc->mEntries[k].mUnk_5c8 != 0) {
+                    MB_UpdateGameInfoMember((struct GameInfoEntry *) mbc->mEntries[k].mUnk_0e4,
+                                            mbc->mUnk_1340, mbc->mEntries[k].mUnk_5c6,
+                                            mbc->mEntries[k].mUnk_5c8);
+                    mbc->mEntries[k].mUnk_5c8 = 0;
                 }
             }
             MB_SendGameInfoBeacon(MBi_GetGgid(), MBi_GetTgid(), MBi_GetAttribute());
@@ -889,7 +889,7 @@ void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
             break;
     }
     if (eventCode == 17) {
-        cb = mbc->mUnk_14e4;
+        cb = mbc->mStateCallback;
         MIi_CpuClearFast(0, mbc, 32000);
         mbc = 0;
         if (cb != 0) {

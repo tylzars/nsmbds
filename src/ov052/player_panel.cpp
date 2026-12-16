@@ -30,7 +30,7 @@
 #include "ov052/settings_screen.h"
 #include "ov052/file_table_slot8_oam_entries.h"
 #include "ov052/common.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "ov000/course_scene.h"
 #include "timing.h"
 

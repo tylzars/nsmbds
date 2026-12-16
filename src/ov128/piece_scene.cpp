@@ -38,7 +38,7 @@
 #include "ov128/amount_slot.h"
 #include "registers.h"
 #include "vram_load_2d_graphics.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "timing.h"
 
 s32 gPiecesRemaining = 0x50;

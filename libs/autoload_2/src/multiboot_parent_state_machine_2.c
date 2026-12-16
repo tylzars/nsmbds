@@ -2,7 +2,7 @@
 #include "multiboot_parent_state_machine_2.h"
 #include "file_archive_access_7.h"
 #include "file_handle_setup.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "file_archive_access_2.h"
 #include "file_archive_access_6.h"
 #include "wireless_link_control.h"
@@ -23,8 +23,8 @@ void MBi_CommParentRecvData(void *header) {
     u16 i;
     u16 *p;
     for (i = 0; i < 16; i++) {
-        if (mbc->mUnk_1788[i].mUnk_5ca != 0) {
-            mbc->mUnk_1788[i].mUnk_5c2 = 0;
+        if (mbc->mEntries[i].mUnk_5ca != 0) {
+            mbc->mEntries[i].mUnk_5c2 = 0;
         }
     }
     gNextSendBlockSetMask = 0;
@@ -57,14 +57,14 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     sel = -1;
     MI_CpuFill8(cnt, 0, 16);
     for (i = 1; i <= 15; i++) {
-        if (mbc->mUnk_14e8[i - 1] == 5) {
-            cnt[mbc->mUnk_1526[i - 1]]++;
+        if (mbc->mChildState[i - 1] == 5) {
+            cnt[mbc->mEntryOfChild[i - 1]]++;
         }
     }
     idx = prev_fid;
     for (j = 0; j < 16; j++) {
         idx = (idx + 1) % 16;
-        if (mbc->mUnk_1788[idx].mUnk_5ca != 0) {
+        if (mbc->mEntries[idx].mUnk_5ca != 0) {
             if (cnt[idx] != 0) {
                 sel = idx;
                 break;
@@ -76,8 +76,8 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     }
     prev_fid = sel;
     for (i = 1; i <= 15; i++) {
-        if (mbc->mUnk_14e8[i - 1] == 5) {
-            if (sel == mbc->mUnk_1526[i - 1]) {
+        if (mbc->mChildState[i - 1] == 5) {
+            if (sel == mbc->mEntryOfChild[i - 1]) {
                 mask = mask | (1 << i);
             }
         }
@@ -86,7 +86,7 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     m.mUnk_02 = sel;
     p = MBi_MakeParentSendBuffer((MBCommParentBlockHeader *) &m, (u8 *) mbc);
     if (p != 0) {
-        MI_CpuCopy8(&mbc->mUnk_1788[sel], p, 228);
+        MI_CpuCopy8(&mbc->mEntries[sel], p, 228);
     }
     return MBi_BlockHeaderEnd(234, mask, mbc);
 }
@@ -127,14 +127,14 @@ s32 MBi_CommParentSendBlock(void) {
     s32 k;
     u8 i;
 
-    if (mbc->mUnk_1524 == 0) {
+    if (mbc->mEntryCount == 0) {
         return 21;
     }
     i = 0;
     do {
-        mbc->mUnk_1525 = (mbc->mUnk_1525 + 1) % 16;
-        if (mbc->mUnk_1788[mbc->mUnk_1525].mUnk_5ca != 0 &&
-            mbc->mUnk_1788[mbc->mUnk_1525].mUnk_5c4 != 0) {
+        mbc->mSendEntryIndex = (mbc->mSendEntryIndex + 1) % 16;
+        if (mbc->mEntries[mbc->mSendEntryIndex].mUnk_5ca != 0 &&
+            mbc->mEntries[mbc->mSendEntryIndex].mUnk_5c4 != 0) {
             break;
         }
         i++;
@@ -142,21 +142,21 @@ s32 MBi_CommParentSendBlock(void) {
     if (i == 16) {
         return 21;
     }
-    MBi_calc_sendblock(mbc->mUnk_1525);
-    if (MBi_get_blockinfo(&o, &mbc->mUnk_1788[mbc->mUnk_1525].mUnk_5a4,
-                          mbc->mUnk_1788[mbc->mUnk_1525].mUnk_5c0,
-                          &mbc->mUnk_1788[mbc->mUnk_1525]) == 0) {
+    MBi_calc_sendblock(mbc->mSendEntryIndex);
+    if (MBi_get_blockinfo(&o, &mbc->mEntries[mbc->mSendEntryIndex].mUnk_5a4,
+                          mbc->mEntries[mbc->mSendEntryIndex].mUnk_5c0,
+                          &mbc->mEntries[mbc->mSendEntryIndex]) == 0) {
         return 21;
     }
     m.mUnk_00 = 4;
-    m.mUnk_02 = mbc->mUnk_1525;
-    m.mUnk_04 = mbc->mUnk_1788[mbc->mUnk_1525].mUnk_5c0;
+    m.mUnk_02 = mbc->mSendEntryIndex;
+    m.mUnk_04 = mbc->mEntries[mbc->mSendEntryIndex].mUnk_5c0;
     p = MBi_MakeParentSendBuffer((MBCommParentBlockHeader *) &m, (u8 *) mbc);
-    addr = (o.mUnk_08 - UNK_ENTRY(mbc->mUnk_1525).mUnk_5a4.mUnk_00[o.mUnk_0c]) +
-           UNK_ENTRY(mbc->mUnk_1525).mUnk_5d0[o.mUnk_0c];
-    q = UNK_ENTRY(mbc->mUnk_1525).mUnk_5cc;
+    addr = (o.mUnk_08 - UNK_ENTRY(mbc->mSendEntryIndex).mUnk_5a4.mUnk_00[o.mUnk_0c]) +
+           UNK_ENTRY(mbc->mSendEntryIndex).mUnk_5d0[o.mUnk_0c];
+    q = UNK_ENTRY(mbc->mSendEntryIndex).mUnk_5cc;
     if (MBi_ReadFromCache((MBiCacheList *) q, addr, p, o.mUnk_04) == 0) {
-        t = &mbc->mUnk_7ce0;
+        t = &mbc->mTaskInfo;
         if (MBi_IsTaskBusy((struct Unk0207a414 *) t) == 0) {
             if (q->mUnk_00 != 0) {
                 q->mUnk_00 = q->mUnk_00 - 1;
@@ -183,6 +183,6 @@ s32 MBi_CommParentSendBlock(void) {
         }
         return 21;
     }
-    return MBi_BlockHeaderEnd(o.mUnk_04 + 6, mbc->mUnk_1788[mbc->mUnk_1525].mUnk_5c4,
+    return MBi_BlockHeaderEnd(o.mUnk_04 + 6, mbc->mEntries[mbc->mSendEntryIndex].mUnk_5c4,
                               mbc);
 }

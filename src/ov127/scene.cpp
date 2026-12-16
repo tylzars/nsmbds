@@ -17,7 +17,7 @@
 #include "texture_vram_key_and_range_save.h"
 #include "hblank_interrupt_and_texture_palette_size.h"
 #include "vram_bank_display_setup_4.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "registers.h"
 
 const u8 gDrawingBgPalette[32] = {0, 0, 0, 0, 0xff, 0x7f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,

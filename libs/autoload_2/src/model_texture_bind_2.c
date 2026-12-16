@@ -6,7 +6,7 @@
 #include "tick_counter_2.h"
 #include "dma_copy_fill_wait_5.h"
 #include "autoload_3/reset_and_vram_lock_state.h"
-#include "code_0206689c.h"
+#include "count_zero_bits.h"
 
 void OS_GetLowEntropyData(LowEntropyData *buffer) {
     u16 vcount;

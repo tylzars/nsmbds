@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/file_slot.h"
 #include "main/model_render.h"
-#include "code_0204baf0.h"
+#include "parent_start_and_heap_forwarding.h"
 
 BOOL LoadTobiraFiles(void);
 

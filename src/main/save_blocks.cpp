@@ -9,9 +9,9 @@
 #include "main/archive_slots.h"
 #include "main/sound_requests.h"
 #include "main/slot_players.h"
-#include "code_0204baf0.h"
+#include "parent_start_and_heap_forwarding.h"
 #include "vram_bank_display_setup_4.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 
 void ClearSaveCache(void) {
     MI_CpuFill8(&gSaveCache, 0, sizeof(gSaveCache));

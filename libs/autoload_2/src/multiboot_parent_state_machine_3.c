@@ -1,7 +1,7 @@
 #include "autoload_3/wireless_buffer_state.h"
 #include "multiboot_parent_state_machine_3.h"
 #include "multiboot_parent_state_machine.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "multiboot_task_thread_and_fake_parent.h"
 #include "multiboot_parent_callback_and_block_info.h"
 
@@ -26,7 +26,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
     }
     d = MBi_SetRecvBufferFromChild(childData + 10, (Unk0207c474 *) &c, child);
     e = child - 1;
-    f = mbc->mUnk_14e8[e];
+    f = mbc->mChildState[e];
     g = c.mUnk_00;
     switch (g) {
     case 7:
@@ -46,12 +46,12 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
         }
         g = d[28];
         h = 0;
-        if (g >= 16 || mbc->mUnk_1788[g].mUnk_5ca == 0 ||
+        if (g >= 16 || mbc->mEntries[g].mUnk_5ca == 0 ||
             mbc->mUnk_14a8[e] !=
-                (l = (Unk02074b6cP *) mbc->mUnk_1788[g].mUnk_5a4.mUnk_14)->mUnk_14) {
+                (l = (Unk02074b6cP *) mbc->mEntries[g].mUnk_5a4.mUnk_14)->mUnk_14) {
             mbc->mUnk_1754[e] = 4;
         } else {
-            j = mbc->mUnk_1788[g].mUnk_5c6;
+            j = mbc->mEntries[g].mUnk_5c6;
             i = h;
             do {
                 if ((1 << i) & j) {
@@ -68,12 +68,12 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
         switch (mbc->mUnk_1754[e]) {
         case 3: {
             u32 m = 1 << child;
-            if (mbc->mUnk_1536 & m) {
+            if (mbc->mAssignedChildMask & m) {
                 return;
             }
-            mbc->mUnk_1535++;
-            mbc->mUnk_1536 |= m;
-            mbc->mUnk_1526[child - 1] = g;
+            mbc->mAssignedChildCount++;
+            mbc->mAssignedChildMask |= m;
+            mbc->mEntryOfChild[child - 1] = g;
             UNK_ENTRY(g).mUnk_5c6 |= m;
             UNK_ENTRY(g).mUnk_5c8 |= m;
             mbc->mUnk_1754[child - 1] = 0;
@@ -97,7 +97,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
         if (mbc->mUnk_1754[e] != 2) {
             return;
         }
-        g = mbc->mUnk_1526[e];
+        g = mbc->mEntryOfChild[e];
         UNK_ENTRY(g).mUnk_5c4 |= 1 << child;
         UNK_ENTRY(g).mUnk_5c0 = 0;
         mbc->mUnk_1754[e] = 0;
@@ -107,7 +107,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
         if (f != 6) {
             return;
         }
-        g = mbc->mUnk_1526[e];
+        g = mbc->mEntryOfChild[e];
         if (g == 0xff) {
             return;
         }
@@ -116,7 +116,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
         break;
     case 10:
         if (f == 6) {
-            g = mbc->mUnk_1526[e];
+            g = mbc->mEntryOfChild[e];
             if (g == 0xff) {
                 return;
             }

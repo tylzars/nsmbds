@@ -8,7 +8,7 @@
 #include "registers.h"
 #include "main/file_loading.h"
 #include "main/main_oam_entries.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "timing.h"
 
 TextPanel *gMessageScreenPanel;

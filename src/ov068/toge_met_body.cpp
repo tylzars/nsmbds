@@ -19,7 +19,7 @@
 #include "main/textured_strip.h"
 #include "particle_system.h"
 #include "file_references_touch_and_rotation_matrices.h"
-#include "code_01ffef50.h"
+#include "neighbor_slope_rules.h"
 #include "ov000/tile_contact.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "ov068/common.h"

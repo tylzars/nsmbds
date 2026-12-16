@@ -1,7 +1,7 @@
 #include "autoload_3/wireless_and_multiboot_state.h"
 #include "heap_block_free_and_resize.h"
-#include "code_0204baf0.h"
-#include "code_0208b7c4.h"
+#include "parent_start_and_heap_forwarding.h"
+#include "block_request_state_types.h"
 
 u16 gPickedChannel;
 u16 gIndexBitMask;

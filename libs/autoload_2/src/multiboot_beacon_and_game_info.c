@@ -8,13 +8,13 @@
 #include "file_handle_setup.h"
 #include "file_archive_access_7.h"
 #include "arm_fifo_messaging.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "file_archive_access_6.h"
 #include "wireless_init_and_command_send.h"
 #include "multiboot_cache_and_task_info.h"
 #include "multiboot_task_thread_and_fake_parent.h"
 #include "multiboot_parent_callback_and_block_info.h"
-#include "code_02097ed8.h"
+#include "game_info_block_types.h"
 
 extern Unk02077340G *mbrsp;
 #include "autoload_3/multiboot_send_and_receive_state.h"
@@ -68,7 +68,7 @@ s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo) {
         *(m++) = user->mName[i];
     }
 
-    k = f->mUnk_538;
+    k = f->mGameName;
     for (i = 0; i < 16; i++) {
         if (*gMultibootGameNameCursor == 0) {
             break;
@@ -80,20 +80,20 @@ s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo) {
     if (user->mNameLength < 10) {
         g->mUnk_1300.mName[user->mNameLength] = 0;
     }
-    f->mUnk_500 = 0x100;
-    f->mUnk_502 = 8;
+    f->mSendDataSize = 0x100;
+    f->mReceiveDataSize = 8;
     f->mUnk_518 = 0;
     f->mUnk_51a = 0;
     f->mUnk_52c = 1;
     f->mUnk_504 = g->mUnk_0400;
-    f->mUnk_00e = 0;
-    f->mUnk_012 = 0;
-    f->mUnk_016 = 1;
-    f->mUnk_014 = 0;
-    f->mUnk_008 = ggid;
-    f->mUnk_00c = tgid;
-    f->mUnk_018 = MBi_GetBeaconPeriodDispersion() + 200;
-    f->mUnk_010 = 15;
+    f->mParentParameter.mEntryFlag = 0;
+    f->mParentParameter.mMultiBootFlag = 0;
+    f->mParentParameter.mCsFlag = 1;
+    f->mParentParameter.mKsFlag = 0;
+    f->mParentParameter.mGgid = ggid;
+    f->mParentParameter.mTgid = tgid;
+    f->mParentParameter.mBeaconPeriod = MBi_GetBeaconPeriodDispersion() + 200;
+    f->mParentParameter.mMaxEntry = 15;
     f->mUnk_50c = 0;
     f->mUnk_50d = 0;
     g->mUnk_1316 = 1;
@@ -124,9 +124,9 @@ u32 MB_SetParentCommParam(s32 sendDataSize, s32 maxChildren) {
         OS_RestoreInterrupts(c);
         return 0;
     }
-    p_mbi_param->mUnk_010 = maxChildren;
-    p_mbi_param->mUnk_500 = sendDataSize;
-    p_mbi_param->mUnk_502 = 8;
+    p_mbi_param->mParentParameter.mMaxEntry = maxChildren;
+    p_mbi_param->mSendDataSize = sendDataSize;
+    p_mbi_param->mReceiveDataSize = 8;
     OS_RestoreInterrupts(c);
     return 1;
 }
@@ -136,21 +136,21 @@ s32 MBi_StartCommon(void) {
 
     p_mbi_param->mUnk_528 = 0;
     p_mbi_param->mUnk_52a = 0;
-    p_mbi_param->mUnk_526 = 0;
-    p_mbi_param->mUnk_538[8] = 0;
+    p_mbi_param->mEndStarted = 0;
+    p_mbi_param->mGameName[8] = 0;
     MBi_SetMaxScanTime(10);
     if (mbc->mUnk_1320 == 0) {
         do {
-            a = WM_Initialize(wmBuf, p_mbi_param->mUnk_508, gDmaNo);
+            a = WM_Initialize(wmBuf, p_mbi_param->mWirelessCallback, gDmaNo);
         } while (a == 4);
         if (a != 2) {
             return 8;
         }
-        WM_SetIndCallback((void (*)(void *)) (p_mbi_param->mUnk_508));
+        WM_SetIndCallback((void (*)(void *)) (p_mbi_param->mWirelessCallback));
         p_mbi_param->mUnk_50d = 1;
         return 0;
     }
-    WM_SetIndCallback((void (*)(void *)) (p_mbi_param->mUnk_508));
+    WM_SetIndCallback((void (*)(void *)) (p_mbi_param->mWirelessCallback));
     p_mbi_param->mUnk_50d = 1;
     MBi_OnInitializeDone();
     return 0;
@@ -163,28 +163,28 @@ s32 MBi_StartParentCore(u16 channel) {
     s32 i;
 
     b = OS_DisableInterrupts();
-    p_mbi_param->mUnk_032 = channel;
+    p_mbi_param->mParentParameter.mChannel = channel;
     wmBuf = (void *) (((u32) mbc + 0x7d1f) & ~31);
-    c = (u32) mbc->mUnk_14e4;
+    c = (u32) mbc->mStateCallback;
     MIi_CpuClear16(0, mbc->mUnk_1340, 0x69c0);
     MB_CommSetParentStateCallback((void (*)(s32, s32, s32))(c));
-    mbc->mUnk_1318 = p_mbi_param->mUnk_500 - 6;
-    MBi_SetChildMPMaxSize(p_mbi_param->mUnk_502);
-    MBi_SetParentPieceBuffer(&mbc->mUnk_1538);
+    mbc->mChunkSize = p_mbi_param->mSendDataSize - 6;
+    MBi_SetChildMPMaxSize(p_mbi_param->mReceiveDataSize);
+    MBi_SetParentPieceBuffer(&mbc->mParentPieceBuffer);
     for (i = 0; i < 15; i++) {
-        mbc->mUnk_14e8[i] = 0;
-        mbc->mUnk_1526[i] = -1;
+        mbc->mChildState[i] = 0;
+        mbc->mEntryOfChild[i] = -1;
     }
-    mbc->mUnk_1524 = 0;
-    MIi_CpuClear16(0, mbc->mUnk_1788, 0x5d40);
+    mbc->mEntryCount = 0;
+    MIi_CpuClear16(0, mbc->mEntries, 0x5d40);
     MI_CpuFill8(mbc->mUnk_1754, 0, 30);
     p_mbi_param->mUnk_524 = 1;
     p_mbi_param->mUnk_51c = (void (*)(u32, void *)) MBi_CommParentCallback;
-    p_mbi_param->mUnk_508 = MBi_ParentCallback;
-    p_mbi_param->mUnk_034 = p_mbi_param->mUnk_500;
-    p_mbi_param->mUnk_518 = (p_mbi_param->mUnk_034 + 35) & ~31;
-    p_mbi_param->mUnk_036 = p_mbi_param->mUnk_502;
-    p_mbi_param->mUnk_51a = (((p_mbi_param->mUnk_036 + 14) * 15 + 41) & ~31) << 1;
+    p_mbi_param->mWirelessCallback = MBi_ParentCallback;
+    p_mbi_param->mParentParameter.mParentMaxSize = p_mbi_param->mSendDataSize;
+    p_mbi_param->mUnk_518 = (p_mbi_param->mParentParameter.mParentMaxSize + 35) & ~31;
+    p_mbi_param->mParentParameter.mChildMaxSize = p_mbi_param->mReceiveDataSize;
+    p_mbi_param->mUnk_51a = (((p_mbi_param->mParentParameter.mChildMaxSize + 14) * 15 + 41) & ~31) << 1;
     MB_InitSendGameInfoStatus();
     d = MBi_StartCommon();
     OS_RestoreInterrupts(b);
@@ -200,7 +200,7 @@ s32 MB_StartParent(u16 a) {
 s32 MBi_CallReset(void) {
     s32 a;
 
-    a = WM_Reset(p_mbi_param->mUnk_508);
+    a = WM_Reset(p_mbi_param->mWirelessCallback);
     MBi_CheckWmErrcode(1, a);
     if (a == 2) {
         a = 0;
@@ -218,9 +218,9 @@ u32 MBi_CommEnd(void) {
 
     a = 1;
     b = OS_DisableInterrupts();
-    if (p_mbi_param->mUnk_526 == 0) {
+    if (p_mbi_param->mEndStarted == 0) {
         p_mbi_param->mUnk_5e4 = 0;
-        p_mbi_param->mUnk_526 = 1;
+        p_mbi_param->mEndStarted = 1;
         if (MBi_IsTaskAvailable() != 0) {
             MBi_EndTaskThread(MBi_OnReset);
             a = 0;
@@ -265,23 +265,23 @@ void MB_DisconnectChild(u32 childIndex) {
     MI_CpuFill8(&mbc->mUnk_1340[(s32) (childIndex - 1)], 0, 22);
     MBi_ClearParentPieceBuffer(childIndex);
     mbc->mUnk_1754[(s32) (childIndex - 1)] = 0;
-    d = mbc->mUnk_1526[(s32) (childIndex - 1)];
+    d = mbc->mEntryOfChild[(s32) (childIndex - 1)];
     if (d != -1) {
         c = (u8) d;
-        e = mbc->mUnk_1788[c].mUnk_5c6;
-        mbc->mUnk_1788[(u8) d].mUnk_5c6 = e & ~(1 << childIndex);
-        mbc->mUnk_1788[(u8) d].mUnk_5c8 =
-            mbc->mUnk_1788[func_020785e8_inline(d)].mUnk_5c8 | 1 << childIndex;
-        mbc->mUnk_1526[childIndex - 1] = -1;
-        f = mbc->mUnk_1788[(u8) d].mUnk_5c4;
-        mbc->mUnk_1788[c].mUnk_5c4 = f & ~(1 << childIndex);
+        e = mbc->mEntries[c].mUnk_5c6;
+        mbc->mEntries[(u8) d].mUnk_5c6 = e & ~(1 << childIndex);
+        mbc->mEntries[(u8) d].mUnk_5c8 =
+            mbc->mEntries[func_020785e8_inline(d)].mUnk_5c8 | 1 << childIndex;
+        mbc->mEntryOfChild[childIndex - 1] = -1;
+        f = mbc->mEntries[(u8) d].mUnk_5c4;
+        mbc->mEntries[c].mUnk_5c4 = f & ~(1 << childIndex);
     }
     b = 1 << childIndex;
-    if (mbc->mUnk_1536 & b) {
-        mbc->mUnk_1535--;
-        mbc->mUnk_1536 &= ~b;
+    if (mbc->mAssignedChildMask & b) {
+        mbc->mAssignedChildCount--;
+        mbc->mAssignedChildMask &= ~b;
     }
-    mbc->mUnk_14e8[(s32) (childIndex - 1)] = 0;
+    mbc->mChildState[(s32) (childIndex - 1)] = 0;
 }
 
 void MBi_SetMaxScanTime(u16 a) {
@@ -303,12 +303,12 @@ u32 MBi_SendMP(u32 a, s32 b, s32 c) {
     u16 g = c;
 
     d = p_mbi_param;
-    if (d->mUnk_528 == 0 || d->mUnk_526 == 1) {
+    if (d->mUnk_528 == 0 || d->mEndStarted == 1) {
         return 1;
     }
     switch (d->mUnk_524) {
         case 1:
-            e = MBi_SetMPData(d->mUnk_508, a, f, d->mUnk_52c == 0 ? 1000 : 0, g);
+            e = MBi_SetMPData(d->mWirelessCallback, a, f, d->mUnk_52c == 0 ? 1000 : 0, g);
             if (e == 2) {
                 p_mbi_param->mUnk_50c = 1;
             }
@@ -324,19 +324,19 @@ u32 MBi_SendMP(u32 a, s32 b, s32 c) {
 }
 
 s32 MBi_GetGgid(void) {
-    return p_mbi_param->mUnk_008;
+    return p_mbi_param->mParentParameter.mGgid;
 }
 
 u16 MBi_GetTgid(void) {
-    return p_mbi_param->mUnk_00c;
+    return p_mbi_param->mParentParameter.mTgid;
 }
 
 u8 MBi_GetAttribute(void) {
     Unk02098048 *a;
 
     a = p_mbi_param;
-    return (a->mUnk_00e != 0 ? 1 : 0) | (a->mUnk_012 != 0 ? 2 : 0) | (a->mUnk_014 != 0 ? 4 : 0) |
-           (a->mUnk_016 != 0 ? 8 : 0);
+    return (a->mParentParameter.mEntryFlag != 0 ? 1 : 0) | (a->mParentParameter.mMultiBootFlag != 0 ? 2 : 0) | (a->mParentParameter.mKsFlag != 0 ? 4 : 0) |
+           (a->mParentParameter.mCsFlag != 0 ? 8 : 0);
 }
 
 s32 MBi_IsStarted(void) {

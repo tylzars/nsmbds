@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0208b7c4.h"
+#include "block_request_state_types.h"
 
 #ifdef __cplusplus
 extern "C" {

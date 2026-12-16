@@ -1,6 +1,6 @@
 #include "card_removal_handling.h"
 #include "fifo_callback_and_command_translation.h"
-#include "code_02065cb0.h"
+#include "cache_range_operations.h"
 #include "dma_copy_fill_wait_5.h"
 #include "autoload_3/cartridge_pulled_out_state.h"
 #include "arm_fifo_messaging.h"

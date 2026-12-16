@@ -1,8 +1,8 @@
 #include "card_request_and_task_thread.h"
 #include "wireless_system_commands.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "thread_scheduler_2.h"
-#include "code_02065cb0.h"
+#include "cache_range_operations.h"
 #include "dma_copy_fill_wait_5.h"
 
 #include "autoload_3/cartridge_common_state.h"
@@ -10,7 +10,7 @@
 #include "card_backup_identify_and_requests.h"
 #include "arm_fifo_messaging.h"
 #include "card_removal_handling.h"
-#include "code_01ffd798.h"
+#include "cache_all_ops_and_dma_start.h"
 
 #include "main/cpu_set_and_wait_loop.h"
 

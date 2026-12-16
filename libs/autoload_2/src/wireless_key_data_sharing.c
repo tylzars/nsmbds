@@ -2,7 +2,7 @@
 #include "wireless_init_and_command_send.h"
 #include "wireless_link_control.h"
 #include "cpu_copy_clear_16.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "dma_copy_fill_wait_5.h"
 #include "card_removal_handling.h"
 #include "bit_count.h"

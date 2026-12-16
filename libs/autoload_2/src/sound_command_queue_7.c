@@ -1,6 +1,6 @@
 #include "sound_command_queue_7.h"
 #include "sound_command_queue_9.h"
-#include "code_02065cb0.h"
+#include "cache_range_operations.h"
 #include "dma_copy_fill_wait_5.h"
 
 #include "autoload_3/sound_command_queue_and_shared_work_buffer.h"

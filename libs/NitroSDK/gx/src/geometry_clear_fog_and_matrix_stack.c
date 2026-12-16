@@ -1,9 +1,9 @@
 #include "geometry_clear_fog_and_matrix_stack.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "cpu_copy_clear_16.h"
 #include "registers.h"
 #include "geometry_render_state_2.h"
-#include "code_02062434.h"
+#include "fifo_clear_nop.h"
 
 // Resets the geometry engine and its registers to the start state: clears the FIFO and the matrix stacks, sets the
 // clear color, depth, fog and BG0 registers, clears the tables and sets the default polygon attributes.

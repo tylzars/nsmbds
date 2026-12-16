@@ -28,7 +28,7 @@
 #include "ov127/dealer.h"
 #include "ov127/fall_marker.h"
 #include "model_set_and_texture_getters.h"
-#include "code_02059220.h"
+#include "billboard_opcodes_and_draw_setup.h"
 #include "animation_object_calc.h"
 #include "fixed_vector_math_3.h"
 #include "timing.h"

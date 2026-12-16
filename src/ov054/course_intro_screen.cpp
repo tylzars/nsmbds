@@ -1,6 +1,6 @@
 #include "ov054/course_intro_screen.h"
 #include "main/save_blocks.h"
-#include "code_0204baf0.h"
+#include "parent_start_and_heap_forwarding.h"
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "ov010/slot_player.h"
@@ -41,7 +41,7 @@
 #include "texture_vram_key_and_range_save.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "tick_counter.h"
 
 ProcessKind gCourseIntroScreenKind = {CreateCourseIntroScreen, 0xd, 0x14};

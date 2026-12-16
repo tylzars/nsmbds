@@ -1,9 +1,9 @@
 #include "thread_sync_and_console_info_4.h"
 #include "dma_copy_fill_wait_5.h"
-#include "code_02063ff8.h"
+#include "lock_id_get.h"
 #include "wireless_system_commands.h"
 #include "lock_word_and_bus_ownership_4.h"
-#include "code_02064050.h"
+#include "lock_id_release_and_owner.h"
 
 // Repeats, each pass between OS_DisableInterrupts and OS_RestoreInterrupts, until OS_UnlockCartridge has been called
 // (it is when OS_TryLockCartridge returns 0). The result has bit 24 set when two words at fixed addresses are

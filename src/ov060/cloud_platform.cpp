@@ -23,7 +23,7 @@
 #include "registers.h"
 #include "background_pointer_getters.h"
 #include "heap_block_free_and_resize.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "geometry_flush_and_node_opcodes.h"
 
 Process *CreateCloudPlatform(void) {

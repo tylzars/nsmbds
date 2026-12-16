@@ -18,7 +18,7 @@
 #include "main/nameplate_screen.h"
 #include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "ov129/catcher_marker_entries.h"
 #include "ov129/catcher_entries.h"
 #include "ov129/bonus_spark_images.h"

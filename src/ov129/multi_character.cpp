@@ -35,7 +35,7 @@
 #include "main/line_attachment.h"
 #include "ov127/matrix_entry.h"
 #include "fixed_vector_math_2.h"
-#include "code_02059220.h"
+#include "billboard_opcodes_and_draw_setup.h"
 #include "animation_object_calc.h"
 #include "fixed_vector_math_3.h"
 #include "fixed12.h"

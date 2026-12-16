@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "wireless_link_control.h"
+#include "multiboot_communication.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -100,24 +101,14 @@ typedef struct MBUserInfo {
 } MBUserInfo;
 
 typedef struct Unk02098048 {
-    /* 000 */ u8 mUnk_000[8];
-    /* 008 */ u32 mUnk_008;
-    /* 00c */ u16 mUnk_00c;
-    /* 00e */ u16 mUnk_00e;
-    /* 010 */ u16 mUnk_010;
-    /* 012 */ u16 mUnk_012;
-    /* 014 */ u16 mUnk_014;
-    /* 016 */ u16 mUnk_016;
-    /* 018 */ u16 mUnk_018;
-    /* 01a */ u8 mUnk_01a[0x18];
-    /* 032 */ u16 mUnk_032;
-    /* 034 */ u16 mUnk_034;
-    /* 036 */ u16 mUnk_036;
-    /* 038 */ u8 mUnk_038[0x4c8];
-    /* 500 */ u16 mUnk_500;
-    /* 502 */ u16 mUnk_502;
+    /* 000 */ ParentParameter mParentParameter;
+    /* 038 */ u8 pad_38[8];
+    /* 040 */ u8 mUnk_40[0x400];
+    /* 440 */ u8 mUnk_440[0xc0];
+    /* 500 */ u16 mSendDataSize;
+    /* 502 */ u16 mReceiveDataSize;
     /* 504 */ void *mUnk_504;
-    /* 508 */ WirelessMessageCallback mUnk_508;
+    /* 508 */ WirelessMessageCallback mWirelessCallback;
     /* 50c */ u8 mUnk_50c;
     /* 50d */ u8 mUnk_50d;
     /* 50e */ u8 mUnk_50e[2];
@@ -125,17 +116,23 @@ typedef struct Unk02098048 {
     /* 518 */ u16 mUnk_518;
     /* 51a */ u16 mUnk_51a;
     /* 51c */ void (*mUnk_51c)(u32 a, void *b);
-    /* 520 */ u8 mUnk_520[4];
+    /* 520 */ u16 *mUnk_520;
     /* 524 */ u16 mUnk_524;
-    /* 526 */ u16 mUnk_526;
+    /* 526 */ u16 mEndStarted;
     /* 528 */ u16 mUnk_528;
     /* 52a */ u16 mUnk_52a;
     /* 52c */ u16 mUnk_52c;
     /* 52e */ u8 mUnk_52e[2];
     /* 530 */ u16 mUnk_530[4];
-    /* 538 */ u16 mUnk_538[16];
-    /* 558 */ u8 mUnk_558[0x8c];
+    /* 538 */ u16 mGameName[16];
+    /* 558 */ u8 mUnk_558[0x88];
+    /* 5e0 */ u16 mUnk_5e0;
+    /* 5e2 */ u16 mUnk_5e2;
     /* 5e4 */ u32 mUnk_5e4;
+    /* 5e8 */ u32 mUnk_5e8;
+    /* 5ec */ u32 mUnk_5ec;
+    /* 5f0 */ u8 pad_5f0[0x10];
+    /* 600 */ Unk02078f50E mUnk_600[16];
 } Unk02098048;
 
 u32 MBi_GetBeaconPeriodDispersion(void);

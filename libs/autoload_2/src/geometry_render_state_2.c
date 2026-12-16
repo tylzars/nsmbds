@@ -1,7 +1,7 @@
 #include "geometry_render_state_2.h"
 #include "registers.h"
 #include "dma_copy_fill_wait_6.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 
 u32 GXi_DmaId = 3;
 

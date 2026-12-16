@@ -40,7 +40,7 @@
 #include "vram_load_2d_graphics.h"
 #include "geometry_clear_fog_and_matrix_stack.h"
 #include "cpu_copy_clear_16.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "ov129/multi_find_scene.h"
 #include "main/textured_strip.h"

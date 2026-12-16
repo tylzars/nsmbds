@@ -11,7 +11,7 @@
 #include "main/file_slot_loading.h"
 #include "main/save_blocks.h"
 #include "main/view_bounds_checks.h"
-#include "code_01ffef50.h"
+#include "neighbor_slope_rules.h"
 #include "autoload_2/approach_target_values.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "main/plane_vector.h"

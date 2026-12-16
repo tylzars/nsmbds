@@ -55,7 +55,7 @@
 #define MULTI_DROP_BIN_STEP_WAIT_FOR_TOUCH 0
 #define MULTI_DROP_BIN_STEP_TOUCHED_UNTIL_DONE 1
 #define MULTI_DROP_BIN_STEP_NEXT_PLAYER 2
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "ov127/climb_decor_marker_entries.h"
 #include "ov127/drop_bin_actor_image_clear_entries.h"
 #include "ov127/drop_bin_entries_by_image_index.h"

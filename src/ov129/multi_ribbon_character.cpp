@@ -12,7 +12,7 @@
 #include "registers.h"
 #include "fixed_vector_math_2.h"
 #include "model_set_and_texture_getters.h"
-#include "code_02059220.h"
+#include "billboard_opcodes_and_draw_setup.h"
 #include "animation_object_calc.h"
 #include "main/kind_overlays.h"
 #include "main/sub_oam_entries.h"

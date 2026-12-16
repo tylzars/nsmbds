@@ -7,7 +7,7 @@
 #include "background_pointer_getters.h"
 #include "vram_load_2d_graphics.h"
 #include "file_references_touch_and_rotation_matrices.h"
-#include "code_02067258.h"
+#include "uncompress_to_halfwords.h"
 #include "registers.h"
 #include "ov129/common.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"

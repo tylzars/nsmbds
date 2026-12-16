@@ -18,7 +18,7 @@
 #include "texture_vram_key_and_range_save.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
-#include "code_02066e98.h"
+#include "cpu_clear_copy_fill_bytes.h"
 #include "main/input_repeat.h"
 #include "ov000/camera_process.h"
 #include "timing.h"
